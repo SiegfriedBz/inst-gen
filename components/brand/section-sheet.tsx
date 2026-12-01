@@ -244,7 +244,7 @@ function PlaceForm({ values, set, error }: FormProps<'place'>) {
   const v = values as PlaceValues;
   return (
     <>
-      {(['town', 'area', 'address', 'serviceArea', 'hours'] as const).map((key) => (
+      {(['town', 'area', 'address', 'serviceArea', 'pinLine', 'hours'] as const).map((key) => (
         <TextField
           key={key}
           label={l.field(key)}

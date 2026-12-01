@@ -50,7 +50,7 @@ export function keepParagraphs(
 
 // A question alone: one sentence ending in "?", an emoji after it allowed.
 const TRAILING_EMOJI = /(?:\s|\p{Extended_Pictographic}|\uFE0F)+$/u;
-function onlyQuestion(text: string): boolean {
+export function onlyQuestion(text: string): boolean {
   const bare = text.replace(TRAILING_EMOJI, '');
   return bare.endsWith('?') && wholeSentences(bare).length === 1;
 }

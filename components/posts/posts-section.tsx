@@ -466,11 +466,14 @@ export function PostsSection({
     void saveBatch(next);
   }
 
-  // A step done in the sheet, kept on the phone with the attempt.
+  // A step done in the sheet, kept on the phone with the attempt. A copy keeps
+  // the lines the copied text held (docs/specs/posts/clear-structure).
   function taken(batchId: string, postId: string, step: TakenStep) {
     const current = batchesRef.current.find((b) => b.id === batchId);
     if (!current) return;
-    const next = markTaken(current, postId, step, new Date().toISOString());
+    const post = current.posts.find((p) => p.id === postId);
+    const line = step === 'copied' && post ? postCta(profile, post, current.offer) : null;
+    const next = markTaken(current, postId, step, new Date().toISOString(), line ?? undefined);
     batchesRef.current = batchesRef.current.map((b) => (b.id === batchId ? next : b));
     setBatches(batchesRef.current);
     void saveBatch(next);

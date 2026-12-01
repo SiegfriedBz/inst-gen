@@ -263,11 +263,10 @@ export function streamRewrite(
   const spa = isSpa(body.profile.category);
   const guests = comesToGuests(body.profile);
   const input = guests ? postsPromptInput(body.profile) : postsModelInput(body.profile);
-  // Each post keeps its reason and fact, or gets them
-  // (docs/specs/posts/reasons-to-book, "Write new texts, and caption updates").
-  const posts = guests
-    ? withReasons(body.posts, body.profile, deps.random ?? Math.random)
-    : body.posts;
+  // Each post keeps its reason, or gets one, and sends no fact
+  // (docs/specs/posts/reasons-to-book, "Write new texts, and caption updates";
+  // docs/specs/posts/clear-structure).
+  const posts = guests ? withReasons(body.posts, deps.random ?? Math.random) : body.posts;
   return run(
     body.profile,
     {
@@ -307,11 +306,9 @@ export function streamNewTexts(
   const spa = isSpa(body.profile.category);
   const guests = comesToGuests(body.profile);
   const input = guests ? postsPromptInput(body.profile) : postsModelInput(body.profile);
-  // The post keeps its reason, or gets one, and takes a new fact
-  // (docs/specs/posts/reasons-to-book).
-  const post = guests
-    ? newTextsPost(body.post, body.other, body.profile, deps.random ?? Math.random)
-    : body.post;
+  // The post keeps its reason, or gets one, and takes no fact
+  // (docs/specs/posts/reasons-to-book, docs/specs/posts/clear-structure).
+  const post = guests ? newTextsPost(body.post, body.other, deps.random ?? Math.random) : body.post;
   return run(
     body.profile,
     {

@@ -3,11 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { FIXTURES_DIR, fixtureOffer, fixtureProfile, fixtureRecent } from '@/lib/brand/fixtures';
 import type { Profile } from '@/lib/brand/profile';
 import type { RecentPost } from '@/lib/posts/batch';
-import { hoursFact } from '@/lib/posts/facts';
 import type { Offer } from '@/lib/posts/offer';
-import { comesToGuests, dealReasonSetups, REASON_PARTS, reasonFor } from '@/lib/posts/reasons';
+import {
+  comesToGuests,
+  dealReasonSetups,
+  newTextsPost,
+  REASON_PARTS,
+  reasonFor,
+  withReasons,
+} from '@/lib/posts/reasons';
 import { REASONS, type Reason, seededRandom } from '@/lib/posts/setup';
 import { senProfile, svargaProfile } from './helpers/brand';
+import { post, setupAt } from './helpers/posts';
 
 // Reasons to book (docs/specs/posts/reasons-to-book).
 
@@ -183,30 +190,42 @@ describe('reasonFor', () => {
   });
 });
 
-describe('the facts of a reasons deal', () => {
-  it('every set-up carries a fact, never one that turns a request away', () => {
+// The free travel and the hours are the 📍 and 🕑 lines now; no fact is
+// dealt (docs/specs/posts/clear-structure, "Facts, no longer dealt").
+describe('no fact dealt', () => {
+  it('set-ups carry no fact, with or without an offer', () => {
     const highlights = [
       'Trained local Vietnamese therapists',
       'Free travel in our core areas',
-      'Professional therapeutic massage only',
       'No upfront deposit required',
     ].map((value) => ({ value, source: BASE.siteUrl }));
     const profile = { ...MIX, highlights };
+    const offer = offerOn(['Balinese Massage']);
     for (const seed of SEEDS) {
-      for (const setup of dealt(profile, seed)) {
-        expect(setup.fact).toBeDefined();
-        expect(setup.fact).not.toBe('Professional therapeutic massage only');
+      for (const setup of [...dealt(profile, seed), ...dealt(profile, seed, [], offer)]) {
+        expect(setup.fact).toBeUndefined();
       }
     }
+  });
+
+  it('a caption update sends no saved fact', () => {
+    const saved = post({ setup: setupAt('night', { fact: 'Free travel in our core areas' }) });
+    const [sent] = withReasons([saved], seededRandom('x'));
+    expect(sent.setup?.fact).toBeUndefined();
+    expect(sent.setup?.reason).toBe('stayIn');
+  });
+
+  it('new texts take no fact', () => {
+    const saved = post({ setup: setupAt('day', { fact: 'Free travel in our core areas' }) });
+    expect(newTextsPost(saved, undefined, seededRandom('x')).setup?.fact).toBeUndefined();
   });
 });
 
 // The eval and the replay deal these, so the maintainer judges every reason
 // (docs/specs/posts/reasons-to-book, "Tests and evaluation").
 describe('the recordings, steered', () => {
-  it('the four recordings deal every reason, and the hours at night', async () => {
+  it('the four recordings deal every reason', async () => {
     const reasons = new Set<string>();
-    let hours = false;
     for (const slug of ['sen', 'svarga']) {
       const profile = await fixtureProfile(join(FIXTURES_DIR, slug));
       for (const withOffer of [false, true]) {
@@ -219,12 +238,10 @@ describe('the recordings, steered', () => {
           fixtureRecent(slug, withOffer),
         )) {
           if (setup.reason) reasons.add(setup.reason);
-          if (setup.light === 'night' && setup.fact === hoursFact(profile)) hours = true;
         }
       }
     }
     expect([...reasons].sort()).toEqual([...REASONS].sort());
-    expect(hours).toBe(true);
   });
 
   it('other slugs get no made-up recent posts', () => {

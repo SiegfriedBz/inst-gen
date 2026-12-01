@@ -57,6 +57,26 @@ describe('BrandPanel', () => {
     ]);
   });
 
+  // docs/specs/posts/clear-structure, "The website read writes it".
+  test('shows the 📍 line right after "Where you go"', () => {
+    const p = svargaProfile();
+    const pinLine = { value: 'Canggu & Seminyak. Free travel in Canggu', source: p.siteUrl };
+    renderPanel({ ...p, location: { ...p.location, pinLine } });
+    const labels = Array.from(
+      document.querySelectorAll('[data-field] > p:first-child'),
+      (label) => label.textContent,
+    );
+    const at = labels.indexOf('Where you go');
+    expect(labels.slice(at, at + 3)).toEqual([
+      'Where you go',
+      '📍 line on your posts',
+      'Opening hours',
+    ]);
+    expect(screen.getByText(pinLine.value).closest('[data-field]')?.textContent).toContain(
+      '📍 line on your posts',
+    );
+  });
+
   test('shows the WhatsApp number with "from /contact"', () => {
     renderPanel(
       withContact({
@@ -277,7 +297,7 @@ describe('the panel on the home screen', () => {
     const p = svargaProfile();
     home({
       ...p,
-      location: { town: null, area: null, address: null, serviceArea: null },
+      location: { town: null, area: null, address: null, serviceArea: null, pinLine: null },
       hours: null,
     });
     expect(within(row(/^Where and when/)).getByText('5 to add')).toBeTruthy();

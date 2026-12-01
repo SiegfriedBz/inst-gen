@@ -1,15 +1,18 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-20",
+  "promptVersion": "posts-21",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-20",
+    "promptVersion": "posts-21",
     "partials": [
       {
+        "posts": []
+      },
+      {
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Sem"
+            "topic": "Stay in for a traditional massage at your Canggu villa"
           }
         ]
       },
@@ -17,8 +20,8 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
-            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed"
+            "topic": "Stay in for a traditional massage at your Canggu villa",
+            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with"
           }
         ]
       },
@@ -26,8 +29,8 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
-            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side"
+            "topic": "Stay in for a traditional massage at your Canggu villa",
+            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day"
           }
         ]
       },
@@ -35,9 +38,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage,"
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday"
           }
         ]
       },
@@ -45,9 +48,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A"
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? "
           }
         ]
       },
@@ -55,9 +58,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺"
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where"
           }
         ]
       },
@@ -65,13 +68,11 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
-              "massagecanggu",
-              ""
+              "canggu"
             ]
           }
         ]
@@ -80,16 +81,15 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
-            ],
-            "altText": "A female"
+            ]
           }
         ]
       },
@@ -97,17 +97,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in"
           }
         ]
       },
@@ -115,17 +114,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down"
           }
         ]
       },
@@ -133,17 +132,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden"
           }
         ]
       },
@@ -151,17 +150,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white"
           }
         ]
       },
@@ -169,18 +168,18 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           }
         ]
       },
@@ -188,22 +187,22 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with"
+            "topic": "Four-hands massage for your"
           }
         ]
       },
@@ -211,22 +210,22 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down"
           }
         ]
@@ -235,22 +234,22 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene"
           }
         ]
@@ -259,22 +258,22 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
             "caption": "10% off our 90-minute Four"
           }
@@ -284,78 +283,76 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
-            "hashtags": [
-              "seminyak",
-              "massagecanggu",
-              "balinesemassage",
-              "dayspacanggu"
-            ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
-          },
-          {
-            "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
-            "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
-            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
-            "hashtags": [
-              "seminyak",
-              "massagecanggu",
-              "balinesemassage",
-              "dayspacanggu"
-            ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
-          },
-          {
-            "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
-            "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
-            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
-            "hashtags": [
-              "seminyak",
-              "massagecanggu",
-              "balinesemassage",
-              "dayspacanggu"
-            ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
-          },
-          {
-            "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
-            "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
               "canggu",
-              "balinesemassage",
-              "bestspac"
+              "balinesemassagecanggu",
+              "massagecanggu",
+              "dayspacanggu"
+            ],
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
+          },
+          {
+            "type": "offer",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
+            "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
+            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
+            "hashtags": [
+              "canggu",
+              "balinesemassagecanggu",
+              "massagecanggu",
+              "dayspacanggu"
+            ],
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
+          },
+          {
+            "type": "offer",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
+            "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
+            "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
+            "hashtags": [
+              "canggu",
+              "balinesemassagecanggu",
+              "massagecanggu",
+              "dayspacanggu"
+            ],
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
+          },
+          {
+            "type": "offer",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
+            "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
+            "hashtags": [
+              "bali"
             ]
           }
         ]
@@ -364,31 +361,30 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
             "hashtags": [
-              "canggu",
-              "balinesemassage",
+              "bali",
+              "luxuryspacanggu",
               "bestspacanggu",
-              "luxuryspacanggu"
-            ],
-            "altText": "Two"
+              "massagecanggu"
+            ]
           }
         ]
       },
@@ -396,32 +392,31 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
             "hashtags": [
-              "canggu",
-              "balinesemassage",
+              "bali",
+              "luxuryspacanggu",
               "bestspacanggu",
-              "luxuryspacanggu"
+              "massagecanggu"
             ],
-            "altText": "Two female therapists work in sync on a man's legs in a warmly lit villa room at night.",
-            "imagePrompt": "A"
+            "altText": "A man lying face down on a massage bed from above while two therapists work on his legs"
           }
         ]
       },
@@ -429,32 +424,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
             "hashtags": [
-              "canggu",
-              "balinesemassage",
+              "bali",
+              "luxuryspacanggu",
               "bestspacanggu",
-              "luxuryspacanggu"
+              "massagecanggu"
             ],
-            "altText": "Two female therapists work in sync on a man's legs in a warmly lit villa room at night.",
-            "imagePrompt": "A tall 9:16 vertical photo from above. A man lies face down on a massage bed in a Canggu"
+            "altText": "A man lying face down on a massage bed from above while two therapists work on his legs in an evening room.",
+            "imagePrompt": "A tall 9:16 photo from above of a man lying face down on"
           }
         ]
       },
@@ -462,32 +457,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
             "hashtags": [
-              "canggu",
-              "balinesemassage",
+              "bali",
+              "luxuryspacanggu",
               "bestspacanggu",
-              "luxuryspacanggu"
+              "massagecanggu"
             ],
-            "altText": "Two female therapists work in sync on a man's legs in a warmly lit villa room at night.",
-            "imagePrompt": "A tall 9:16 vertical photo from above. A man lies face down on a massage bed in a Canggu villa at night. Two female therapists stand on each side of the bed, working in step on the guest's legs. Warm lamps"
+            "altText": "A man lying face down on a massage bed from above while two therapists work on his legs in an evening room.",
+            "imagePrompt": "A tall 9:16 photo from above of a man lying face down on a massage bed in a Seminyak hotel room. Two female therapists work in step on his legs, one standing on each side of the"
           }
         ]
       },
@@ -495,32 +490,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
             "hashtags": [
-              "canggu",
-              "balinesemassage",
+              "bali",
+              "luxuryspacanggu",
               "bestspacanggu",
-              "luxuryspacanggu"
+              "massagecanggu"
             ],
-            "altText": "Two female therapists work in sync on a man's legs in a warmly lit villa room at night.",
-            "imagePrompt": "A tall 9:16 vertical photo from above. A man lies face down on a massage bed in a Canggu villa at night. Two female therapists stand on each side of the bed, working in step on the guest's legs. Warm lamps and candles give the room a golden glow, with lanterns lit outside under a deep blue sky. Clean linens, no text."
+            "altText": "A man lying face down on a massage bed from above while two therapists work on his legs in an evening room.",
+            "imagePrompt": "A tall 9:16 photo from above of a man lying face down on a massage bed in a Seminyak hotel room. Two female therapists work in step on his legs, one standing on each side of the bed. Evening light with warm lamps and candles giving a golden glow, lanterns outside under a deep blue sky. Clean linens"
           }
         ]
       },
@@ -528,33 +523,33 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Stay in for a massage at your Seminyak villa tonight",
+            "topic": "Stay in for a traditional massage at your Canggu villa",
             "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+            "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
             "hashtags": [
-              "seminyak",
+              "canggu",
+              "balinesemassagecanggu",
               "massagecanggu",
-              "balinesemassage",
               "dayspacanggu"
             ],
-            "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-            "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-            "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+            "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+            "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
           },
           {
             "type": "offer",
-            "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+            "topic": "Four-hands massage for your flight stiffness in Seminyak",
             "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+            "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
             "hashtags": [
-              "canggu",
-              "balinesemassage",
+              "bali",
+              "luxuryspacanggu",
               "bestspacanggu",
-              "luxuryspacanggu"
+              "massagecanggu"
             ],
-            "altText": "Two female therapists work in sync on a man's legs in a warmly lit villa room at night.",
-            "imagePrompt": "A tall 9:16 vertical photo from above. A man lies face down on a massage bed in a Canggu villa at night. Two female therapists stand on each side of the bed, working in step on the guest's legs. Warm lamps and candles give the room a golden glow, with lanterns lit outside under a deep blue sky. Clean linens, no text.",
-            "storyText": "Flight stiffness in your legs? Two therapists come to you 🌸"
+            "altText": "A man lying face down on a massage bed from above while two therapists work on his legs in an evening room.",
+            "imagePrompt": "A tall 9:16 photo from above of a man lying face down on a massage bed in a Seminyak hotel room. Two female therapists work in step on his legs, one standing on each side of the bed. Evening light with warm lamps and candles giving a golden glow, lanterns outside under a deep blue sky. Clean linens, quiet atmosphere.",
+            "storyText": "Long flight stiffness? Two therapists come to your room tonight 🌺"
           }
         ]
       }
@@ -563,33 +558,33 @@
       "posts": [
         {
           "type": "offer",
-          "topic": "Stay in for a massage at your Seminyak villa tonight",
+          "topic": "Stay in for a traditional massage at your Canggu villa",
           "scene": "Traditional Balinese Massage: one guest, a woman, face down on a massage bed, with warm golden oil; the therapist's hands working; the arms and hands; scene treatment, from the side; day.",
-          "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRain outside your Seminyak villa and you prefer to stay in? A therapist comes to your room and works your arms and hands. \n\nNo upfront deposit for villas and hotels 🌺",
+          "caption": "10% off our 90-minute Traditional Balinese Massage, until Sunday 1 November. 🌸\n\nRaining outside and you'd rather stay in your Canggu villa tonight? 🌸\n\n🛵 A therapist comes to your villa room and works your arms. 😊 Then you stay right where you are for the rest of your evening.",
           "hashtags": [
-            "seminyak",
+            "canggu",
+            "balinesemassagecanggu",
             "massagecanggu",
-            "balinesemassage",
             "dayspacanggu"
           ],
-          "altText": "A female therapist works on a woman's arms with warm golden oil in a bright villa room.",
-          "imagePrompt": "A tall 9:16 vertical photo from the side. A woman lies face down on a massage bed in a bright Seminyak villa room, looking relaxed. A female therapist's hands work on the guest's arms using warm golden oil from a clear glass bottle. Soft late afternoon light fills the room, with green tropical plants visible through open glass doors. Clean linens, no text.",
-          "storyText": "Rain in Seminyak? We come to your room tonight 🌸"
+          "altText": "A woman lying face down on a massage bed while a therapist works on her arm with golden oil in a bright room.",
+          "imagePrompt": "A tall 9:16 photo of a woman lying face down on a massage bed in a warm Canggu villa room. A female therapist's hands work on the guest's arm with warm golden oil. Late afternoon light inside, soft shade on the green plants outside through open double doors. Still air, clean white linens, simple wooden interior.",
+          "storyText": "Raining outside? A therapist comes to your Canggu villa tonight 🌸"
         },
         {
           "type": "offer",
-          "topic": "Relieve flight stiffness with a four-hands massage in Canggu",
+          "topic": "Four-hands massage for your flight stiffness in Seminyak",
           "scene": "Four-Hands Massage: one guest, a man, face down on a massage bed; two therapists working in step, one standing on each side of the bed; the legs; scene guest, from above; night.",
-          "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌸\n\nIs a long flight still sitting stiff in your legs? Two therapists come to your Canggu room and work your legs in sync.\n\nWhatsApp replies in ~5 mins 🌺",
+          "caption": "10% off our 90-minute Four-Hands Massage, until Sunday 1 November. 🌺\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync. 😊 Then you rest easy in bed for the rest of your evening.",
           "hashtags": [
-            "canggu",
-            "balinesemassage",
+            "bali",
+            "luxuryspacanggu",
             "bestspacanggu",
-            "luxuryspacanggu"
+            "massagecanggu"
           ],
-          "altText": "Two female therapists work in sync on a man's legs in a warmly lit villa room at night.",
-          "imagePrompt": "A tall 9:16 vertical photo from above. A man lies face down on a massage bed in a Canggu villa at night. Two female therapists stand on each side of the bed, working in step on the guest's legs. Warm lamps and candles give the room a golden glow, with lanterns lit outside under a deep blue sky. Clean linens, no text.",
-          "storyText": "Flight stiffness in your legs? Two therapists come to you 🌸"
+          "altText": "A man lying face down on a massage bed from above while two therapists work on his legs in an evening room.",
+          "imagePrompt": "A tall 9:16 photo from above of a man lying face down on a massage bed in a Seminyak hotel room. Two female therapists work in step on his legs, one standing on each side of the bed. Evening light with warm lamps and candles giving a golden glow, lanterns outside under a deep blue sky. Clean linens, quiet atmosphere.",
+          "storyText": "Long flight stiffness? Two therapists come to your room tonight 🌺"
         }
       ]
     }

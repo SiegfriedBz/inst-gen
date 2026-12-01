@@ -13,7 +13,7 @@ import { profileHash } from '@/lib/posts/input';
 import { loadBatches, saveBatch } from '@/lib/posts/store';
 import { encodePostsLine, type PostsLine } from '@/lib/posts/stream';
 import messages from '@/messages/en.json';
-import { svargaProfile } from './helpers/brand';
+import { spaProfile } from './helpers/brand';
 import { post } from './helpers/posts';
 
 const IPHONE =
@@ -68,7 +68,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const profile = svargaProfile();
+// A spa that stays put: these tests are about images, and its posts keep the
+// line they were saved with (docs/specs/posts/clear-structure).
+const profile = spaProfile();
 const six = Array.from({ length: 6 }, (_, i) =>
   post({ id: `post-${i + 1}`, altText: `Alt ${i + 1}`, caption: `Caption ${i + 1}.` }),
 );

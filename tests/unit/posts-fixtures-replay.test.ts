@@ -14,6 +14,7 @@ import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { dropForeignTags } from '@/lib/posts/foreign-tags';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
+import { comesToGuests } from '@/lib/posts/reasons';
 import { streamNewTexts, streamPlan } from '@/lib/posts/run';
 import { type BodyPart, seededRandom } from '@/lib/posts/setup';
 import { repeatRecords } from '@/lib/posts/variety';
@@ -59,8 +60,14 @@ describe('recorded post plans', () => {
     // Recorded as six (posts-11); an attempt keeps two (docs/specs/posts/two-suggestions).
     expect(final.posts.length).toBeLessThanOrEqual(2);
     for (const post of final.posts) {
+      // A business that comes to its guests gets its 📍 and 🕑 lines first
+      // (docs/specs/posts/clear-structure).
       if (profile.contact.whatsapp)
-        expect(post.cta).toMatch(/^👉 Book Your Wellness on WhatsApp today: /);
+        expect(post.cta).toMatch(
+          comesToGuests(profile)
+            ? /^📍 .+\n\n(🕑 .+\n\n)?👉 Book Your Wellness on WhatsApp today: /
+            : /^👉 Book Your Wellness on WhatsApp today: /,
+        );
       expect(post.hashtags.length).toBeGreaterThanOrEqual(1);
       expect(post.hashtags.length).toBeLessThanOrEqual(5);
       for (const tag of post.hashtags) expect(tag).toMatch(/^[a-z0-9]+$/);
@@ -164,14 +171,21 @@ describe('recorded story texts and flowers', () => {
       }
       const story = post.storyText ?? '';
       expect(story.length).toBeLessThanOrEqual(120);
-      // Two flowers in a caption, one in a story text (docs/specs/posts/short-captions,
-      // amended 2026-11-10).
+      // One flower in a story text (docs/specs/posts/short-captions, amended
+      // 2026-11-10).
       if (story) expect(flowers(story)).toBe(1);
       expect(others(story)).toEqual([]);
       // No call to action is left (amended 2026-10-27).
       expect(story).not.toMatch(/\b(book|whatsapp|dm|link in bio)\b/i);
-      expect(flowers(post.caption)).toBe(2);
-      expect(others(post.caption)).toEqual([]);
+      // The five parts (docs/specs/posts/clear-structure): the question with
+      // its flower (an offer post's line with its own), then 🛵, the answer
+      // and 😊; no other emoji.
+      const answer = paragraphsOf(post.caption).at(-1) ?? '';
+      expect(answer.startsWith('🛵 ')).toBe(true);
+      expect(answer.endsWith(' 😊')).toBe(true);
+      expect(others(post.caption).sort()).toEqual(['😊', '🛵']);
+      expect(flowers(post.caption)).toBe(post.offer ? 2 : 1);
+      expect(paragraphsOf(post.caption)).toHaveLength(post.offer ? 3 : 2);
       // No stop right before an emoji (docs/specs/posts/day-and-night-copy).
       expect(post.caption).not.toMatch(STOP_BEFORE_EMOJI);
       // The hook alone on its first line; one over 125 characters is flagged
@@ -190,12 +204,11 @@ describe('recorded story texts and flowers', () => {
         expect(story.startsWith(line)).toBe(true);
         expect(flowers(story.slice(line.length))).toBe(1);
         expect(story.slice(line.length).trim()).toMatch(/^\p{Extended_Pictographic}$/u);
-        // The offer's end before WhatsApp (docs/specs/posts/marketing-copy).
-        expect(
-          post.cta.startsWith(
-            `Offer ends ${result.offer.lastDay}\n👉 Book Your Wellness on WhatsApp today: `,
-          ),
-        ).toBe(true);
+        // The offer's end before WhatsApp (docs/specs/posts/marketing-copy),
+        // after the 📍 and 🕑 lines (docs/specs/posts/clear-structure).
+        expect(post.cta).toContain(
+          `\n\nOffer ends ${result.offer.lastDay}\n👉 Book Your Wellness on WhatsApp today: `,
+        );
       }
       // At most three paragraphs, the hook counted
       // (docs/specs/posts/short-captions).
@@ -208,7 +221,7 @@ describe('recorded story texts and flowers', () => {
   });
 });
 
-// The posts-20 recordings of Sen and Svarga, with and without an offer
+// The posts-21 recordings of Sen and Svarga, with and without an offer
 // (docs/specs/posts/reasons-to-book, "Tests and evaluation"): every set-up
 // has a reason, and no post speaks in the first person, holds a highlight
 // that turns a request away, speaks to two guests or names two therapists on
@@ -225,7 +238,7 @@ describe('recorded reasons to book', () => {
     const fixture = loadFixture(dir);
     const recording = withOffer ? fixture.postsOffer : fixture.posts;
     if (!recording) throw new Error(`no recording for ${slug}`);
-    expect(recording.promptVersion).toBe('posts-20');
+    expect(recording.promptVersion).toBe('posts-21');
     const profile = await fixtureProfile(dir);
     const offer = withOffer ? fixtureOffer(profile) : undefined;
     let result: PlanResult | null = null;
@@ -252,7 +265,8 @@ describe('recorded reasons to book', () => {
       expect(post.caption).not.toMatch(turnedAway);
       expect(post.storyText ?? '').not.toMatch(turnedAway);
       expect(post.caption).not.toMatch(/Hours:/);
-      expect(post.setup?.fact ?? '').not.toMatch(/^Hours:/);
+      // No fact is dealt (docs/specs/posts/clear-structure).
+      expect(post.setup?.fact).toBeUndefined();
     }
   });
 });
@@ -321,6 +335,12 @@ describe('recorded new texts', () => {
       expect(fresh.hashtags).toEqual(post.hashtags);
       expect(paragraphsOf(fresh.caption).length).toBeLessThanOrEqual(3);
       expect(fresh.caption).not.toMatch(PRICE);
+      // The five parts (docs/specs/posts/clear-structure).
+      const answer = paragraphsOf(fresh.caption).at(-1) ?? '';
+      expect(answer.startsWith('🛵 ')).toBe(true);
+      expect(answer.endsWith(' 😊')).toBe(true);
+      expect(paragraphsOf(fresh.caption)).toHaveLength(fresh.offer ? 3 : 2);
+      expect(fresh.cta).toMatch(/^📍 .+\n\n🕑 .+\n\n👉 Book Your Wellness on WhatsApp today: /);
       // A sore question names the part of the body the image shows
       // (Svarga's first real answer moved it to the shoulders, 2026-11-13).
       const part = fresh.setup?.bodyPart;

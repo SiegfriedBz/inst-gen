@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
-import {
-  SAMPLE_FACTS,
-  SAMPLE_PHRASES,
-  SAMPLE_PLACES,
-  SAMPLES,
-  samplesText,
-} from '@/lib/posts/samples';
+import { SAMPLE_PHRASES, SAMPLE_PLACES, SAMPLES, samplesText } from '@/lib/posts/samples';
 import { REASONS } from '@/lib/posts/setup';
 import { folded, sentenceWords } from '@/lib/posts/variety';
 
@@ -33,16 +27,17 @@ describe('the samples', () => {
   it.each(SAMPLES.map((s) => [s.reason, s] as const))(
     '%s keeps the caption and story rules',
     (_reason, sample) => {
+      // Two paragraphs and one flower (docs/specs/posts/clear-structure).
       const paragraphs = paragraphsOf(sample.caption);
-      expect(paragraphs).toHaveLength(3);
+      expect(paragraphs).toHaveLength(2);
       const question = withoutEmoji(paragraphs[0]);
       expect(question.endsWith('?')).toBe(true);
       expect(words(question)).toBeLessThanOrEqual(12);
       for (const n of sentenceWords(paragraphs[1])) expect(n).toBeLessThanOrEqual(12);
       expect(sample.caption.length).toBeGreaterThanOrEqual(80);
       expect(sample.caption.length).toBeLessThanOrEqual(280);
-      expect(flowers(sample.caption)).toBe(2);
-      expect(emojisIn(sample.caption)).toHaveLength(2);
+      expect(flowers(sample.caption)).toBe(1);
+      expect(emojisIn(sample.caption)).toHaveLength(1);
       expect(words(sample.story)).toBeLessThanOrEqual(10);
       expect(sample.story.length).toBeLessThanOrEqual(60);
       expect(flowers(sample.story)).toBe(1);
@@ -57,13 +52,20 @@ describe('the samples', () => {
     }
   });
 
-  it("the prompt's text holds every caption, story text and fact", () => {
+  it("the prompt's text holds every caption and story text, and no fact", () => {
     const text = samplesText();
     for (const sample of SAMPLES) {
       expect(text).toContain(sample.caption);
       expect(text).toContain(sample.story);
     }
-    for (const fact of SAMPLE_FACTS) expect(text).toContain(fact);
+    expect(text).toContain('the two paragraphs');
+    expect(text).not.toContain("Maré's facts");
+  });
+
+  it("Maré's facts are no longer phrases to catch", () => {
+    for (const gone of ['within the hour', 'no payment until', 'until midnight']) {
+      expect(SAMPLE_PHRASES).not.toContain(gone);
+    }
   });
 });
 

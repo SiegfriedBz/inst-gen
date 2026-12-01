@@ -579,7 +579,13 @@ describe('Your business, missing first', () => {
     await business({
       ...profile,
       thin: true,
-      location: { town: profile.location.town, area: null, address: null, serviceArea: null },
+      location: {
+        town: profile.location.town,
+        area: null,
+        address: null,
+        serviceArea: null,
+        pinLine: null,
+      },
       contact: { ...profile.contact, phone: null, email: null, instagram: null },
       highlights: [],
       hours: null,

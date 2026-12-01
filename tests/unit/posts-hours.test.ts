@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hoursInWords } from '@/lib/posts/hours';
+import { hoursInWords, hoursLine } from '@/lib/posts/hours';
 
 // The opening hours as a night post's fact, in words code writes
 // (docs/specs/posts/reasons-to-book, "The fact, dealt by code", amended
@@ -53,5 +53,35 @@ describe('hoursInWords', () => {
     'Mo-We, Fr-Su 09:00-22:00; 24th Dec 09:00-22:00',
   ])('%s gives no fact', (hours) => {
     expect(hoursInWords(hours)).toBeNull();
+  });
+});
+
+// The 🕑 line under a caption (docs/specs/posts/clear-structure, "🕑 The
+// opening hours"): the maintainer's own form, then 2.24's words.
+describe('hoursLine', () => {
+  it.each([
+    ['08:30-23:00 daily', '08h30 - 23h00 every day'], // Sen
+    ['Mo-Su 08:30-23:00', '08h30 - 23h00 every day'], // Svarga
+    ['Every day, 9am to 10pm', '09h00 - 22h00 every day'],
+    ['Mo-Fr 09:00-22:00; Sa-Su 09:00-22:00', '09h00 - 22h00 every day'],
+    ['Mo-Su 08:30:00-23:00:00', '08h30 - 23h00 every day'],
+    ['Mo-Su 10:00-24:00', '10h00 - 00h00 every day'],
+    ['Mo-Su 10:00-00:00', '10h00 - 00h00 every day'],
+    ['Mo-Su 10:00-23:59', '10h00 - 00h00 every day'],
+    ['Every day, 9am to midnight', '09h00 - 00h00 every day'],
+    ['Mo-Su 00:00-24:00', 'Open 24 hours, every day'],
+    ['Mo-Fr 09:00-22:00; Sa-Su 10:00-22:00', 'Open every day until 10 pm'],
+  ])('%s → %s', (hours, line) => {
+    expect(hoursLine(hours)).toBe(line);
+  });
+
+  it.each([
+    'Mo-Fr 09:00-21:00',
+    'Mo-Fr 09:00-22:00; Sa-Su 10:00-23:00',
+    'Mon-Sat 9am-10pm, Sun off',
+    'By appointment',
+    '',
+  ])('%s gives no line', (hours) => {
+    expect(hoursLine(hours)).toBeNull();
   });
 });

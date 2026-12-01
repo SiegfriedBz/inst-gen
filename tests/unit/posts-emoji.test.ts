@@ -45,6 +45,7 @@ describe('stripEmojis', () => {
     expect(stripEmojis('Relax tonight 💆 in your room! 🌸', 2)).toEqual({
       text: 'Relax tonight in your room! 🌸',
       fixes: ['removed 💆'],
+      removed: ['💆'],
     });
   });
 
@@ -56,6 +57,7 @@ describe('stripEmojis', () => {
     expect(stripEmojis('A 🌸 B 🌺 C 🌼', 2)).toEqual({
       text: 'A 🌸 B 🌺 C',
       fixes: ['removed 🌼 over 2 flowers'],
+      removed: ['🌼'],
     });
   });
 
@@ -66,7 +68,11 @@ describe('stripEmojis', () => {
   });
 
   it('changes nothing in a text that keeps the rule', () => {
-    expect(stripEmojis('Wake up light! 🌺', 2)).toEqual({ text: 'Wake up light! 🌺', fixes: [] });
+    expect(stripEmojis('Wake up light! 🌺', 2)).toEqual({
+      text: 'Wake up light! 🌺',
+      fixes: [],
+      removed: [],
+    });
   });
 });
 
