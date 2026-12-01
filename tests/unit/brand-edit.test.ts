@@ -290,6 +290,17 @@ describe('applying a section edit', () => {
   test('counts edits to fields without a source too', () => {
     expect(countOwnerEdits(p, ['tone', 'visualStyle'])).toBe(2);
   });
+
+  // docs/specs/posts/clear-structure, "The website read writes it".
+  test("the owner's 📍 line is kept as typed, with no cut", () => {
+    const typed =
+      'Canggu, Pererenan, Seminyak, Kerobokan & Uluwatu on request. Free travel in Canggu and Pererenan only';
+    expect(ok(place(svargaProfile(), { pinLine: typed })).location.pinLine).toEqual({
+      value: typed,
+      source: 'owner',
+    });
+    expect(ok(place(svargaProfile(), { pinLine: '   ' })).location.pinLine).toBeNull();
+  });
 });
 
 // docs/specs/posts/therapists-look, "\"Your look\"".

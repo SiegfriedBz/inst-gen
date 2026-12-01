@@ -35,6 +35,8 @@ export type PlaceValues = {
   area: string;
   address: string;
   serviceArea: string;
+  // The line after 📍 on the posts (docs/specs/posts/clear-structure).
+  pinLine: string;
   hours: string;
 };
 export type ContactValues = {
@@ -118,6 +120,7 @@ export function sectionValues<S extends SectionId>(profile: Profile, section: S)
       area: textOf(profile.location.area),
       address: textOf(profile.location.address),
       serviceArea: textOf(profile.location.serviceArea),
+      pinLine: textOf(profile.location.pinLine),
       hours: textOf(profile.hours),
     }),
     contact: () => ({
@@ -308,7 +311,7 @@ function build(profile: Profile, section: SectionId, values: SectionValues[Secti
         area: field(location.area, v.area),
         address: field(location.address, v.address),
         serviceArea: field(location.serviceArea, v.serviceArea),
-        pinLine: location.pinLine,
+        pinLine: field(location.pinLine, v.pinLine),
       },
       hours: field(profile.hours, v.hours),
     };

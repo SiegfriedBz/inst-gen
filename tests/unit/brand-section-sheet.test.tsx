@@ -45,6 +45,22 @@ describe('SectionSheet', () => {
     expect(saved(onSave).hours).toEqual({ value: '9am to midnight', source: 'owner' });
   });
 
+  // docs/specs/posts/clear-structure, "The website read writes it".
+  test('the place form edits the 📍 line', async () => {
+    const p = svargaProfile();
+    const pinLine = { value: 'Canggu & Seminyak', source: p.siteUrl };
+    const { onSave } = renderSheet('place', { ...p, location: { ...p.location, pinLine } });
+    const field = screen.getByLabelText('📍 line on your posts') as HTMLInputElement;
+    expect(field.value).toBe('Canggu & Seminyak');
+    fireEvent.change(field, { target: { value: 'Canggu & Pererenan' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(saved(onSave).location.pinLine).toEqual({
+      value: 'Canggu & Pererenan',
+      source: 'owner',
+    });
+  });
+
   test('a 30-word summary keeps the sheet open with the message', async () => {
     const { onSave } = renderSheet('business');
     const summary = screen.getByLabelText('What you offer');

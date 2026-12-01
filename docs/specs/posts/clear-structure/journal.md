@@ -21,8 +21,10 @@
 
 - Task 1, `hoursLine` (posts-hours.test.ts): `Tests  16 failed | 37 passed (53)`
 - Task 2, the read's 📍 line (brand-profile, brand-checks, brand-prompt, posts-input): `Tests  10 failed | 109 passed (119)`
+- Task 3, the 📍 line in "Your business" (brand-edit, brand-panel, brand-section-sheet, brand-missing): `Tests  3 failed | 91 passed (94)`
 
 ## GREEN
 
 - Task 1: `Tests  53 passed (53)`
 - Task 2 (whole suite): `Tests  2367 passed (2367)`
+- Task 3 (whole suite): `Tests  2370 passed (2370)`
