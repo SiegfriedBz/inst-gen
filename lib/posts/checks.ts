@@ -12,8 +12,10 @@ import {
   SCENES,
   type Scene,
 } from './batch';
+import { emojiFixes, partsOf, placeEmojis, questionAfterLine } from './clear-structure';
 import { dropStopsBeforeEmoji, isSpa, stripEmojis, twoFlowers } from './emoji';
 import { dropForeignTags } from './foreign-tags';
+import { comesToGuests } from './guests';
 import { hookOnItsLine } from './hook-line';
 import { ctaFor } from './input';
 import { mentionsDay, OFFER_LIMITS, type Offer, PERCENT } from './offer';
@@ -226,6 +228,32 @@ function shortCaption(
   return { caption: added.text, dropped: [...kept.dropped, ...back] };
 }
 
+// The caption of a business that comes to its guests
+// (docs/specs/posts/clear-structure, "Code's fixes to the caption"), after
+// its emojis but the flowers went: its question alone on its line, its
+// question and answer kept (and its offer line), then the cut, then the
+// emojis in place. One record per caption lists the emojis code removed and
+// added, the first step's included.
+function clearCaption(
+  caption: string,
+  id: string,
+  lined: boolean,
+  stripped: readonly string[],
+): { caption: string; dropped: Dropped[] } {
+  const split = lined ? questionAfterLine(caption) : hookOnItsLine(caption);
+  const { rest, ...kept } = partsOf(split, lined);
+  const dropped: Dropped[] = rest.map((paragraph) => ({
+    field: 'caption',
+    reason: `${id}: paragraph dropped "${paragraph.replace(/\n/g, ' ')}"`,
+  }));
+  const cut = cutCaption([kept.line, kept.question, kept.answer].filter(Boolean).join('\n\n'));
+  const placed = placeEmojis(partsOf(cut, lined));
+  const fixes = emojiFixes([...stripped, ...placed.removed], placed.added);
+  if (fixes.length > 0)
+    dropped.push({ field: 'emoji', reason: `${id}: caption ${fixes.join(', ')}` });
+  return { caption: placed.caption, dropped };
+}
+
 const LINE_FIXES = { 'put first': 'offer line put first', added: 'offer line added' } as const;
 const STORY_FIXES = {
   set: 'story text set to the offer line',
@@ -280,15 +308,23 @@ function checkedWords(
   setupTreatment?: string,
 ): { words: Words; dropped: Dropped[] } {
   const spa = isSpa(profile.category);
+  // A business that comes to its guests reads in five parts
+  // (docs/specs/posts/clear-structure).
+  const guests = comesToGuests(profile);
   const offered = context?.carries
     ? lineFirst(raw.caption, id, context, setupTreatment)
     : { line: null, caption: raw.caption, dropped: [] };
   // Never a price: the offer line holds none, so every caption goes the same
   // way (docs/specs/posts/two-suggestions).
   const priced = withoutPrices(offered.caption, id);
-  const { caption, dropped } = spa
-    ? spaCaption(priced.text, id)
-    : { caption: priced.text, dropped: [] };
+  // Its emojis but the flowers go first, recorded with the emojis put in
+  // place; the flowers stay for the offer's story text, as today.
+  const stripped = guests ? stripEmojis(priced.text, Number.POSITIVE_INFINITY) : null;
+  const { caption, dropped } = stripped
+    ? { caption: stripped.text, dropped: [] }
+    : spa
+      ? spaCaption(priced.text, id)
+      : { caption: priced.text, dropped: [] };
   const storyPriced = raw.storyText
     ? withoutPrices(raw.storyText, id)
     : { text: raw.storyText, dropped: [] };
@@ -310,7 +346,9 @@ function checkedWords(
   // then the paragraphs and the cut; the stops before an emoji go last, once
   // every step that finds sentences by their stop is done. The flags quote the
   // text the owner sees.
-  const short = shortCaption(caption, id, spa, offered.line !== null);
+  const short = stripped
+    ? clearCaption(caption, id, offered.line !== null, stripped.removed)
+    : shortCaption(caption, id, spa, offered.line !== null);
   const shown = dropStopsBeforeEmoji(short.caption);
   if (storyText) storyText = dropStopsBeforeEmoji(storyText);
   const tags = dropForeignTags(cleanHashtags(raw.hashtags), profile);

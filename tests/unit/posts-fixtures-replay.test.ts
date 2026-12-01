@@ -171,14 +171,21 @@ describe('recorded story texts and flowers', () => {
       }
       const story = post.storyText ?? '';
       expect(story.length).toBeLessThanOrEqual(120);
-      // Two flowers in a caption, one in a story text (docs/specs/posts/short-captions,
-      // amended 2026-11-10).
+      // One flower in a story text (docs/specs/posts/short-captions, amended
+      // 2026-11-10).
       if (story) expect(flowers(story)).toBe(1);
       expect(others(story)).toEqual([]);
       // No call to action is left (amended 2026-10-27).
       expect(story).not.toMatch(/\b(book|whatsapp|dm|link in bio)\b/i);
-      expect(flowers(post.caption)).toBe(2);
-      expect(others(post.caption)).toEqual([]);
+      // The five parts (docs/specs/posts/clear-structure): the question with
+      // its flower (an offer post's line with its own), then 🛵, the answer
+      // and 😊; no other emoji.
+      const answer = paragraphsOf(post.caption).at(-1) ?? '';
+      expect(answer.startsWith('🛵 ')).toBe(true);
+      expect(answer.endsWith(' 😊')).toBe(true);
+      expect(others(post.caption).sort()).toEqual(['😊', '🛵']);
+      expect(flowers(post.caption)).toBe(post.offer ? 2 : 1);
+      expect(paragraphsOf(post.caption)).toHaveLength(post.offer ? 3 : 2);
       // No stop right before an emoji (docs/specs/posts/day-and-night-copy).
       expect(post.caption).not.toMatch(STOP_BEFORE_EMOJI);
       // The hook alone on its first line; one over 125 characters is flagged
