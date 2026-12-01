@@ -159,15 +159,30 @@ describe('mergeAndCheck', () => {
     expect(pin('📍')).toBeNull();
   });
 
-  // Sen's first brand-11 read (2026-12-01): the cut left a dangling "&".
-  test('a cut 📍 line never ends on a joiner', () => {
+  // Sen's brand-11 reads (2026-12-01): a cut in the middle of the free-travel
+  // list named three of its five areas, or ended on "&".
+  describe('a 📍 line too long', () => {
     const pin = (value: string) =>
       run({ location: { pinLine: { value, source: HOME } } }).profile.location?.pinLine?.value;
-    expect(pin('Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau & Non Nuoc')).toBe(
-      'Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau',
-    );
-    expect(pin('Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau, and Non Nuoc')).toBe(
-      'Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau',
+
+    test('keeps its whole sentences that fit', () => {
+      expect(
+        pin('Da Nang & Hoi An. Free travel in My Khe, An Thuong, Son Tra, Hai Chau, and Non Nuoc'),
+      ).toBe('Da Nang & Hoi An');
+    });
+
+    test('a first sentence past 14 words is cut, never on a joiner', () => {
+      expect(pin('Da Nang, My Khe, An Thuong, Son Tra, Hai Chau, Non Nuoc, Hoa Hai & Hoi An')).toBe(
+        'Da Nang, My Khe, An Thuong, Son Tra, Hai Chau, Non Nuoc, Hoa Hai',
+      );
+    });
+  });
+
+  test('a stop that ends the 📍 line goes', () => {
+    const pin = (value: string) =>
+      run({ location: { pinLine: { value, source: HOME } } }).profile.location?.pinLine?.value;
+    expect(pin('Canggu & Seminyak. Free travel within our listed neighborhoods.')).toBe(
+      'Canggu & Seminyak. Free travel within our listed neighborhoods',
     );
   });
 

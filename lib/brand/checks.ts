@@ -175,16 +175,28 @@ const firstWords = (value: string, max: number) =>
   value.trim().split(/\s+/).slice(0, max).join(' ');
 
 // The read's 📍 line (docs/specs/posts/clear-structure, "The website read
-// writes it"): any emoji gone, the 📍 too, then at most 14 words, never ending
-// on a joiner the cut left ("Hai Chau &"); null when nothing is left.
+// writes it"): any emoji gone, the 📍 too, then at most 14 words. Too long, it
+// keeps the whole sentences that fit, so a cut never names part of a list
+// ("Free travel in My Khe, An Thuong, Son Tra" for five areas); a first
+// sentence past the limit is cut at its 14th word. It never ends on a joiner
+// ("Hai Chau &") or a stop. Null when nothing is left.
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3|\uFE0F|\u200D/gu;
+const wordCount = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
 function pinLineOf(fact: Sourced | null): Sourced | null {
   if (!fact) return null;
-  const value = firstWords(
-    fact.value.replace(EMOJI, ' ').replace(/\s+/g, ' '),
-    LIMITS.pinLineWords,
-  ).replace(/(?:[\s,;:&–-]+|\band)+$/u, '');
+  const clean = fact.value.replace(EMOJI, ' ').replace(/\s+/g, ' ').trim();
+  let kept = clean;
+  if (wordCount(clean) > LIMITS.pinLineWords) {
+    kept = '';
+    for (const sentence of clean.match(/[^.!?]+[.!?]*/g) ?? []) {
+      const next = `${kept} ${sentence.trim()}`.trim();
+      if (wordCount(next) > LIMITS.pinLineWords) break;
+      kept = next;
+    }
+    kept ||= firstWords(clean, LIMITS.pinLineWords);
+  }
+  const value = kept.replace(/\.$/, '').replace(/(?:[\s,;:&–-]+|\band)+$/u, '');
   return value ? { value, source: fact.source } : null;
 }
 
