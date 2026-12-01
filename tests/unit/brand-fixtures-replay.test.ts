@@ -53,4 +53,18 @@ describe('recorded brand reads', () => {
     expect(profile.thin).toBe(false);
     expect(pages.size).toBeGreaterThan(0);
   });
+
+  // The brand-11 reads (docs/specs/posts/clear-structure, "The website read
+  // writes it"): Sen goes to Da Nang and, on request, Hoi An; Svarga to its
+  // four areas.
+  test.each([
+    ['sen', ['Da Nang', 'Hoi An']],
+    ['svarga', ['Canggu', 'Pererenan', 'Seminyak', 'Kerobokan']],
+  ])('%s: the 📍 line names its places', async (slug, places) => {
+    const { profile } = await replay(slug);
+    const pin = profile.location.pinLine;
+    for (const place of places) expect(pin?.value).toContain(place);
+    expect(pin?.value.split(/\s+/).length).toBeLessThanOrEqual(14);
+    expect(profile.pagesRead).toContain(pin?.source);
+  });
 });
