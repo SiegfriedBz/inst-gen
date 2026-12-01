@@ -1,8 +1,8 @@
-// The opening hours in words, a night post's fact for a business that comes
-// to its guests (docs/specs/posts/reasons-to-book, "The fact, dealt by
-// code", amended 2026-11-23): "Open every day until 11 pm". Only hours open
-// every day with one closing time are read; anything else gives null, and
-// the night post draws a highlight instead.
+// The opening hours as code writes them under a caption, the 🕑 line
+// (docs/specs/posts/clear-structure): "08h30 - 23h00 every day", or 2.24's
+// words, "Open every day until 11 pm" (docs/specs/posts/reasons-to-book,
+// amended 2026-11-23). Only hours open every day are read; anything else
+// gives null, and the post has no 🕑 line.
 
 const DAY_NAMES: readonly (readonly string[])[] = [
   ['mo', 'mon', 'monday'],
@@ -131,4 +131,33 @@ export function hoursInWords(hours: string): string | null {
   const days = daysIn(hours.replace(RANGE, ' '));
   if (!days || days.size < 7) return null;
   return words === ROUND_THE_CLOCK ? 'Open 24 hours, every day' : `Open every day until ${words}`;
+}
+
+// A time as the maintainer writes it: "08h30"; midnight, and the minute
+// before it, "00h00".
+function clock(minutes: number): string {
+  const time = minutes % DAY === DAY - 1 ? 0 : minutes % DAY;
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${two(Math.floor(time / 60))}h${two(time % 60)}`;
+}
+
+// The 🕑 line's words under a caption (docs/specs/posts/clear-structure,
+// "🕑 The opening hours"): one opening and one closing time every day in the
+// maintainer's own form, "08h30 - 23h00 every day"; round the clock, or
+// different openings with one closing, in 2.24's words; anything else, none.
+export function hoursLine(hours: string): string | null {
+  const ranges = [...hours.matchAll(RANGE)];
+  if (ranges.length === 0) return null;
+  const times = ranges.map(([, opens, closes]) => [minutesOf(opens), minutesOf(closes)]);
+  if (times.some(([open, close]) => open === null || close === null)) return null;
+  const days = daysIn(hours.replace(RANGE, ' '));
+  if (!days || days.size < 7) return null;
+  const read = times as [number, number][];
+  const roundTheClock = read.every(
+    ([open, close]) => open % DAY === 0 && (close % DAY === 0 || close === DAY - 1),
+  );
+  if (roundTheClock) return 'Open 24 hours, every day';
+  const spans = new Set(read.map(([open, close]) => `${clock(open)} - ${clock(close)}`));
+  if (spans.size === 1) return `${[...spans][0]} every day`;
+  return hoursInWords(hours);
 }
