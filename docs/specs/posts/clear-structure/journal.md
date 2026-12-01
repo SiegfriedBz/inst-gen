@@ -30,6 +30,7 @@
 - Task 4, the lines under the caption (posts-lines, posts-store, posts-section): `Tests  3 failed | 90 passed (93)` (posts-lines.test.ts failed to load: `Cannot find package '@/lib/posts/lines'`)
 - Task 4, a copy keeps its lines (posts-taken, posts-section): `Tests  2 failed | 103 passed (105)`
 - Task 5, the question, 🛵 the answer 😊 (posts-clear-structure, with a stub module): `Tests  10 failed | 3 passed (13)`
+- Task 6, no fact dealt (posts-reasons, posts-run): `Tests  7 failed | 62 passed (69)`
 
 ## GREEN
 
@@ -38,3 +39,4 @@
 - Task 3 (whole suite): `Tests  2370 passed (2370)`
 - Task 4 (whole suite): `Tests  2389 passed (2389)`
 - Task 5 (whole suite): `Tests  2402 passed (2402)`
+- Task 6 (whole suite, the removed fact functions' tests gone): `Tests  2396 passed (2396)`
