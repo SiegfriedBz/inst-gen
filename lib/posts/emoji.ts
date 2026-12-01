@@ -30,7 +30,7 @@ export function isEmoji(grapheme: string): boolean {
   return PICTOGRAPH.test(grapheme);
 }
 
-function isFlower(grapheme: string): boolean {
+export function isFlower(grapheme: string): boolean {
   return (FLOWERS as readonly string[]).includes(grapheme.replace(/️/g, ''));
 }
 
@@ -59,22 +59,33 @@ export function tidy(text: string): string {
     .trim();
 }
 
-export function stripEmojis(text: string, maxFlowers: number): { text: string; fixes: string[] } {
+// Every emoji but the flowers goes, and the flowers past the maximum; each
+// one removed is listed, for a record that merges it with later fixes
+// (docs/specs/posts/clear-structure).
+export function stripEmojis(
+  text: string,
+  maxFlowers: number,
+): { text: string; fixes: string[]; removed: string[] } {
   const fixes: string[] = [];
+  const removed: string[] = [];
   let flowers = 0;
   // A removed emoji leaves a space, so the words around it stay apart.
   const kept = graphemes(text).map((g) => {
     if (!isEmoji(g)) return g;
     if (!isFlower(g)) {
       fixes.push(`removed ${g}`);
+      removed.push(g);
       return ' ';
     }
     flowers += 1;
     if (flowers <= maxFlowers) return g;
     fixes.push(`removed ${g} over ${maxFlowers} flower${maxFlowers === 1 ? '' : 's'}`);
+    removed.push(g);
     return ' ';
   });
-  return fixes.length > 0 ? { text: tidy(kept.join('')), fixes } : { text, fixes };
+  return fixes.length > 0
+    ? { text: tidy(kept.join('')), fixes, removed }
+    : { text, fixes, removed };
 }
 
 export function addFlower(text: string): { text: string; fixes: string[] } {

@@ -1,7 +1,7 @@
 import type { CodeFacts } from './extract/structured';
 
 // Bump with every change to the prompt, so eval scores trace back to it.
-export const BRAND_PROMPT_VERSION = 'brand-10';
+export const BRAND_PROMPT_VERSION = 'brand-11';
 
 export function brandPrompt(): string {
   return `You read a small business's website and describe its brand, for an app that writes its Instagram posts and review replies.
@@ -25,6 +25,7 @@ Field notes:
 - highlights: short claims the site makes, at most 8.
 - location.town: the town or city, never a district, ward or regency (for example Canggu, not Kuta Utara; Ho Chi Minh City, not District 1).
 - location.serviceArea: for businesses that come to the client. List each area the site names, with the neighbourhoods it lists for that area in brackets, then the travel rule if the site gives one, for example "Canggu (Batu Bolong, Echo Beach, Berawa, Nelayan); Pererenan; Seminyak (Petitenget, Oberoi, Kayu Aya, Double Six, Drupadi). Free travel within these areas; further out, a small fee agreed on WhatsApp." Copy names as the site writes them, without the region or country.
+- location.pinLine: for businesses that come to the client, the line their posts show after 📍. Name the places a tourist would name: the city, when the areas the business goes to are parts of one city (never its districts); each town or village, when they are separate ones; then any other town the site says the business goes to, even on request or for a fee (a town outside its free-travel area counts). Join them with commas and "&". Then, when the site gives free travel, one short sentence on where travel is free, never wider than the site says and never listing areas or neighbourhoods. At most 14 words, with the URL of its page, for example "Lisbon & Cascais. Free travel in central Lisbon" for a business that travels free in central Lisbon and goes to Cascais for a fee. Leave it empty for a business that doesn't come to the client.
 - contact.whatsapp: a number the site links to WhatsApp or says is on WhatsApp.
 - contact.instagram: the handle without "@".
 - colours: only when you can see them in the logo or photos; use roles primary, accent, background or text.

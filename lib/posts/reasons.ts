@@ -1,7 +1,5 @@
 import type { Profile } from '@/lib/brand/profile';
 import type { Post, RecentPost } from './batch';
-import { isSpa } from './emoji';
-import { dealFacts, keptFact, newFact, pickFact } from './facts';
 import type { Offer } from './offer';
 import {
   type BodyPart,
@@ -28,11 +26,9 @@ import {
 // comes to its guests, every post sells one reason to book today, dealt by
 // code.
 
-// A spa whose read found a service area: the only place the read writes that
-// a business travels to its guests.
-export function comesToGuests(profile: Profile): boolean {
-  return isSpa(profile.category) && !!profile.location.serviceArea?.value.trim();
-}
+// Who comes to their guests now lives in guests.ts, which input.ts imports
+// without a cycle; run.ts and the tests still import it from here.
+export { comesToGuests } from './guests';
 
 const ANY: readonly Reason[] = ['dayOut', 'stayIn', 'firstNight', 'laptop'];
 
@@ -150,7 +146,9 @@ export function dealReasonSetups(
       : picks.map((_, i) => (i === night ? 'night' : 'day'));
   const locals = localsOf(profile);
 
-  const setups = picks.map(({ treatment, look, reason }, i) => ({
+  // No fact: the free travel and the hours are the 📍 and 🕑 lines under the
+  // caption (docs/specs/posts/clear-structure, "Facts, no longer dealt").
+  return picks.map(({ treatment, look, reason }, i) => ({
     ...(treatment ? { treatment } : {}),
     look,
     guests: guests[i],
@@ -161,25 +159,22 @@ export function dealReasonSetups(
     light: lights[i],
     reason,
   }));
-  // The facts come last (docs/specs/posts/reasons-to-book, "The fact, dealt
-  // by code").
-  return dealFacts(profile, setups, random);
 }
 
-// A post's set-up with its reason and its fact: the old fact, and posts-18's
-// kind of question and hook style, go (the review of 2026-11-23).
-function withSetup(post: Post, reason: Reason, fact: string | undefined): Post {
+// A post's set-up with its reason: a saved fact (docs/specs/posts/clear-structure),
+// and posts-18's kind of question and hook style, go (the review of 2026-11-23).
+function withSetup(post: Post, reason: Reason): Post {
   if (!post.setup) return post;
   const { fact: _old, question: _kind, hook: _style, ...setup } = post.setup;
-  return { ...post, setup: { ...setup, reason, ...(fact ? { fact } : {}) } };
+  return { ...post, setup: { ...setup, reason } };
 }
 
 // The posts a caption update sends (docs/specs/posts/reasons-to-book, "Write
 // new texts, and caption updates"): each keeps its reason, or a post saved
-// before reasons gets one its look takes that no other post has; each keeps
-// its fact while the profile holds it, or gets one no other post has. A post
-// saved without a set-up goes as it is.
-export function withReasons(posts: Post[], profile: Profile, random: () => number): Post[] {
+// before reasons gets one its look takes that no other post has; none keeps a
+// fact (docs/specs/posts/clear-structure). A post saved without a set-up goes
+// as it is.
+export function withReasons(posts: Post[], random: () => number): Post[] {
   const out: Post[] = [];
   for (const [i, post] of posts.entries()) {
     if (!post.setup) {
@@ -189,29 +184,16 @@ export function withReasons(posts: Post[], profile: Profile, random: () => numbe
     const others = [...out, ...posts.slice(i + 1)];
     const taken = others.flatMap((p) => (p.setup?.reason ? [p.setup.reason] : []));
     const reason = post.setup.reason ?? reasonFor(post.setup.look, taken, random);
-    const fact =
-      keptFact(profile, post.setup) ??
-      pickFact(
-        profile,
-        post.setup.light ?? 'day',
-        others.map((p) => p.setup?.fact),
-        random,
-      );
-    out.push(withSetup(post, reason, fact));
+    out.push(withSetup(post, reason));
   }
   return out;
 }
 
 // The post new texts are written for: its reason, or one its look takes that
-// the other post doesn't have, and a new fact.
-export function newTextsPost(
-  post: Post,
-  other: Post | undefined,
-  profile: Profile,
-  random: () => number,
-): Post {
+// the other post doesn't have; no fact.
+export function newTextsPost(post: Post, other: Post | undefined, random: () => number): Post {
   if (!post.setup) return post;
   const taken = other?.setup?.reason ? [other.setup.reason] : [];
   const reason = post.setup.reason ?? reasonFor(post.setup.look, taken, random);
-  return withSetup(post, reason, newFact(profile, post.setup, other?.setup, random));
+  return withSetup(post, reason);
 }

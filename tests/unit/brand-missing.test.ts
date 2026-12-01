@@ -128,7 +128,7 @@ describe('a line per section', () => {
     const p = svargaProfile();
     const empty = {
       ...p,
-      location: { town: null, area: null, address: null, serviceArea: null },
+      location: { town: null, area: null, address: null, serviceArea: null, pinLine: null },
       hours: null,
     };
     expect(sectionSummary(empty, 'place')).toBeNull();

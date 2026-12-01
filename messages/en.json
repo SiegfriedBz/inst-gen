@@ -52,6 +52,7 @@
         "area": "Area",
         "address": "Address",
         "serviceArea": "Where you go",
+        "pinLine": "📍 line on your posts",
         "hours": "Opening hours",
         "whatsapp": "WhatsApp",
         "phone": "Phone",
@@ -463,7 +464,7 @@
     "instagram": {
       "title": "Posting on Instagram",
       "save": "Tap <b>{button}</b>. On an iPhone, choose \"Save 2 Images\" in the menu that opens. On Android, both images download to your phone. Either way, the post image and the story image land side by side in your photos.",
-      "copy": "Tap <b>{button}</b>. It copies the caption, your WhatsApp line and the hashtags, ready to paste.",
+      "copy": "Tap <b>{button}</b>. It copies the caption, the lines under it (where you go, your hours and your WhatsApp) and the hashtags, ready to paste.",
       "post": "The post: in Instagram, tap +, then Post. Pick the post image, paste the text and share.",
       "story": "The story: tap +, then Story, and pick the story image. Tap the sticker icon, choose \"Link\", paste your WhatsApp link and place the sticker. If you like, tap <b>{button}</b> in the suggestion, then add text to the story and paste it.",
       "link": "Your WhatsApp link is <code>https://wa.me/</code> followed by your number with its country code, with no + and no spaces. For example: <code>https://wa.me/84901234567</code>.",

@@ -235,7 +235,9 @@ describe('streamPlan', () => {
         new AbortController().signal,
       ),
     );
-    expect(systems.map((system) => system.includes('flowers only'))).toEqual([true, false, true]);
+    // The spa's prompts name the flowers: posts-21 asks for one after the
+    // question (docs/specs/posts/clear-structure); the bakery's never.
+    expect(systems.map((system) => system.includes('🌸 🌺 🌼 🌷 🪷'))).toEqual([true, false, true]);
   });
 
   test("the model's input holds no WhatsApp number", async () => {
@@ -610,7 +612,7 @@ describe('reasons to book in the runs', () => {
     hours,
   });
 
-  test('a plan with posts-20, its reasons and facts, and the types code gives', async () => {
+  test('a plan with posts-21, its reasons and no facts, and the types code gives', async () => {
     const { model, seen } = spying(planOf(tipped()));
     const entries: PostsLog[] = [];
     const result = await finalOf(
@@ -620,9 +622,10 @@ describe('reasons to book in the runs', () => {
     const reasons = result.posts.flatMap((p) => (p.setup?.reason ? [p.setup.reason] : []));
     expect(seen[0].system).toBe(reasonsPlanPrompt(false, true, reasons));
     expect(seen[0].text).toContain('### Reasons');
-    expect(seen[0].text).toContain('### Facts');
-    expect(result.promptVersion).toBe('posts-20');
-    expect(entries[0].promptVersion).toBe('posts-20');
+    // No fact is dealt (docs/specs/posts/clear-structure).
+    expect(seen[0].text).not.toContain('### Facts');
+    expect(result.promptVersion).toBe('posts-21');
+    expect(entries[0].promptVersion).toBe('posts-21');
     expect(result.posts.map((p) => p.type)).toEqual(['offer', 'moment']);
     for (const p of result.posts) expect(p.setup?.reason).toBeDefined();
   });
@@ -696,10 +699,12 @@ describe('reasons to book in the runs', () => {
     expect(LOOK_REASONS[asked.look]).toContain(reason);
     expect(reason).not.toBe('laptop');
     expect(seen[0].text).toContain(`"reason": "${reason}"`);
-    expect(result.posts[1].setup?.fact).toBe('Therapists come to you');
+    // A saved fact is never sent again (docs/specs/posts/clear-structure).
+    expect(seen[0].text).not.toContain('"fact"');
+    expect(result.posts[1].setup?.fact).toBeUndefined();
   });
 
-  test('a fact whose highlight is gone is replaced, never sent again', async () => {
+  test('a saved fact is never sent again, and none is dealt', async () => {
     const gone = 'Free travel in our core areas';
     const posts = [post({ id: 'a', setup: setupAt('day', { fact: gone }) })];
     const { model, seen } = spying(
@@ -709,7 +714,8 @@ describe('reasons to book in the runs', () => {
       streamRewrite({ profile: svargaProfile(), posts }, deps(model), signal()),
     );
     expect(seen[0].text).not.toContain(gone);
-    expect(result.posts[0].setup?.fact).toBe('Therapists come to you');
+    expect(seen[0].text).not.toContain('"fact"');
+    expect(result.posts[0].setup?.fact).toBeUndefined();
   });
 
   test('a post with no set-up goes as it is', async () => {
@@ -825,7 +831,7 @@ describe('reasons to book in the runs', () => {
     expect(texts.seen[0].system).toContain(sampleOf('stayIn'));
   });
 
-  test("new texts keep the reason, and take a fact neither theirs nor the other post's", async () => {
+  test('new texts keep the reason, and take no fact', async () => {
     const profile = withHighlights([
       'Free travel in Canggu',
       'No upfront deposit for villas and hotels',
@@ -843,7 +849,7 @@ describe('reasons to book in the runs', () => {
         fact: 'No upfront deposit for villas and hotels',
       }),
     });
-    const { model } = spying(
+    const { model, seen } = spying(
       answerOf([
         { id: 'a', caption: 'New caption.', hashtags: [], altText: '', storyText: 'New story.' },
       ]),
@@ -852,6 +858,7 @@ describe('reasons to book in the runs', () => {
       streamNewTexts({ profile, post: mine, other }, deps(model), signal()),
     );
     expect(result.posts[0].setup?.reason).toBe('laptop');
-    expect(result.posts[0].setup?.fact).toBe('WhatsApp replies in ~5 mins');
+    expect(result.posts[0].setup?.fact).toBeUndefined();
+    expect(seen[0].text).not.toContain('"fact"');
   });
 });

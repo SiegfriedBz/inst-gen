@@ -1,15 +1,15 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-20",
+  "promptVersion": "posts-21",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-20",
+    "promptVersion": "posts-21",
     "partials": [
       {
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension"
+            "topic": "Laptop neck tension relief in Da Nang"
           }
         ]
       },
@@ -17,9 +17,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage,"
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our "
           }
         ]
       },
@@ -27,9 +27,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your"
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days"
           }
         ]
       },
@@ -37,9 +37,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n"
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese"
           }
         ]
       },
@@ -47,11 +47,23 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon."
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
-              "danang"
+              "danang",
+              "massageindanang",
+              "herbalmassagedanang"
             ]
           }
         ]
@@ -60,16 +72,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view"
+            "altText": "A close-up of a therapist's hands applying"
           }
         ]
       },
@@ -77,16 +89,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night."
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night."
           }
         ]
       },
@@ -94,17 +106,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man'"
           }
         ]
       },
@@ -112,17 +124,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps"
           }
         ]
       },
@@ -130,17 +142,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop"
           }
         ]
       },
@@ -148,18 +160,18 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our"
           }
         ]
       },
@@ -167,22 +179,45 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
+          },
+          {
+            "type": "offer"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
+            "hashtags": [
+              "danang",
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
+            ],
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains"
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place"
           }
         ]
       },
@@ -190,24 +225,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November"
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage"
           }
         ]
       },
@@ -215,24 +250,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa"
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA"
           }
         ]
       },
@@ -240,24 +275,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼"
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your"
           }
         ]
       },
@@ -265,29 +300,27 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "thaimassage",
-              "marblemountains",
-              "spadanang"
+              "massage"
             ]
           }
         ]
@@ -296,31 +329,30 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "thaimassage",
-              "marblemountains",
-              "spadanang"
-            ],
-            "altText": "A woman lying on a floor mattress in a bright room, with a therapist stretching her leg during the day."
+              "massageindanang",
+              "bestdanangspas",
+              "danangwellnesscenter"
+            ]
           }
         ]
       },
@@ -328,32 +360,31 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "thaimassage",
-              "marblemountains",
-              "spadanang"
+              "massageindanang",
+              "bestdanangspas",
+              "danangwellnesscenter"
             ],
-            "altText": "A woman lying on a floor mattress in a bright room, with a therapist stretching her leg during the day.",
-            "imagePrompt": "A tall 9:16 photo in a bright villa room in the late afternoon, soft shade with"
+            "altText": "A woman lying on a floor mattress in a bright room during a Thai massage, with a therapist stretching her leg."
           }
         ]
       },
@@ -361,32 +392,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "thaimassage",
-              "marblemountains",
-              "spadanang"
+              "massageindanang",
+              "bestdanangspas",
+              "danangwellnesscenter"
             ],
-            "altText": "A woman lying on a floor mattress in a bright room, with a therapist stretching her leg during the day.",
-            "imagePrompt": "A tall 9:16 photo in a bright villa room in the late afternoon, soft shade with no direct sunlight. A woman lies on her back on a floor mattress in loose cotton clothes, a towel over her eyes. A female therapist kne"
+            "altText": "A woman lying on a floor mattress in a bright room during a Thai massage, with a therapist stretching her leg.",
+            "imagePrompt": "Vertical 9:16 photo, a woman lying on her back on a floor mattress in loose cotton"
           }
         ]
       },
@@ -394,32 +425,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "thaimassage",
-              "marblemountains",
-              "spadanang"
+              "massageindanang",
+              "bestdanangspas",
+              "danangwellnesscenter"
             ],
-            "altText": "A woman lying on a floor mattress in a bright room, with a therapist stretching her leg during the day.",
-            "imagePrompt": "A tall 9:16 photo in a bright villa room in the late afternoon, soft shade with no direct sunlight. A woman lies on her back on a floor mattress in loose cotton clothes, a towel over her eyes. A female therapist kneels beside, stretching one bent leg, a hand on the knee and one on the foot. Tropical greenery visible through a"
+            "altText": "A woman lying on a floor mattress in a bright room during a Thai massage, with a therapist stretching her leg.",
+            "imagePrompt": "Vertical 9:16 photo, a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a bright hotel room. A therapist kneels beside her, stretching one bent leg with"
           }
         ]
       },
@@ -427,33 +458,100 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Laptop days and neck tension",
-            "scene": "detail",
-            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "vietnamesemassage",
-              "spadanang",
-              "massageindanang"
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
             ],
-            "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-            "storyText": "10% off Vietnamese Traditional Massage 🌸"
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Legs after climbing Marble Mountains",
-            "scene": "place",
-            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
             "hashtags": [
               "danang",
-              "thaimassage",
-              "marblemountains",
-              "spadanang"
+              "massageindanang",
+              "bestdanangspas",
+              "danangwellnesscenter"
             ],
-            "altText": "A woman lying on a floor mattress in a bright room, with a therapist stretching her leg during the day.",
-            "imagePrompt": "A tall 9:16 photo in a bright villa room in the late afternoon, soft shade with no direct sunlight. A woman lies on her back on a floor mattress in loose cotton clothes, a towel over her eyes. A female therapist kneels beside, stretching one bent leg, a hand on the knee and one on the foot. Tropical greenery visible through a wide open window. No text, logos or labels.",
-            "storyText": "10% off Thai Massage 🌺"
+            "altText": "A woman lying on a floor mattress in a bright room during a Thai massage, with a therapist stretching her leg.",
+            "imagePrompt": "Vertical 9:16 photo, a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a bright hotel room. A therapist kneels beside her, stretching one bent leg with a hand on the knee and one on the foot. Late afternoon light streams softly inside through open balcony doors showing green plants outside"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
+            "hashtags": [
+              "danang",
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
+            ],
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
+          },
+          {
+            "type": "offer",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
+            "hashtags": [
+              "danang",
+              "massageindanang",
+              "bestdanangspas",
+              "danangwellnesscenter"
+            ],
+            "altText": "A woman lying on a floor mattress in a bright room during a Thai massage, with a therapist stretching her leg.",
+            "imagePrompt": "Vertical 9:16 photo, a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a bright hotel room. A therapist kneels beside her, stretching one bent leg with a hand on the knee and one on the foot. Late afternoon light streams softly inside through open balcony doors showing green plants outside. No text, no logos.",
+            "storyText": "10% off our 90-minute"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Laptop neck tension relief in Da Nang",
+            "scene": "scene detail, a close view of the hands on the body",
+            "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
+            "hashtags": [
+              "danang",
+              "massageindanang",
+              "herbalmassagedanang",
+              "spanearmykhebeach"
+            ],
+            "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+            "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
+          },
+          {
+            "type": "offer",
+            "topic": "Leg and hip recovery after exploring the Marble Mountains",
+            "scene": "scene place, the room with the treatment in it",
+            "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
+            "hashtags": [
+              "danang",
+              "massageindanang",
+              "bestdanangspas",
+              "danangwellnesscenter"
+            ],
+            "altText": "A woman lying on a floor mattress in a bright room during a Thai massage, with a therapist stretching her leg.",
+            "imagePrompt": "Vertical 9:16 photo, a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a bright hotel room. A therapist kneels beside her, stretching one bent leg with a hand on the knee and one on the foot. Late afternoon light streams softly inside through open balcony doors showing green plants outside. No text, no logos.",
+            "storyText": "10% off our 90-minute Thai Massage 🌺"
           }
         ]
       }
@@ -462,33 +560,33 @@
       "posts": [
         {
           "type": "offer",
-          "topic": "Laptop days and neck tension",
-          "scene": "detail",
-          "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November. 🌸\n\nStiff neck after days of work on your laptop in your An Thuong apartment? A therapist comes to your room, and the tension in your shoulders eases for the rest of your evening.\n\nFree travel in our core areas. 🪷",
+          "topic": "Laptop neck tension relief in Da Nang",
+          "scene": "scene detail, a close view of the hands on the body",
+          "caption": "10% off our 90-minute Vietnamese Traditional Massage, until Sunday 1 November.\n\nStiff neck and shoulders after days of work on your laptop in Son Tra? 🌸\n\nA therapist comes to your hotel room for a Vietnamese Traditional Massage. You relax on the bed as tension leaves your upper back for the rest of your afternoon.",
           "hashtags": [
             "danang",
-            "vietnamesemassage",
-            "spadanang",
-            "massageindanang"
+            "massageindanang",
+            "herbalmassagedanang",
+            "spanearmykhebeach"
           ],
-          "altText": "A close view of a therapist's hands working with warm golden oil on a man's back on a massage bed at night.",
-          "imagePrompt": "A tall 9:16 photo in a boutique hotel room at night, warm lamps giving a golden glow. A man is face down on a massage bed. A female therapist's hands work with warm golden oil on his upper back and shoulders. A closed laptop sits far in the background on a wooden desk, out of focus. No text, logos or labels.",
-          "storyText": "10% off Vietnamese Traditional Massage 🌸"
+          "altText": "A close-up of a therapist's hands applying warm golden oil to a man's back in a dimly lit hotel room at night.",
+          "imagePrompt": "Vertical 9:16 photo, a close-up of a therapist's hands applying warm golden oil to a man's back. The man is face down on a massage bed in a warm, dimly lit hotel room at night. Lamps cast a golden glow, and the room opens to a balcony with lanterns outside under a deep blue sky. A closed laptop sits far in the background, out of focus. No text, no logos.",
+          "storyText": "10% off our 90-minute Vietnamese Traditional Massage 🌸"
         },
         {
           "type": "offer",
-          "topic": "Legs after climbing Marble Mountains",
-          "scene": "place",
-          "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November. 🌺\n\nTired legs after climbing the Marble Mountains today? A therapist comes to your Non Nuoc villa, and your legs feel light for the rest of your afternoon.\n\nLinens, towels and oils included. 🌼",
+          "topic": "Leg and hip recovery after exploring the Marble Mountains",
+          "scene": "scene place, the room with the treatment in it",
+          "caption": "10% off our 90-minute Thai Massage, until Sunday 1 November.\n\nTired legs after exploring the Marble Mountains? 🌺\n\nA therapist comes to your An Thuong apartment for a Thai Massage. You lie on a comfortable floor mattress in loose clothes, and your legs feel light for the rest of your afternoon.",
           "hashtags": [
             "danang",
-            "thaimassage",
-            "marblemountains",
-            "spadanang"
+            "massageindanang",
+            "bestdanangspas",
+            "danangwellnesscenter"
           ],
-          "altText": "A woman lying on a floor mattress in a bright room, with a therapist stretching her leg during the day.",
-          "imagePrompt": "A tall 9:16 photo in a bright villa room in the late afternoon, soft shade with no direct sunlight. A woman lies on her back on a floor mattress in loose cotton clothes, a towel over her eyes. A female therapist kneels beside, stretching one bent leg, a hand on the knee and one on the foot. Tropical greenery visible through a wide open window. No text, logos or labels.",
-          "storyText": "10% off Thai Massage 🌺"
+          "altText": "A woman lying on a floor mattress in a bright room during a Thai massage, with a therapist stretching her leg.",
+          "imagePrompt": "Vertical 9:16 photo, a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a bright hotel room. A therapist kneels beside her, stretching one bent leg with a hand on the knee and one on the foot. Late afternoon light streams softly inside through open balcony doors showing green plants outside. No text, no logos.",
+          "storyText": "10% off our 90-minute Thai Massage 🌺"
         }
       ]
     }

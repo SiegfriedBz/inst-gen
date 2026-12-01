@@ -83,7 +83,8 @@ function print(result: PlanResult): void {
     console.log(
       `     shape: ${paragraphsOf(post.caption).length} paragraphs · ${post.caption.length} chars · longest sentence ${longest} words`,
     );
-    console.log(`     ${post.cta}`);
+    // The lines under the caption, each on its own line (docs/specs/posts/clear-structure).
+    console.log(post.cta.replace(/^/gm, '     '));
     console.log(`     ${post.hashtags.map((t) => `#${t}`).join(' ')}`);
     console.log(`     alt: ${post.altText}`);
     if (post.setup) console.log(`     set-up: ${setupLine(post.setup)}`);

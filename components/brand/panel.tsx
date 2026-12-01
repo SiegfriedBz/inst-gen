@@ -342,6 +342,7 @@ export function BrandPanel({
             section="place"
             field={profile.location?.serviceArea}
           />
+          <SourcedField label={f('pinLine')} section="place" field={profile.location?.pinLine} />
           <SourcedField label={f('hours')} section="place" field={profile.hours} />
         </Section>
 

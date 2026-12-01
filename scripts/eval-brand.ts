@@ -72,13 +72,16 @@ while (queue.length > 0) {
         console.log(
           `    look: ${p.staffLook ? `${p.staffLook.value} (${p.staffLook.source})` : 'none'}`,
         );
+        // The line after 📍 on the posts (docs/specs/posts/clear-structure).
+        const pin = p.location.pinLine;
+        console.log(`    pin: ${pin ? `${pin.value} (${pin.source})` : 'none'}`);
         const e = p.essence;
         console.log(
           `    essence: ${e.promise?.value ?? '-'} | ${e.feeling.join(', ')} | place: ${e.placeSymbols.join(', ')} | senses: ${e.senses.join(', ')} | moments: ${e.moments.map((m) => m.value).join(', ')}`,
         );
         if (verbose && !score.pass) {
           console.log(
-            `    name=${p.name.value} town=${p.location.town?.value} wa=${p.contact.whatsapp?.value} colours=${p.colours.map((c) => `${c.hex}:${c.source}`).join(' ')}`,
+            `    name=${p.name.value} town=${p.location.town?.value} pin=${p.location.pinLine?.value} wa=${p.contact.whatsapp?.value} colours=${p.colours.map((c) => `${c.hex}:${c.source}`).join(' ')}`,
           );
           const lengths = (o: (typeof p.offerings)[number]) =>
             o.lengths.length > 0 ? ` (${o.lengths.map(lengthText).join('; ')})` : '';

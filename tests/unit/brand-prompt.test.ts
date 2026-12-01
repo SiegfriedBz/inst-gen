@@ -3,8 +3,21 @@ import type { CodeFacts } from '@/lib/brand/extract/structured';
 import { BRAND_PROMPT_VERSION, brandPrompt, brandUserText } from '@/lib/brand/prompt';
 
 describe('brand prompt', () => {
-  test('is at brand-10', () => {
-    expect(BRAND_PROMPT_VERSION).toBe('brand-10');
+  test('is at brand-11', () => {
+    expect(BRAND_PROMPT_VERSION).toBe('brand-11');
+  });
+
+  // docs/specs/posts/clear-structure, "The website read writes it".
+  test('asks for the 📍 line, with a made-up example', () => {
+    const note = brandPrompt()
+      .split('\n')
+      .find((line) => line.startsWith('- location.pinLine:'));
+    expect(note).toContain('"Lisbon & Cascais. Free travel in central Lisbon"');
+    expect(note).toContain('At most 14 words');
+    expect(note).not.toMatch(/Da Nang|Hoi An|Canggu|Pererenan|Seminyak|Kerobokan/);
+    // Sen's first brand-11 read listed its areas and left out Hoi An.
+    expect(note).toContain('never listing areas or neighbourhoods');
+    expect(note).toContain('a town outside its free-travel area counts');
   });
 
   // docs/specs/posts/therapists-look, "What the brand read writes down".

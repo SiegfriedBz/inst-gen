@@ -3,8 +3,9 @@ import type { Light, Reason } from './setup';
 // Five sample posts, one per reason to book, written by the developer for
 // Maré, a made-up business that sends therapists to hotels and flats in
 // Lisbon, and approved with docs/specs/posts/reasons-to-book ("Five sample
-// posts"; the second amended at the maintainer's word). Lisbon shares no
-// place, moment or fact with Sen or Svarga, so a copy shows at once.
+// posts"; the second amended at the maintainer's word); two paragraphs each
+// since docs/specs/posts/clear-structure, their facts gone. Lisbon shares no
+// place or moment with Sen or Svarga, so a copy shows at once.
 
 export type Sample = {
   reason: Reason;
@@ -20,7 +21,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'night',
     guests: 'one',
     caption:
-      "Sore calves after all the stairs at Sintra? 🌸\n\nTonight a therapist comes to your room and works your legs. Then a shower, and you're in bed by ten.\n\nNo payment until after your massage 🌺",
+      "Sore calves after all the stairs at Sintra? 🌸\n\nTonight a therapist comes to your room and works your legs. Then a shower, and you're in bed by ten.",
     story: 'Sintra stairs in your calves? We come to you tonight 🌸',
   },
   {
@@ -28,7 +29,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'night',
     guests: 'two',
     caption:
-      'Kids asleep, and neither of you can go out? 🌷\n\nWe send two therapists to your Alfama apartment for a Couple Massage. You lie side by side, and nobody needs a babysitter.\n\nOpen until midnight, every day 🌸',
+      'Kids asleep, and neither of you can go out? 🌷\n\nWe send two therapists to your Alfama apartment for a Couple Massage. You lie side by side, and nobody needs a babysitter.',
     story: 'Kids asleep? A Couple Massage in your room 🌷',
   },
   {
@@ -36,7 +37,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'day',
     guests: 'two',
     caption:
-      "Massage for two, side by side, in your own room? 🌼\n\nTwo therapists come to your Belém hotel, one for each of you. You're both done at the same time, with the afternoon ahead.\n\nMassage tables, towels and oils included 🌸",
+      "Massage for two, side by side, in your own room? 🌼\n\nTwo therapists come to your Belém hotel, one for each of you. You're both done at the same time, with the afternoon ahead.",
     story: 'Two of you, two therapists, one room 🌼',
   },
   {
@@ -44,7 +45,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'night',
     guests: 'one',
     caption:
-      'Stiff back after the long-haul flight into Lisbon? 🪷\n\nWe come to your hotel tonight. Your therapist works the flight out of your back before you sleep.\n\nA therapist at your door within the hour 🌺',
+      'Stiff back after the long-haul flight into Lisbon? 🪷\n\nWe come to your hotel tonight. Your therapist works the flight out of your back before you sleep.',
     story: 'Just landed? We bring the massage to your hotel 🪷',
   },
   {
@@ -52,25 +53,17 @@ export const SAMPLES: readonly Sample[] = [
     light: 'day',
     guests: 'one',
     caption:
-      "A week of laptop calls, and now your neck won't turn? 🌺\n\nTake an hour off this afternoon, without leaving your Chiado flat. Your therapist works your neck and shoulders loose before tomorrow's calls.\n\nFree travel in central Lisbon 🌸",
+      "A week of laptop calls, and now your neck won't turn? 🌺\n\nTake an hour off this afternoon, without leaving your Chiado flat. Your therapist works your neck and shoulders loose before tomorrow's calls.",
     story: 'Laptop neck? A therapist at your flat this afternoon 🌺',
   },
-];
-
-// Maré's highlights, made up.
-export const SAMPLE_FACTS: readonly string[] = [
-  'No payment until after your massage',
-  'Open until midnight, every day',
-  'Massage tables, towels and oils included',
-  'A therapist at your door within the hour',
-  'Free travel in central Lisbon',
 ];
 
 // Maré and its places: in Sen's or Svarga's post, a copy.
 export const SAMPLE_PLACES = ['Maré', 'Lisbon', 'Sintra', 'Alfama', 'Belém', 'Chiado'] as const;
 
-// The samples' own phrases, which code records when a post holds one. The
-// last three are Maré's made-up facts. The list may grow.
+// The samples' own phrases, which code records when a post holds one. Maré's
+// made-up facts went with the facts (docs/specs/posts/clear-structure). The
+// list may grow.
 export const SAMPLE_PHRASES: readonly string[] = [
   'all the stairs at',
   'in bed by ten',
@@ -87,9 +80,6 @@ export const SAMPLE_PHRASES: readonly string[] = [
   "tomorrow's calls",
   'two therapists, one room',
   'bring the massage to your hotel',
-  'within the hour',
-  'no payment until',
-  'until midnight',
 ];
 
 const GUESTS = { one: 'one guest', two: 'two guests on a couple massage' } as const;
@@ -105,9 +95,7 @@ export function samplesText(without: readonly Reason[] = []): string {
     (s) =>
       `${s.reason}, a ${s.light} post, ${GUESTS[s.guests]}:\n${s.caption}\nStory text: ${s.story}`,
   );
-  return `Samples: ${shown.length} posts of Maré, a made-up business that sends therapists to hotels and flats in Lisbon, ${each}. They show the voice, the length and the three paragraphs. Write new posts for this business in the same spirit, and never a sample's words, places or facts: Maré, its places and its facts are not this business's.
-
-Maré's facts: ${SAMPLE_FACTS.join('; ')}.
+  return `Samples: ${shown.length} posts of Maré, a made-up business that sends therapists to hotels and flats in Lisbon, ${each}. They show the voice, the length and the two paragraphs. Write new posts for this business in the same spirit, and never a sample's words or places: Maré and its places are not this business's.
 
 ${posts.join('\n\n')}`;
 }

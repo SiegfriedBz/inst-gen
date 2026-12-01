@@ -74,12 +74,12 @@ describe('ERROR_STATUS', () => {
 });
 
 describe('profile version 2', () => {
-  test('upgrades a v1 profile to v3 with empty search fields and no look', () => {
+  test('upgrades a v1 profile with empty search fields and no look', () => {
     const { searchedAt: _a, searchPromptVersion: _b, staffLook: _d, ...rest } = senProfile();
     const { searchTerms: _c, ...essence } = rest.essence;
     const v1 = { ...rest, schemaVersion: 1, essence };
     const up = profileSchema.parse(upgradeProfile(v1));
-    expect(up.schemaVersion).toBe(4);
+    expect(up.schemaVersion).toBe(5);
     expect(up.essence.searchTerms).toEqual([]);
     expect(up.searchedAt).toBeNull();
     expect(up.searchPromptVersion).toBeNull();
@@ -107,7 +107,7 @@ describe('profile version 3', () => {
     expect(profileSchema.parse(upgradeProfile(v2))).toEqual(senProfile());
   });
 
-  test('leaves a v4 profile as it is', () => {
+  test('leaves a v5 profile as it is', () => {
     expect(upgradeProfile(senProfile())).toEqual(senProfile());
   });
 
@@ -156,11 +156,11 @@ describe('profile version 4', () => {
     return { ...rest, schemaVersion: 1, essence };
   }
 
-  test('a version-3 profile reads as version 4, its price and duration as one length', () => {
+  test('a version-3 profile reads as version 5, its price and duration as one length', () => {
     const up = upgradeProfile(v3({ price: 'IDR 450,000', duration: '90 minutes' }));
     const parsed = profileSchema.safeParse(up);
     expect(parsed.success).toBe(true);
-    expect(parsed.data?.schemaVersion).toBe(4);
+    expect(parsed.data?.schemaVersion).toBe(5);
     expect(parsed.data?.offerings[0]).toEqual({
       name: 'Balinese massage',
       source: SITE,
@@ -179,12 +179,12 @@ describe('profile version 4', () => {
     [1, v1],
     [2, v2],
   ])(
-    'a version-%i profile reads as version 4, its price and duration as one length',
+    'a version-%i profile reads as version 5, its price and duration as one length',
     (_, saved) => {
       const up = profileSchema.parse(
         upgradeProfile(saved({ price: 'IDR 450,000', duration: '90 minutes' })),
       );
-      expect(up.schemaVersion).toBe(4);
+      expect(up.schemaVersion).toBe(5);
       expect(up.offerings).toEqual([
         {
           name: 'Balinese massage',
@@ -203,5 +203,14 @@ describe('profile version 4', () => {
     expect(profileSchema.safeParse(p).success).toBe(false);
     p.offerings[0].lengths = [{ duration: '60 min' }, { price: 'IDR 250k' }];
     expect(profileSchema.safeParse(p).success).toBe(true);
+  });
+});
+
+// The 📍 line under a post (docs/specs/posts/clear-structure).
+describe('profile version 5', () => {
+  test('a version-4 profile reads as version 5, with no 📍 line', () => {
+    const { pinLine: _, ...location } = senProfile().location;
+    const v4 = { ...senProfile(), schemaVersion: 4, location };
+    expect(profileSchema.parse(upgradeProfile(v4))).toEqual(senProfile());
   });
 });

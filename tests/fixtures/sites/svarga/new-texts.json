@@ -1,9 +1,9 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-20",
+  "promptVersion": "posts-21",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-20",
+    "promptVersion": "posts-21",
     "partials": [
       {
         "posts": []
@@ -12,7 +12,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after catching"
+            "caption": "Sore back after surfing the"
           }
         ]
       },
@@ -20,7 +20,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after catching waves at Echo Beach this afternoon? 🌺\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your"
+            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport"
           }
         ]
       },
@@ -28,21 +28,12 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after catching waves at Echo Beach this afternoon? 🌺\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your muscles loosen while you rest in your own room with the afternoon ahead.\n\nExperienced local therapists with 5+"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "id": "post-1",
-            "caption": "Sore back after catching waves at Echo Beach this afternoon? 🌺\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your muscles loosen while you rest in your own room with the afternoon ahead.\n\nExperienced local therapists with 5+ years of spa and villa experience 🌼",
+            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
             "hashtags": [
               "canggu",
-              "surf",
-              "recovery",
-              "massage",
-              "bali"
+              "surfsportrecovery",
+              "balinese",
+              "massage"
             ]
           }
         ]
@@ -51,15 +42,14 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after catching waves at Echo Beach this afternoon? 🌺\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your muscles loosen while you rest in your own room with the afternoon ahead.\n\nExperienced local therapists with 5+ years of spa and villa experience 🌼",
+            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
             "hashtags": [
               "canggu",
-              "surf",
-              "recovery",
-              "massage",
-              "bali"
+              "surfsportrecovery",
+              "balinese",
+              "massage"
             ],
-            "altText": "Woman lying face down on a massage table getting oil applied to her back by a therapist in a bright villa room."
+            "altText": "A woman lying face down receiving a leg massage in a bright Canggu"
           }
         ]
       },
@@ -67,16 +57,31 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after catching waves at Echo Beach this afternoon? 🌺\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your muscles loosen while you rest in your own room with the afternoon ahead.\n\nExperienced local therapists with 5+ years of spa and villa experience 🌼",
+            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
             "hashtags": [
               "canggu",
-              "surf",
-              "recovery",
-              "massage",
-              "bali"
+              "surfsportrecovery",
+              "balinese",
+              "massage"
             ],
-            "altText": "Woman lying face down on a massage table getting oil applied to her back by a therapist in a bright villa room.",
-            "storyText": "Sore back after surfing? Massage in your room 🌺"
+            "altText": "A woman lying face down receiving a leg massage in a bright Canggu villa room with green plants outside.",
+            "storyText": "Sore back from the surf? We come to"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "id": "post-1",
+            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
+            "hashtags": [
+              "canggu",
+              "surfsportrecovery",
+              "balinese",
+              "massage"
+            ],
+            "altText": "A woman lying face down receiving a leg massage in a bright Canggu villa room with green plants outside.",
+            "storyText": "Sore back from the surf? We come to your villa 🌸"
           }
         ]
       }
@@ -85,16 +90,15 @@
       "posts": [
         {
           "id": "post-1",
-          "caption": "Sore back after catching waves at Echo Beach this afternoon? 🌺\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your muscles loosen while you rest in your own room with the afternoon ahead.\n\nExperienced local therapists with 5+ years of spa and villa experience 🌼",
+          "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
           "hashtags": [
             "canggu",
-            "surf",
-            "recovery",
-            "massage",
-            "bali"
+            "surfsportrecovery",
+            "balinese",
+            "massage"
           ],
-          "altText": "Woman lying face down on a massage table getting oil applied to her back by a therapist in a bright villa room.",
-          "storyText": "Sore back after surfing? Massage in your room 🌺"
+          "altText": "A woman lying face down receiving a leg massage in a bright Canggu villa room with green plants outside.",
+          "storyText": "Sore back from the surf? We come to your villa 🌸"
         }
       ]
     }

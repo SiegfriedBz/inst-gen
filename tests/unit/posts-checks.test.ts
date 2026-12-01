@@ -16,11 +16,11 @@ import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import type { Offer } from '@/lib/posts/offer';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
 import type { Setup } from '@/lib/posts/setup';
-import { svargaProfile } from './helpers/brand';
+import { spaProfile } from './helpers/brand';
 import { post, setupAt } from './helpers/posts';
 
 function profileWithPrice(price: string, duration = '90 minutes') {
-  const profile = svargaProfile();
+  const profile = spaProfile();
   profile.offerings = [
     { name: 'Balinese massage', lengths: [{ duration, price }], source: profile.siteUrl },
   ];
@@ -73,7 +73,7 @@ describe('never a price', () => {
   it('a story text loses its sentence with a price, recorded', () => {
     const { post: checked, dropped } = checkPost(
       raw({ storyText: 'Treat yourself tonight. From $25.' }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
     );
     expect(checked?.storyText).toContain('Treat yourself tonight');
@@ -84,7 +84,7 @@ describe('never a price', () => {
   it('a story text keeps its words before an emoji, and loses the price after it', () => {
     const storyText =
       'Traditional Balinese Massage in your villa 🌸 IDR 250k for 60 min of pure relaxation.';
-    const { post: checked, dropped } = checkPost(raw({ storyText }), svargaProfile(), 'post-1');
+    const { post: checked, dropped } = checkPost(raw({ storyText }), spaProfile(), 'post-1');
     expect(checked?.storyText).toBe('Traditional Balinese Massage in your villa 🌸');
     expect(dropped).toContainEqual({
       field: 'price',
@@ -104,11 +104,7 @@ describe('never a price', () => {
         },
       ],
     };
-    const { posts, dropped } = checkRewrite(
-      answer,
-      [post({ id: 'a', type: 'tip' })],
-      svargaProfile(),
-    );
+    const { posts, dropped } = checkRewrite(answer, [post({ id: 'a', type: 'tip' })], spaProfile());
     expect(posts[0].caption).not.toContain('$30');
     expect(dropped).toContainEqual({
       field: 'price',
@@ -119,7 +115,7 @@ describe('never a price', () => {
   // The final review's fixes (docs/specs/posts/two-suggestions, journal).
   it('lines without stops: only the line with a price goes, the breaks stay', () => {
     const caption = 'Warm oil after the surf\nOnly 350k for an hour\nRest well tonight';
-    const { post: checked } = checkPost(raw({ type: 'moment', caption }), svargaProfile(), 'p1');
+    const { post: checked } = checkPost(raw({ type: 'moment', caption }), spaProfile(), 'p1');
     // A blank line now, as between any paragraphs (docs/specs/posts/short-captions).
     expect(checked?.caption).toContain('Warm oil after the surf 🌸\n\nRest well tonight');
     expect(checked?.caption).not.toContain('350k');
@@ -128,7 +124,7 @@ describe('never a price', () => {
   it('a paragraph keeps its break when its first sentence goes', () => {
     const caption =
       'Sore after the surf?\n\nOnly 350k for 60 minutes. Feel your shoulders drop.\n\nRest well tonight.';
-    const { post: checked } = checkPost(raw({ type: 'moment', caption }), svargaProfile(), 'p1');
+    const { post: checked } = checkPost(raw({ type: 'moment', caption }), spaProfile(), 'p1');
     expect(
       checked?.caption.startsWith('Sore after the surf? 🌸\n\nFeel your shoulders drop.'),
     ).toBe(true);
@@ -136,7 +132,7 @@ describe('never a price', () => {
 
   it('a sentence an emoji splits mid-way goes whole', () => {
     const caption = 'Warm oil. Our 60-minute massage, IDR 250k 🌸 is waiting for you. Rest well.';
-    const { post: checked } = checkPost(raw({ type: 'moment', caption }), svargaProfile(), 'p1');
+    const { post: checked } = checkPost(raw({ type: 'moment', caption }), spaProfile(), 'p1');
     expect(checked?.caption).not.toContain('is waiting for you');
     expect(checked?.caption).toContain('Rest well');
   });
@@ -144,7 +140,7 @@ describe('never a price', () => {
   it('a caption left with no words is dropped', () => {
     const { post: checked, dropped } = checkPost(
       raw({ type: 'moment', caption: 'Only 350k. From $25.' }),
-      svargaProfile(),
+      spaProfile(),
       'p1',
     );
     expect(checked).toBeNull();
@@ -164,7 +160,7 @@ describe('never a price', () => {
         },
       ],
     };
-    const { posts, dropped } = checkRewrite(answer, [old], svargaProfile());
+    const { posts, dropped } = checkRewrite(answer, [old], spaProfile());
     expect(posts[0]).toEqual(old);
     expect(dropped).toContainEqual({ field: 'posts', reason: 'no rewrite for a' });
   });
@@ -176,7 +172,7 @@ describe('never a price', () => {
     ]) {
       const { post: checked } = checkPost(
         raw({ type: 'moment', caption: `Warm oil. ${sentence} Rest well.` }),
-        svargaProfile(),
+        spaProfile(),
         'p1',
       );
       expect(checked?.caption).toContain(sentence);
@@ -196,7 +192,7 @@ describe('never a price', () => {
     ]) {
       const { post: checked } = checkPost(
         raw({ type: 'moment', caption: `Warm oil. ${price} Rest well.` }),
-        svargaProfile(),
+        spaProfile(),
         'p1',
       );
       expect(checked?.caption, price).not.toContain(price.split(' ')[1]);
@@ -206,7 +202,7 @@ describe('never a price', () => {
   it('a caption without a price is left alone', () => {
     const { dropped } = checkPost(
       raw({ caption: 'Warm oil, 90 minutes of calm.' }),
-      svargaProfile(),
+      spaProfile(),
       'p1',
     );
     expect(dropped.filter((d) => d.field === 'price')).toEqual([]);
@@ -246,7 +242,7 @@ describe('findFlags: durations', () => {
 
   // Every length of a treatment (docs/specs/questions/first-answer).
   it("a 90-minute length isn't flagged, another duration is", () => {
-    const profile = svargaProfile();
+    const profile = spaProfile();
     profile.offerings = [
       {
         name: 'Balinese massage',
@@ -264,7 +260,7 @@ describe('findFlags: durations', () => {
   // A duration a highlight or the promise gives is the profile's too
   // (docs/specs/posts/marketing-copy, amended 2026-11-08).
   it("takes a highlight's and the promise's durations, and flags another", () => {
-    const profile = svargaProfile();
+    const profile = spaProfile();
     profile.highlights = [{ value: 'WhatsApp replies in ~5 mins', source: profile.siteUrl }];
     profile.essence.promise = { value: 'At your door within 30 minutes', source: profile.siteUrl };
     expect(findFlags('WhatsApp replies in about 5 minutes.', profile)).toEqual([]);
@@ -275,7 +271,7 @@ describe('findFlags: durations', () => {
   });
 
   it("gives a story text the highlight's duration too", () => {
-    const profile = svargaProfile();
+    const profile = spaProfile();
     profile.highlights = [{ value: 'WhatsApp replies in ~5 mins', source: profile.siteUrl }];
     const { post } = checkPost(
       raw({ storyText: 'Replies in about 5 minutes 🌸' }),
@@ -289,14 +285,14 @@ describe('findFlags: durations', () => {
 
 describe('findFlags: words and lengths', () => {
   it('flags a banned word', () => {
-    expect(findFlags('A sensual escape', svargaProfile())).toEqual([
+    expect(findFlags('A sensual escape', spaProfile())).toEqual([
       { kind: 'banned', text: 'sensual' },
     ]);
   });
 
   it('flags a long first line without cutting it', () => {
     const first = 'a'.repeat(130);
-    const flags = findFlags(`${first}\nMore.`, svargaProfile());
+    const flags = findFlags(`${first}\nMore.`, spaProfile());
     expect(flags).toEqual([{ kind: 'firstLine', text: first }]);
   });
 });
@@ -347,11 +343,7 @@ describe('cleanHashtags', () => {
 
 describe('checkPost', () => {
   it('cuts alt text to 125 characters at a word boundary', () => {
-    const { post: checked } = checkPost(
-      raw({ altText: 'word '.repeat(40) }),
-      svargaProfile(),
-      'p1',
-    );
+    const { post: checked } = checkPost(raw({ altText: 'word '.repeat(40) }), spaProfile(), 'p1');
     expect(checked?.altText.length).toBeLessThanOrEqual(125);
     expect(checked?.altText.endsWith('word')).toBe(true);
   });
@@ -359,30 +351,26 @@ describe('checkPost', () => {
   it('cuts the image prompt to 80 words', () => {
     const { post: checked } = checkPost(
       raw({ imagePrompt: 'dusk '.repeat(100) }),
-      svargaProfile(),
+      spaProfile(),
       'p1',
     );
     expect(checked?.imagePrompt.split(/\s+/)).toHaveLength(80);
   });
 
   it('drops an unknown type and records it', () => {
-    const { post: checked, dropped } = checkPost(raw({ type: 'meme' }), svargaProfile(), 'p1');
+    const { post: checked, dropped } = checkPost(raw({ type: 'meme' }), spaProfile(), 'p1');
     expect(checked).toBeNull();
     expect(dropped).toEqual([{ field: 'posts', reason: 'unknown type "meme"' }]);
   });
 
   it('drops a post with an empty image prompt', () => {
-    const { post: checked, dropped } = checkPost(
-      raw({ imagePrompt: '   ' }),
-      svargaProfile(),
-      'p1',
-    );
+    const { post: checked, dropped } = checkPost(raw({ imagePrompt: '   ' }), spaProfile(), 'p1');
     expect(checked).toBeNull();
     expect(dropped).toEqual([{ field: 'posts', reason: 'empty image prompt' }]);
   });
 
   it('sets the call to action from the profile', () => {
-    const { post: checked } = checkPost(raw(), svargaProfile(), 'p1');
+    const { post: checked } = checkPost(raw(), spaProfile(), 'p1');
     expect(checked?.cta).toBe('👉 Book Your Wellness on WhatsApp today: +6281234567890');
     expect(checked?.id).toBe('p1');
   });
@@ -396,7 +384,7 @@ describe('no stop before an emoji', () => {
         caption: 'Sore feet? 🌺 Feel light again. Wake up rested. 🌸',
         storyText: 'Sore feet? Rest well. 🌸',
       }),
-      svargaProfile(),
+      spaProfile(),
       'p1',
     );
     // Its last sentence on a line of its own (docs/specs/posts/short-captions,
@@ -408,7 +396,7 @@ describe('no stop before an emoji', () => {
   it('removes it after a flower code adds', () => {
     const { post: checked } = checkPost(
       raw({ caption: 'Warm oil. Slow hands.' }),
-      svargaProfile(),
+      spaProfile(),
       'p1',
     );
     expect(checked?.caption).toBe('Warm oil 🌸\n\nSlow hands 🌸');
@@ -425,7 +413,7 @@ describe('no stop before an emoji', () => {
     };
     const { post: checked } = checkPost(
       raw({ caption: 'Long flight? 🌸 Our Balinese massage melts it away. Rest. 🌺' }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       { offer, carries: true },
     );
@@ -438,7 +426,7 @@ describe('no stop before an emoji', () => {
 
   it('flags quote the text without it', () => {
     const caption = `${'Long words here, '.repeat(10)}End. 🌸`;
-    const { post: checked } = checkPost(raw({ caption }), svargaProfile(), 'p1');
+    const { post: checked } = checkPost(raw({ caption }), spaProfile(), 'p1');
     const firstLine = checked?.unchecked.find((f) => f.kind === 'firstLine');
     expect(firstLine?.text.endsWith('End 🌸')).toBe(true);
   });
@@ -455,7 +443,7 @@ describe('no stop before an emoji', () => {
         },
       ],
     };
-    const { posts } = checkRewrite(answer, [post({ id: 'a' })], svargaProfile());
+    const { posts } = checkRewrite(answer, [post({ id: 'a' })], spaProfile());
     expect(posts[0].caption).toBe('New words 🌺');
     expect(posts[0].storyText).toBe('New 🌸');
   });
@@ -471,7 +459,7 @@ describe('the hook alone on its line', () => {
         caption:
           'Only IDR 250k for an hour? Rest in Canggu tonight. Warm oil and slow hands follow 🌸',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-2',
     );
     expect(checked?.caption).toBe('Rest in Canggu tonight 🌸\n\nWarm oil and slow hands follow 🌸');
@@ -480,7 +468,7 @@ describe('the hook alone on its line', () => {
   it("puts a plan caption's first sentence and its flower on their own line", () => {
     const { post: checked } = checkPost(
       raw({ caption: 'Sore shoulders from the paddle out? 🌸 Our therapists come to your villa.' }),
-      svargaProfile(),
+      spaProfile(),
       'post-2',
     );
     expect(checked?.caption).toBe(
@@ -500,7 +488,7 @@ describe('the hook alone on its line', () => {
         },
       ],
     };
-    const { posts } = checkRewrite(answer, [post({ id: 'a' })], svargaProfile());
+    const { posts } = checkRewrite(answer, [post({ id: 'a' })], spaProfile());
     expect(posts[0].caption).toBe('Sore feet? 🌺\n\nWarm oil helps 🌸');
   });
 
@@ -508,17 +496,13 @@ describe('the hook alone on its line', () => {
     const caption =
       `Sore shoulders after the surf? ${'Warm oil and slow hands on your back. '.repeat(8)}`.trim();
     expect(caption.length).toBeGreaterThanOrEqual(300);
-    const { post: checked } = checkPost(raw({ caption }), svargaProfile(), 'p1');
+    const { post: checked } = checkPost(raw({ caption }), spaProfile(), 'p1');
     expect(checked?.unchecked.filter((f) => f.kind === 'firstLine')).toEqual([]);
   });
 
   it("leaves an owner's one-block caption as typed", () => {
     const caption = 'Sore feet? 🌺 Warm oil helps. Rest well.';
-    const edited = applyEdit(
-      post(),
-      { caption, hashtags: 'spa', altText: 'Hands' },
-      svargaProfile(),
-    );
+    const edited = applyEdit(post(), { caption, hashtags: 'spa', altText: 'Hands' }, spaProfile());
     expect(edited.caption).toBe(caption);
   });
 });
@@ -528,7 +512,7 @@ describe('checkPlan', () => {
   it('keeps 2 of 3 posts', () => {
     const types = ['offer', 'moment', 'local'] as const;
     const posts = types.map((type, i) => post({ id: `p${i}`, type }));
-    const result = checkPlan(posts, [], svargaProfile());
+    const result = checkPlan(posts, [], spaProfile());
     expect(result.posts.map((p) => p.id)).toEqual(['p0', 'p1']);
     expect(result.dropped).toContainEqual({ field: 'posts', reason: 'more than 2 posts' });
   });
@@ -548,7 +532,7 @@ describe('checkPlan', () => {
     const posts = ['moment', 'local'].map((type, i) =>
       post({ id: `p${i}`, type: type as 'moment', scene: 'detail' }),
     );
-    const dropped = checkPlan(posts, [], svargaProfile()).dropped;
+    const dropped = checkPlan(posts, [], spaProfile()).dropped;
     expect(dropped).toContainEqual({ field: 'mix', reason: 'no offer post' });
     expect(dropped.some((d) => d.reason === 'fewer than 2 offer posts')).toBe(false);
   });
@@ -563,9 +547,7 @@ describe('checkPlan', () => {
         caption: 'Long walk? Slow hands.',
       }),
     ];
-    expect(checkPlan(posts, [], svargaProfile()).dropped.filter((d) => d.field === 'mix')).toEqual(
-      [],
-    );
+    expect(checkPlan(posts, [], spaProfile()).dropped.filter((d) => d.field === 'mix')).toEqual([]);
   });
 });
 
@@ -584,7 +566,7 @@ describe('repeats in a plan and a rewrite', () => {
     const posts = captions.map((caption, i) =>
       post({ id: `p${i}`, caption, type: (['offer', 'tip', 'local'] as const)[i] }),
     );
-    const result = checkPlan(posts, [], svargaProfile());
+    const result = checkPlan(posts, [], spaProfile());
     expect(result.dropped).toContainEqual(record);
     expect(result.posts.map((p) => p.caption)).toEqual(captions.slice(0, 2));
   });
@@ -601,7 +583,7 @@ describe('repeats in a plan and a rewrite', () => {
       })),
     };
     // Code adds Svarga's flower, then removes the stop before it.
-    expect(checkRewrite(answer, originals, svargaProfile()).dropped).toContainEqual({
+    expect(checkRewrite(answer, originals, spaProfile()).dropped).toContainEqual({
       field: 'mix',
       reason: `last sentence "Wake up light tomorrow" in p0, p1`,
     });
@@ -639,7 +621,7 @@ describe('checkRewrite', () => {
         },
       ],
     };
-    const { posts } = checkRewrite(answer, originals, svargaProfile());
+    const { posts } = checkRewrite(answer, originals, spaProfile());
     expect(posts[0]).toMatchObject({
       id: 'a',
       type: 'offer',
@@ -655,7 +637,7 @@ describe('checkRewrite', () => {
     const answer = {
       posts: [{ id: 'a', caption: 'New.', hashtags: [], altText: 'x', storyText: 'New.' }],
     };
-    const { posts, dropped } = checkRewrite(answer, originals, svargaProfile());
+    const { posts, dropped } = checkRewrite(answer, originals, spaProfile());
     expect(posts[1]).toEqual(originals[1]);
     expect(dropped).toContainEqual({ field: 'posts', reason: 'no rewrite for b' });
   });
@@ -675,7 +657,7 @@ describe('checkNewTexts', () => {
   });
 
   it('replaces the caption and the story text, and keeps hashtags and alt text', () => {
-    const { posts } = checkNewTexts(answer('New words.'), original, undefined, svargaProfile());
+    const { posts } = checkNewTexts(answer('New words.'), original, undefined, spaProfile());
     expect(posts).toHaveLength(1);
     expect(posts[0]).toMatchObject({
       id: 'a',
@@ -691,7 +673,7 @@ describe('checkNewTexts', () => {
       answer('Sore legs? Only 350k for 60 minutes. We come to you.'),
       original,
       undefined,
-      svargaProfile(),
+      spaProfile(),
     );
     expect(posts[0].caption).not.toContain('350k');
   });
@@ -702,7 +684,7 @@ describe('checkNewTexts', () => {
       answer('Sore legs after the hike? Warm hands.'),
       original,
       other,
-      svargaProfile(),
+      spaProfile(),
     );
     expect(posts.map((p) => p.id)).toEqual(['a']);
     expect(dropped).toContainEqual(
@@ -721,19 +703,19 @@ describe('checkNewTexts', () => {
         answer('Sore legs after the hike? Warm hands at your villa.'),
         asked,
         undefined,
-        svargaProfile(),
+        spaProfile(),
       ),
     ).toThrow('no new texts');
-    expect(() => checkNewTexts(answer(asked.caption), asked, undefined, svargaProfile())).toThrow(
+    expect(() => checkNewTexts(answer(asked.caption), asked, undefined, spaProfile())).toThrow(
       'no new texts',
     );
   });
 
   it('throws when the answer has no caption', () => {
-    expect(() => checkNewTexts({ posts: [] }, original, undefined, svargaProfile())).toThrow(
+    expect(() => checkNewTexts({ posts: [] }, original, undefined, spaProfile())).toThrow(
       'no new texts',
     );
-    expect(() => checkNewTexts(answer('  '), original, undefined, svargaProfile())).toThrow(
+    expect(() => checkNewTexts(answer('  '), original, undefined, spaProfile())).toThrow(
       'no new texts',
     );
   });
@@ -1061,7 +1043,7 @@ describe('the image set-ups', () => {
   it('checkPost takes the scene from the set-up and keeps the set-up', () => {
     const { post: checked, dropped } = checkPost(
       raw({ scene: 'banana' }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       undefined,
       setup,
@@ -1073,7 +1055,7 @@ describe('the image set-ups', () => {
   });
 
   it('without a set-up, an unknown scene still drops the post', () => {
-    expect(checkPost(raw({ scene: 'banana' }), svargaProfile(), 'post-1').post).toBeNull();
+    expect(checkPost(raw({ scene: 'banana' }), spaProfile(), 'post-1').post).toBeNull();
   });
 
   it('flags a prompt with only "a woman" for a man set-up', () => {
@@ -1132,7 +1114,7 @@ describe('the image set-ups', () => {
     const result = checkPlan(
       plan(['moment', 'offer', 'offer', 'local', 'tip', 'ritual']),
       [],
-      svargaProfile(),
+      spaProfile(),
       offer,
     );
     expect(result.dropped).toContainEqual({
@@ -1145,7 +1127,7 @@ describe('the image set-ups', () => {
     const result = checkPlan(
       plan(['offer', 'offer', 'moment', 'local', 'tip', 'ritual']),
       [],
-      svargaProfile(),
+      spaProfile(),
       offer,
     );
     expect(result.dropped).not.toContainEqual({
@@ -1158,7 +1140,7 @@ describe('the image set-ups', () => {
     const result = checkPlan(
       plan(['moment', 'offer', 'offer', 'local', 'tip', 'ritual']),
       [],
-      svargaProfile(),
+      spaProfile(),
     );
     expect(result.dropped).not.toContainEqual({
       field: 'mix',
@@ -1169,7 +1151,7 @@ describe('the image set-ups', () => {
 
 // The story text and the spa's flowers (docs/specs/posts/story-text).
 describe('story text and flowers', () => {
-  const bakery = () => ({ ...svargaProfile(), category: 'bakery' });
+  const bakery = () => ({ ...spaProfile(), category: 'bakery' });
 
   it("fixes a spa's caption and story text emojis, and records each fix", () => {
     const { post: checked, dropped } = checkPost(
@@ -1177,7 +1159,7 @@ describe('story text and flowers', () => {
         caption: 'Warm oil 💆 and slow hands tonight.',
         storyText: 'Relax tonight 💆 in your room!',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
     );
     expect(checked?.caption).toBe('Warm oil and slow hands tonight 🌸');
@@ -1232,7 +1214,7 @@ describe('story text and flowers', () => {
         { id: 'b', caption: 'New.', hashtags: [], altText: 'x', storyText: '' },
       ],
     };
-    const { posts } = checkRewrite(answer, originals, svargaProfile());
+    const { posts } = checkRewrite(answer, originals, spaProfile());
     expect(posts[0].storyText).toBe('New story 🌺');
     expect(posts[1].storyText).toBeUndefined();
     expect(posts[1].storyUnchecked).toBeUndefined();
@@ -1258,7 +1240,7 @@ describe('short captions', () => {
         caption:
           'Sore legs after Mount Batur? 🌸 Our therapists come to your villa.\n\nNo deposit needed.\n\nFree travel in Canggu.',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
     );
     expect(checked?.caption).toBe(
@@ -1282,7 +1264,7 @@ describe('short captions', () => {
         },
       ],
     };
-    const { posts, dropped } = checkRewrite(answer, [post({ id: 'a' })], svargaProfile());
+    const { posts, dropped } = checkRewrite(answer, [post({ id: 'a' })], spaProfile());
     expect(posts[0].caption).toBe('Sore feet? 🌺\n\nWarm oil helps.\n\nFree travel 🌸');
     expect(dropped.filter((d) => d.field === 'caption')).toHaveLength(2);
   });
@@ -1295,7 +1277,7 @@ describe('short captions', () => {
         caption:
           'Long flight? 🌸\n\nOur Balinese massage eases it.\n\nTwo.\n\nThree.\n\nNo deposit needed.',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       { offer, carries: true },
     );
@@ -1309,7 +1291,7 @@ describe('short captions', () => {
       raw({
         caption: `Tight hips after a day in Canggu? 🌸\n\n${line}.\n\nWe come to your villa.`,
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       { offer, carries: true },
     );
@@ -1322,7 +1304,7 @@ describe('short captions', () => {
   it('adds the offer line first when the model left it out', () => {
     const { post: checked, dropped } = checkPost(
       raw({ caption: 'Tight hips after a day in Canggu? 🌸 Our Balinese massage loosens them.' }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       { offer, carries: true },
     );
@@ -1337,7 +1319,7 @@ describe('short captions', () => {
       raw({
         caption: `Tight hips in Canggu? 🌸\n\n${line}.\n\nOnly IDR 250k for an hour. No deposit needed.`,
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       { offer, carries: true },
     );
@@ -1346,7 +1328,7 @@ describe('short captions', () => {
 
   // The spec's scenarios, for a business that isn't a spa; the set-up gives
   // the line its treatment.
-  const cafe = () => ({ ...svargaProfile(), category: 'cafe' });
+  const cafe = () => ({ ...spaProfile(), category: 'cafe' });
   const balinese: Setup = {
     treatment: 'Balinese massage',
     look: 'plain',
@@ -1391,7 +1373,7 @@ describe('short captions', () => {
       raw({
         caption: `${line}.\nTight hips in Canggu? 🌸\nWe come to your villa.\nFree travel in Canggu.`,
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       { offer, carries: true },
     );
@@ -1406,7 +1388,7 @@ describe('short captions', () => {
       raw({
         caption: `Tight hips in Canggu? 🌸\n\n${line}. 🌺\n\nWe come to your villa. 🌼 Free travel. 🌷`,
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
       { offer, carries: true },
     );
@@ -1422,7 +1404,7 @@ describe('short captions', () => {
         type: 'moment',
         caption: 'Sore legs? 🌸\n\nTired feet?\n\nWe come to you.\n\nFree travel in Canggu.',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-2',
     );
     expect(checked?.caption).toBe('Sore legs? 🌸\n\nTired feet?\n\nFree travel in Canggu 🌸');
@@ -1435,7 +1417,7 @@ describe('short captions', () => {
         caption:
           'Sore legs?\n\nOur therapists come to you.\n\nWarm oil 🌺 for tired feet.\n\nFree travel in Canggu.',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-2',
     );
     const caption = checked?.caption ?? '';
@@ -1457,14 +1439,14 @@ describe('short captions', () => {
         caption:
           'Sore legs? 🌸\n\nOur therapists come to you.\n\nA 45 minutes ritual.\n\nThen rest.\n\nFree travel in Canggu.',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-2',
     );
     expect(checked?.unchecked.filter((f) => f.kind === 'duration')).toEqual([]);
   });
 
   it('cuts three long paragraphs at 400 characters, on a full sentence', () => {
-    const profile = { ...svargaProfile(), category: 'cafe' };
+    const profile = { ...spaProfile(), category: 'cafe' };
     const { post: checked } = checkPost(
       raw({ caption: `Sore back after the hike?\n\n${long}\n\n${long}` }),
       profile,
@@ -1478,7 +1460,7 @@ describe('short captions', () => {
   it("gives a spa's cut caption its flower back", () => {
     const { post: checked } = checkPost(
       raw({ caption: `Sore back after the hike?\n\n${long}\n\n${long} 🌸` }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
     );
     expect(checked?.caption.endsWith('back 🌸')).toBe(true);
@@ -1487,7 +1469,7 @@ describe('short captions', () => {
   it("keeps a spa caption's first two flowers", () => {
     const { post: checked, dropped } = checkPost(
       raw({ caption: 'Sore legs in Canggu? 🌸\n\nWarm oil 🌺 helps.\n\nFree travel. 🌼' }),
-      svargaProfile(),
+      spaProfile(),
       'post-1',
     );
     expect(checked?.caption).toBe('Sore legs in Canggu? 🌸\n\nWarm oil 🌺 helps.\n\nFree travel.');
@@ -1499,16 +1481,12 @@ describe('short captions', () => {
 
   it("keeps an owner's caption of five paragraphs", () => {
     const caption = 'A.\n\nB.\n\nC.\n\nD.\n\nE.';
-    const edited = applyEdit(
-      post(),
-      { caption, hashtags: 'spa', altText: 'Hands' },
-      svargaProfile(),
-    );
+    const edited = applyEdit(post(), { caption, hashtags: 'spa', altText: 'Hands' }, spaProfile());
     expect(edited.caption).toBe(caption);
   });
 
   // The fact on its own line (amended 2026-11-12, after posts-18's second run).
-  const notSpa = () => ({ ...svargaProfile(), category: 'cafe' });
+  const notSpa = () => ({ ...spaProfile(), category: 'cafe' });
 
   it('the fact on its own line', () => {
     const { post: checked } = checkPost(
@@ -1573,7 +1551,7 @@ describe('short captions', () => {
         type: 'moment',
         caption: 'Sore feet in Canggu? 🌸\n\nWe come to your villa tonight. Free travel in Canggu.',
       }),
-      svargaProfile(),
+      spaProfile(),
       'post-2',
     );
     expect(checked?.caption).toBe(
@@ -1583,11 +1561,7 @@ describe('short captions', () => {
 
   it("keeps an owner's two paragraphs", () => {
     const caption = 'Sore feet?\n\nWe come tonight. Free travel.';
-    const edited = applyEdit(
-      post(),
-      { caption, hashtags: 'spa', altText: 'Hands' },
-      svargaProfile(),
-    );
+    const edited = applyEdit(post(), { caption, hashtags: 'spa', altText: 'Hands' }, spaProfile());
     expect(edited.caption).toBe(caption);
   });
 });
@@ -1600,7 +1574,7 @@ describe('the reasons records in a plan', () => {
       caption: 'Can I get a massage in my room tonight? 🌸\n\nWe come to you.\n\nNo deposit 🌸',
       setup: setupAt('night'),
     });
-    expect(checkPlan([asked], [], svargaProfile()).dropped).toContainEqual({
+    expect(checkPlan([asked], [], spaProfile()).dropped).toContainEqual({
       field: 'mix',
       reason: 'post-1: question in the first person',
     });
