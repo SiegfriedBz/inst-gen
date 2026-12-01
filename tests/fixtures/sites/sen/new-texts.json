@@ -1,9 +1,9 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-20",
+  "promptVersion": "posts-21",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-20",
+    "promptVersion": "posts-21",
     "partials": [
       {
         "posts": []
@@ -12,7 +12,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Both of you stiff after climbing the Marble Mountains today"
+            "caption": "Are the two of you sore"
           }
         ]
       },
@@ -20,7 +20,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Both of you stiff after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side while they"
+            "caption": "Are the two of you sore after climbing the Marble Mountains today? 🌸\n\nTwo therapists come to your An Thuong hotel room for"
           }
         ]
       },
@@ -28,9 +28,21 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Both of you stiff after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side while they work your shoulders and neck loose.\n\nNo upfront deposit required 🌺",
+            "caption": "Are the two of you sore after climbing the Marble Mountains today? 🌸\n\nTwo therapists come to your An Thuong hotel room for a Couple Massage. You lie side by side while your shoulders and neck ease before dinner.",
+            "hashtags": []
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "id": "post-1",
+            "caption": "Are the two of you sore after climbing the Marble Mountains today? 🌸\n\nTwo therapists come to your An Thuong hotel room for a Couple Massage. You lie side by side while your shoulders and neck ease before dinner.",
             "hashtags": [
-              "danang"
+              "danang",
+              "couplemassage",
+              "massageindanang",
+              "marblemountains"
             ]
           }
         ]
@@ -39,13 +51,14 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Both of you stiff after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side while they work your shoulders and neck loose.\n\nNo upfront deposit required 🌺",
+            "caption": "Are the two of you sore after climbing the Marble Mountains today? 🌸\n\nTwo therapists come to your An Thuong hotel room for a Couple Massage. You lie side by side while your shoulders and neck ease before dinner.",
             "hashtags": [
               "danang",
               "couplemassage",
-              "anthuong",
-              "massageindanang"
-            ]
+              "massageindanang",
+              "marblemountains"
+            ],
+            "altText": "A man and a woman lie face down on side-by-side massage beds in a bright hotel room,"
           }
         ]
       },
@@ -53,14 +66,15 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Both of you stiff after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side while they work your shoulders and neck loose.\n\nNo upfront deposit required 🌺",
+            "caption": "Are the two of you sore after climbing the Marble Mountains today? 🌸\n\nTwo therapists come to your An Thuong hotel room for a Couple Massage. You lie side by side while your shoulders and neck ease before dinner.",
             "hashtags": [
               "danang",
               "couplemassage",
-              "anthuong",
-              "massageindanang"
+              "massageindanang",
+              "marblemountains"
             ],
-            "altText": "A man and a woman lie on two side-by-side massage beds in a bright hotel room while"
+            "altText": "A man and a woman lie face down on side-by-side massage beds in a bright hotel room, with two therapists working on their shoulders and neck.",
+            "storyText": "Marble Mountains tired you both? A Couple Massage today"
           }
         ]
       },
@@ -68,31 +82,15 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Both of you stiff after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side while they work your shoulders and neck loose.\n\nNo upfront deposit required 🌺",
+            "caption": "Are the two of you sore after climbing the Marble Mountains today? 🌸\n\nTwo therapists come to your An Thuong hotel room for a Couple Massage. You lie side by side while your shoulders and neck ease before dinner.",
             "hashtags": [
               "danang",
               "couplemassage",
-              "anthuong",
-              "massageindanang"
+              "massageindanang",
+              "marblemountains"
             ],
-            "altText": "A man and a woman lie on two side-by-side massage beds in a bright hotel room while two female therapists work on their shoulders in soft afternoon light.",
-            "storyText": "Marble Mountains today? Two"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "id": "post-1",
-            "caption": "Both of you stiff after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side while they work your shoulders and neck loose.\n\nNo upfront deposit required 🌺",
-            "hashtags": [
-              "danang",
-              "couplemassage",
-              "anthuong",
-              "massageindanang"
-            ],
-            "altText": "A man and a woman lie on two side-by-side massage beds in a bright hotel room while two female therapists work on their shoulders in soft afternoon light.",
-            "storyText": "Marble Mountains today? Two therapists for both of you this afternoon 🌸"
+            "altText": "A man and a woman lie face down on side-by-side massage beds in a bright hotel room, with two therapists working on their shoulders and neck.",
+            "storyText": "Marble Mountains tired you both? A Couple Massage today 🌸"
           }
         ]
       }
@@ -101,15 +99,15 @@
       "posts": [
         {
           "id": "post-1",
-          "caption": "Both of you stiff after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side while they work your shoulders and neck loose.\n\nNo upfront deposit required 🌺",
+          "caption": "Are the two of you sore after climbing the Marble Mountains today? 🌸\n\nTwo therapists come to your An Thuong hotel room for a Couple Massage. You lie side by side while your shoulders and neck ease before dinner.",
           "hashtags": [
             "danang",
             "couplemassage",
-            "anthuong",
-            "massageindanang"
+            "massageindanang",
+            "marblemountains"
           ],
-          "altText": "A man and a woman lie on two side-by-side massage beds in a bright hotel room while two female therapists work on their shoulders in soft afternoon light.",
-          "storyText": "Marble Mountains today? Two therapists for both of you this afternoon 🌸"
+          "altText": "A man and a woman lie face down on side-by-side massage beds in a bright hotel room, with two therapists working on their shoulders and neck.",
+          "storyText": "Marble Mountains tired you both? A Couple Massage today 🌸"
         }
       ]
     }

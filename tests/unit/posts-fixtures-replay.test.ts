@@ -221,7 +221,7 @@ describe('recorded story texts and flowers', () => {
   });
 });
 
-// The posts-20 recordings of Sen and Svarga, with and without an offer
+// The posts-21 recordings of Sen and Svarga, with and without an offer
 // (docs/specs/posts/reasons-to-book, "Tests and evaluation"): every set-up
 // has a reason, and no post speaks in the first person, holds a highlight
 // that turns a request away, speaks to two guests or names two therapists on
@@ -238,7 +238,7 @@ describe('recorded reasons to book', () => {
     const fixture = loadFixture(dir);
     const recording = withOffer ? fixture.postsOffer : fixture.posts;
     if (!recording) throw new Error(`no recording for ${slug}`);
-    expect(recording.promptVersion).toBe('posts-20');
+    expect(recording.promptVersion).toBe('posts-21');
     const profile = await fixtureProfile(dir);
     const offer = withOffer ? fixtureOffer(profile) : undefined;
     let result: PlanResult | null = null;
@@ -265,7 +265,8 @@ describe('recorded reasons to book', () => {
       expect(post.caption).not.toMatch(turnedAway);
       expect(post.storyText ?? '').not.toMatch(turnedAway);
       expect(post.caption).not.toMatch(/Hours:/);
-      expect(post.setup?.fact ?? '').not.toMatch(/^Hours:/);
+      // No fact is dealt (docs/specs/posts/clear-structure).
+      expect(post.setup?.fact).toBeUndefined();
     }
   });
 });
@@ -334,6 +335,12 @@ describe('recorded new texts', () => {
       expect(fresh.hashtags).toEqual(post.hashtags);
       expect(paragraphsOf(fresh.caption).length).toBeLessThanOrEqual(3);
       expect(fresh.caption).not.toMatch(PRICE);
+      // The five parts (docs/specs/posts/clear-structure).
+      const answer = paragraphsOf(fresh.caption).at(-1) ?? '';
+      expect(answer.startsWith('🛵 ')).toBe(true);
+      expect(answer.endsWith(' 😊')).toBe(true);
+      expect(paragraphsOf(fresh.caption)).toHaveLength(fresh.offer ? 3 : 2);
+      expect(fresh.cta).toMatch(/^📍 .+\n\n🕑 .+\n\n👉 Book Your Wellness on WhatsApp today: /);
       // A sore question names the part of the body the image shows
       // (Svarga's first real answer moved it to the shoulders, 2026-11-13).
       const part = fresh.setup?.bodyPart;
