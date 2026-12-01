@@ -16,15 +16,23 @@
     paragraph" is the third on a post that carries the offer.
   - A test profile, `spaProfile()` (Svarga without its service area),
     carries the tests of every other business's rules.
+- 2026-12-01: Found while building Task 4. Copying a post saved before the
+  lines set its tick, then the check for an out-of-date line took it off at
+  once, because the post still held the old line. Copying now keeps the lines
+  the copied text held, so only a later change of lines takes the tick off,
+  as the spec says.
 
 ## RED
 
 - Task 1, `hoursLine` (posts-hours.test.ts): `Tests  16 failed | 37 passed (53)`
 - Task 2, the read's 📍 line (brand-profile, brand-checks, brand-prompt, posts-input): `Tests  10 failed | 109 passed (119)`
 - Task 3, the 📍 line in "Your business" (brand-edit, brand-panel, brand-section-sheet, brand-missing): `Tests  3 failed | 91 passed (94)`
+- Task 4, the lines under the caption (posts-lines, posts-store, posts-section): `Tests  3 failed | 90 passed (93)` (posts-lines.test.ts failed to load: `Cannot find package '@/lib/posts/lines'`)
+- Task 4, a copy keeps its lines (posts-taken, posts-section): `Tests  2 failed | 103 passed (105)`
 
 ## GREEN
 
 - Task 1: `Tests  53 passed (53)`
 - Task 2 (whole suite): `Tests  2367 passed (2367)`
 - Task 3 (whole suite): `Tests  2370 passed (2370)`
+- Task 4 (whole suite): `Tests  2389 passed (2389)`

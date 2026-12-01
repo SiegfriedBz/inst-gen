@@ -18,7 +18,7 @@ import { applyCta, clearBefore, loadBatches, recentPosts, saveBatch } from '@/li
 import { loadTranslation, saveTranslation } from '@/lib/posts/translation-store';
 import { newPostsRun } from '@/lib/runs/run-record';
 import { loadOpenRun, saveRun } from '@/lib/runs/store';
-import { svargaProfile } from './helpers/brand';
+import { spaProfile, svargaProfile } from './helpers/brand';
 import { post } from './helpers/posts';
 
 const OFFER: Offer = {
@@ -30,7 +30,7 @@ const OFFER: Offer = {
 };
 
 function withWhatsApp(value: string) {
-  const profile = svargaProfile();
+  const profile = spaProfile();
   profile.contact.whatsapp = { value, source: profile.siteUrl };
   return profile;
 }
@@ -142,8 +142,25 @@ describe('the posts store', () => {
     await saveBatch(
       batch('a', '2026-10-25T09:00:00.000Z', { posts: [post({ id: 'a-0', cta, copiedAt: NOW })] }),
     );
-    const [kept] = await applyCta('svarga', svargaProfile());
+    const [kept] = await applyCta('svarga', spaProfile());
     expect(kept.posts[0].copiedAt).toBe(NOW);
+  });
+
+  // docs/specs/posts/clear-structure, "The owner changes the 📍 line".
+  test('a new 📍 line reaches every post with no model call; a copied one loses "copied"', async () => {
+    const NOW = '2026-10-27T10:00:00.000Z';
+    await saveBatch(
+      batch('a', '2026-10-25T09:00:00.000Z', {
+        posts: [post({ id: 'a', copiedAt: NOW }), post({ id: 'b' })],
+      }),
+    );
+    const p = svargaProfile();
+    const pinLine = { value: 'Canggu & Seminyak', source: 'owner' };
+    const [updated] = await applyCta('svarga', { ...p, location: { ...p.location, pinLine } });
+    expect(updated.posts.every((each) => each.cta.startsWith('📍 Canggu & Seminyak\n\n'))).toBe(
+      true,
+    );
+    expect(updated.posts.find((each) => each.id === 'a')?.copiedAt).toBeUndefined();
   });
 
   test('a new WhatsApp number clears copied on every post, keeps saved', async () => {
@@ -170,7 +187,7 @@ describe('the posts store', () => {
         posts: [post({ id: 'a-0', offer: true }), post({ id: 'a-1' })],
       }),
     );
-    const [updated] = await applyCta('svarga', svargaProfile());
+    const [updated] = await applyCta('svarga', spaProfile());
     expect(updated.posts.map((p) => p.cta)).toEqual([
       'Offer ends Tuesday 27 October\n👉 Book Your Wellness on WhatsApp today: +6281234567890',
       '👉 Book Your Wellness on WhatsApp today: +6281234567890',
@@ -190,7 +207,7 @@ describe('the posts store', () => {
         ],
       }),
     );
-    const [kept] = await applyCta('svarga', svargaProfile());
+    const [kept] = await applyCta('svarga', spaProfile());
     expect(kept.posts.map((p) => p.copiedAt)).toEqual([NOW, NOW]);
   });
 

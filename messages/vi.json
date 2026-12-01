@@ -464,7 +464,7 @@
     "instagram": {
       "title": "Đăng lên Instagram",
       "save": "Chạm <b>{button}</b>. Trên iPhone, chọn \"Lưu 2 hình ảnh\" trong menu hiện ra. Trên Android, cả hai hình được tải thẳng về điện thoại. Hình bài đăng và hình story nằm cạnh nhau trong ảnh của bạn.",
-      "copy": "Chạm <b>{button}</b>. Nút này sao chép chú thích, dòng WhatsApp và hashtag, sẵn sàng để dán.",
+      "copy": "Chạm <b>{button}</b>. Nút này sao chép chú thích, các dòng bên dưới (nơi bạn phục vụ, giờ mở cửa và WhatsApp của bạn) và hashtag, sẵn sàng để dán.",
       "post": "Bài đăng: trong Instagram, chạm +, rồi Post. Chọn hình bài đăng, dán chữ và chia sẻ.",
       "story": "Story: chạm +, rồi Story, và chọn hình story. Chạm biểu tượng nhãn dán, chọn \"Link\", dán link WhatsApp của bạn và đặt nhãn dán. Nếu muốn, chạm <b>{button}</b> trong gợi ý, rồi thêm chữ vào story và dán.",
       "link": "Link WhatsApp của bạn là <code>https://wa.me/</code> và số của bạn kèm mã quốc gia, không có dấu + và không có khoảng trắng. Ví dụ: <code>https://wa.me/84901234567</code>.",

@@ -14,6 +14,7 @@ import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { dropForeignTags } from '@/lib/posts/foreign-tags';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
+import { comesToGuests } from '@/lib/posts/reasons';
 import { streamNewTexts, streamPlan } from '@/lib/posts/run';
 import { type BodyPart, seededRandom } from '@/lib/posts/setup';
 import { repeatRecords } from '@/lib/posts/variety';
@@ -59,8 +60,14 @@ describe('recorded post plans', () => {
     // Recorded as six (posts-11); an attempt keeps two (docs/specs/posts/two-suggestions).
     expect(final.posts.length).toBeLessThanOrEqual(2);
     for (const post of final.posts) {
+      // A business that comes to its guests gets its 📍 and 🕑 lines first
+      // (docs/specs/posts/clear-structure).
       if (profile.contact.whatsapp)
-        expect(post.cta).toMatch(/^👉 Book Your Wellness on WhatsApp today: /);
+        expect(post.cta).toMatch(
+          comesToGuests(profile)
+            ? /^📍 .+\n\n(🕑 .+\n\n)?👉 Book Your Wellness on WhatsApp today: /
+            : /^👉 Book Your Wellness on WhatsApp today: /,
+        );
       expect(post.hashtags.length).toBeGreaterThanOrEqual(1);
       expect(post.hashtags.length).toBeLessThanOrEqual(5);
       for (const tag of post.hashtags) expect(tag).toMatch(/^[a-z0-9]+$/);
@@ -190,12 +197,11 @@ describe('recorded story texts and flowers', () => {
         expect(story.startsWith(line)).toBe(true);
         expect(flowers(story.slice(line.length))).toBe(1);
         expect(story.slice(line.length).trim()).toMatch(/^\p{Extended_Pictographic}$/u);
-        // The offer's end before WhatsApp (docs/specs/posts/marketing-copy).
-        expect(
-          post.cta.startsWith(
-            `Offer ends ${result.offer.lastDay}\n👉 Book Your Wellness on WhatsApp today: `,
-          ),
-        ).toBe(true);
+        // The offer's end before WhatsApp (docs/specs/posts/marketing-copy),
+        // after the 📍 and 🕑 lines (docs/specs/posts/clear-structure).
+        expect(post.cta).toContain(
+          `\n\nOffer ends ${result.offer.lastDay}\n👉 Book Your Wellness on WhatsApp today: `,
+        );
       }
       // At most three paragraphs, the hook counted
       // (docs/specs/posts/short-captions).

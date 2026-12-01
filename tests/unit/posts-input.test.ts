@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ctaFor, postCta, postsModelInput, profileHash } from '@/lib/posts/input';
 import type { Offer } from '@/lib/posts/offer';
-import { svargaProfile } from './helpers/brand';
+import { spaProfile, svargaProfile } from './helpers/brand';
 
 function withContact() {
   const profile = svargaProfile();
@@ -57,14 +57,14 @@ describe('profileHash', () => {
 
 describe('ctaFor', () => {
   it('ends every post with the WhatsApp number', () => {
-    const profile = svargaProfile();
+    const profile = spaProfile();
     profile.contact.whatsapp = { value: '+84 905 123 456', source: profile.siteUrl };
     // Amended 2026-11-20: the maintainer's own line.
     expect(ctaFor(profile)).toBe('👉 Book Your Wellness on WhatsApp today: +84 905 123 456');
   });
 
   it('is null without WhatsApp', () => {
-    const profile = svargaProfile();
+    const profile = spaProfile();
     profile.contact.whatsapp = null;
     expect(ctaFor(profile)).toBeNull();
     expect(ctaFor(profile, OFFER)).toBeNull();
@@ -72,7 +72,7 @@ describe('ctaFor', () => {
 
   // docs/specs/posts/marketing-copy, "The offer's end, by the WhatsApp line".
   it("puts the offer's end on the line above, with no stop before the 👉", () => {
-    const profile = svargaProfile();
+    const profile = spaProfile();
     profile.contact.whatsapp = { value: '+84 905 123 456', source: profile.siteUrl };
     expect(ctaFor(profile, OFFER)).toBe(
       'Offer ends Tuesday 27 October\n👉 Book Your Wellness on WhatsApp today: +84 905 123 456',
@@ -82,7 +82,7 @@ describe('ctaFor', () => {
 
 describe('postCta', () => {
   it("gives the offer's end only to a post that carries the offer", () => {
-    const profile = svargaProfile();
+    const profile = spaProfile();
     expect(postCta(profile, { offer: true }, OFFER)).toBe(
       'Offer ends Tuesday 27 October\n👉 Book Your Wellness on WhatsApp today: +6281234567890',
     );

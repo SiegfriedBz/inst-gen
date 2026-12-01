@@ -118,3 +118,11 @@ export function senProfile(): Profile {
     photoUrls: [],
   };
 }
+
+// Svarga without its service area: a spa that doesn't come to its guests,
+// whose posts keep posts-19's captions and the one 👉 line
+// (docs/specs/posts/clear-structure, "Who it's for").
+export function spaProfile(): Profile {
+  const profile = svargaProfile();
+  return { ...profile, location: { ...profile.location, serviceArea: null } };
+}

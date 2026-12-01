@@ -1,5 +1,7 @@
 import type { Profile } from '@/lib/brand/profile';
 import type { Post } from './batch';
+import { comesToGuests } from './guests';
+import { clockLine, pinLine } from './lines';
 import type { Offer } from './offer';
 
 // What the post plan's model sees of the profile: public business facts only,
@@ -68,15 +70,19 @@ export function profileHash(profile: Profile): string {
   return hashText(sortedJson(postsModelInput(profile)));
 }
 
-// The line after a caption: the maintainer's own WhatsApp line, with the
+// The lines after a caption: the maintainer's own WhatsApp line, with the
 // offer's end on the line above it when an offer is given, and no stop before
 // the 👉 (docs/specs/posts/marketing-copy, "The offer's end, by the WhatsApp
-// line", amended 2026-11-20).
+// line", amended 2026-11-20). A business that comes to its guests gets its 📍
+// and 🕑 lines first, each a paragraph, a line with nothing to say left out;
+// with no WhatsApp, no lines (docs/specs/posts/clear-structure).
 export function ctaFor(profile: Profile, offer?: Offer): string | null {
   const whatsapp = profile.contact.whatsapp?.value;
   if (!whatsapp) return null;
   const book = `👉 Book Your Wellness on WhatsApp today: ${whatsapp}`;
-  return offer ? `Offer ends ${offer.lastDay}\n${book}` : book;
+  const last = offer ? `Offer ends ${offer.lastDay}\n${book}` : book;
+  if (!comesToGuests(profile)) return last;
+  return [pinLine(profile), clockLine(profile), last].filter(Boolean).join('\n\n');
 }
 
 // A post's own line: the offer's end only on a post that carries the offer.

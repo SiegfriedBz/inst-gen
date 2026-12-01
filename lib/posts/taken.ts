@@ -7,16 +7,22 @@ import type { Post, PostBatch } from './batch';
 
 export type TakenStep = 'saved' | 'copied';
 
+// A copy keeps the lines it held, when given (docs/specs/posts/clear-structure,
+// "The lines under the caption"): only a later change of lines takes the tick
+// off, even on a post saved before them.
 export function markTaken(
   batch: PostBatch,
   postId: string,
   step: TakenStep,
   at: string,
+  cta?: string,
 ): PostBatch {
   const key = step === 'saved' ? 'savedAt' : 'copiedAt';
   return {
     ...batch,
-    posts: batch.posts.map((post) => (post.id === postId ? { ...post, [key]: at } : post)),
+    posts: batch.posts.map((post) =>
+      post.id === postId ? { ...post, [key]: at, ...(cta === undefined ? {} : { cta }) } : post,
+    ),
   };
 }
 

@@ -1,6 +1,5 @@
 import type { Profile } from '@/lib/brand/profile';
 import type { Post, RecentPost } from './batch';
-import { isSpa } from './emoji';
 import { dealFacts, keptFact, newFact, pickFact } from './facts';
 import type { Offer } from './offer';
 import {
@@ -28,11 +27,9 @@ import {
 // comes to its guests, every post sells one reason to book today, dealt by
 // code.
 
-// A spa whose read found a service area: the only place the read writes that
-// a business travels to its guests.
-export function comesToGuests(profile: Profile): boolean {
-  return isSpa(profile.category) && !!profile.location.serviceArea?.value.trim();
-}
+// Who comes to their guests now lives in guests.ts, which input.ts imports
+// without a cycle; run.ts and the tests still import it from here.
+export { comesToGuests } from './guests';
 
 const ANY: readonly Reason[] = ['dayOut', 'stayIn', 'firstNight', 'laptop'];
 

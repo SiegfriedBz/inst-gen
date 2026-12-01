@@ -18,7 +18,7 @@ import { saveOffer } from '@/lib/posts/offer-store';
 import { loadBatches, saveBatch } from '@/lib/posts/store';
 import { encodePostsLine, type PostsLine } from '@/lib/posts/stream';
 import { loadOpenRun } from '@/lib/runs/store';
-import { svargaProfile } from './helpers/brand';
+import { spaProfile, svargaProfile } from './helpers/brand';
 import { post } from './helpers/posts';
 
 const profile = svargaProfile();
@@ -140,7 +140,7 @@ describe('a post plan from the browser', () => {
   });
 
   test('the saved batch carries the WhatsApp number as saved now', async () => {
-    const edited = svargaProfile();
+    const edited = spaProfile();
     edited.contact.whatsapp = { value: '+6280000000000', source: 'owner' };
     await saveBrand('svarga', edited);
     fetchMock.mockResolvedValue(ndjson([{ type: 'final', result }]));

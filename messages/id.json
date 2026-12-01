@@ -464,7 +464,7 @@
     "instagram": {
       "title": "Memposting di Instagram",
       "save": "Ketuk <b>{button}</b>. Di iPhone, pilih \"Simpan 2 Gambar\" di menu yang terbuka. Di Android, kedua gambar langsung diunduh ke ponsel Anda. Gambar postingan dan gambar story tersimpan berdampingan di foto Anda.",
-      "copy": "Ketuk <b>{button}</b>. Ini menyalin keterangan, baris WhatsApp Anda, dan tagar, siap ditempel.",
+      "copy": "Ketuk <b>{button}</b>. Ini menyalin keterangan, baris-baris di bawahnya (tempat Anda datang, jam buka, dan WhatsApp Anda), dan tagar, siap ditempel.",
       "post": "Postingan: di Instagram, ketuk +, lalu Post. Pilih gambar postingan, tempel teksnya, lalu bagikan.",
       "story": "Story: ketuk +, lalu Story, dan pilih gambar story. Ketuk ikon stiker, pilih \"Link\", tempel tautan WhatsApp Anda, lalu letakkan stikernya. Jika mau, ketuk <b>{button}</b> di saran, lalu tambahkan teks di story dan tempel.",
       "link": "Tautan WhatsApp Anda adalah <code>https://wa.me/</code> diikuti nomor Anda dengan kode negara, tanpa + dan tanpa spasi. Contoh: <code>https://wa.me/6281234567890</code>.",

@@ -10,14 +10,14 @@ import { resetStoreForTests, saveBrand } from '@/lib/brand/store';
 import { messagesFor } from '@/lib/i18n/messages';
 import type { Post, PostBatch } from '@/lib/posts/batch';
 import { imageKey, loadImages, type SavedImage, saveImage } from '@/lib/posts/image-store';
-import { profileHash } from '@/lib/posts/input';
+import { ctaFor, profileHash } from '@/lib/posts/input';
 import type { Offer } from '@/lib/posts/offer';
 import { loadBatches, saveBatch } from '@/lib/posts/store';
 import { encodePostsLine, type PostsLine } from '@/lib/posts/stream';
 import { newPostsRun } from '@/lib/runs/run-record';
 import { saveRun } from '@/lib/runs/store';
 import messages from '@/messages/en.json';
-import { svargaProfile } from './helpers/brand';
+import { spaProfile, svargaProfile } from './helpers/brand';
 import { post } from './helpers/posts';
 
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -376,8 +376,8 @@ describe('the posts section', () => {
   });
 
   test('a card shows the caption, call to action and hashtags, never the prompt', async () => {
-    await saveBatch(batch([post({ imagePrompt: 'SECRET PROMPT' })]));
-    await renderSection();
+    await saveBatch(batch([post({ imagePrompt: 'SECRET PROMPT' })], profileHash(spaProfile())));
+    await renderSection(spaProfile());
     const sheet = await openTile(1, 1);
     expect(within(sheet).getByText('Warm oil, slow hands.')).toBeTruthy();
     expect(
@@ -386,6 +386,28 @@ describe('the posts section', () => {
     expect(within(sheet).getByText('#canggu #balimassage #aftersurf')).toBeTruthy();
     expect(screen.queryByText('Image description')).toBeNull();
     expect(screen.queryByText(/SECRET PROMPT/)).toBeNull();
+  });
+
+  // docs/specs/posts/clear-structure, "The lines under the caption".
+  test('a card shows the 📍, 🕑 and 👉 lines under the caption', async () => {
+    await saveBatch(batch([post()]));
+    await renderSection();
+    const sheet = await openTile(1, 1);
+    expect(
+      within(sheet).getByText(
+        '📍 Canggu 🕑 09h00 - 22h00 every day 👉 Book Your Wellness on WhatsApp today: +6281234567890',
+      ),
+    ).toBeTruthy();
+  });
+
+  // docs/specs/posts/clear-structure, "Posts already on the phone".
+  test('a post saved before the lines shows them, and a copied one loses its tick once', async () => {
+    await saveBatch(batch([post({ copiedAt: '2026-10-25T10:00:00.000Z' })]));
+    await renderSection();
+    await screen.findByRole('button', { name: /^Suggestion 1 of 1/ });
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Copied$/ })).toBeNull());
+    const sheet = await openTile(1, 1);
+    expect(within(sheet).getByText(/^📍 Canggu 🕑 09h00 - 22h00 every day 👉/)).toBeTruthy();
   });
 
   test('a flagged post says what to check', async () => {
@@ -753,8 +775,9 @@ describe('the grid and the sheet', () => {
           ? { ...p, unchecked: [{ kind: 'price' as const, text: '450k' }] }
           : p,
     );
-    await saveBatch(batch(posts));
-    await renderSection();
+    // A spa that stays put: its posts' line is the one they were saved with.
+    await saveBatch(batch(posts, profileHash(spaProfile())));
+    await renderSection(spaProfile());
     expect(
       await screen.findByRole('button', { name: 'Suggestion 2 of 6, Caption 2., Copied' }),
     ).toBeTruthy();
@@ -832,6 +855,22 @@ describe('the grid and the sheet', () => {
       const [saved] = await loadBatches('svarga');
       expect(saved.posts[2].copiedAt).toBeTruthy();
     });
+  });
+
+  // docs/specs/posts/clear-structure, "Posts already on the phone".
+  test('copying a post saved before the lines keeps its tick, with the lines it copied', async () => {
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: async () => {} } });
+    await saveBatch(batch(sixPosts));
+    await renderSection();
+    const sheet = await openTile(3);
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Copy post text' }));
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+    await waitFor(async () => {
+      const [saved] = await loadBatches('svarga');
+      expect(saved.posts[2].cta).toBe(ctaFor(svargaProfile()));
+      expect(saved.posts[2].copiedAt).toBeTruthy();
+    });
+    expect(screen.getByRole('button', { name: /^Suggestion 3 of 6\b.*Copied$/ })).toBeTruthy();
   });
 
   test('the back gesture closes the sheet', async () => {
@@ -1101,9 +1140,10 @@ describe('the offer badge', () => {
     const offered = withOffer(discount);
     await saveBatch({
       ...offered,
+      profileHash: profileHash(spaProfile()),
       posts: offered.posts.map((p) => ({ ...p, copiedAt: NOW, ...(p.offer ? { cta: line } : {}) })),
     });
-    await renderSection();
+    await renderSection(spaProfile());
     const sheet = await openTile(1);
     // Two lines on the card: the offer's end, then the WhatsApp line.
     expect(
@@ -1210,9 +1250,10 @@ describe('new texts for a suggestion', () => {
     );
 
   test('Write new texts replaces both texts in the open sheet, and takes the tick off', async () => {
-    await saveBatch(batch(two));
+    // A spa that stays put: its posts' line is the one they were saved with.
+    await saveBatch(batch(two, profileHash(spaProfile())));
     answerTexts(async () => newWords());
-    await renderSection();
+    await renderSection(spaProfile());
     await screen.findByRole('button', { name: 'Suggestion 1 of 2, Caption 1., Copied' });
     const sheet = await openTile(1, 2);
     fireEvent.click(within(sheet).getByRole('button', { name: 'Write new texts' }));

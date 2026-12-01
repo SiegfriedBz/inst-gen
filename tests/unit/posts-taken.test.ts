@@ -21,6 +21,14 @@ function batchOf(...posts: ReturnType<typeof post>[]): PostBatch {
 }
 
 describe('saved and copied', () => {
+  // The text copied holds today's lines (docs/specs/posts/clear-structure,
+  // "The lines under the caption"): they are kept with the tick, so only a
+  // later change of lines takes it off.
+  test('copying keeps the lines the text was copied with', () => {
+    const b = markTaken(batchOf(post({ id: 'p1' })), 'p1', 'copied', NOW, '📍 Da Nang\n\n👉 Book');
+    expect(b.posts[0]).toMatchObject({ copiedAt: NOW, cta: '📍 Da Nang\n\n👉 Book' });
+  });
+
   test('both steps, in either order, make "savedAndCopied"', () => {
     let b = batchOf(post({ id: 'p1' }));
     b = markTaken(b, 'p1', 'copied', NOW);
