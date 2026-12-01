@@ -128,6 +128,23 @@ describe('the question, 🛵 the answer 😊', () => {
     );
   });
 
+  // The final review of 2026-12-01: the model wrote its offer line and its
+  // question in one paragraph.
+  it.each([
+    [
+      'after its flower',
+      '10% off our 90-minute Balinese massage, until Tuesday 27 October 🌸 Tired legs after the Marble Mountains today? A therapist comes to your villa. Your legs feel light.',
+    ],
+    [
+      'after its stop',
+      '10% off our 90-minute Balinese massage, until Tuesday 27 October. Tired legs after the Marble Mountains today?\n\nA therapist comes to your villa. Your legs feel light.',
+    ],
+  ])('an offer line that shares its paragraph with the question goes alone (%s)', (_, caption) => {
+    expect(offered(caption).post?.caption).toBe(
+      '10% off our 90-minute Balinese massage, until Tuesday 27 October 🌸\n\nTired legs after the Marble Mountains today? 🌸\n\n🛵 A therapist comes to your villa. Your legs feel light 😊',
+    );
+  });
+
   it('a caption update of an old post gets the five parts', () => {
     const old = post({
       id: 'a',

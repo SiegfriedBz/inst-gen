@@ -240,7 +240,9 @@ function clearCaption(
   lined: boolean,
   stripped: readonly string[],
 ): { caption: string; dropped: Dropped[] } {
-  const split = lined ? questionAfterLine(caption) : hookOnItsLine(caption);
+  // The offer line alone first, when the model wrote its question after it in
+  // the same paragraph (the final review of 2026-12-01), then the question.
+  const split = lined ? questionAfterLine(hookOnItsLine(caption)) : hookOnItsLine(caption);
   const { rest, ...kept } = partsOf(split, lined);
   const dropped: Dropped[] = rest.map((paragraph) => ({
     field: 'caption',
