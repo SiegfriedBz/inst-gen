@@ -6,6 +6,7 @@ import {
   IMAGE_RULES,
   newTextsUserText,
   offerRules,
+  planPrompt,
   planUserText,
   rewriteUserText,
 } from '@/lib/posts/prompt';
@@ -20,17 +21,18 @@ import { peopleOf } from '@/lib/posts/setup';
 import { svargaProfile } from './helpers/brand';
 import { post, setupAt } from './helpers/posts';
 
-// The posts-20 prompt for a business that comes to its guests
-// (docs/specs/posts/reasons-to-book, "What the model gets").
+// The posts-21 prompt for a business that comes to its guests
+// (docs/specs/posts/reasons-to-book, "What the model gets";
+// docs/specs/posts/clear-structure, "What the model gets").
 
 const REASON_LINES = ['- dayOut:', '- stayIn:', '- twoOfYou:', '- firstNight:', '- laptop:'];
 
 describe('reasonsPlanPrompt', () => {
   const prompt = reasonsPlanPrompt(false, true);
 
-  // posts-20: docs/specs/posts/normal-bodies took posts-19 first.
-  it('is posts-20', () => {
-    expect(REASONS_PROMPT_VERSION).toBe('posts-20');
+  // posts-21: docs/specs/posts/clear-structure.
+  it('is posts-21', () => {
+    expect(REASONS_PROMPT_VERSION).toBe('posts-21');
   });
 
   it('opens on what a post is for, before any rule', () => {
@@ -48,7 +50,7 @@ describe('reasonsPlanPrompt', () => {
     expect(prompt).toContain('Never in the first person');
     expect(prompt).toContain('names only a mood');
     expect(prompt).toContain('Post 1 is an offer post and post 2 a moment post.');
-    expect(prompt).toContain('under "### Facts"');
+    expect(prompt).not.toContain('### Facts');
   });
 
   it("drops the type jobs, the kinds of question and 2.18's feeling rule", () => {
@@ -67,7 +69,39 @@ describe('reasonsPlanPrompt', () => {
   it('with an offer, both posts carry it', () => {
     const offered = reasonsPlanPrompt(true, true);
     expect(offered).toContain('Posts 1 and 2 are both offer posts.');
-    expect(offered).toContain(offerRules(true));
+    expect(offered).toContain(offerRules(true, true));
+  });
+
+  // docs/specs/posts/clear-structure, "What the model gets".
+  it('asks for two paragraphs, the app adding 🛵, 😊 and its lines', () => {
+    const offered = reasonsPlanPrompt(true, true, []);
+    for (const sentence of [
+      '- Two paragraphs, with a blank line between them: never more. A post that carries the special offer has three: its offer line, its question, its answer. The app puts 🛵 before the answer and 😊 after it, and adds its 📍, 🕑 and WhatsApp lines after the caption: write none of them.',
+      'A post that carries the special offer opens on its offer line instead, alone on its first line; its question follows, alone on its line.',
+      '- The paragraph after the question answers it:',
+      'Emoji: one flower, from 🌸 🌺 🌼 🌷 🪷, right after the question (on a post that carries the special offer, one right after its offer line too), and exactly 1 in the story text, at its end. No other emoji.',
+      "before the app's lines.",
+      '- Facts only from the profile:',
+      "- Never the opening hours or the free travel: the app's lines give them.",
+      'then its question, alone on its line; then the answer',
+    ]) {
+      expect(offered).toContain(sentence);
+    }
+    for (const gone of [
+      'Three paragraphs',
+      'The third paragraph',
+      '### Facts',
+      "the post's fact",
+      'exactly 2 in the caption',
+      "Maré's facts",
+      'opens the second paragraph',
+    ]) {
+      expect(offered).not.toContain(gone);
+    }
+  });
+
+  it("any other business keeps posts-19's offer wording", () => {
+    expect(planPrompt(true, true)).toContain('its question opens the second paragraph');
   });
 });
 
@@ -76,11 +110,11 @@ describe('reasonsRewritePrompt and reasonsNewTextsPrompt', () => {
     ['rewrite', reasonsRewritePrompt(false, true)],
     ['new texts', reasonsNewTextsPrompt(false, true)],
   ] as const) {
-    it(`the ${name} prompt reads each post's reason and fact`, () => {
+    it(`the ${name} prompt reads each post's reason, and no fact`, () => {
       for (const line of REASON_LINES) expect(prompt).toContain(line);
       expect(prompt).toContain(samplesText());
       expect(prompt).toContain('its "light"');
-      expect(prompt).toContain('its "fact"');
+      expect(prompt).not.toContain('its "fact"');
       expect(prompt).toContain('A post without a "reason" takes stayIn.');
     });
   }
@@ -98,6 +132,13 @@ describe('reasonsRewritePrompt and reasonsNewTextsPrompt', () => {
 
   it('new texts ask a different question for the same reason', () => {
     expect(reasonsNewTextsPrompt(false, true)).toContain('a different question for its reason');
+  });
+
+  // docs/specs/posts/clear-structure, "What the model gets".
+  it('new texts ask for no new fact', () => {
+    const prompt = reasonsNewTextsPrompt(false, true, []);
+    expect(prompt).not.toContain('Its "fact" is new');
+    expect(prompt).toContain('Never the opening or the ending of the post under "### Other post"');
   });
 });
 
@@ -237,12 +278,11 @@ describe("the second amendment's rules", () => {
     ['new texts', reasonsNewTextsPrompt(false, true), 'image prompt shows', update],
   ] as const;
   for (const [name, prompt, part, shows] of prompts) {
-    it(`the ${name} prompt: twoOfYou's question, only what the image shows, the fact as given`, () => {
+    it(`the ${name} prompt: twoOfYou's question, only what the image shows, facts from the profile`, () => {
       expect(prompt).toContain(twoOfYou(part));
       expect(prompt).toContain(shows);
-      expect(prompt).toContain('in one short sentence, as given.');
       expect(prompt).toContain(
-        "- Facts only from the profile and the post's fact: a duration, a number of years, a place name, a quality (signature, expert, best) or a claim appears only if one of them holds it, written as it is written there.",
+        '- Facts only from the profile: a duration, a number of years, a place name, a quality (signature, expert, best) or a claim appears only if the profile holds it, written as it is written there.',
       );
       expect(prompt).not.toContain('Hours: …');
       expect(prompt).not.toContain('until when the business comes');

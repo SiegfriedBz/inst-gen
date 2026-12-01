@@ -31,6 +31,7 @@
 - Task 4, a copy keeps its lines (posts-taken, posts-section): `Tests  2 failed | 103 passed (105)`
 - Task 5, the question, 🛵 the answer 😊 (posts-clear-structure, with a stub module): `Tests  10 failed | 3 passed (13)`
 - Task 6, no fact dealt (posts-reasons, posts-run): `Tests  7 failed | 62 passed (69)`
+- Task 7, posts-21 (posts-reasons-prompt, posts-samples): `Tests  16 failed | 18 passed (34)`
 
 ## GREEN
 
@@ -40,3 +41,4 @@
 - Task 4 (whole suite): `Tests  2389 passed (2389)`
 - Task 5 (whole suite): `Tests  2402 passed (2402)`
 - Task 6 (whole suite, the removed fact functions' tests gone): `Tests  2396 passed (2396)`
+- Task 7 (whole suite): `Tests  2400 passed (2400)`

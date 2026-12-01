@@ -114,12 +114,15 @@ Story text: its own line for the post's Instagram story, which the owner pastes 
 
 // The special offer's rules, only when the owner set one
 // (docs/specs/posts/special-offer, "What the model gets").
-export const offerRules = (spa: boolean) => `
-A special offer is given. Posts 1 and 2 are the two offer posts. Both carry the special offer: each leads on one of the offer's treatments, two different ones when the offer has two or more. Each offer post's caption opens on its offer line, given under "### Special offer", word for word, alone on its first line; its question opens the second paragraph, and the answer follows it. Never a bigger discount, never other terms, never a price, never another session length, never "today only" or "this week", anywhere in an offer post. Each offer post's story text is its offer line, word for word${spa ? ', followed by one flower' : ''}.`;
+// With `questionAlone`, the question has its own line after the offer line
+// (docs/specs/posts/clear-structure); posts-19 keeps it opening the second
+// paragraph.
+export const offerRules = (spa: boolean, questionAlone = false) => `
+A special offer is given. Posts 1 and 2 are the two offer posts. Both carry the special offer: each leads on one of the offer's treatments, two different ones when the offer has two or more. Each offer post's caption opens on its offer line, given under "### Special offer", word for word, alone on its first line; ${questionAlone ? 'then its question, alone on its line; then the answer' : 'its question opens the second paragraph, and the answer follows it'}. Never a bigger discount, never other terms, never a price, never another session length, never "today only" or "this week", anywhere in an offer post. Each offer post's story text is its offer line, word for word${spa ? ', followed by one flower' : ''}.`;
 
-export const rewriteOfferRules = (spa: boolean) => `
+export const rewriteOfferRules = (spa: boolean, questionAlone = false) => `
 
-A special offer is given. A post marked offer: true keeps the offer: its caption opens on its offer line, given under "### Special offer", word for word, alone on its first line, its question opening the second paragraph, and its story text is that line${spa ? ', followed by one flower' : ''}; the other posts never mention it.`;
+A special offer is given. A post marked offer: true keeps the offer: its caption opens on its offer line, given under "### Special offer", word for word, alone on its first line, ${questionAlone ? 'then its question, alone on its line, then the answer' : 'its question opening the second paragraph'}, and its story text is that line${spa ? ', followed by one flower' : ''}; the other posts never mention it.`;
 
 // Each post that carries the offer, by name, with its line in full.
 function offerText(offer: Offer, lines: [string, string][] = []): string {

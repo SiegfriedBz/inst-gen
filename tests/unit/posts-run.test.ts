@@ -235,7 +235,9 @@ describe('streamPlan', () => {
         new AbortController().signal,
       ),
     );
-    expect(systems.map((system) => system.includes('flowers only'))).toEqual([true, false, true]);
+    // The spa's prompts name the flowers: posts-21 asks for one after the
+    // question (docs/specs/posts/clear-structure); the bakery's never.
+    expect(systems.map((system) => system.includes('🌸 🌺 🌼 🌷 🪷'))).toEqual([true, false, true]);
   });
 
   test("the model's input holds no WhatsApp number", async () => {
@@ -610,7 +612,7 @@ describe('reasons to book in the runs', () => {
     hours,
   });
 
-  test('a plan with posts-20, its reasons and no facts, and the types code gives', async () => {
+  test('a plan with posts-21, its reasons and no facts, and the types code gives', async () => {
     const { model, seen } = spying(planOf(tipped()));
     const entries: PostsLog[] = [];
     const result = await finalOf(
@@ -622,8 +624,8 @@ describe('reasons to book in the runs', () => {
     expect(seen[0].text).toContain('### Reasons');
     // No fact is dealt (docs/specs/posts/clear-structure).
     expect(seen[0].text).not.toContain('### Facts');
-    expect(result.promptVersion).toBe('posts-20');
-    expect(entries[0].promptVersion).toBe('posts-20');
+    expect(result.promptVersion).toBe('posts-21');
+    expect(entries[0].promptVersion).toBe('posts-21');
     expect(result.posts.map((p) => p.type)).toEqual(['offer', 'moment']);
     for (const p of result.posts) expect(p.setup?.reason).toBeDefined();
   });
