@@ -308,6 +308,7 @@ function build(profile: Profile, section: SectionId, values: SectionValues[Secti
         area: field(location.area, v.area),
         address: field(location.address, v.address),
         serviceArea: field(location.serviceArea, v.serviceArea),
+        pinLine: location.pinLine,
       },
       hours: field(profile.hours, v.hours),
     };

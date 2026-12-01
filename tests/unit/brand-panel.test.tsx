@@ -277,7 +277,7 @@ describe('the panel on the home screen', () => {
     const p = svargaProfile();
     home({
       ...p,
-      location: { town: null, area: null, address: null, serviceArea: null },
+      location: { town: null, area: null, address: null, serviceArea: null, pinLine: null },
       hours: null,
     });
     expect(within(row(/^Where and when/)).getByText('5 to add')).toBeTruthy();

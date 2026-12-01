@@ -104,3 +104,16 @@ describe("the therapists' look", () => {
     expect(profileHash(dressed)).toBe(profileHash(base));
   });
 });
+
+// docs/specs/posts/clear-structure, "The website read writes it".
+describe('the 📍 line', () => {
+  it("never reaches the posts' AI or their hash", () => {
+    const profile = svargaProfile();
+    const pinned = {
+      ...profile,
+      location: { ...profile.location, pinLine: { value: 'Canggu & Seminyak', source: 'owner' } },
+    };
+    expect(postsModelInput(pinned)).toEqual(postsModelInput(profile));
+    expect(profileHash(pinned)).toBe(profileHash(profile));
+  });
+});

@@ -61,7 +61,7 @@ describe('SectionSheet', () => {
     const p = svargaProfile();
     renderSheet('contact', {
       ...p,
-      location: { town: null, area: null, address: null, serviceArea: null },
+      location: { town: null, area: null, address: null, serviceArea: null, pinLine: null },
     });
     fireEvent.change(screen.getByLabelText('WhatsApp'), { target: { value: '0812 3456 7891' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));

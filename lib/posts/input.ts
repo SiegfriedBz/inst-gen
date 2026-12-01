@@ -2,7 +2,9 @@ import type { Profile } from '@/lib/brand/profile';
 import type { Post } from './batch';
 import type { Offer } from './offer';
 
-// What the post plan's model sees of the profile: public business facts only.
+// What the post plan's model sees of the profile: public business facts only,
+// never the 📍 line, which code writes under the caption
+// (docs/specs/posts/clear-structure).
 // Contact details and the street address never go to Gemini's free tier
 // (decision 0003); code adds the call to action (docs/specs/posts/generate-copy,
 // "The request").
@@ -19,7 +21,7 @@ export type PostsModelInput = Pick<
   | 'colours'
   | 'essence'
   | 'visualStyle'
-> & { location: Omit<Profile['location'], 'address'> };
+> & { location: Omit<Profile['location'], 'address' | 'pinLine'> };
 
 export function postsModelInput(profile: Profile): PostsModelInput {
   const { town, area, serviceArea } = profile.location;

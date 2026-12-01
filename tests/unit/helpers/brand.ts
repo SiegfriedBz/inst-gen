@@ -5,7 +5,7 @@ export const ABOUT = 'https://svargabalimassage.com/about';
 
 export function svargaProfile(): Profile {
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     siteUrl: SITE,
     readAt: '2026-10-24T09:00:00.000Z',
     pagesRead: [SITE, ABOUT],
@@ -27,6 +27,7 @@ export function svargaProfile(): Profile {
       area: { value: 'Bali', source: SITE },
       address: null,
       serviceArea: { value: 'Canggu, Seminyak and Ubud', source: ABOUT },
+      pinLine: null,
     },
     contact: {
       whatsapp: { value: '+6281234567890', source: SITE },
@@ -91,6 +92,7 @@ export function senProfile(): Profile {
       area: null,
       address: null,
       serviceArea: null,
+      pinLine: null,
     },
     contact: {
       whatsapp: { value: '+84898661224', source: SEN_CONTACT },

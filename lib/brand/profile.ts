@@ -32,6 +32,10 @@ const location = z.object({
   area: sourced(text).nullable(),
   address: sourced(text).nullable(),
   serviceArea: sourced(text).nullable(),
+  // The line a business that comes to its guests shows after 📍 on its posts
+  // (docs/specs/posts/clear-structure): written by the read, changed by the
+  // owner, never sent to the posts' AI.
+  pinLine: sourced(text).nullable(),
 });
 
 const contact = z.object({
@@ -74,6 +78,9 @@ export const LIMITS = {
   staffLookChars: 300,
   // Every length of a treatment (docs/specs/questions/first-answer).
   lengths: 6,
+  // The read's 📍 line (docs/specs/posts/clear-structure); the owner's is kept
+  // as typed.
+  pinLineWords: 14,
 } as const;
 
 // One length of a treatment with its price, each as its page writes them: a
@@ -118,6 +125,7 @@ export const modelProfileSchema = z.object({
     area: looseSourced,
     address: looseSourced,
     serviceArea: looseSourced,
+    pinLine: looseSourced,
   }),
   contact: z.object({
     whatsapp: looseSourced,
@@ -147,7 +155,7 @@ export const modelProfileSchema = z.object({
 export type ModelProfile = z.infer<typeof modelProfileSchema>;
 
 export const profileSchema = z.object({
-  schemaVersion: z.literal(4),
+  schemaVersion: z.literal(5),
   siteUrl: z.url(),
   readAt: z.iso.datetime(),
   pagesRead: z.array(z.url()).min(1).max(8),
@@ -219,8 +227,9 @@ function oneLength(saved: unknown): unknown {
 }
 
 // A profile saved as version 1 (before the essence search), 2 (before the
-// therapists' look) or 3 (before every length of a treatment) reads as version
-// 4; anything else comes back unchanged, for the schema to judge.
+// therapists' look), 3 (before every length of a treatment) or 4 (before the
+// 📍 line) reads as version 5; anything else comes back unchanged, for the
+// schema to judge.
 export function upgradeProfile(raw: unknown): unknown {
   if (!raw || typeof raw !== 'object') return raw;
   let profile = raw as Saved;
@@ -233,6 +242,11 @@ export function upgradeProfile(raw: unknown): unknown {
       schemaVersion: 4,
       offerings: Array.isArray(offerings) ? offerings.map(oneLength) : offerings,
     };
+  }
+  if (profile.schemaVersion === 4) {
+    const location =
+      profile.location && typeof profile.location === 'object' ? profile.location : {};
+    profile = { ...profile, schemaVersion: 5, location: { ...location, pinLine: null } };
   }
   return profile;
 }

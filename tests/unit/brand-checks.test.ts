@@ -144,6 +144,21 @@ describe('mergeAndCheck', () => {
     expect(run({ location: unknown }, codeFacts).profile.location?.serviceArea).toEqual(jsonLd);
   });
 
+  // docs/specs/posts/clear-structure, "The website read writes it".
+  test('the 📍 line: from a page, its emoji gone, at most 14 words', () => {
+    const pin = (value: string, source = HOME) =>
+      run({ location: { pinLine: { value, source } } }).profile.location?.pinLine;
+    expect(pin('📍 Da Nang & Hoi An. Free travel to our core area 😊')).toEqual({
+      value: 'Da Nang & Hoi An. Free travel to our core area',
+      source: HOME,
+    });
+    const fifteen =
+      'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen';
+    expect(pin(fifteen)?.value?.split(' ')).toHaveLength(14);
+    expect(pin('Da Nang', 'https://elsewhere.com/')).toBeNull();
+    expect(pin('📍')).toBeNull();
+  });
+
   test('a model phone that is on its page is kept; without a country it stays as written', () => {
     const { profile } = run({ contact: { phone: { value: '0905 123 456', source: HOME } } });
     expect(profile.contact?.phone?.value).toBe('0905 123 456');
@@ -392,7 +407,13 @@ describe('a model answer past the limits', () => {
       category: 'massage spa',
       offerings: Array.from({ length: 25 }, (_, i) => ({ name: `Massage ${i}`, source: HOME })),
       highlights: Array.from({ length: 10 }, (_, i) => ({ value: `Claim ${i}`, source: HOME })),
-      location: { town: null, area: null, address: null, serviceArea: null },
+      location: {
+        town: null,
+        area: null,
+        address: null,
+        serviceArea: null,
+        pinLine: { value: Array.from({ length: 20 }, () => 'Lisbon').join(' '), source: HOME },
+      },
       contact: { whatsapp: null, phone: null, email: null, instagram: null, bookingUrl: null },
       hours: null,
       tone: ['calm', 'warm', 'kind', 'gentle', 'quiet', 'soft', 'local'],
@@ -459,7 +480,7 @@ describe('finalise', () => {
     const { profile } = run({ category: 'massage spa', tone: ['calm', 'warm', 'caring'] });
     const final = finalise(profile, meta);
     expect(final).toMatchObject({
-      schemaVersion: 4,
+      schemaVersion: 5,
       staffLook: null,
       promptVersion: 'brand-1',
       searchedAt: null,

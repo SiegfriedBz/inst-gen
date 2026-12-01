@@ -78,7 +78,7 @@ while (queue.length > 0) {
         );
         if (verbose && !score.pass) {
           console.log(
-            `    name=${p.name.value} town=${p.location.town?.value} wa=${p.contact.whatsapp?.value} colours=${p.colours.map((c) => `${c.hex}:${c.source}`).join(' ')}`,
+            `    name=${p.name.value} town=${p.location.town?.value} pin=${p.location.pinLine?.value} wa=${p.contact.whatsapp?.value} colours=${p.colours.map((c) => `${c.hex}:${c.source}`).join(' ')}`,
           );
           const lengths = (o: (typeof p.offerings)[number]) =>
             o.lengths.length > 0 ? ` (${o.lengths.map(lengthText).join('; ')})` : '';

@@ -146,6 +146,7 @@ describe('applying a section edit', () => {
         area: null,
         address: null,
         serviceArea: null,
+        pinLine: null,
       },
     };
     expect(contact(profile, { whatsapp: '0812 3456 7891' })).toEqual({
