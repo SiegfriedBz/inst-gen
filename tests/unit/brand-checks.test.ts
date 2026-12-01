@@ -159,6 +159,18 @@ describe('mergeAndCheck', () => {
     expect(pin('📍')).toBeNull();
   });
 
+  // Sen's first brand-11 read (2026-12-01): the cut left a dangling "&".
+  test('a cut 📍 line never ends on a joiner', () => {
+    const pin = (value: string) =>
+      run({ location: { pinLine: { value, source: HOME } } }).profile.location?.pinLine?.value;
+    expect(pin('Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau & Non Nuoc')).toBe(
+      'Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau',
+    );
+    expect(pin('Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau, and Non Nuoc')).toBe(
+      'Da Nang. Free travel in My Khe, An Thuong, Son Tra, Hai Chau',
+    );
+  });
+
   test('a model phone that is on its page is kept; without a country it stays as written', () => {
     const { profile } = run({ contact: { phone: { value: '0905 123 456', source: HOME } } });
     expect(profile.contact?.phone?.value).toBe('0905 123 456');

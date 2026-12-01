@@ -175,8 +175,8 @@ const firstWords = (value: string, max: number) =>
   value.trim().split(/\s+/).slice(0, max).join(' ');
 
 // The read's 📍 line (docs/specs/posts/clear-structure, "The website read
-// writes it"): any emoji gone, the 📍 too, then at most 14 words; null when
-// nothing is left.
+// writes it"): any emoji gone, the 📍 too, then at most 14 words, never ending
+// on a joiner the cut left ("Hai Chau &"); null when nothing is left.
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3|\uFE0F|\u200D/gu;
 
 function pinLineOf(fact: Sourced | null): Sourced | null {
@@ -184,7 +184,7 @@ function pinLineOf(fact: Sourced | null): Sourced | null {
   const value = firstWords(
     fact.value.replace(EMOJI, ' ').replace(/\s+/g, ' '),
     LIMITS.pinLineWords,
-  );
+  ).replace(/(?:[\s,;:&–-]+|\band)+$/u, '');
   return value ? { value, source: fact.source } : null;
 }
 

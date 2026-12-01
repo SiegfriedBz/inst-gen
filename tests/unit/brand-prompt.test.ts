@@ -15,6 +15,9 @@ describe('brand prompt', () => {
     expect(note).toContain('"Lisbon & Cascais. Free travel in central Lisbon"');
     expect(note).toContain('At most 14 words');
     expect(note).not.toMatch(/Da Nang|Hoi An|Canggu|Pererenan|Seminyak|Kerobokan/);
+    // Sen's first brand-11 read listed its areas and left out Hoi An.
+    expect(note).toContain('never listing areas or neighbourhoods');
+    expect(note).toContain('a town outside its free-travel area counts');
   });
 
   // docs/specs/posts/therapists-look, "What the brand read writes down".
