@@ -72,6 +72,9 @@ while (queue.length > 0) {
         console.log(
           `    look: ${p.staffLook ? `${p.staffLook.value} (${p.staffLook.source})` : 'none'}`,
         );
+        // The line after 📍 on the posts (docs/specs/posts/clear-structure).
+        const pin = p.location.pinLine;
+        console.log(`    pin: ${pin ? `${pin.value} (${pin.source})` : 'none'}`);
         const e = p.essence;
         console.log(
           `    essence: ${e.promise?.value ?? '-'} | ${e.feeling.join(', ')} | place: ${e.placeSymbols.join(', ')} | senses: ${e.senses.join(', ')} | moments: ${e.moments.map((m) => m.value).join(', ')}`,
