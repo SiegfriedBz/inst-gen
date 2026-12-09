@@ -80,6 +80,19 @@
   whole body) comes back from `withPartFlags` as the same object, so other
   businesses' posts are untouched. The rest of a caption is read as one
   text, its sentences apart, after the question.
+- 2026-12-09, Task 4: the prompt names one place where a post finds its
+  part: its line under "### Reasons" in a plan, its "bodyPart" in a caption
+  update and new texts. The reason rules, the caption rule and the samples
+  rule all say "the part of the body its … gives". Before, a caption update
+  and new texts took it from "its image prompt shows", and the plan's own
+  image prompt can name another part than the set-up (two recordings did).
+- 2026-12-09, Task 4: new texts say "ask in other words, or, for dayOut and
+  twoOfYou, after another day out". "Another moment" stays out of the
+  prompts: the model copied it into a question in the third recordings of
+  reasons to book, and a test has barred it since.
+- 2026-12-09, Task 4: the line that opens the reasons now says what each line
+  under "### Reasons" holds: who is in the image, and which part of the body
+  the massage is on.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -90,9 +103,11 @@
 
 - Task 2, the reader (posts-parts.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet); then, for a line break between an ache word and a body word, `Tests  1 failed | 35 passed (36)`
 - Task 3, a post's fault and its note (posts-parts, posts-edit, posts-card-parts, posts-section): `Test Files  4 failed (4)`, `Tests  20 failed | 158 passed (178)`
+- Task 4, the prompt (posts-reasons-prompt, posts-prompt, posts-run): `Test Files  2 failed | 1 passed (3)`, `Tests  12 failed | 140 passed (152)`; then, for the sentence that says what each line under "### Reasons" holds, `Tests  1 failed | 27 passed (28)`
 
 ## GREEN
 
 - Task 1 (posts-reasons.test.ts): `Tests  30 passed (30)`
 - Task 2 (posts-parts.test.ts): `Tests  36 passed (36)`
 - Task 3 (the four files and i18n-messages): `Test Files  5 passed (5)`, `Tests  185 passed (185)`
+- Task 4 (the three files): `Test Files  3 passed (3)`, `Tests  153 passed (153)`; the whole suite, `Test Files  141 passed (141)`, `Tests  2536 passed (2536)`

@@ -6,6 +6,7 @@ import {
   IMAGE_RULES,
   newTextsUserText,
   offerRules,
+  POSTS_PROMPT_VERSION,
   planPrompt,
   planUserText,
   rewriteUserText,
@@ -30,9 +31,11 @@ const REASON_LINES = ['- dayOut:', '- stayIn:', '- twoOfYou:', '- firstNight:', 
 describe('reasonsPlanPrompt', () => {
   const prompt = reasonsPlanPrompt(false, true);
 
-  // posts-21: docs/specs/posts/clear-structure.
-  it('is posts-21', () => {
-    expect(REASONS_PROMPT_VERSION).toBe('posts-22');
+  // posts-24: docs/specs/posts/text-fits-image. The other businesses' prompt
+  // took posts-23 with the Christmas offer, and keeps it.
+  it('is posts-24, and the other businesses keep posts-23', () => {
+    expect(REASONS_PROMPT_VERSION).toBe('posts-24');
+    expect(POSTS_PROMPT_VERSION).toBe('posts-23');
   });
 
   it('opens on what a post is for, before any rule', () => {
@@ -151,7 +154,7 @@ describe('the user texts', () => {
   it('the plan lists each reason, then each fact, after the image set-ups', () => {
     const text = planUserText(input, [], undefined, [laptop, stayIn]);
     expect(text).toContain(
-      '### Reasons\n1. laptop: one guest, one therapist\n2. stayIn: one guest, one therapist',
+      '### Reasons\n1. laptop: one guest, one therapist; the massage is on the back\n2. stayIn: one guest, one therapist; the massage is on the back',
     );
     expect(text.endsWith(`### Facts\n1. ${fact}`)).toBe(true);
     expect(text.indexOf('### Image set-ups')).toBeLessThan(text.indexOf('### Reasons'));
@@ -179,7 +182,19 @@ describe('the user texts', () => {
     expect(peopleOf(couple)).toBe('two guests, two therapists');
     const text = planUserText(input, [], undefined, [fourHands, couple]);
     expect(text).toContain(
-      '### Reasons\n1. firstNight: one guest, two therapists\n2. twoOfYou: two guests, two therapists',
+      '### Reasons\n1. firstNight: one guest, two therapists; the massage is on the back\n2. twoOfYou: two guests, two therapists; the massage is on the back',
+    );
+  });
+
+  // docs/specs/posts/text-fits-image, "What the model is told": each post's
+  // part of the body, in plain words, on its own line.
+  it('each reason line says where the massage is', () => {
+    const surf = setupAt('night', { reason: 'dayOut', bodyPart: 'back' });
+    const screens = setupAt('day', { reason: 'laptop', bodyPart: 'arms and hands' });
+    const text = planUserText(input, [], undefined, [surf, screens]);
+    expect(text).toContain('1. dayOut: one guest, one therapist; the massage is on the back');
+    expect(text).toContain(
+      '2. laptop: one guest, one therapist; the massage is on the arms and hands',
     );
   });
 
@@ -188,6 +203,7 @@ describe('the user texts', () => {
     const text = planUserText(input, [], undefined, [plain]);
     expect(text).not.toContain('### Reasons');
     expect(text).not.toContain('one therapist');
+    expect(text).not.toContain('the massage is on');
   });
 
   const sent = (text: string, heading: string) => {
@@ -264,18 +280,18 @@ describe("the second amendment's rules", () => {
   // the two of you share…").
   const twoOfYou = (part: string) =>
     `- twoOfYou: two guests, a couple or friends, both massaged at the same time, side by side, each with their own therapist. Its question speaks to both of them, as "both of you" or "the two of you", and names the part of the body its ${part} and the day out they had together: one of the essence's moments about a day out, or one of the business's real places, never the other post's; or, on a night post, their evening in.`;
+  // docs/specs/posts/text-fits-image: the part comes from the post's own line
+  // or field, for every reason, and no other part is named anywhere.
   const onlyWhatItShows = (treatment: string, people: string, part: string) =>
-    `- The caption names only what its image shows: ${treatment}, never another of the business's treatments; as many therapists as ${people} says, "two therapists" only when it says two, otherwise "a therapist", "your therapist" or "she"; and for dayOut, twoOfYou and laptop, ${part}.`;
-  const plan = onlyWhatItShows(
-    "its set-up's treatment",
-    'its line under "### Reasons"',
-    "its set-up's part of the body",
-  );
-  const update = onlyWhatItShows('its "treatment"', 'its "therapists"', 'its "bodyPart"');
+    `- The caption names only what its image shows: ${treatment}, never another of the business's treatments; as many therapists as ${people} says, "two therapists" only when it says two, otherwise "a therapist", "your therapist" or "she"; and the part of the body its ${part}. Whatever its reason, a caption or a story text that names a part of the guest's body names that one, never another.`;
+  const LINE = 'line under "### Reasons" gives';
+  const FIELD = '"bodyPart" gives';
+  const plan = onlyWhatItShows("its set-up's treatment", 'its line under "### Reasons"', LINE);
+  const update = onlyWhatItShows('its "treatment"', 'its "therapists"', FIELD);
   const prompts = [
-    ['plan', reasonsPlanPrompt(false, true), 'set-up gives', plan],
-    ['rewrite', reasonsRewritePrompt(false, true), 'image prompt shows', update],
-    ['new texts', reasonsNewTextsPrompt(false, true), 'image prompt shows', update],
+    ['plan', reasonsPlanPrompt(false, true), LINE, plan],
+    ['rewrite', reasonsRewritePrompt(false, true), FIELD, update],
+    ['new texts', reasonsNewTextsPrompt(false, true), FIELD, update],
   ] as const;
   for (const [name, prompt, part, shows] of prompts) {
     it(`the ${name} prompt: twoOfYou's question, only what the image shows, facts from the profile`, () => {
@@ -291,9 +307,42 @@ describe("the second amendment's rules", () => {
     });
   }
 
-  it('new texts keep the part of the body for dayOut and twoOfYou', () => {
-    expect(reasonsNewTextsPrompt(false, true)).toContain(
-      'For dayOut and twoOfYou, the part of the body stays its "bodyPart": ask after another day out, or in other words.',
+  // docs/specs/posts/text-fits-image, "What the model is told".
+  for (const [name, prompt, part] of prompts) {
+    it(`the ${name} prompt: every reason takes its part from the post's own ${part}`, () => {
+      expect(prompt).toContain(
+        `- firstNight: the guest has just landed after a long flight. Its question names the flight in the part of the body its ${part}, in its own word.`,
+      );
+      expect(prompt).toContain(
+        `- laptop: days of work on a laptop. Its question names the screen days in the part of the body its ${part}, in its own word: the neck, the shoulders, the back, the arms or the hands; the head on a head massage.`,
+      );
+      expect(prompt).toContain(
+        `- The samples name parts of their own: a post takes its part from its own ${part.replace(' gives', '')}, never from a sample.`,
+      );
+      expect(prompt).toContain("It names no other part of the body than its post's.");
+      for (const gone of [
+        'neck, shoulders or back',
+        'a stiff back, neck or legs',
+        'for dayOut, twoOfYou and laptop',
+        'the part of the body its image prompt shows',
+        'the part of the body its set-up gives',
+      ]) {
+        expect(prompt).not.toContain(gone);
+      }
+    });
+  }
+
+  it('the plan prompt says what each line under "### Reasons" holds', () => {
+    expect(reasonsPlanPrompt(false, true)).toContain(
+      'The reasons: code gives each post its reason to book today, under "### Reasons": post 1 takes reason 1, and so on. Each line also says who is in its image and which part of the body the massage is on.',
     );
+  });
+
+  it('new texts keep the part of the body, whatever the reason', () => {
+    const prompt = reasonsNewTextsPrompt(false, true);
+    expect(prompt).toContain(
+      'The part of the body stays its "bodyPart", whatever its reason: ask in other words, or, for dayOut and twoOfYou, after another day out.',
+    );
+    expect(prompt).not.toContain('For dayOut and twoOfYou, the part of the body stays');
   });
 });
