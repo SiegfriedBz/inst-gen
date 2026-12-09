@@ -44,3 +44,5 @@ Task 4: ` Test Files  2 passed (2)` · `      Tests  98 passed (98)`; whole suit
 Task 5: ` Test Files  2 passed (2)` · `      Tests  46 passed (46)`, the messages test included
 
 Task 6: ` Test Files  1 passed (1)` · `      Tests  2 passed (2)`
+
+Before the real runs: `pnpm check` → ` Test Files  140 passed (140)` · `      Tests  2465 passed (2465)`; `pnpm test:e2e tests/e2e/special-offer.spec.ts` → `  2 passed (17.0s)`, the 320px Vietnamese screen with both offer buttons included
