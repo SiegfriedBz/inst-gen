@@ -29,6 +29,16 @@
   line before it. Seen once under a heavy load, and gone on the next run: the
   screen test "removing it brings the button back…" reads the suggestions
   without waiting for them.
+- 2026-12-09: the two Christmas plans recorded again (posts-25,
+  gemini-3.5-flash-lite, 2 text requests, no call cut, no second request
+  needed). The four posts: the code line under the offer line; the story text
+  on one line with the code (93, 75, 91 and 81 characters); no "Offer ends";
+  no question, answer or hashtag names Christmas, and no note is left. Sen's
+  Thai post asks "Tired legs after exploring the Marble Mountains today?",
+  the maintainer's own example. Each text names the part its image shows
+  (2.28). Seen, not from this item: "Your back relaxes completely" in
+  Svarga's surf post, a word the prompt asks to avoid, and two misspelt
+  hashtags there, "bestsplacanggu" and "dayspacangbul".
 
 ## RED
 
@@ -38,6 +48,7 @@ Task 3: ` Test Files  3 failed (3)` · `      Tests  11 failed | 97 passed (108)
 Task 2: ` Test Files  8 failed | 1 passed (9)` · `      Tests  17 failed | 391 passed (408)`
 Task 4: ` Test Files  1 failed (1)` · `      Tests  4 failed | 35 passed (39)`
 Task 5, step 1: ` Test Files  2 failed (2)` · `      Tests  4 failed | 31 passed (35)`
+Task 5, step 3: on the plans recorded before, ` Test Files  1 failed (1)` · `      Tests  2 failed | 31 skipped (33)`
 
 ## GREEN
 
@@ -50,3 +61,5 @@ Task 2: ` Test Files  9 passed (9)` · `      Tests  408 passed (408)`; whole su
 Task 4: ` Test Files  2 passed (2)` · `      Tests  46 passed (46)`, the messages test included
 
 Task 5, step 1: ` Test Files  2 passed (2)` · `      Tests  35 passed (35)`, on the plans 2.28 recorded: each caption gets its code line and each story text its code; their questions still say "this Christmas", as the rule was then, and carry the note "Christmas" until the plans are recorded again
+
+Task 5, step 3: on the new recordings, ` Test Files  2 passed (2)` · `      Tests  35 passed (35)`, 2.28's replay tests among them; whole suite ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`

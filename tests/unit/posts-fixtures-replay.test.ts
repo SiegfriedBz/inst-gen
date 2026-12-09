@@ -115,7 +115,9 @@ describe('recorded offer plans', () => {
 
 // The Christmas plans recorded by `pnpm eval:posts sen svarga --christmas
 // --record` (docs/specs/posts/christmas-offer, "Testing it"), recorded again
-// with posts-24 (docs/specs/posts/text-fits-image): both
+// with posts-24 (docs/specs/posts/text-fits-image) and then with posts-25
+// (docs/specs/posts/christmas-code, where only the offer line names
+// Christmas): both
 // posts open on code's 🎄 line, once; no "Offer ends"; the two wider scenes,
 // each set-up with its occasion; and no Christmas thing from the plan's own
 // image prompt (the final review of 2026-12-09). With the offer's last day
@@ -130,7 +132,7 @@ describe('recorded Christmas plans', () => {
       const dir = join(FIXTURES_DIR, slug);
       const fixture = loadFixture(dir);
       if (!fixture.postsChristmas) throw new Error(`no posts-christmas.json for ${slug}`);
-      expect(fixture.postsChristmas.promptVersion).toBe('posts-24');
+      expect(fixture.postsChristmas.promptVersion).toBe('posts-25');
       const profile = await fixtureProfile(dir);
       const offer = fixtureChristmasOffer(profile);
       const model = replayTextModel(noBrandRead, replayOf(fixture.postsChristmas));
@@ -173,6 +175,12 @@ describe('recorded Christmas plans', () => {
         );
         expect(post.cta).not.toContain('Offer ends');
         expect(post.imagePrompt).not.toMatch(things);
+        // Christmas only at the top: not under code's lines, not in a
+        // hashtag, and no note left for the owner.
+        expect(paragraphsOf(post.caption).slice(1).join('\n')).not.toMatch(/christmas|xmas/i);
+        expect(post.hashtags.join(' ')).not.toMatch(/christmas|xmas/i);
+        expect(post.unchecked.filter((f) => f.kind === 'offer')).toEqual([]);
+        expect((post.storyUnchecked ?? []).filter((f) => f.kind === 'offer')).toEqual([]);
       }
     },
   );

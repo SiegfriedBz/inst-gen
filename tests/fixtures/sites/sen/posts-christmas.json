@@ -1,9 +1,9 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-24",
+  "promptVersion": "posts-25",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-24",
+    "promptVersion": "posts-25",
     "partials": [
       {
         "posts": []
@@ -12,7 +12,7 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after"
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop"
           }
         ]
       },
@@ -20,7 +20,7 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
             "caption": "Christmas offer"
           }
@@ -30,9 +30,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after"
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands"
           }
         ]
       },
@@ -40,9 +40,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room."
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment."
           }
         ]
       },
@@ -50,11 +50,23 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
+            "scene": "the room with the treatment in it",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
+              "vietnamesemassage",
+              "danangmassage",
               ""
             ]
           }
@@ -64,16 +76,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms"
+            "altText": "A man face down on a massage bed with warm golden oil as"
           }
         ]
       },
@@ -81,17 +93,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:"
           }
         ]
       },
@@ -99,17 +111,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on"
           }
         ]
       },
@@ -117,17 +129,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green"
           }
         ]
       },
@@ -135,18 +147,18 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 1"
           }
         ]
       },
@@ -154,22 +166,42 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
+          },
+          {}
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
+            "scene": "the room with the treatment in it",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
+            "hashtags": [
+              "danang",
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
+            ],
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai"
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains"
           }
         ]
       },
@@ -177,24 +209,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas"
+            "caption": "Christmas offer: 10% off our 9"
           }
         ]
       },
@@ -202,24 +234,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble"
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My"
           }
         ]
       },
@@ -227,24 +259,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you"
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊"
           }
         ]
       },
@@ -252,28 +284,29 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
             "hashtags": [
               "danang",
               "thaimassage",
-              "massage"
+              "spadanang",
+              "dan"
             ]
           }
         ]
@@ -282,31 +315,31 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
             "hashtags": [
               "danang",
               "thaimassage",
-              "massageindanang",
-              "anthuong"
+              "spadanang",
+              "danangspa"
             ],
-            "altText": "A woman on a floor mattress in"
+            "altText": "A woman lying on a floor mattress with a towel over her"
           }
         ]
       },
@@ -314,32 +347,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
             "hashtags": [
               "danang",
               "thaimassage",
-              "massageindanang",
-              "anthuong"
+              "spadanang",
+              "danangspa"
             ],
-            "altText": "A woman on a floor mattress in loose clothes, a therapist stretching her leg.",
-            "imagePrompt": "A tall 9:16 vertical photo"
+            "altText": "A woman lying on a floor mattress with a towel over her eyes while a therapist stretches her leg in a Da Nang hotel room.",
+            "imagePrompt": "Vertical 9:1"
           }
         ]
       },
@@ -347,32 +380,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
             "hashtags": [
               "danang",
               "thaimassage",
-              "massageindanang",
-              "anthuong"
+              "spadanang",
+              "danangspa"
             ],
-            "altText": "A woman on a floor mattress in loose clothes, a therapist stretching her leg.",
-            "imagePrompt": "A tall 9:16 vertical photo. A woman lies on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a warm"
+            "altText": "A woman lying on a floor mattress with a towel over her eyes while a therapist stretches her leg in a Da Nang hotel room.",
+            "imagePrompt": "Vertical 9:16 photo of a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes in"
           }
         ]
       },
@@ -380,32 +413,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
             "hashtags": [
               "danang",
               "thaimassage",
-              "massageindanang",
-              "anthuong"
+              "spadanang",
+              "danangspa"
             ],
-            "altText": "A woman on a floor mattress in loose clothes, a therapist stretching her leg.",
-            "imagePrompt": "A tall 9:16 vertical photo. A woman lies on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a warm An Thuong apartment. A female therapist kneels beside, stretching one bent leg, a hand on the knee and one on the foot"
+            "altText": "A woman lying on a floor mattress with a towel over her eyes while a therapist stretches her leg in a Da Nang hotel room.",
+            "imagePrompt": "Vertical 9:16 photo of a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes in a Da Nang hotel room. A woman therapist kneels beside her, stretching one bent leg with a hand on the knee and"
           }
         ]
       },
@@ -413,32 +446,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
             "hashtags": [
               "danang",
               "thaimassage",
-              "massageindanang",
-              "anthuong"
+              "spadanang",
+              "danangspa"
             ],
-            "altText": "A woman on a floor mattress in loose clothes, a therapist stretching her leg.",
-            "imagePrompt": "A tall 9:16 vertical photo. A woman lies on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a warm An Thuong apartment. A female therapist kneels beside, stretching one bent leg, a hand on the knee and one on the foot. Evening light, lamps giving a warm golden glow, lanterns outside under a deep blue sky."
+            "altText": "A woman lying on a floor mattress with a towel over her eyes while a therapist stretches her leg in a Da Nang hotel room.",
+            "imagePrompt": "Vertical 9:16 photo of a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes in a Da Nang hotel room. A woman therapist kneels beside her, stretching one bent leg with a hand on the knee and one on the foot. Evening light, warm golden glow from lamps, lanterns outside under a deep blue sky."
           }
         ]
       },
@@ -446,33 +479,33 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+            "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
             "hashtags": [
               "danang",
-              "vietnamesetraditionalmassage",
-              "massageindanang",
-              "spaindanang"
+              "vietnamesemassage",
+              "danangmassage",
+              "massagedanang"
             ],
-            "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-            "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+            "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+            "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
           },
           {
             "type": "offer",
-            "topic": "Thai Massage for legs after exploring the Marble Mountains",
+            "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
             "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+            "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
             "hashtags": [
               "danang",
               "thaimassage",
-              "massageindanang",
-              "anthuong"
+              "spadanang",
+              "danangspa"
             ],
-            "altText": "A woman on a floor mattress in loose clothes, a therapist stretching her leg.",
-            "imagePrompt": "A tall 9:16 vertical photo. A woman lies on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a warm An Thuong apartment. A female therapist kneels beside, stretching one bent leg, a hand on the knee and one on the foot. Evening light, lamps giving a warm golden glow, lanterns outside under a deep blue sky.",
-            "storyText": "Christmas offer: 10% off our 90-minute Thai Massage. 🌷"
+            "altText": "A woman lying on a floor mattress with a towel over her eyes while a therapist stretches her leg in a Da Nang hotel room.",
+            "imagePrompt": "Vertical 9:16 photo of a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes in a Da Nang hotel room. A woman therapist kneels beside her, stretching one bent leg with a hand on the knee and one on the foot. Evening light, warm golden glow from lamps, lanterns outside under a deep blue sky.",
+            "storyText": "Christmas offer: 10% off our 90-minute Thai Massage 🌸"
           }
         ]
       }
@@ -481,33 +514,33 @@
       "posts": [
         {
           "type": "offer",
-          "topic": "Vietnamese Traditional Massage for arms and hands after laptop work",
+          "topic": "Vietnamese Traditional Massage for tired hands and arms after laptop work",
           "scene": "the room with the treatment in it",
-          "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nStiff arms and hands after days of work on a laptop this Christmas? 🌸\n\nA therapist comes to your Da Nang hotel room. She works your arms and hands so you feel at ease.",
+          "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage.\n\nSore arms and hands after days of screen work in Da Nang? 🌸\n\nA therapist comes to your An Thuong apartment. She eases the strain so you feel ready for the afternoon.\n\n🛵 Your room stays quiet 😊",
           "hashtags": [
             "danang",
-            "vietnamesetraditionalmassage",
-            "massageindanang",
-            "spaindanang"
+            "vietnamesemassage",
+            "danangmassage",
+            "massagedanang"
           ],
-          "altText": "A man face down on a massage bed with warm golden oil while a therapist works on his arms.",
-          "imagePrompt": "A tall 9:16 vertical photo. A man lies face down on a massage bed in a neat Da Nang hotel room, warm golden oil on his skin. A female therapist's hands work on his arms and hands. Late afternoon light inside with lamps lit, open window showing green plants in soft shade outside. Still air, clean lines, calm and professional.",
-          "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage. 🌸"
+          "altText": "A man face down on a massage bed with warm golden oil as a therapist works on his arms and hands in a Da Nang room.",
+          "imagePrompt": "Vertical 9:16 photo of a man lying face down on a massage bed in a bright Da Nang apartment room, with warm golden oil on his skin. A woman therapist works on his arms and hands. Late afternoon light, lamps lit inside, open window showing green plants outside. Clean linens, still air, simple and calm.",
+          "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
         },
         {
           "type": "offer",
-          "topic": "Thai Massage for legs after exploring the Marble Mountains",
+          "topic": "Thai Massage for heavy legs after exploring the Marble Mountains",
           "scene": "treatment, from the side",
-          "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains this Christmas? 🌷\n\nA therapist comes to your An Thuong apartment. She stretches your legs so you can rest.",
+          "caption": "Christmas offer: 10% off our 90-minute Thai Massage.\n\nTired legs after exploring the Marble Mountains today? 🌸\n\nA therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.\n\n🛵 No travel needed 😊",
           "hashtags": [
             "danang",
             "thaimassage",
-            "massageindanang",
-            "anthuong"
+            "spadanang",
+            "danangspa"
           ],
-          "altText": "A woman on a floor mattress in loose clothes, a therapist stretching her leg.",
-          "imagePrompt": "A tall 9:16 vertical photo. A woman lies on her back on a floor mattress in loose cotton clothes with a towel over her eyes, in a warm An Thuong apartment. A female therapist kneels beside, stretching one bent leg, a hand on the knee and one on the foot. Evening light, lamps giving a warm golden glow, lanterns outside under a deep blue sky.",
-          "storyText": "Christmas offer: 10% off our 90-minute Thai Massage. 🌷"
+          "altText": "A woman lying on a floor mattress with a towel over her eyes while a therapist stretches her leg in a Da Nang hotel room.",
+          "imagePrompt": "Vertical 9:16 photo of a woman lying on her back on a floor mattress in loose cotton clothes with a towel over her eyes in a Da Nang hotel room. A woman therapist kneels beside her, stretching one bent leg with a hand on the knee and one on the foot. Evening light, warm golden glow from lamps, lanterns outside under a deep blue sky.",
+          "storyText": "Christmas offer: 10% off our 90-minute Thai Massage 🌸"
         }
       ]
     }
