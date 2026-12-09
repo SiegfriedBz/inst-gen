@@ -92,7 +92,7 @@ describe('planPrompt', () => {
   });
 
   it('has a version', () => {
-    expect(POSTS_PROMPT_VERSION).toBe('posts-23');
+    expect(POSTS_PROMPT_VERSION).toBe('posts-26');
   });
 });
 
@@ -368,21 +368,26 @@ describe('the special offer', () => {
   });
 
   // docs/specs/posts/christmas-offer, "What the posts say".
-  it('a Christmas offer: its rules and its lines, with no end date', () => {
+  it('a Christmas offer: its rules and its lines, with no date', () => {
     const christmas: Offer = {
       kind: 'discount',
       percent: 10,
       treatments: ['Balinese massage'],
       occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
     };
     const setups = dealSetups(svargaProfile(), christmas, seededRandom('t'));
     const text = planUserText(postsModelInput(svargaProfile()), [], christmas, setups);
     expect(
       text.endsWith(
-        "### Special offer\n- 10% off\n- On: Balinese massage\n- Sessions: 90 minutes or longer\n- For: Christmas, with no end date: never write one.\n- Each offer post's question names Christmas once, as part of the guest's moment, and never one day of it (Christmas Eve, Christmas Day, 25 December): guests keep Christmas on different days.\n- The image prompts never name Christmas or a Christmas thing: the app adds its own.\n- Post 1's offer line: Christmas offer: 10% off our 90-minute Balinese massage.\n- Post 2's offer line: Christmas offer: 10% off our 90-minute Balinese massage.",
+        "### Special offer\n- 10% off\n- On: Balinese massage\n- Sessions: 90 minutes or longer\n- For: Christmas. The app writes its code and its last day: never write a code, a date or a day of the week.\n- Never name Christmas: not in a question, an answer, a story text or a hashtag. Each question is its post's usual one.\n- The image prompts never name Christmas or a Christmas thing: the app adds its own.\n- Post 1's offer line: Christmas offer: 10% off our 90-minute Balinese massage.\n- Post 2's offer line: Christmas offer: 10% off our 90-minute Balinese massage.",
       ),
     ).toBe(true);
+    // The model never sees the last day: the app writes it, with the code.
     expect(text).not.toContain('- Until:');
+    expect(text).not.toContain('14 December');
+    expect(text).not.toContain('XMAS');
     expect(planUserText(postsModelInput(svargaProfile()), [], offer, setups)).not.toContain(
       'Christmas',
     );

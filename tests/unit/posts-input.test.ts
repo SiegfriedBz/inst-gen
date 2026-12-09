@@ -91,6 +91,9 @@ describe('a Christmas offer', () => {
         percent: 10,
         treatments: ['Thai Massage'],
         occasion: 'christmas',
+        // Its code line gives the last day (docs/specs/posts/christmas-code).
+        until: '2026-12-14',
+        lastDay: 'Monday 14 December',
       }),
     ).toBe('👉 Book Your Wellness on WhatsApp today: +84 905 123 456');
   });

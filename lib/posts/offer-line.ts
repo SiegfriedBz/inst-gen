@@ -47,6 +47,36 @@ export function codeLine(offer: Offer): string | null {
   return code && offer.lastDay ? `${CODE_EMOJI} Code ${code}, valid until ${offer.lastDay}` : null;
 }
 
+// The story text of an offer with a code, without its emoji and its flower:
+// the code right after the offer's name, before the discount, so what shows
+// before Instagram cuts a story's caption holds it
+// (docs/specs/posts/christmas-code, "The story text"). `short` leaves the
+// word "Code" out, for a text that would pass the limit.
+export function storyLine(offer: Offer, treatment: string, short = false): string | null {
+  const code = offerCode(offer);
+  if (!code || !offer.occasion) return null;
+  const opener = `${OCCASION_INFO[offer.occasion].name} offer`;
+  const rest = offerLine(offer, treatment).slice(opener.length);
+  return `${opener} ${CODE_EMOJI} ${short ? '' : 'Code '}${code}${rest}`;
+}
+
+// A caption without the code line: every line that opens on its emoji goes.
+export function withoutCodeLine(text: string): string {
+  return text
+    .split('\n')
+    .filter((line) => !line.trimStart().startsWith(CODE_EMOJI))
+    .join('\n');
+}
+
+// The code line right under the caption's first line, once. Code puts it
+// there as its last step, like the occasion's emoji.
+export function withCodeLine(caption: string, offer: Offer): string {
+  const line = codeLine(offer);
+  if (!line) return caption;
+  const [first, ...rest] = withoutCodeLine(caption).split('\n');
+  return [first, line, ...rest].join('\n');
+}
+
 // The occasion's emoji in front of a text, once: code puts it there as its
 // last step, so the emoji checks never see it.
 export function withOccasionEmoji(text: string, offer: Offer): string {

@@ -19,9 +19,11 @@ import { peopleOf, QUESTIONS, type Question, type Setup, setupLine } from './set
 // question, an answer with a person acting, the offer line first again and
 // story texts of ten words from its amendment of 2026-11-12; the set-ups in
 // the poses of docs/specs/posts/normal-bodies; a Christmas offer's rules
-// and no end date under "### Special offer" from docs/specs/posts/christmas-offer.
+// under "### Special offer" from docs/specs/posts/christmas-offer, and never
+// Christmas, a code or the last day from the model since
+// docs/specs/posts/christmas-code (posts-26).
 // Bump the version with every change, so eval verdicts trace back to it.
-export const POSTS_PROMPT_VERSION = 'posts-23';
+export const POSTS_PROMPT_VERSION = 'posts-26';
 
 // Code decides the emoji rule: flowers only for a spa
 // (docs/specs/posts/story-text, "Emojis").
@@ -134,7 +136,9 @@ function offerText(offer: Offer, lines: [string, string][] = []): string {
       : `- Free: ${offer.gift}, with a paid session`;
   // A Christmas offer has no end date, and rules of its own
   // (docs/specs/posts/christmas-offer, "What the posts say").
-  const end = offer.lastDay ? [`- Until: ${offer.lastDay}`] : [];
+  // The app writes an occasion offer's last day itself, with its code
+  // (docs/specs/posts/christmas-code): the model never sees it.
+  const end = offer.lastDay && !offer.occasion ? [`- Until: ${offer.lastDay}`] : [];
   const rules = offer.occasion
     ? OCCASION_INFO[offer.occasion].rules.map((rule) => `- ${rule}`)
     : [];

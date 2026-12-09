@@ -23,6 +23,8 @@ export const OCCASION_INFO: Record<
     from: MonthDay;
     to: MonthDay;
     rules: string[];
+    // How a text names the special time, apart from code's own words.
+    names: RegExp;
     things: RegExp;
   }
 > = {
@@ -33,11 +35,15 @@ export const OCCASION_INFO: Record<
     // To 7 January: Christmas for Russian and other Orthodox guests.
     from: { month: 12, day: 1 },
     to: { month: 1, day: 7 },
+    // The app writes Christmas, the code and the last day; the model writes
+    // none of them (docs/specs/posts/christmas-code, "Christmas only at the
+    // top").
     rules: [
-      'For: Christmas, with no end date: never write one.',
-      "Each offer post's question names Christmas once, as part of the guest's moment, and never one day of it (Christmas Eve, Christmas Day, 25 December): guests keep Christmas on different days.",
+      'For: Christmas. The app writes its code and its last day: never write a code, a date or a day of the week.',
+      "Never name Christmas: not in a question, an answer, a story text or a hashtag. Each question is its post's usual one.",
       'The image prompts never name Christmas or a Christmas thing: the app adds its own.',
     ],
+    names: /\b(?:christmas|xmas)\b/i,
     things:
       /\b(?:christmas|xmas|santa|baubles?|ornaments?|tinsel|wreaths?|reindeer|mistletoe|holly|poinsettias?|snow\w*|fairy lights|string lights|festive|gingerbread|candy canes?)\b/i,
   },

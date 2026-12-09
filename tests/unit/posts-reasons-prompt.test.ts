@@ -33,9 +33,11 @@ describe('reasonsPlanPrompt', () => {
 
   // posts-24: docs/specs/posts/text-fits-image. The other businesses' prompt
   // took posts-23 with the Christmas offer, and keeps it.
-  it('is posts-24, and the other businesses keep posts-23', () => {
-    expect(REASONS_PROMPT_VERSION).toBe('posts-24');
-    expect(POSTS_PROMPT_VERSION).toBe('posts-23');
+  // posts-25 and posts-26: docs/specs/posts/christmas-code, whose Christmas
+  // rules both prompts' requests carry.
+  it('is posts-25, and the other businesses take posts-26', () => {
+    expect(REASONS_PROMPT_VERSION).toBe('posts-25');
+    expect(POSTS_PROMPT_VERSION).toBe('posts-26');
   });
 
   it('opens on what a post is for, before any rule', () => {

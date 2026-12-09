@@ -8,7 +8,10 @@ import {
   offerTreatment,
   putOfferLineFirst,
   statesOffer,
+  storyLine,
+  withCodeLine,
   withOccasionEmoji,
+  withoutCodeLine,
   withoutOccasionEmoji,
 } from '@/lib/posts/offer-line';
 
@@ -213,6 +216,41 @@ describe('a Christmas code', () => {
       }),
     ).toBeNull();
     expect(codeLine(offer)).toBeNull();
+  });
+
+  it('its story line puts the code right after the offer', () => {
+    expect(storyLine(until14, 'Thai Massage')).toBe(
+      'Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Thai Massage.',
+    );
+    expect(storyLine(until14, 'Thai Massage', true)).toBe(
+      'Christmas offer 🎁 XMAS-1214: 10% off our 90-minute Thai Massage.',
+    );
+    expect(
+      storyLine(
+        {
+          kind: 'freeExtra',
+          gift: 'Foot Massage',
+          treatments: ['Thai Massage'],
+          occasion: 'christmas',
+          until: '2026-12-14',
+          lastDay: 'Monday 14 December',
+        },
+        'Thai Massage',
+      ),
+    ).toBe('Christmas offer 🎁 Code XMAS-1214: free Foot Massage with a 90-minute Thai Massage.');
+    expect(storyLine(offer, 'Thai Massage')).toBeNull();
+  });
+
+  it('its line goes right under the first line of a caption, once', () => {
+    const shown =
+      '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n\nTired legs today? 🌷';
+    const withCode =
+      '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs today? 🌷';
+    expect(withCodeLine(shown, until14)).toBe(withCode);
+    expect(withCodeLine(withCode, until14)).toBe(withCode);
+    expect(withoutCodeLine(withCode)).toBe(shown);
+    // An offer with no code leaves the caption as it is.
+    expect(withCodeLine(shown, offer)).toBe(shown);
   });
 
   it('its line says the code and the last day in words', () => {

@@ -356,6 +356,38 @@ describe('edits and the special offer', () => {
     expect(edited.offer).toBe(true);
   });
 
+  // docs/specs/posts/christmas-code: the owner can remove the code line, and
+  // is told the offer's last day is missing, as for any dated offer.
+  test('an edited Christmas caption without its code is noted', () => {
+    const christmas: Offer = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Vietnamese Traditional Massage'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    };
+    const line = '🎄 Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸';
+    const without = applyEdit(
+      post({ offer: true }),
+      { caption: `${line}\n\nStiff back today?`, hashtags: '', altText: 'x' },
+      profile,
+      christmas,
+    );
+    expect(kinds(without)).toEqual(['Monday 14 December']);
+    const kept = applyEdit(
+      post({ offer: true }),
+      {
+        caption: `${line}\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nStiff back today?`,
+        hashtags: '',
+        altText: 'x',
+      },
+      profile,
+      christmas,
+    );
+    expect(kinds(kept)).toEqual([]);
+  });
+
   test("an out-of-date post's flags use the batch's offer", () => {
     const stale = post({ edited: true, offer: true, caption: '20% off, until 27 Oct.' });
     const flags = flagsFor(stale, { ...batch([stale], 'old'), offer }, profile);

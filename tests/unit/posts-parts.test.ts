@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withoutCodeLine } from '@/lib/posts/offer-line';
 import {
   otherPart,
   PART_WORDS,
@@ -8,6 +9,7 @@ import {
   withPartFlags,
 } from '@/lib/posts/parts';
 import type { BodyPart } from '@/lib/posts/setup';
+import { questionOf } from '@/lib/posts/variety';
 import { senProfile } from './helpers/brand';
 import { post, setupAt } from './helpers/posts';
 
@@ -320,5 +322,33 @@ describe('treatmentNames', () => {
       'Vietnamese Traditional Massage',
       'Foot Reflexology',
     ]);
+  });
+});
+
+// docs/specs/posts/christmas-code, "After roadmap 2.28": the code line under
+// an offer line is never read as the question, nor for a part of the body.
+describe('a caption with its code line', () => {
+  const caption =
+    '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs after the Marble Mountains today? 🌷\n\n🛵 A therapist comes to your room. You rest 😊';
+  const carrying = (text: string, bodyPart: BodyPart) =>
+    post({
+      offer: true,
+      caption: text,
+      storyText: '🎄 Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Thai Massage 🌷',
+      setup: setupAt('night', { reason: 'dayOut', bodyPart }),
+    });
+
+  it('the question is still the question', () => {
+    expect(questionOf(carrying(caption, 'legs'))).toBe(
+      'Tired legs after the Marble Mountains today?',
+    );
+  });
+
+  it('the same texts are read as without it', () => {
+    expect(partFault(carrying(caption, 'legs'))).toBeNull();
+    expect(partFault(carrying(caption, 'back'))).toEqual({ caption: 'legs', story: null });
+    expect(partFault(carrying(caption, 'back'))).toEqual(
+      partFault(carrying(withoutCodeLine(caption), 'back')),
+    );
   });
 });

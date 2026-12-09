@@ -13,15 +13,29 @@
 - 2026-12-09: `lastDayOf` is exported for the sheet: the last day and the
   code show under the choices before any treatment is ticked. A chip tapped
   after "Pick a day" clears the picked day.
+- 2026-12-09: a line that opens on 🎁 belongs to the paragraph before it
+  (`lib/posts/paragraphs.ts`), as a flower alone does. So 2.28's reading of
+  the question and of the parts of the body, and every other reader of a
+  caption's paragraphs, needed no change.
+- 2026-12-09: the note on Christmas lives in `offerFlags`, so it is read
+  again when the owner edits: the text names Christmas once the words
+  "Christmas offer" and the code are taken out. A text that holds the code
+  has said the offer's last day.
+- 2026-12-09: the model never sees the last day: the "### Special offer"
+  block has no "- Until:" line for a Christmas offer. The story text of an
+  offer with a code is always code's; it keeps the flower its line had.
 
 ## RED
 
 Task 1: ` Test Files  4 failed | 1 passed (5)` · `      Tests  13 failed | 75 passed (88)`
 
 Task 3: ` Test Files  3 failed (3)` · `      Tests  11 failed | 97 passed (108)`
+Task 2: ` Test Files  8 failed | 1 passed (9)` · `      Tests  17 failed | 391 passed (408)`
 
 ## GREEN
 
 Task 1: ` Test Files  5 passed (5)` · `      Tests  88 passed (88)`
 
 Task 3: ` Test Files  3 passed (3)` · `      Tests  108 passed (108)`; whole suite ` Test Files  143 passed (143)` · `      Tests  2641 passed (2641)`
+
+Task 2: ` Test Files  9 passed (9)` · `      Tests  408 passed (408)`; whole suite ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`

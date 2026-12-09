@@ -97,3 +97,23 @@ describe('factOnItsLine', () => {
     );
   });
 });
+
+// docs/specs/posts/christmas-code, "After roadmap 2.28": code's code line
+// stays with the offer line, so the question is still the second paragraph.
+describe('a code line', () => {
+  it('is no paragraph of its own', () => {
+    expect(
+      paragraphsOf(
+        '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs after the Marble Mountains today? 🌷\n\n🛵 A therapist comes to your room. You rest 😊',
+      ),
+    ).toEqual([
+      '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December',
+      'Tired legs after the Marble Mountains today? 🌷',
+      '🛵 A therapist comes to your room. You rest 😊',
+    ]);
+  });
+
+  it('a line of words under a question is still its own paragraph', () => {
+    expect(paragraphsOf('Hook?\nOne.')).toEqual(['Hook?', 'One.']);
+  });
+});

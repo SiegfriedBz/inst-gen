@@ -18,13 +18,18 @@ import { dropForeignTags } from './foreign-tags';
 import { comesToGuests } from './guests';
 import { hookOnItsLine } from './hook-line';
 import { ctaFor } from './input';
+import { OCCASION_INFO } from './occasions';
 import { mentionsDay, OFFER_LIMITS, type Offer, PERCENT } from './offer';
 import {
+  offerCode,
   offerLine,
   offerStory,
   offerTreatment,
   putOfferLineFirst,
+  storyLine,
+  withCodeLine,
   withOccasionEmoji,
+  withoutCodeLine,
   withoutOccasionEmoji,
 } from './offer-line';
 import { factOnItsLine, joinQuestion, keepParagraphs } from './paragraphs';
@@ -118,9 +123,20 @@ function offerFlags(caption: string, { offer, carries }: OfferContext): Flag[] {
       flags.push({ kind: 'offer', text: `${n}%` });
     }
   }
-  // An offer for a special time has no last day (docs/specs/posts/christmas-offer).
-  if (carries && offer.until && !mentionsDay(caption, offer.until)) {
+  // An offer's code says its last day (docs/specs/posts/christmas-code); an
+  // offer 2.27 saved for a special time has no last day at all.
+  const code = offerCode(offer);
+  const said = (code !== null && caption.includes(code)) || !offer.until;
+  if (carries && offer.until && !said && !mentionsDay(caption, offer.until)) {
     flags.push({ kind: 'offer', text: offer.lastDay ?? offer.until });
+  }
+  // Christmas is named only by code: in the offer line's own words and in the
+  // code ("Christmas only at the top").
+  if (carries && offer.occasion) {
+    const { name, names } = OCCASION_INFO[offer.occasion];
+    let own = caption.replaceAll(`${name} offer`, '');
+    if (code) own = own.replaceAll(code, '');
+    if (names.test(own)) flags.push({ kind: 'offer', text: name });
   }
   return flags;
 }
@@ -290,11 +306,12 @@ function lineFirst(
   id: string,
   { offer }: OfferContext,
   setupTreatment?: string,
-): { line: string | null; caption: string; dropped: Dropped[] } {
+): { line: string | null; treatment: string | null; caption: string; dropped: Dropped[] } {
   const treatment = offerTreatment(offer, setupTreatment, caption);
   if (!treatment) {
     return {
       line: null,
+      treatment: null,
       caption,
       dropped: [{ field: 'offer', reason: `${id}: no treatment for the offer line` }],
     };
@@ -303,6 +320,7 @@ function lineFirst(
   const fixed = putOfferLineFirst(caption, line, offer);
   return {
     line,
+    treatment,
     caption: fixed.caption,
     dropped: fixed.fix ? [{ field: 'offer', reason: `${id}: ${LINE_FIXES[fixed.fix]}` }] : [],
   };
@@ -327,17 +345,19 @@ function checkedWords(
   // (docs/specs/posts/clear-structure).
   const guests = comesToGuests(profile);
   // A Christmas offer's 🎄 is code's, put in front last
-  // (docs/specs/posts/christmas-offer): one the model wrote goes first.
+  // (docs/specs/posts/christmas-offer), and so is its code line
+  // (docs/specs/posts/christmas-code): those the model wrote, or copied from
+  // the owner's caption, go first.
   const occasion = context?.carries && context.offer.occasion ? context.offer : null;
   const given = occasion
     ? {
-        caption: withoutOccasionEmoji(raw.caption, occasion),
+        caption: withoutOccasionEmoji(withoutCodeLine(raw.caption), occasion),
         storyText: raw.storyText && withoutOccasionEmoji(raw.storyText, occasion),
       }
     : raw;
   const offered = context?.carries
     ? lineFirst(given.caption, id, context, setupTreatment)
-    : { line: null, caption: given.caption, dropped: [] };
+    : { line: null, treatment: null, caption: given.caption, dropped: [] };
   // Never a price: the offer line holds none, so every caption goes the same
   // way (docs/specs/posts/two-suggestions).
   const priced = withoutPrices(offered.caption, id);
@@ -355,14 +375,24 @@ function checkedWords(
   const story = cleanStory(storyPriced.text?.trim() || undefined, { id, spa });
   let storyText = story.storyText;
   const storyDropped = [...storyPriced.dropped, ...story.dropped];
+  // The story text of an offer with a code is code's own: its line with the
+  // code early, or without the word "Code" when that would pass the limit.
+  const coded =
+    occasion && offered.treatment
+      ? [storyLine(occasion, offered.treatment), storyLine(occasion, offered.treatment, true)]
+      : [];
+  const [codedLine, shortLine] = coded;
   if (offered.line) {
-    const fixed = offerStory(
-      offered.line,
-      caption,
-      storyText && withLineStop(storyText, offered.line),
-      spa,
-      occasion ? withOccasionEmoji('', occasion).length : 0,
-    );
+    const reserve = occasion ? withOccasionEmoji('', occasion).length : 0;
+    const told = storyText && withLineStop(storyText, offered.line);
+    let fixed = offerStory(offered.line, caption, told, spa, reserve);
+    if (codedLine && shortLine && fixed.storyText) {
+      // The flower the line's story text has stays.
+      const tail = fixed.storyText.slice(offered.line.length);
+      const fits = (text: string) => text.length + reserve <= POSTS_LIMITS.storyChars;
+      const withCode = [codedLine, shortLine].map((line) => `${line}${tail}`).find(fits);
+      fixed = withCode ? { storyText: withCode, fix: fixed.fix } : { fix: 'too long' };
+    }
     storyText = fixed.storyText;
     if (fixed.fix)
       storyDropped.push({ field: 'offer', reason: `${id}: ${STORY_FIXES[fixed.fix]}` });
@@ -376,9 +406,16 @@ function checkedWords(
     : shortCaption(caption, id, spa, offered.line !== null);
   const stopped = dropStopsBeforeEmoji(short.caption);
   const line = offered.line;
-  const shown = occasion && line ? emojiFirst(stopped, line, occasion) : stopped;
+  // The 🎄 first, then the code line under the offer line: the flags read
+  // the caption as the owner sees it.
+  const shown =
+    occasion && line ? withCodeLine(emojiFirst(stopped, line, occasion), occasion) : stopped;
   if (storyText) storyText = dropStopsBeforeEmoji(storyText);
-  if (storyText && occasion && line) storyText = emojiFirst(storyText, line, occasion);
+  if (storyText && occasion && line) {
+    storyText = codedLine
+      ? withOccasionEmoji(storyText, occasion)
+      : emojiFirst(storyText, line, occasion);
+  }
   const tags = dropForeignTags(cleanHashtags(raw.hashtags), profile);
   const tagsDropped = tags.dropped.map(({ tag, place }) => ({
     field: 'hashtags',
