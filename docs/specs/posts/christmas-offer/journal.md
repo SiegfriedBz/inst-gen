@@ -79,6 +79,12 @@
   head is cut (the tallest therapist's bun sits at the top edge). The
   request's words stay images-15. RED ` Tests  2 failed | 17 passed (19)`,
   GREEN ` Tests  19 passed (19)`.
+- 2026-12-09: the maintainer's verdict on the second four images, their
+  posts cut again with the low cut by the app's own code: "Yes, they're
+  right". Told with them: a pale bed corner fills the bottom quarter of
+  Svarga's four-hands image, Sen's first image has a pinecone by the baubles
+  that the request didn't ask for, and its second a tiny red ornament by the
+  candles. Images so far: 8, about $0.40; text requests: 3.
 
 ## RED
 
