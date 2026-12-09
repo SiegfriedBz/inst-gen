@@ -75,3 +75,26 @@ test('no sideways scroll at 320px in vi with the sheet open', async ({ page }) =
   await expect(page.getByRole('dialog', { name: 'Ưu đãi đặc biệt' })).toBeVisible();
   expect(await scrollWidth(page)).toBeLessThanOrEqual(320);
 });
+
+// docs/specs/posts/christmas-code, "The last day": the Christmas sheet with its
+// day picker and its code, on the narrowest phone, in Vietnamese. The clock
+// is set inside the season, so the test holds all year.
+test('the Christmas sheet at 320px in vi: a day to pick, the code, no sideways scroll', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-12-12T10:00:00+07:00') });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await savedBrand(page);
+  await pickLanguage(page, 'Tiếng Việt');
+  await page.getByRole('button', { name: '🎄 Ưu đãi Giáng sinh' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Ưu đãi Giáng sinh' });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByText(/mã XMAS-1212$/)).toBeVisible();
+  await sheet.getByRole('button', { name: 'Chọn ngày' }).click();
+  const day = sheet.getByLabel('Chọn ngày');
+  await expect(day).toHaveAttribute('type', 'date');
+  await expect(day).toHaveAttribute('max', '2027-01-07');
+  await day.fill('2026-12-24');
+  await expect(sheet.getByText(/mã XMAS-1224$/)).toBeVisible();
+  expect(await scrollWidth(page)).toBeLessThanOrEqual(320);
+});

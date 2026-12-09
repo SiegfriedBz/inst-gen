@@ -63,3 +63,5 @@ Task 4: ` Test Files  2 passed (2)` · `      Tests  46 passed (46)`, the messag
 Task 5, step 1: ` Test Files  2 passed (2)` · `      Tests  35 passed (35)`, on the plans 2.28 recorded: each caption gets its code line and each story text its code; their questions still say "this Christmas", as the rule was then, and carry the note "Christmas" until the plans are recorded again
 
 Task 5, step 3: on the new recordings, ` Test Files  2 passed (2)` · `      Tests  35 passed (35)`, 2.28's replay tests among them; whole suite ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`
+
+Before the review: `pnpm check` → ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`; `pnpm test:e2e` → `73 passed`, 1 skipped as before; a new phone test for the Christmas sheet at 320px in Vietnamese, its clock set to 12 December → `3 passed` in its file
