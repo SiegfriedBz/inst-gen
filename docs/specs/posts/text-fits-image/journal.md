@@ -289,6 +289,35 @@ Left as they are, for later:
   again. No second request was needed in the ten recorded calls; the unit
   tests hold the path with made-up answers.
 
+Set aside by the reviewer as outside the spec, and ruled on here:
+
+- The note says "the image shows another part" on a suggestion with no image
+  yet (images paused, or the month's images used up). It stands: the set-up
+  is what any image made later will show.
+- "Create new image" with an owner's hint for another part: the note is
+  still read against the set-up, which a hint never changes.
+- The alt text, the plan's own image prompt, and "hips", "spine", "muscles"
+  and "body" stay unread: the spec's known limits.
+- An out-of-date post of an older batch is read again for its note with no
+  edit, as it is for its price notes.
+- A step the page lost is asked for again and counts a second attempt, a
+  little likelier with a longer step: decision 0005's behaviour, as before.
+- The owner guide's "Check the text" paragraph gives examples only, and is
+  left as it is.
+- `posts/generate-copy` ("No retry inside the step") and the usage counters'
+  spec are not amended: this spec states the exception.
+- A second answer that opens like the attempt's other post is taken, as with
+  "Write new texts" today, where code records it.
+- A treatment renamed since an offer post was made keeps its old name in the
+  post's line, which the reader then reads: rare.
+- The two commits made during the review (the recordings with their version
+  pins, and the maintainer's verdict) were checked here only: they are model
+  answers, which the replay tests run through today's checks.
+
+One call of the build itself, not noted above: the plan was not put to the
+maintainer for a review of its own before the build. AGENTS.md names one
+gate, the approved spec.
+
 ## RED
 
 - Task 1, no laptop days on the legs (posts-reasons.test.ts): `Tests  2 failed | 28 passed (30)`
