@@ -24,6 +24,21 @@ function batch(posts: Post[]) {
 }
 
 describe('batchSchema', () => {
+  // docs/specs/posts/christmas-code: suggestions made with 2.27's Christmas
+  // offer, which had no last day, stay on the phone.
+  it('keeps a batch whose Christmas offer has no last day', () => {
+    const saved = {
+      ...batch([post({ offer: true })]),
+      offer: {
+        kind: 'discount',
+        percent: 10,
+        treatments: ['Balinese massage'],
+        occasion: 'christmas',
+      },
+    };
+    expect(batchSchema.safeParse(saved).success).toBe(true);
+  });
+
   // An attempt saved before two suggestions (docs/specs/posts/two-suggestions)
   // holds six: it still loads, and its captions still update.
   it('accepts a six-post batch', () => {

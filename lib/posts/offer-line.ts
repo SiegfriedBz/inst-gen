@@ -1,6 +1,6 @@
 import { POSTS_LIMITS } from './batch';
 import { emojisIn, FLOWERS } from './emoji';
-import { OCCASION_INFO } from './occasions';
+import { CODE_EMOJI, OCCASION_INFO, type Occasion } from './occasions';
 import { mentionsDay, OFFER_LIMITS, type Offer } from './offer';
 import { paragraphsOf } from './paragraphs';
 import { sentences } from './story';
@@ -26,6 +26,25 @@ export function offerLine(offer: Offer, treatment: string): string {
   return offer.kind === 'discount'
     ? `${offer.percent}% off our ${session}`
     : `Free ${offer.gift} with a ${session}`;
+}
+
+// The code of an offer for a special time: its code word and its last day's
+// month and day, two digits each, so anyone can read when it ends
+// (docs/specs/posts/christmas-code, "The code"). None for a dated special
+// offer, nor for an offer 2.27 saved with no last day.
+export function codeFor(occasion: Occasion, until: string): string {
+  const [, month, day] = until.split('-');
+  return `${OCCASION_INFO[occasion].code}-${month}${day}`;
+}
+
+export function offerCode(offer: Offer): string | null {
+  return offer.occasion && offer.until ? codeFor(offer.occasion, offer.until) : null;
+}
+
+// The line code writes right under the offer line.
+export function codeLine(offer: Offer): string | null {
+  const code = offerCode(offer);
+  return code && offer.lastDay ? `${CODE_EMOJI} Code ${code}, valid until ${offer.lastDay}` : null;
 }
 
 // The occasion's emoji in front of a text, once: code puts it there as its

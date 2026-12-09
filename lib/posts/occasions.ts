@@ -5,7 +5,9 @@ import { sentences } from './sentences';
 // button shows on the phone's calendar, the rules the post plan reads under
 // "### Special offer", and the words of its things, which never come from the
 // plan's image prompt, since code adds its own touch. Christmas is the only
-// one; New Year or Tết would be a new entry, in its own spec.
+// one; New Year or Tết would be a new entry, in its own spec. Each has its
+// code word: an offer's code is that word and its last day
+// (docs/specs/posts/christmas-code).
 
 export const OCCASIONS = ['christmas'] as const;
 export type Occasion = (typeof OCCASIONS)[number];
@@ -17,6 +19,7 @@ export const OCCASION_INFO: Record<
   {
     emoji: string;
     name: string;
+    code: string;
     from: MonthDay;
     to: MonthDay;
     rules: string[];
@@ -26,6 +29,7 @@ export const OCCASION_INFO: Record<
   christmas: {
     emoji: '🎄',
     name: 'Christmas',
+    code: 'XMAS',
     // To 7 January: Christmas for Russian and other Orthodox guests.
     from: { month: 12, day: 1 },
     to: { month: 1, day: 7 },
@@ -51,6 +55,21 @@ export function inSeason(occasion: Occasion, today: Date): boolean {
   const end = asNumber(to);
   return start <= end ? now >= start && now <= end : now >= start || now <= end;
 }
+
+// The season's last day on or after today, as an ISO date: 7 January of next
+// year from December, of this year in January. No offer of the season ends
+// after it (docs/specs/posts/christmas-code, "The last day").
+export function seasonEnd(occasion: Occasion, today: Date): string {
+  const { to } = OCCASION_INFO[occasion];
+  const now = asNumber({ month: today.getMonth() + 1, day: today.getDate() });
+  const year = today.getFullYear() + (now > asNumber(to) ? 1 : 0);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${year}-${pad(to.month)}-${pad(to.day)}`;
+}
+
+// The emoji that opens the line code writes under an offer line, with the
+// offer's code.
+export const CODE_EMOJI = '🎁';
 
 // The special time whose button shows today, if any.
 export function occasionInSeason(today: Date): Occasion | null {

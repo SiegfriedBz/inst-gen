@@ -330,12 +330,15 @@
       "badgeFree": "Free extra",
       "badgeEnded": "Offer ended",
       "lastDayDate": "last day {date}",
+      "pickDay": "Pick a day",
       "replacesSpecial": "This replaces your special offer.",
       "replacesChristmas": "This replaces your Christmas offer.",
       "christmas": {
         "add": "🎄 Christmas offer",
         "title": "Christmas offer",
         "line": "🎄 {what} · {count}",
+        "lineUntil": "🎄 {what} · {count} · until {date}",
+        "untilCode": "until {date} · code {code}",
         "badgeDiscount": "🎄 {percent}% off",
         "badgeFree": "🎄 Free extra"
       }

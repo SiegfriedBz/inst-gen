@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Offer } from '@/lib/posts/offer';
 import {
+  codeLine,
+  offerCode,
   offerLine,
   offerStory,
   offerTreatment,
@@ -178,5 +180,42 @@ describe('a Christmas offer line', () => {
     const line = `Christmas offer: 10% off our 90-minute ${'X'.repeat(77)}.`;
     expect(offerStory(line, '', undefined, true).fix).toBe('set');
     expect(offerStory(line, '', undefined, true, 3)).toEqual({ fix: 'too long' });
+  });
+});
+
+// docs/specs/posts/christmas-code, "The code": XMAS- and the last day's
+// month and day, two digits each.
+describe('a Christmas code', () => {
+  const until14: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Thai Massage'],
+    occasion: 'christmas',
+    until: '2026-12-14',
+    lastDay: 'Monday 14 December',
+  };
+
+  it('is XMAS- and the last day', () => {
+    expect(offerCode(until14)).toBe('XMAS-1214');
+    expect(offerCode({ ...until14, until: '2027-01-07', lastDay: 'Thursday 7 January' })).toBe(
+      'XMAS-0107',
+    );
+  });
+
+  it('only a Christmas offer with a last day has one', () => {
+    expect(offerCode(offer)).toBeNull();
+    expect(
+      offerCode({
+        kind: 'discount',
+        percent: 10,
+        treatments: ['Thai Massage'],
+        occasion: 'christmas',
+      }),
+    ).toBeNull();
+    expect(codeLine(offer)).toBeNull();
+  });
+
+  it('its line says the code and the last day in words', () => {
+    expect(codeLine(until14)).toBe('🎁 Code XMAS-1214, valid until Monday 14 December');
   });
 });

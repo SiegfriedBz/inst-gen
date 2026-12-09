@@ -330,12 +330,15 @@
       "badgeFree": "Bonus gratis",
       "badgeEnded": "Promo berakhir",
       "lastDayDate": "hari terakhir {date}",
+      "pickDay": "Pilih tanggal",
       "replacesSpecial": "Ini menggantikan promo spesial Anda.",
       "replacesChristmas": "Ini menggantikan promo Natal Anda.",
       "christmas": {
         "add": "🎄 Promo Natal",
         "title": "Promo Natal",
         "line": "🎄 {what} · {count}",
+        "lineUntil": "🎄 {what} · {count} · sampai {date}",
+        "untilCode": "sampai {date} · kode {code}",
         "badgeDiscount": "🎄 Diskon {percent}%",
         "badgeFree": "🎄 Bonus gratis"
       }
