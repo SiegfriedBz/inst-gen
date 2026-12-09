@@ -92,7 +92,7 @@ describe('the image prompt', () => {
       'Keep the subject in the middle of the frame, with calm space above and below it.',
     );
     expect(p).toMatch(/no text, letters, labels, logos or watermarks/i);
-    expect(IMAGE_PROMPT_VERSION).toBe('images-14');
+    expect(IMAGE_PROMPT_VERSION).toBe('images-15');
   });
 
   test('the two sentences, word for word, for two therapists', () => {
@@ -582,7 +582,7 @@ describe('the Christmas touch', () => {
   test('at Sen, the globe holds a conical hat', () => {
     const p = imagePrompt(back, undefined, christmas('Vietnamese'));
     expect(p).toContain(
-      'A discreet touch of Christmas on a small table or tray right beside the guest, at the height of the bed or mattress: a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside, holding a tiny Vietnamese conical hat. They sit level with the massage, in the middle band of the frame: never in the foreground at the bottom edge, never at the top. They are small, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. No other Christmas decoration.',
+      'A discreet touch of Christmas on a small table or tray beside the guest, at the height of the bed or mattress: a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside, holding a tiny Vietnamese conical hat. They are small, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. No other Christmas decoration.',
     );
   });
 
@@ -594,12 +594,34 @@ describe('the Christmas touch', () => {
 
   test('anywhere else, the globe holds nothing named', () => {
     const p = imagePrompt(back, undefined, christmas('Southeast Asian'));
-    expect(p).toContain('shining glitter inside. They sit level with the massage');
+    expect(p).toContain('shining glitter inside. They are small');
     expect(p).not.toContain('holding');
   });
 
+  // Amended 2026-12-09, the maintainer: "make the images balanced, the xmas
+  // attributes should not be in the center", with "golden number ratio on
+  // the main images items".
+  test('balanced on the golden ratio, the touch off the centre and in the post crop', () => {
+    const p = imagePrompt(back, undefined, christmas('Vietnamese'));
+    expect(p).toContain(
+      "Balanced on the golden ratio: the massage, where the therapist's hands work, sits on one golden-section line, a little more than a third in from one side of the frame; the Christmas touch sits toward the other side, near the other golden-section line, level with the massage. Neither is in the centre of the frame, and the touch is never at the bottom edge or at the top.",
+    );
+    // The post is the story's centred 4:5 crop: mid-height keeps both in it.
+    expect(p).toContain(
+      'Keep the subject at mid-height in the frame, with calm space above and below it.',
+    );
+    // The balance comes right after the touch it places.
+    expect(p.indexOf('Balanced on the golden ratio')).toBeGreaterThan(
+      p.indexOf('No other Christmas decoration.'),
+    );
+    expect(p).not.toContain('Keep the subject in the middle of the frame');
+  });
+
   test('no occasion, no touch', () => {
-    expect(imagePrompt(back, undefined, setup)).not.toMatch(/christmas|snow globe/i);
+    expect(imagePrompt(back, undefined, setup)).not.toMatch(/christmas|snow globe|golden ratio/i);
+    expect(imagePrompt(back, undefined, setup)).toContain(
+      'Keep the subject in the middle of the frame, with calm space above and below it.',
+    );
   });
 
   test("the plan's Christmas sentences go; code's cast and pose lines stay", () => {

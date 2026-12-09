@@ -1,4 +1,4 @@
-import { type Occasion, withoutOccasionThings } from './occasions';
+import { OCCASION_INFO, type Occasion, withoutOccasionThings } from './occasions';
 import { castLine, type Light, type Locals, poseLine, type Setup } from './setup';
 
 // What the image model reads: code's cast line from the post's set-up
@@ -12,10 +12,11 @@ import { castLine, type Light, type Locals, poseLine, type Setup } from './setup
 // the cast (docs/specs/posts/normal-bodies); a Christmas offer's touch after
 // the flower, and no Christmas thing from the post's own prompt
 // (docs/specs/posts/christmas-offer); images-14 puts the touch beside the
-// guest, level with the massage, so the post's centred 4:5 crop keeps it
-// (amended 2026-12-09). Bump the version with every change.
+// guest, level with the massage, so the post's centred 4:5 crop keeps it,
+// and images-15 balances the two on the golden ratio, neither in the centre
+// (amended twice on 2026-12-09). Bump the version with every change.
 
-export const IMAGE_PROMPT_VERSION = 'images-14';
+export const IMAGE_PROMPT_VERSION = 'images-15';
 
 // The wording of the 2026-11-23 test (docs/specs/posts/normal-bodies), the
 // therapists counted as the cast counts them (amended 2026-11-23): one, or a
@@ -72,19 +73,40 @@ const TOUCHES: Record<Occasion, (locals?: Locals) => string> = {
   christmas: (locals) => {
     const thing = GLOBE[locals ?? 'Southeast Asian'];
     return (
-      'A discreet touch of Christmas on a small table or tray right beside the guest, at the height of the bed or mattress: ' +
+      'A discreet touch of Christmas on a small table or tray beside the guest, at the height of the bed or mattress: ' +
       `a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside${thing ? `, holding ${thing}` : ''}. ` +
-      // The post is the story's centred 4:5 crop: the touch stays in its band.
-      'They sit level with the massage, in the middle band of the frame: never in the foreground at the bottom edge, never at the top. ' +
       'They are small, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. ' +
       'No other Christmas decoration. '
     );
   },
 };
 
-export function occasionTouch(occasion: Occasion, locals?: Locals): string {
-  return TOUCHES[occasion](locals);
+// Where the two sit in the frame: the massage on one golden-section line, the
+// touch toward the other, at the same height, so the image is balanced with
+// neither in its centre, and the post, the story's centred 4:5 crop, keeps
+// both (docs/specs/posts/christmas-offer, amended 2026-12-09). Asked in
+// words: the image model follows it roughly, not to the pixel.
+function balance(occasion: Occasion): string {
+  const touch = `the ${OCCASION_INFO[occasion].name} touch`;
+  return (
+    "Balanced on the golden ratio: the massage, where the therapist's hands work, sits on one golden-section line, a little more than a third in from one side of the frame; " +
+    `${touch} sits toward the other side, near the other golden-section line, level with the massage. ` +
+    'Neither is in the centre of the frame, and the touch is never at the bottom edge or at the top. '
+  );
 }
+
+// The touch, then where it sits.
+export function occasionTouch(occasion: Occasion, locals?: Locals): string {
+  return TOUCHES[occasion](locals) + balance(occasion);
+}
+
+// The subject stays where the post's centred 4:5 crop keeps it: in the middle
+// of the frame, or, when a special time's touch shares the frame, at
+// mid-height, off its centre.
+const FRAMING = {
+  centred: 'Keep the subject in the middle of the frame, with calm space above and below it. ',
+  balanced: 'Keep the subject at mid-height in the frame, with calm space above and below it. ',
+};
 
 // Day at the brightness of Svarga's 27 Oct images, never brighter: the lamps
 // are the main light and the garden is in shade; night a warm glow, never
@@ -126,7 +148,7 @@ export function imageStyle(
     'A warm, happy holiday mood: calm and restful, a treat the guest has earned. ' +
     'Realistic skin and textures, natural anatomy. No face is visible or recognisable. ' +
     'The image contains no text, letters, labels, logos or watermarks; bottles and jars are plain. ' +
-    'Keep the subject in the middle of the frame, with calm space above and below it. ' +
+    (occasion ? FRAMING.balanced : FRAMING.centred) +
     // The maintainer's verdicts on the first images (journal, 2026-10-25),
     // repeated from 2.2's image rules in case a post prompt drifts.
     "The massage is under way in the frame, with the therapist's hands. " +

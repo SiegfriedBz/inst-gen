@@ -52,6 +52,19 @@
   the height of the bed or mattress, level with the massage in the middle band
   of the frame; the spec is amended so. RED ` Tests  5 failed | 140 passed (145)`,
   GREEN ` Tests  145 passed (145)`.
+- 2026-12-09: before the next images, "makes the images balanced, the xmas
+  attributes should not be in the center", and "would it be possible to use
+  some golden number ratio on the main images items? or it s too complicated
+  and expensive?". It is words in the request, so it costs nothing. images-15:
+  the massage on one golden-section line, a little more than a third in from
+  one side; the touch toward the other side, near the other line, level with
+  the massage; neither in the centre, the touch never at the bottom edge or
+  at the top; the subject at mid-height, so the post's crop keeps both. Only
+  images with a special time's touch: the others keep "in the middle of the
+  frame", and the pinned images-10 prompts still match word for word. The
+  image model follows a composition asked in words roughly, not to the pixel
+  (spec, "Known limits"). RED ` Tests  6 failed | 140 passed (146)`, GREEN
+  ` Tests  146 passed (146)`.
 
 ## RED
 

@@ -116,14 +116,24 @@ which code adds to the image request:
   - Bali (Svarga): a Balinese temple gate, and the same for the rest of
     Indonesia (*Claude's call*);
   - anywhere else: no thing named, the image model picks (*Claude's call*);
-- both on a small table or tray right beside the guest, at the height of the
-  bed or mattress, level with the massage in the middle band of the image, so
-  the post's 4:5 crop shows them as well as the story: small, but sharp
-  enough to see; never in front of the massage, never covering a guest or a
-  therapist. *Amended 2026-12-09: in the first four images they sat on a tray
-  at the bottom edge, which the post's crop cut off; the maintainer: "both
-  stories and posts images should have visible xmas attributes, not just the
-  stories".*
+- both on a small table or tray beside the guest, at the height of the bed
+  or mattress: small, but sharp enough to see; never in front of the massage,
+  never covering a guest or a therapist.
+
+**Balanced on the golden ratio.** The image request asks for the massage on
+one golden-section line, a little more than a third in from one side of the
+image, and the Christmas touch toward the other side, near the other
+golden-section line, at the same height. Neither is in the centre, and the
+touch is never at the bottom edge or at the top, so the post's 4:5 crop, the
+middle of the story image, shows it as well as the story does. The images of
+posts without a Christmas offer keep today's framing, the subject in the
+middle. It costs nothing: it is words in the request the app already sends.
+*Amended twice on 2026-12-09. In the first four images the touch sat on a
+tray at the bottom edge, which the post's crop cut off; the maintainer: "both
+stories and posts images should have visible xmas attributes, not just the
+stories". Then, before the next images: "makes the images balanced, the xmas
+attributes should not be in the center", and "would it be possible to use
+some golden number ratio on the main images items?".*
 
 **Wider photos only.** Two of the four scenes code deals are close-ups with
 no tray or table in them: `detail` (a close view of the hands on the body)
@@ -211,6 +221,7 @@ Scenario: The images
   When the two images are made
   Then one is seen from the side and the other shows the room
   And each image request asks for red and gold baubles and a small snow globe with snow and glitter, holding a tiny conical hat
+  And it asks for the massage and the touch balanced on the golden ratio, at the same height, neither in the centre
   And no other sentence of it names Christmas or a Christmas thing
 
 Scenario: A new image keeps the touch
@@ -245,6 +256,8 @@ Scenario: No extra request
   another.
 - The thing inside the globe is tiny: on the post's 4:5 crop it may be hard
   to make out.
+- The golden ratio is asked in words: the image model follows it roughly,
+  not to the pixel.
 - Christmas posts have no close-ups, so their photos vary less while the
   offer is on.
 
