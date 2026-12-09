@@ -47,6 +47,16 @@
   text alike. The reader also replayed the recordings and read the 12 posts
   against the spec's word lists by hand: the same 5 came out, and none of
   the 7 others.
+- 2026-12-09: another item is being specified beside this one, roadmap 2.29
+  `posts/christmas-code`, on `claude/christmas-offer-code`. Once built, it
+  touches `lib/posts/checks.ts`, both prompt versions and the tests that pin
+  them, the two `posts-christmas.json` recordings and the roadmap. Whichever
+  of the two merges second is put on `develop` again: it takes the next free
+  version name (this spec's `posts-24` is the name only, as `posts-20` was
+  for reasons to book) and records the Christmas plans again on top of the
+  other's change.
+- 2026-12-09: the maintainer approved the spec, asked by its name: "Yes,
+  approve it".
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.

@@ -1,7 +1,8 @@
 ---
 title: "Text fits its image"
 description: "For a spa that comes to its guests, a post's text never names another part of the body than its image shows. The image decides and the text adapts: the prompt gives each post its part of the body in plain words, for every reason and for the story text; a laptop post may name the arms and hands, and a legs massage never speaks of laptop days. Code reads the question, the rest of the caption and the story text, asks once more for the text of a post that names another part, and puts a note on the post when it still does. No image is changed or made twice."
-status: draft
+status: approved
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-09T19:55:39Z }
 date: "2026-12-09"
 ---
 
