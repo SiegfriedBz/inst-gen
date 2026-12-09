@@ -235,7 +235,8 @@
       "price": "Harga ini tidak ada di situs Anda: {text}. Periksa sebelum memposting.",
       "duration": "Durasi ini tidak ada di situs Anda: {text}. Periksa sebelum memposting.",
       "banned": "Instagram mungkin tidak mengizinkan \"{text}\". Sebaiknya diganti.",
-      "offer": "Periksa penawaran di teks ini sebelum memposting: {text}."
+      "offer": "Periksa penawaran di teks ini sebelum memposting: {text}.",
+      "part": "Teks ini menyebut \"{text}\", padahal gambarnya menunjukkan bagian tubuh yang lain. Periksa sebelum memposting, atau ketuk \"Tulis teks baru\"."
     },
     "stale": "Detail bisnis Anda berubah sejak postingan ini dibuat.",
     "update": "Perbarui keterangan",

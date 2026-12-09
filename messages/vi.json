@@ -235,7 +235,8 @@
       "price": "Giá này không có trên trang web của bạn: {text}. Hãy kiểm tra trước khi đăng.",
       "duration": "Thời lượng này không có trên trang web của bạn: {text}. Hãy kiểm tra trước khi đăng.",
       "banned": "Instagram có thể không cho phép \"{text}\". Nên đổi từ này.",
-      "offer": "Kiểm tra ưu đãi trong nội dung này trước khi đăng: {text}."
+      "offer": "Kiểm tra ưu đãi trong nội dung này trước khi đăng: {text}.",
+      "part": "Nội dung này nhắc đến \"{text}\", nhưng hình ảnh lại cho thấy một phần cơ thể khác. Hãy kiểm tra trước khi đăng, hoặc chạm \"Viết chữ mới\"."
     },
     "stale": "Thông tin doanh nghiệp của bạn đã thay đổi kể từ khi tạo các bài đăng này.",
     "update": "Cập nhật chú thích",

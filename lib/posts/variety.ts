@@ -21,7 +21,7 @@ const BREAK = '\u0000';
 
 // The sentences of a text, emoji removed, empty ones left out: a flower
 // after the last stop is not a sentence of its own.
-function plainSentences(text: string): string[] {
+export function plainSentences(text: string): string[] {
   let out = text;
   for (const emoji of new Set(emojisIn(text))) out = out.replaceAll(emoji, BREAK);
   return out

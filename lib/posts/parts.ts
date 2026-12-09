@@ -1,5 +1,8 @@
+import type { Profile } from '@/lib/brand/profile';
+import type { Flag, Post } from './batch';
+import { paragraphsOf } from './paragraphs';
 import type { BodyPart } from './setup';
-import { folded } from './variety';
+import { folded, plainSentences } from './variety';
 
 // The parts of the guest's body a text names, read against the part its
 // image shows (docs/specs/posts/text-fits-image, "What code reads"). Code
@@ -150,4 +153,56 @@ export function otherPart(
   const named = partsNamed(text, treatments);
   if (named.length === 0 || named.some((n) => n.part === part)) return null;
   return [...new Set(named.map((n) => n.word))].join(', ');
+}
+
+// The names a text may hold that are no part of the guest's body: "Four-Hands
+// Massage", "Foot Reflexology".
+export function treatmentNames(profile: Profile): string[] {
+  return profile.offerings.map((offering) => offering.name);
+}
+
+// The words of a post's caption and of its story text that name another part
+// than its image shows.
+export type PartFault = { caption: string | null; story: string | null };
+
+function allWords(...found: (string | null)[]): string | null {
+  const words = found.flatMap((list) => (list ? list.split(', ') : []));
+  return words.length ? [...new Set(words)].join(', ') : null;
+}
+
+// A post's three texts, each read on its own: its question, the rest of its
+// caption, and its story text. Only a post with a reason is read (a business
+// that comes to its guests); an offer post's first paragraph is code's own
+// line. Null when the post isn't read or its three texts fit.
+export function partFault(post: Post, treatments: readonly string[] = []): PartFault | null {
+  const part = post.setup?.reason ? post.setup.bodyPart : undefined;
+  if (!part || part === 'whole body') return null;
+  const body = post.offer ? paragraphsOf(post.caption).slice(1).join('\n\n') : post.caption;
+  const [question = '', ...rest] = plainSentences(body);
+  const caption = allWords(
+    otherPart(question, part, treatments),
+    otherPart(rest.join('\n'), part, treatments),
+  );
+  const story = post.storyText ? otherPart(post.storyText, part, treatments) : null;
+  return caption || story ? { caption, story } : null;
+}
+
+const isNote = (flag: Flag) => flag.kind === 'part';
+
+// The post with its notes set from its texts as they are now: an older note
+// goes, the other kinds of note stay. A post that is never read, and never
+// was, comes back as it is.
+export function withPartFlags(post: Post, treatments: readonly string[] = []): Post {
+  const fault = partFault(post, treatments);
+  const noted = post.unchecked.some(isNote) || (post.storyUnchecked ?? []).some(isNote);
+  if (!fault && !noted) return post;
+  const note = (text: string | null | undefined): Flag[] => (text ? [{ kind: 'part', text }] : []);
+  const unchecked = [...post.unchecked.filter((f) => !isNote(f)), ...note(fault?.caption)];
+  const story = [...(post.storyUnchecked ?? []).filter((f) => !isNote(f)), ...note(fault?.story)];
+  const { storyUnchecked: had, ...rest } = post;
+  return {
+    ...rest,
+    unchecked,
+    ...(had !== undefined || story.length > 0 ? { storyUnchecked: story } : {}),
+  };
 }

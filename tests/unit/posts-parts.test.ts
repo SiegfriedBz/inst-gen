@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { otherPart, PART_WORDS, partsNamed } from '@/lib/posts/parts';
+import {
+  otherPart,
+  PART_WORDS,
+  partFault,
+  partsNamed,
+  treatmentNames,
+  withPartFlags,
+} from '@/lib/posts/parts';
 import type { BodyPart } from '@/lib/posts/setup';
+import { senProfile } from './helpers/brand';
+import { post, setupAt } from './helpers/posts';
 
 // The parts of the guest's body a text names, read against the part its
 // image shows (docs/specs/posts/text-fits-image, "What code reads").
@@ -110,5 +119,170 @@ describe('PART_WORDS', () => {
     for (const part of parts) {
       expect(PART_WORDS[part as keyof typeof PART_WORDS].length).toBeGreaterThan(0);
     }
+  });
+});
+
+// A post's three texts, each read on its own: its question, the rest of its
+// caption, and its story text (docs/specs/posts/text-fits-image).
+describe('partFault', () => {
+  const surf = post({
+    id: 'post-1',
+    caption:
+      'Tired legs after catching waves at Echo Beach? 🌸\n\n🛵 A therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. You rest on your bed while your legs loosen up for the afternoon 😊',
+    storyText: 'Tired legs from the surf? We come to your villa 🌸',
+    setup: setupAt('day', { reason: 'dayOut', bodyPart: 'back' }),
+  });
+  const twoOfYou = post({
+    id: 'post-1',
+    caption:
+      'Are both of you tired after climbing the Marble Mountains today? 🌸\n\n🛵 Two therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner 😊',
+    storyText: 'Marble Mountains in your legs? A Couple Massage today 🌸',
+    setup: setupAt('day', {
+      reason: 'twoOfYou',
+      bodyPart: 'shoulders and neck',
+      look: 'couple',
+      guests: 'couple',
+      therapists: 2,
+    }),
+  });
+  const onTheBack = (caption: string, storyText?: string) =>
+    post({ caption, storyText, setup: setupAt('day', { reason: 'dayOut', bodyPart: 'back' }) });
+
+  it('a caption and a story text that both name another part', () => {
+    expect(partFault(surf)).toEqual({ caption: 'legs', story: 'legs' });
+  });
+
+  it('a story text alone', () => {
+    expect(partFault(twoOfYou)).toEqual({ caption: null, story: 'legs' });
+  });
+
+  it('a question that fits, and an answer that names another part', () => {
+    expect(
+      partFault(
+        onTheBack(
+          'Sore back after the surf at Echo Beach? 🌸\n\n🛵 A therapist comes to your villa. She works your legs loose 😊',
+        ),
+      ),
+    ).toEqual({ caption: 'legs', story: null });
+  });
+
+  it('a question that names another part, and an answer that fits', () => {
+    expect(
+      partFault(onTheBack('Sore legs after the surf? 🌸\n\n🛵 She works your back loose 😊')),
+    ).toEqual({ caption: 'legs', story: null });
+  });
+
+  it('gives the words of both when the question and the answer each name another part', () => {
+    const laptop = post({
+      caption: 'Stiff neck after laptop days? 🌸\n\n🛵 She eases your shoulders 😊',
+      setup: setupAt('day', { reason: 'laptop', bodyPart: 'arms and hands' }),
+    });
+    expect(partFault(laptop)).toEqual({ caption: 'neck, shoulders', story: null });
+  });
+
+  it('a post whose three texts fit has no fault', () => {
+    expect(
+      partFault(
+        onTheBack(
+          'Sore back after the surf at Echo Beach? 🌸\n\n🛵 She works your back loose 😊',
+          'Surf in your back? We come to you 🌸',
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("an offer post's own line is never read, in its caption or its story text", () => {
+    const line = '10% off our 90-minute Four-Hands Massage, until Sunday 1 November 🌺';
+    const offer = post({
+      offer: true,
+      caption: `${line}\n\nStiff legs after a long flight to Seminyak? 🌺\n\n🛵 Two therapists come to your hotel room and work your legs in sync 😊`,
+      storyText: line,
+      setup: setupAt('night', {
+        reason: 'firstNight',
+        bodyPart: 'legs',
+        look: 'fourHands',
+        therapists: 2,
+      }),
+    });
+    expect(partFault(offer, ['Four-Hands Massage'])).toBeNull();
+    // The line is skipped in the caption whatever it holds.
+    const necks = '10% off our 60-minute Neck Care 🌺';
+    const other = { ...offer, caption: offer.caption.replace(line, necks), storyText: undefined };
+    expect(partFault(other)).toBeNull();
+  });
+
+  it('a post with no set-up, no reason or a set-up of the whole body is never read', () => {
+    const caption = 'Sore legs after the surf? 🌸\n\n🛵 She works your legs loose 😊';
+    expect(partFault(post({ caption }))).toBeNull();
+    expect(
+      partFault(post({ caption, setup: setupAt('day', { reason: undefined, bodyPart: 'back' }) })),
+    ).toBeNull();
+    expect(
+      partFault(post({ caption, setup: setupAt('day', { bodyPart: 'whole body' }) })),
+    ).toBeNull();
+  });
+});
+
+describe('withPartFlags', () => {
+  const caption = 'Sore legs after the surf? 🌸\n\n🛵 She works your legs loose 😊';
+  const back = setupAt('day', { reason: 'dayOut', bodyPart: 'back' });
+
+  it("sets the note beside the caption's other notes", () => {
+    const flagged = withPartFlags(
+      post({ caption, setup: back, unchecked: [{ kind: 'price', text: '450k' }] }),
+    );
+    expect(flagged.unchecked).toEqual([
+      { kind: 'price', text: '450k' },
+      { kind: 'part', text: 'legs' },
+    ]);
+    expect(flagged.storyUnchecked).toBeUndefined();
+  });
+
+  it("sets the story text's note in its own list", () => {
+    const flagged = withPartFlags(
+      post({
+        caption: 'Sore back after the surf? 🌸\n\n🛵 She works your back loose 😊',
+        storyText: 'Surf in your legs? We come to you 🌸',
+        setup: back,
+      }),
+    );
+    expect(flagged.unchecked).toEqual([]);
+    expect(flagged.storyUnchecked).toEqual([{ kind: 'part', text: 'legs' }]);
+  });
+
+  it('removes a note the text no longer needs, and no other', () => {
+    const fits = withPartFlags(
+      post({
+        caption: 'Sore back after the surf? 🌸\n\n🛵 She works your back loose 😊',
+        storyText: 'Surf in your back? We come to you 🌸',
+        setup: back,
+        unchecked: [
+          { kind: 'part', text: 'legs' },
+          { kind: 'price', text: '450k' },
+        ],
+        storyUnchecked: [{ kind: 'part', text: 'legs' }],
+      }),
+    );
+    expect(fits.unchecked).toEqual([{ kind: 'price', text: '450k' }]);
+    expect(fits.storyUnchecked).toEqual([]);
+  });
+
+  it('never writes the same note twice', () => {
+    const once = withPartFlags(post({ caption, setup: back }));
+    expect(withPartFlags(once).unchecked).toEqual([{ kind: 'part', text: 'legs' }]);
+  });
+
+  it('leaves a post that is never read as it is', () => {
+    const plain = post({ caption, unchecked: [{ kind: 'price', text: '450k' }] });
+    expect(withPartFlags(plain)).toEqual(plain);
+  });
+});
+
+describe('treatmentNames', () => {
+  it("gives the profile's offering names", () => {
+    expect(treatmentNames(senProfile())).toEqual([
+      'Vietnamese Traditional Massage',
+      'Foot Reflexology',
+    ]);
   });
 });

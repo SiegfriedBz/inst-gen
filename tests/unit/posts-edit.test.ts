@@ -392,3 +392,51 @@ describe('the story text', () => {
     ]);
   });
 });
+
+// A text that names another part of the body than its image
+// (docs/specs/posts/text-fits-image, "The note").
+describe('the note on a part of the body', () => {
+  const back = setupAt('day', { reason: 'dayOut', bodyPart: 'back' });
+  const legs = 'Sore legs after the surf at My Khe? 🌸\n\n🛵 A therapist comes to your villa 😊';
+  const fits = 'Sore back after the surf at My Khe? 🌸\n\n🛵 A therapist comes to your villa 😊';
+  const note = { kind: 'part', text: 'legs' } as const;
+
+  test('goes when the owner edits the caption so that it fits', () => {
+    const before = post({ caption: legs, setup: back, unchecked: [note] });
+    const edited = applyEdit(before, { caption: fits, hashtags: 'spa', altText: 'x' }, profile);
+    expect(edited.unchecked).toEqual([]);
+  });
+
+  test("comes when the owner's edit names another part", () => {
+    const before = post({ caption: fits, setup: back });
+    const edited = applyEdit(before, { caption: legs, hashtags: 'spa', altText: 'x' }, profile);
+    expect(edited.unchecked).toEqual([note]);
+  });
+
+  test('a story text keeps its note when the caption is edited', () => {
+    const before = post({
+      caption: legs,
+      storyText: 'Surf in your legs? We come to you 🌸',
+      setup: back,
+      unchecked: [note],
+      storyUnchecked: [note],
+    });
+    const edited = applyEdit(before, { caption: fits, hashtags: 'spa', altText: 'x' }, profile);
+    expect(edited.unchecked).toEqual([]);
+    expect(edited.storyUnchecked).toEqual([note]);
+  });
+
+  test('an out-of-date edited post keeps it while its text names another part', () => {
+    const stale = post({
+      caption: legs,
+      storyText: 'Surf in your legs? We come to you 🌸',
+      setup: back,
+      edited: true,
+      unchecked: [note],
+      storyUnchecked: [note],
+    });
+    const b = batch([stale], 'old');
+    expect(flagsFor(stale, b, profile)).toEqual([note]);
+    expect(storyFlagsFor(stale, b, profile)).toEqual([note]);
+  });
+});

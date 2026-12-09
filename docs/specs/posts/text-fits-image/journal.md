@@ -71,6 +71,15 @@
   "…stiff" at the end of a line says nothing of a "Back to…" on the next.
 - 2026-12-09, Task 2: the replay test's own word list is gone; it reads the
   reader's. "Temple" left the head's words: in Bali it is a place.
+- 2026-12-09, Task 3: of the edit tests, "the note goes when the owner edits
+  the caption so that it fits" passed from its first run: an edit already
+  recomputed every note from the new words, which dropped this one. The
+  three beside it failed, and it holds the rule now that the note is read
+  again.
+- 2026-12-09, Task 3: a post that is never read (no set-up, no reason, the
+  whole body) comes back from `withPartFlags` as the same object, so other
+  businesses' posts are untouched. The rest of a caption is read as one
+  text, its sentences apart, after the question.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -80,8 +89,10 @@
 - Task 1, no laptop days on the legs (posts-reasons.test.ts): `Tests  2 failed | 28 passed (30)`
 
 - Task 2, the reader (posts-parts.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet); then, for a line break between an ache word and a body word, `Tests  1 failed | 35 passed (36)`
+- Task 3, a post's fault and its note (posts-parts, posts-edit, posts-card-parts, posts-section): `Test Files  4 failed (4)`, `Tests  20 failed | 158 passed (178)`
 
 ## GREEN
 
 - Task 1 (posts-reasons.test.ts): `Tests  30 passed (30)`
 - Task 2 (posts-parts.test.ts): `Tests  36 passed (36)`
+- Task 3 (the four files and i18n-messages): `Test Files  5 passed (5)`, `Tests  185 passed (185)`
