@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { OfferSheet } from '@/components/posts/offer-sheet';
+import type { Occasion } from '@/lib/posts/occasions';
 import { DEFAULT_ANSWERS, type OfferAnswers } from '@/lib/posts/offer';
 import messages from '@/messages/en.json';
 
@@ -18,7 +19,14 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-function show(over: { treatments?: string[]; answers?: OfferAnswers } = {}): {
+function show(
+  over: {
+    treatments?: string[];
+    answers?: OfferAnswers;
+    occasion?: Occasion;
+    replaces?: 'special' | Occasion;
+  } = {},
+): {
   onDone: ReturnType<typeof vi.fn>;
   onAddTreatments: ReturnType<typeof vi.fn>;
 } {
@@ -33,6 +41,8 @@ function show(over: { treatments?: string[]; answers?: OfferAnswers } = {}): {
         answers={over.answers ?? DEFAULT_ANSWERS}
         onDone={onDone}
         onAddTreatments={onAddTreatments}
+        occasion={over.occasion}
+        replaces={over.replaces}
       />
     </NextIntlClientProvider>,
   );
@@ -125,5 +135,36 @@ describe('the offer sheet', () => {
     expect(
       (screen.getByRole('checkbox', { name: 'Thai Massage' }) as HTMLInputElement).checked,
     ).toBe(true);
+  });
+});
+
+// docs/specs/posts/christmas-offer, "The button": the special offer's first
+// two questions, no end date, and what it replaces.
+describe('the Christmas offer sheet', () => {
+  test('asks the first two questions, and not until when', () => {
+    const { onDone } = show({ occasion: 'christmas' });
+    expect(screen.getByRole('dialog', { name: 'Christmas offer' })).toBeTruthy();
+    expect(screen.queryByText('Until when?')).toBeNull();
+    tick('Thai Massage');
+    fireEvent.click(done());
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'discount', percent: 10, treatments: ['Thai Massage'] }),
+    );
+  });
+
+  test('says it replaces the special offer', () => {
+    show({ occasion: 'christmas', replaces: 'special' });
+    expect(screen.getByText('This replaces your special offer.')).toBeTruthy();
+  });
+
+  test('the special offer sheet says it replaces the Christmas offer', () => {
+    show({ replaces: 'christmas' });
+    expect(screen.getByRole('dialog', { name: 'Special offer' })).toBeTruthy();
+    expect(screen.getByText('This replaces your Christmas offer.')).toBeTruthy();
+  });
+
+  test('says nothing of the kind when nothing is set', () => {
+    show({ occasion: 'christmas' });
+    expect(screen.queryByText(/This replaces/)).toBeNull();
   });
 });

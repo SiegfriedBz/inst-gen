@@ -137,7 +137,7 @@ export function dealReasonSetups(
   });
   const looks = picks.map(({ look }) => look);
   const guests = dealGuests(looks, random);
-  const scenes = dealScenes(looks, random);
+  const scenes = dealScenes(looks, random, offer?.occasion !== undefined);
   // The first night is a night; otherwise one day and one night.
   const night = picks.findIndex(({ reason }) => reason === 'firstNight');
   const lights: Light[] =
@@ -158,6 +158,7 @@ export function dealReasonSetups(
     locals,
     light: lights[i],
     reason,
+    ...(offer?.occasion ? { occasion: offer.occasion } : {}),
   }));
 }
 

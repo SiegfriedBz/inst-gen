@@ -1,3 +1,4 @@
+import { OCCASION_INFO, type Occasion, withoutOccasionThings } from './occasions';
 import { castLine, type Light, type Locals, poseLine, type Setup } from './setup';
 
 // What the image model reads: code's cast line from the post's set-up
@@ -8,10 +9,16 @@ import { castLine, type Light, type Locals, poseLine, type Setup } from './setup
 // (docs/specs/posts/day-and-night-images); the therapists' look goes with the
 // cast and again in the last rules (docs/specs/posts/therapists-look); code's
 // pose and two sentences on normal bodies and a professional massage follow
-// the cast (docs/specs/posts/normal-bodies). Bump the version with every
-// change.
+// the cast (docs/specs/posts/normal-bodies); a Christmas offer's touch after
+// the flower, and no Christmas thing from the post's own prompt
+// (docs/specs/posts/christmas-offer); images-14 puts the touch beside the
+// guest, level with the massage, so the post's centred 4:5 crop keeps it,
+// and images-15 balances the two on the golden ratio, neither in the centre
+// (amended twice on 2026-12-09). The image model still leaves the touch low
+// most of the time, so the post of such an image is cut lower
+// (lib/posts/image-crop.ts). Bump the version with every change.
 
-export const IMAGE_PROMPT_VERSION = 'images-12';
+export const IMAGE_PROMPT_VERSION = 'images-15';
 
 // The wording of the 2026-11-23 test (docs/specs/posts/normal-bodies), the
 // therapists counted as the cast counts them (amended 2026-11-23): one, or a
@@ -53,6 +60,56 @@ export const PLACES: Record<Locals, { room: string; view: string; flower: string
   },
 };
 
+// What a Christmas snow globe holds: a thing of the business's country, by
+// where its therapists are from; nothing named where code doesn't know it
+// (docs/specs/posts/christmas-offer, "What the images show").
+const GLOBE: Record<Locals, string | null> = {
+  Vietnamese: 'a tiny Vietnamese conical hat',
+  Balinese: 'a tiny Balinese temple gate',
+  Indonesian: 'a tiny Balinese temple gate',
+  'Southeast Asian': null,
+};
+
+// Each special time's touch, in code's words.
+const TOUCHES: Record<Occasion, (locals?: Locals) => string> = {
+  christmas: (locals) => {
+    const thing = GLOBE[locals ?? 'Southeast Asian'];
+    return (
+      'A discreet touch of Christmas on a small table or tray beside the guest, at the height of the bed or mattress: ' +
+      `a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside${thing ? `, holding ${thing}` : ''}. ` +
+      'They are small, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. ' +
+      'No other Christmas decoration. '
+    );
+  },
+};
+
+// Where the two sit in the frame: the massage on one golden-section line, the
+// touch toward the other, at the same height, so the image is balanced with
+// neither in its centre (docs/specs/posts/christmas-offer, amended
+// 2026-12-09). Asked in words: the image model follows it roughly, not to the
+// pixel, and often keeps the touch on a tray near the bottom.
+function balance(occasion: Occasion): string {
+  const touch = `the ${OCCASION_INFO[occasion].name} touch`;
+  return (
+    "Balanced on the golden ratio: the massage, where the therapist's hands work, sits on one golden-section line, a little more than a third in from one side of the frame; " +
+    `${touch} sits toward the other side, near the other golden-section line, level with the massage. ` +
+    'Neither is in the centre of the frame, and the touch is never at the bottom edge or at the top. '
+  );
+}
+
+// The touch, then where it sits.
+export function occasionTouch(occasion: Occasion, locals?: Locals): string {
+  return TOUCHES[occasion](locals) + balance(occasion);
+}
+
+// The subject stays where the post's 4:5 cut keeps it: in the middle of the
+// frame, or, when a special time's touch shares the frame, at mid-height,
+// off its centre.
+const FRAMING = {
+  centred: 'Keep the subject in the middle of the frame, with calm space above and below it. ',
+  balanced: 'Keep the subject at mid-height in the frame, with calm space above and below it. ',
+};
+
 // Day at the brightness of Svarga's 27 Oct images, never brighter: the lamps
 // are the main light and the garden is in shade; night a warm glow, never
 // dark (the maintainer, 2026-10-28).
@@ -78,7 +135,12 @@ const LIGHTING: Record<Light, { light: string; whatever: string; view: string }>
 // With the set-up's locals, the cast line names the therapists' origin, so
 // the style line says "local"; a post saved before set-ups has none, so the
 // style line names them Southeast Asian and takes that row's place.
-export function imageStyle(locals?: Locals, light: Light = 'day', staffLook?: string): string {
+export function imageStyle(
+  locals?: Locals,
+  light: Light = 'day',
+  staffLook?: string,
+  occasion?: Occasion,
+): string {
   const who = locals ? 'local' : 'Southeast Asian';
   const place = PLACES[locals ?? 'Southeast Asian'];
   const lighting = LIGHTING[light];
@@ -88,7 +150,7 @@ export function imageStyle(locals?: Locals, light: Light = 'day', staffLook?: st
     'A warm, happy holiday mood: calm and restful, a treat the guest has earned. ' +
     'Realistic skin and textures, natural anatomy. No face is visible or recognisable. ' +
     'The image contains no text, letters, labels, logos or watermarks; bottles and jars are plain. ' +
-    'Keep the subject in the middle of the frame, with calm space above and below it. ' +
+    (occasion ? FRAMING.balanced : FRAMING.centred) +
     // The maintainer's verdicts on the first images (journal, 2026-10-25),
     // repeated from 2.2's image rules in case a post prompt drifts.
     "The massage is under way in the frame, with the therapist's hands. " +
@@ -101,6 +163,7 @@ export function imageStyle(locals?: Locals, light: Light = 'day', staffLook?: st
     `When the room shows, it is ${place.room}, open onto ${place.view}, ${lighting.view}; ` +
     'only green plants that grow here, never plants from elsewhere. ' +
     `When a tray, a table or the room shows, a touch of the place: ${place.flower}; no other kind of flower. ` +
+    (occasion ? occasionTouch(occasion, locals) : '') +
     "Any object from the guest's day is small, far in the background and out of focus. " +
     `Every therapist is a young ${who} woman with warm, golden-tan skin, as women from here have: ` +
     'smooth, healthy and glowing, yet real, with natural texture; never pale or white, never dark. ' +
@@ -202,8 +265,8 @@ export function imagePrompt(
   const asks = hint ? ` The owner asks: ${hint}.` : '';
   // A set-up saved before lights were dealt, or none, is a day.
   const light = setup?.light ?? 'day';
-  const style = imageStyle(setup?.locals, light, staffLook);
-  const post = cleanLight(postPrompt.trim(), light);
+  const style = imageStyle(setup?.locals, light, staffLook, setup?.occasion);
+  const post = withoutOccasionThings(cleanLight(postPrompt.trim(), light), setup?.occasion);
   const therapists = setup?.therapists ?? 1;
   const bodies = `${normalBodies(therapists)} ${professional(therapists)}`;
   if (!setup) return `${post}${asks} ${bodies} ${style}`;

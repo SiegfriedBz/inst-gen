@@ -6,6 +6,8 @@ import {
   offerTreatment,
   putOfferLineFirst,
   statesOffer,
+  withOccasionEmoji,
+  withoutOccasionEmoji,
 } from '@/lib/posts/offer-line';
 
 // An offer post's line, put by code (docs/specs/posts/offer-line-first), first
@@ -126,5 +128,55 @@ describe('offerStory', () => {
   it('gives no story text rather than one over 120', () => {
     const long = `Free Foot Reflexology with a 90-minute ${'Very '.repeat(12)}Long Massage, until Sunday 1 November.`;
     expect(offerStory(long, long, undefined, true)).toEqual({ fix: 'too long' });
+  });
+});
+
+// docs/specs/posts/christmas-offer, "What the posts say": code's line opens
+// on "Christmas offer: " with no end date, and code puts the 🎄 in front last.
+describe('a Christmas offer line', () => {
+  const christmas: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Traditional Balinese Massage'],
+    occasion: 'christmas',
+  };
+
+  it('says Christmas offer, and no end date', () => {
+    expect(offerLine(christmas, 'Traditional Balinese Massage')).toBe(
+      'Christmas offer: 10% off our 90-minute Traditional Balinese Massage.',
+    );
+    expect(
+      offerLine(
+        {
+          kind: 'freeExtra',
+          gift: 'Foot Massage',
+          treatments: ['Traditional Balinese Massage'],
+          occasion: 'christmas',
+        },
+        'Traditional Balinese Massage',
+      ),
+    ).toBe('Christmas offer: free Foot Massage with a 90-minute Traditional Balinese Massage.');
+  });
+
+  it('gets its 🎄 once', () => {
+    expect(withOccasionEmoji('Christmas offer: 10% off', christmas)).toBe(
+      '🎄 Christmas offer: 10% off',
+    );
+    expect(withOccasionEmoji('🎄 Christmas offer: 10% off', christmas)).toBe(
+      '🎄 Christmas offer: 10% off',
+    );
+    expect(withOccasionEmoji('10% off our 90-minute Thai Massage', offer)).toBe(
+      '10% off our 90-minute Thai Massage',
+    );
+    expect(withoutOccasionEmoji(' 🎄  Christmas offer: 10% off', christmas)).toBe(
+      'Christmas offer: 10% off',
+    );
+  });
+
+  // 120 characters with its flower: it fits alone, not with the 🎄 in front.
+  it('keeps room for its 🎄 in the story text', () => {
+    const line = `Christmas offer: 10% off our 90-minute ${'X'.repeat(77)}.`;
+    expect(offerStory(line, '', undefined, true).fix).toBe('set');
+    expect(offerStory(line, '', undefined, true, 3)).toEqual({ fix: 'too long' });
   });
 });

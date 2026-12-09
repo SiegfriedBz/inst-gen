@@ -24,13 +24,19 @@
 // (docs/specs/platform/easier-to-use). --record saves the call as
 // new-texts.json; --replay prints it through today's checks, with no request.
 //
-// Usage: pnpm eval:posts [slug…] [--record | --replay] [--offer | --new-texts] [--model=<id>]
+// With --christmas, each plan carries the fixture's Christmas offer
+// (fixtureChristmasOffer: 10% off its first two treatments, no end date),
+// with the seed "<slug>:christmas", and --record saves it as
+// posts-christmas.json (docs/specs/posts/christmas-offer, "Testing it").
+//
+// Usage: pnpm eval:posts [slug…] [--record | --replay] [--offer | --christmas | --new-texts] [--model=<id>]
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Recording, recordingTextModel, replayTextModel } from '@/lib/ai/replay';
 import { geminiTextModel, TEXT_MODELS } from '@/lib/ai/text-model';
 import {
   FIXTURES_DIR,
+  fixtureChristmasOffer,
   fixtureOffer,
   fixtureProfile,
   fixtureRecent,
@@ -51,6 +57,14 @@ const record = args.includes('--record');
 const withOffer = args.includes('--offer');
 const replay = args.includes('--replay');
 const newTexts = args.includes('--new-texts');
+const christmas = args.includes('--christmas');
+if (christmas && (withOffer || newTexts)) {
+  console.error('--christmas is a plan of its own: not with --offer or --new-texts.');
+  process.exit(1);
+}
+// The plan's offer, its recording and its seed.
+const variant = withOffer ? 'offer' : christmas ? 'christmas' : null;
+const FILE = variant ? `posts-${variant}.json` : 'posts.json';
 if (replay && record) {
   console.error('--replay makes no request: there is nothing to record.');
   process.exit(1);
@@ -201,10 +215,12 @@ for (const slug of slugs) {
     const profile = await fixtureProfile(dir);
     versions.add(promptVersionFor(profile));
     const fixture = replay ? loadFixture(dir) : null;
-    const replayed = withOffer ? fixture?.postsOffer : fixture?.posts;
-    if (replay && !replayed) {
-      throw new Error(`no ${withOffer ? 'posts-offer.json' : 'posts.json'} to replay`);
-    }
+    const replayed = withOffer
+      ? fixture?.postsOffer
+      : christmas
+        ? fixture?.postsChristmas
+        : fixture?.posts;
+    if (replay && !replayed) throw new Error(`no ${FILE} to replay`);
     let recording: Recording | null = null;
     const model = replayed
       ? replayTextModel(NO_BRAND_READ, { posts: replayed.recording })
@@ -220,14 +236,18 @@ for (const slug of slugs) {
     let result: PlanResult | null = null;
     let failed = '';
     let cause = '';
-    const offer = withOffer ? fixtureOffer(profile) : undefined;
+    const offer = withOffer
+      ? fixtureOffer(profile)
+      : christmas
+        ? fixtureChristmasOffer(profile)
+        : undefined;
     if (offer) console.log(`\n${slug} · offer: ${JSON.stringify(offer)}`);
     for await (const line of streamPlan(
-      { profile, recent: fixtureRecent(slug, withOffer), offer },
+      { profile, recent: fixtureRecent(slug, variant !== null), offer },
       {
         model,
         modelId: replayed?.modelId ?? modelId,
-        random: seededRandom(withOffer ? `${slug}:offer` : slug),
+        random: seededRandom(variant ? `${slug}:${variant}` : slug),
         // The run's log says why a plan failed.
         log: (entry) => {
           cause = entry.error ?? '';
@@ -250,8 +270,7 @@ for (const slug of slugs) {
         promptVersion: promptVersionFor(profile),
         recording,
       };
-      const file = withOffer ? 'posts-offer.json' : 'posts.json';
-      writeFileSync(join(dir, file), `${JSON.stringify(saved, null, 2)}\n`);
+      writeFileSync(join(dir, FILE), `${JSON.stringify(saved, null, 2)}\n`);
     }
   } catch (error) {
     console.log(

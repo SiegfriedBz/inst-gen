@@ -19,7 +19,14 @@ import { comesToGuests } from './guests';
 import { hookOnItsLine } from './hook-line';
 import { ctaFor } from './input';
 import { mentionsDay, OFFER_LIMITS, type Offer, PERCENT } from './offer';
-import { offerLine, offerStory, offerTreatment, putOfferLineFirst } from './offer-line';
+import {
+  offerLine,
+  offerStory,
+  offerTreatment,
+  putOfferLineFirst,
+  withOccasionEmoji,
+  withoutOccasionEmoji,
+} from './offer-line';
 import { factOnItsLine, joinQuestion, keepParagraphs } from './paragraphs';
 import { reasonRecords } from './reason-records';
 import type { Setup } from './setup';
@@ -111,8 +118,9 @@ function offerFlags(caption: string, { offer, carries }: OfferContext): Flag[] {
       flags.push({ kind: 'offer', text: `${n}%` });
     }
   }
-  if (carries && !mentionsDay(caption, offer.until)) {
-    flags.push({ kind: 'offer', text: offer.lastDay });
+  // An offer for a special time has no last day (docs/specs/posts/christmas-offer).
+  if (carries && offer.until && !mentionsDay(caption, offer.until)) {
+    flags.push({ kind: 'offer', text: offer.lastDay ?? offer.until });
   }
   return flags;
 }
@@ -300,6 +308,11 @@ function lineFirst(
   };
 }
 
+// The occasion's emoji in front of a text that opens on the offer line.
+function emojiFirst(text: string, line: string, offer: Offer): string {
+  return text.startsWith(line.replace(/\.$/, '')) ? withOccasionEmoji(text, offer) : text;
+}
+
 // The parts of a post the model writes again on a rewrite, and what code
 // changed in them.
 function checkedWords(
@@ -313,9 +326,18 @@ function checkedWords(
   // A business that comes to its guests reads in five parts
   // (docs/specs/posts/clear-structure).
   const guests = comesToGuests(profile);
+  // A Christmas offer's 🎄 is code's, put in front last
+  // (docs/specs/posts/christmas-offer): one the model wrote goes first.
+  const occasion = context?.carries && context.offer.occasion ? context.offer : null;
+  const given = occasion
+    ? {
+        caption: withoutOccasionEmoji(raw.caption, occasion),
+        storyText: raw.storyText && withoutOccasionEmoji(raw.storyText, occasion),
+      }
+    : raw;
   const offered = context?.carries
-    ? lineFirst(raw.caption, id, context, setupTreatment)
-    : { line: null, caption: raw.caption, dropped: [] };
+    ? lineFirst(given.caption, id, context, setupTreatment)
+    : { line: null, caption: given.caption, dropped: [] };
   // Never a price: the offer line holds none, so every caption goes the same
   // way (docs/specs/posts/two-suggestions).
   const priced = withoutPrices(offered.caption, id);
@@ -327,9 +349,9 @@ function checkedWords(
     : spa
       ? spaCaption(priced.text, id)
       : { caption: priced.text, dropped: [] };
-  const storyPriced = raw.storyText
-    ? withoutPrices(raw.storyText, id)
-    : { text: raw.storyText, dropped: [] };
+  const storyPriced = given.storyText
+    ? withoutPrices(given.storyText, id)
+    : { text: given.storyText, dropped: [] };
   const story = cleanStory(storyPriced.text?.trim() || undefined, { id, spa });
   let storyText = story.storyText;
   const storyDropped = [...storyPriced.dropped, ...story.dropped];
@@ -339,6 +361,7 @@ function checkedWords(
       caption,
       storyText && withLineStop(storyText, offered.line),
       spa,
+      occasion ? withOccasionEmoji('', occasion).length : 0,
     );
     storyText = fixed.storyText;
     if (fixed.fix)
@@ -351,8 +374,11 @@ function checkedWords(
   const short = stripped
     ? clearCaption(caption, id, offered.line !== null, stripped.removed)
     : shortCaption(caption, id, spa, offered.line !== null);
-  const shown = dropStopsBeforeEmoji(short.caption);
+  const stopped = dropStopsBeforeEmoji(short.caption);
+  const line = offered.line;
+  const shown = occasion && line ? emojiFirst(stopped, line, occasion) : stopped;
   if (storyText) storyText = dropStopsBeforeEmoji(storyText);
+  if (storyText && occasion && line) storyText = emojiFirst(storyText, line, occasion);
   const tags = dropForeignTags(cleanHashtags(raw.hashtags), profile);
   const tagsDropped = tags.dropped.map(({ tag, place }) => ({
     field: 'hashtags',

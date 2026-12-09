@@ -44,6 +44,8 @@ const BLOCKS: Record<SectionId, Block[]> = {
     'offer',
     ['offerKind', 'offerTreatments', 'offerUntil', 'offerDone'],
     'offerLine',
+    // docs/specs/posts/christmas-offer, "The owner guide".
+    'offerChristmas',
   ],
   instagram: [['save', 'copy', 'post', 'story'], 'link', 'alt', 'noImages', 'never'],
   reviews: ['paste', 'pick', 'other'],
@@ -82,6 +84,7 @@ export function OwnerGuide({
       free: t('posts.offer.badgeFree'),
     },
     'posts.offerLine': { button: t('posts.make') },
+    'posts.offerChristmas': { button: t('posts.offer.christmas.add') },
     'languages.switch': { lang: locale.toUpperCase() },
     'posts.open': { saved: t('posts.saved') },
     'posts.more': { button: t('posts.makeMore') },

@@ -270,3 +270,26 @@ describe('a look with two fixed parts', () => {
     expect(laptops).toBeGreaterThan(0);
   });
 });
+
+// docs/specs/posts/christmas-offer, "Wider photos only".
+describe('a Christmas offer for a business that comes to its guests', () => {
+  const christmas: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Balinese Massage', 'Couple Massage'],
+    occasion: 'christmas',
+  };
+
+  it('deals the two wider scenes and marks each set-up', () => {
+    for (const seed of SEEDS.slice(0, 10)) {
+      const setups = dealt(MIX, seed, [], christmas);
+      expect(setups.map((s) => s.scene).sort()).toEqual(['place', 'treatment']);
+      expect(setups.every((s) => s.occasion === 'christmas')).toBe(true);
+    }
+  });
+
+  it('leaves a dated offer as it was, with no occasion', () => {
+    const setups = dealt(MIX, 's0', [], offerOn(['Balinese Massage']));
+    expect(setups.some((s) => 'occasion' in s)).toBe(false);
+  });
+});

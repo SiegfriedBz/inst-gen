@@ -125,6 +125,20 @@ describe('the owner guide', () => {
     expect(posts?.lastElementChild?.textContent).toContain('✕');
   });
 
+  // docs/specs/posts/christmas-offer, "The owner guide".
+  test.each(LOCALES)('says how to set a Christmas offer, last, in %s', (locale) => {
+    const m = messagesFor(locale);
+    const last = show(locale).querySelector('#posts')?.lastElementChild?.textContent ?? '';
+    expect(last).toContain(m.posts.offer.christmas.add);
+    expect(last).toContain('✕');
+  });
+
+  test('the Christmas line in English, word for word', () => {
+    expect(show('en').querySelector('#posts')?.lastElementChild?.textContent).toBe(
+      'From 1 December to 7 January, 🎄 Christmas offer sets a Christmas offer the same way. It has no end date: tap ✕ when Christmas is over.',
+    );
+  });
+
   test.each(LOCALES)('your business is three numbered steps, in %s', (locale) => {
     const steps = show(locale).querySelectorAll('#business ol li');
     expect(steps).toHaveLength(3);

@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { replayTextModel } from '@/lib/ai/replay';
 import {
   FIXTURES_DIR,
+  fixtureChristmasOffer,
   fixtureOffer,
   fixtureProfile,
   fixtureRecent,
@@ -12,6 +13,7 @@ import {
 import type { PlanResult } from '@/lib/posts/batch';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { dropForeignTags } from '@/lib/posts/foreign-tags';
+import { OCCASION_INFO } from '@/lib/posts/occasions';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
 import { comesToGuests } from '@/lib/posts/reasons';
@@ -105,6 +107,62 @@ describe('recorded offer plans', () => {
     expect(carrying.length).toBeGreaterThanOrEqual(1);
     expect(carrying.length).toBeLessThanOrEqual(2);
   });
+});
+
+// The Christmas plans recorded by `pnpm eval:posts sen svarga --christmas
+// --record` (docs/specs/posts/christmas-offer, "Testing it"), posts-22: both
+// posts open on code's 🎄 line, once, the story text too; the question names
+// Christmas and no day of it; no "Offer ends"; the two wider scenes, each
+// set-up with its occasion; and no Christmas thing from the plan's own image
+// prompt (the final review of 2026-12-09).
+describe('recorded Christmas plans', () => {
+  test.each(['sen', 'svarga'])(
+    '%s replays with its Christmas offer',
+    { timeout: 20_000 },
+    async (slug) => {
+      const dir = join(FIXTURES_DIR, slug);
+      const fixture = loadFixture(dir);
+      if (!fixture.postsChristmas) throw new Error(`no posts-christmas.json for ${slug}`);
+      expect(fixture.postsChristmas.promptVersion).toBe('posts-22');
+      const profile = await fixtureProfile(dir);
+      const offer = fixtureChristmasOffer(profile);
+      const model = replayTextModel(noBrandRead, { posts: fixture.postsChristmas.recording });
+      let final: PlanResult | null = null;
+      for await (const line of streamPlan(
+        { profile, recent: fixtureRecent(slug, true), offer },
+        { model, random: seededRandom(`${slug}:christmas`) },
+        new AbortController().signal,
+      )) {
+        if (line.type === 'error') throw new Error(line.code);
+        if (line.type === 'final') final = line.result;
+      }
+      if (!final) throw new Error('no final line');
+      expect(final.offer).toEqual(offer);
+      expect(final.posts).toHaveLength(2);
+      expect(final.posts.map((p) => p.scene).sort()).toEqual(['place', 'treatment']);
+      const { emoji, things } = OCCASION_INFO.christmas;
+      const count = (text: string) => emojisIn(text).filter((e) => e === emoji).length;
+      for (const post of final.posts) {
+        expect(post.offer).toBe(true);
+        expect(post.setup?.occasion).toBe('christmas');
+        const treatment = offerTreatment(offer, post.setup?.treatment, post.caption);
+        if (!treatment) throw new Error(`no treatment on offer in ${post.id}`);
+        // As the owner sees it: the 🎄, then code's line without its stop.
+        const shown = `${emoji} ${offerLine(offer, treatment).replace(/\.$/, '')}`;
+        const [line, question] = paragraphsOf(post.caption);
+        expect(line.startsWith(shown)).toBe(true);
+        expect(post.storyText?.startsWith(shown)).toBe(true);
+        expect(count(post.caption)).toBe(1);
+        expect(count(post.storyText ?? '')).toBe(1);
+        expect(question).toMatch(/Christmas/);
+        expect(post.caption).not.toMatch(
+          /Christmas (?:Eve|Day)|\b2[45](?:st|th)? (?:of )?Dec|Dec\w* 2[45]\b/i,
+        );
+        expect(post.cta).not.toContain('Offer ends');
+        expect(post.imagePrompt).not.toMatch(things);
+      }
+    },
+  );
 });
 
 // A currency next to a number, or a number with k: "IDR 250k", "VND 500k".

@@ -5,7 +5,7 @@ import type { ImageBody } from '@/lib/posts/image';
 import { formatImageLog, type ImageLog } from '@/lib/posts/image-log';
 import { imagePrompt } from '@/lib/posts/image-prompt';
 import { makePostImage } from '@/lib/posts/image-run';
-import { fakeImageModel, tallPng } from './helpers/images';
+import { bandedPng, fakeImageModel, rowColour, tallPng } from './helpers/images';
 
 const body: ImageBody = {
   postId: 'post-3',
@@ -31,11 +31,67 @@ describe('makePostImage', () => {
     if (!out.ok) throw new Error(`expected ok, got ${out.code}`);
     expect(out.response.postId).toBe('post-3');
     expect(out.response.model).toBe('gemini-nano-banana-2.1');
-    expect(out.response.promptVersion).toBe('images-12');
+    expect(out.response.promptVersion).toBe('images-15');
     const story = await sharp(Buffer.from(out.response.story, 'base64')).metadata();
     const post = await sharp(Buffer.from(out.response.post, 'base64')).metadata();
     expect([story.width, story.height, story.format]).toEqual([1080, 1920, 'jpeg']);
     expect([post.width, post.height, post.format]).toEqual([1080, 1350, 'jpeg']);
+  });
+
+  // docs/specs/posts/christmas-offer: a new image keeps the touch, since the
+  // post's set-up carries its occasion.
+  test('a Christmas set-up: the model gets the Christmas touch', async () => {
+    const model = fakeImageModel(async () => ({ data: png, mediaType: 'image/png' }));
+    const setup = {
+      look: 'plain',
+      guests: 'woman',
+      therapists: 1,
+      bodyPart: 'back',
+      scene: 'place',
+      locals: 'Vietnamese',
+      light: 'day',
+      occasion: 'christmas',
+    } as const;
+    await makePostImage(
+      { ...body, first: false, scene: 'place', setup },
+      'sen',
+      { model },
+      new AbortController().signal,
+    );
+    expect(model.prompts[0]).toContain(
+      'a small snow globe with snow and shining glitter inside, holding a tiny Vietnamese conical hat.',
+    );
+  });
+
+  // docs/specs/posts/christmas-offer, "The post shows it too".
+  test('a Christmas set-up: the post is cut lower, to keep the touch', async () => {
+    const banded = await bandedPng();
+    const model = fakeImageModel(async () => ({ data: banded, mediaType: 'image/png' }));
+    const setup = {
+      look: 'plain',
+      guests: 'woman',
+      therapists: 1,
+      bodyPart: 'back',
+      scene: 'place',
+      locals: 'Vietnamese',
+      light: 'day',
+    } as const;
+    const postTop = async (withSetup: ImageBody['setup']) => {
+      const out = await makePostImage(
+        { ...body, scene: 'place', setup: withSetup },
+        'sen',
+        { model },
+        new AbortController().signal,
+      );
+      if (!out.ok) throw new Error(`expected ok, got ${out.code}`);
+      return rowColour(Buffer.from(out.response.post, 'base64'), 0);
+    };
+    // Without an occasion the post is the story's middle: its first row is
+    // still in the red band. With one, it starts lower, in the green.
+    expect((await postTop(setup)).r).toBeGreaterThan(200);
+    const low = await postTop({ ...setup, occasion: 'christmas' });
+    expect(low.g).toBeGreaterThan(200);
+    expect(low.r).toBeLessThan(80);
   });
 
   test('the model gets the post prompt then the style line', async () => {
@@ -141,7 +197,7 @@ describe('makePostImage', () => {
     const line = formatImageLog(logs[0]);
     expect(line).not.toContain(body.imagePrompt);
     expect(line).toMatch(
-      /^image owner=sen post=post-3 scene=detail hint=no cast=no look=no model=gemini-nano-banana-2\.1 prompt=images-12 size=1536x2752 story_bytes=\d+ post_bytes=\d+ model_ms=\d+ total_ms=\d+ outcome=ok usd=0\.05$/,
+      /^image owner=sen post=post-3 scene=detail hint=no cast=no look=no model=gemini-nano-banana-2\.1 prompt=images-15 size=1536x2752 story_bytes=\d+ post_bytes=\d+ model_ms=\d+ total_ms=\d+ outcome=ok usd=0\.05$/,
     );
     expect(formatImageLog(logs[1])).toContain('size=- story_bytes=- post_bytes=-');
   });

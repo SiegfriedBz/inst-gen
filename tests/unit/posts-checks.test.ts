@@ -774,6 +774,24 @@ describe('the special offer', () => {
     expect(offerFlags(findFlags(caption, profile(), { offer, carries: true }))).toEqual([]);
   });
 
+  // docs/specs/posts/christmas-offer: a Christmas offer has no last day.
+  it('a Christmas offer post has no last day to flag', () => {
+    const christmas: Offer = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Thai Massage'],
+      occasion: 'christmas',
+    };
+    expect(
+      offerFlags(
+        findFlags('Christmas offer: 10% off our 90-minute Thai Massage.', profile(), {
+          offer: christmas,
+          carries: true,
+        }),
+      ),
+    ).toEqual([]);
+  });
+
   it('an offer post without the last day is flagged', () => {
     expect(
       offerFlags(

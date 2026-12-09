@@ -71,7 +71,8 @@ export function profileHash(profile: Profile): string {
 }
 
 // The lines after a caption: the maintainer's own WhatsApp line, with the
-// offer's end on the line above it when an offer is given, and no stop before
+// offer's end on the line above it when an offer with an end is given (a
+// Christmas offer has none, docs/specs/posts/christmas-offer), and no stop before
 // the 👉 (docs/specs/posts/marketing-copy, "The offer's end, by the WhatsApp
 // line", amended 2026-11-20). A business that comes to its guests gets its 📍
 // and 🕑 lines first, each a paragraph, a line with nothing to say left out;
@@ -80,7 +81,7 @@ export function ctaFor(profile: Profile, offer?: Offer): string | null {
   const whatsapp = profile.contact.whatsapp?.value;
   if (!whatsapp) return null;
   const book = `👉 Book Your Wellness on WhatsApp today: ${whatsapp}`;
-  const last = offer ? `Offer ends ${offer.lastDay}\n${book}` : book;
+  const last = offer?.lastDay ? `Offer ends ${offer.lastDay}\n${book}` : book;
   if (!comesToGuests(profile)) return last;
   return [pinLine(profile), clockLine(profile), last].filter(Boolean).join('\n\n');
 }

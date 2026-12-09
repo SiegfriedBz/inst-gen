@@ -106,14 +106,15 @@ describe('streamPlan', () => {
 
   test('final carries the prompt version, the model and the profile hash', async () => {
     const model = replayTextModel(brand, { posts: planRecording() });
-    // A spa guests go to keeps the other businesses' prompt, posts-19 since
+    // A spa guests go to keeps the other businesses' prompt: posts-23 since
+    // docs/specs/posts/christmas-offer, posts-19 before it, since
     // docs/specs/posts/normal-bodies (docs/specs/posts/reasons-to-book).
     const lines = await drain(streamPlan(spaBody(), deps(model), new AbortController().signal));
     const final = lines.at(-1);
     expect(final).toMatchObject({
       type: 'final',
       result: {
-        promptVersion: 'posts-19',
+        promptVersion: 'posts-23',
         model: 'gemini-3.5-flash-lite',
         profileHash: profileHash(atTheSpa()),
       },
@@ -612,7 +613,7 @@ describe('reasons to book in the runs', () => {
     hours,
   });
 
-  test('a plan with posts-21, its reasons and no facts, and the types code gives', async () => {
+  test('a plan with posts-22, its reasons and no facts, and the types code gives', async () => {
     const { model, seen } = spying(planOf(tipped()));
     const entries: PostsLog[] = [];
     const result = await finalOf(
@@ -624,8 +625,8 @@ describe('reasons to book in the runs', () => {
     expect(seen[0].text).toContain('### Reasons');
     // No fact is dealt (docs/specs/posts/clear-structure).
     expect(seen[0].text).not.toContain('### Facts');
-    expect(result.promptVersion).toBe('posts-21');
-    expect(entries[0].promptVersion).toBe('posts-21');
+    expect(result.promptVersion).toBe('posts-22');
+    expect(entries[0].promptVersion).toBe('posts-22');
     expect(result.posts.map((p) => p.type)).toEqual(['offer', 'moment']);
     for (const p of result.posts) expect(p.setup?.reason).toBeDefined();
   });
@@ -641,7 +642,7 @@ describe('reasons to book in the runs', () => {
     const result = await finalOf(streamPlan(spaBody(), deps(model), signal()));
     expect(seen[0].system).toBe(planPrompt(false, true));
     expect(seen[0].text).toContain('### Questions');
-    expect(result.promptVersion).toBe('posts-19');
+    expect(result.promptVersion).toBe('posts-23');
   });
 
   test("the recent posts' reasons stay out of the next attempt", async () => {

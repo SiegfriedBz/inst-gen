@@ -34,6 +34,15 @@ test('an offer set in the sheet goes with the plan, and its two posts show the b
   await sheet.getByRole('checkbox', { name: 'Vietnamese Traditional Massage' }).check();
   await sheet.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('button', { name: /^10% off · 1 treatment · until / })).toBeVisible();
+  // The line spans the screen as before the Christmas button came beside it
+  // (docs/specs/posts/christmas-offer, the final review): as wide as "Make 2
+  // suggestions", its ✕ at the right edge.
+  const line = page
+    .getByRole('button', { name: /^10% off · 1 treatment · until / })
+    .locator('xpath=..');
+  const lineBox = await line.boundingBox();
+  const makeBox = await page.getByRole('button', { name: 'Make 2 suggestions' }).boundingBox();
+  expect(Math.abs((lineBox?.width ?? 0) - (makeBox?.width ?? 1))).toBeLessThanOrEqual(1);
 
   let sent: { offer?: { percent: number; until: string; lastDay: string } } = {};
   await page.route('**/api/posts/plan', async (route) => {

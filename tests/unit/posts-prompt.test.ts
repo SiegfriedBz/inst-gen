@@ -92,7 +92,7 @@ describe('planPrompt', () => {
   });
 
   it('has a version', () => {
-    expect(POSTS_PROMPT_VERSION).toBe('posts-19');
+    expect(POSTS_PROMPT_VERSION).toBe('posts-23');
   });
 });
 
@@ -365,6 +365,27 @@ describe('the special offer', () => {
       '- Free: Foot Reflexology, with a paid session',
     );
     expect(planUserText(postsModelInput(svargaProfile()), [])).not.toContain('Special offer');
+  });
+
+  // docs/specs/posts/christmas-offer, "What the posts say".
+  it('a Christmas offer: its rules and its lines, with no end date', () => {
+    const christmas: Offer = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Balinese massage'],
+      occasion: 'christmas',
+    };
+    const setups = dealSetups(svargaProfile(), christmas, seededRandom('t'));
+    const text = planUserText(postsModelInput(svargaProfile()), [], christmas, setups);
+    expect(
+      text.endsWith(
+        "### Special offer\n- 10% off\n- On: Balinese massage\n- Sessions: 90 minutes or longer\n- For: Christmas, with no end date: never write one.\n- Each offer post's question names Christmas once, as part of the guest's moment, and never one day of it (Christmas Eve, Christmas Day, 25 December): guests keep Christmas on different days.\n- The image prompts never name Christmas or a Christmas thing: the app adds its own.\n- Post 1's offer line: Christmas offer: 10% off our 90-minute Balinese massage.\n- Post 2's offer line: Christmas offer: 10% off our 90-minute Balinese massage.",
+      ),
+    ).toBe(true);
+    expect(text).not.toContain('- Until:');
+    expect(planUserText(postsModelInput(svargaProfile()), [], offer, setups)).not.toContain(
+      'Christmas',
+    );
   });
 
   it("gives a rewrite each carrying post's line, by id", () => {

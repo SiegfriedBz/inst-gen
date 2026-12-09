@@ -1,5 +1,6 @@
 import { type Dropped, POSTS_LIMITS } from './batch';
 import { addFlower, emojisIn, FLOWERS, stripEmojis } from './emoji';
+import { sentences } from './sentences';
 
 // The story text's cleanup and cut (docs/specs/posts/story-text, "Code's
 // checks"). Its flags are checks.ts's, which imports this module.
@@ -40,13 +41,8 @@ export function cutStory(text: string, max: number): string {
   return out;
 }
 
-// Sentences end at ".", "!" or "?" before a space or the end; what follows,
-// an emoji included, starts the next one.
-export function sentences(text: string): string[] {
-  const ends = [...text.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index + 1);
-  const starts = [0, ...ends];
-  return starts.map((start, i) => text.slice(start, ends[i])).filter((s) => s.trim());
-}
+// Sentences, as lib/posts/sentences.ts splits them.
+export { sentences };
 
 // A stop that ends no sentence: after a short abbreviation of a street, a title
 // or a unit ("Jl. Nelayan", "Mt. Batur", "60 Min. Package"), or before a
