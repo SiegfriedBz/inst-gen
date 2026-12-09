@@ -24,6 +24,11 @@
 - 2026-12-09: the model never sees the last day: the "### Special offer"
   block has no "- Until:" line for a Christmas offer. The story text of an
   offer with a code is always code's; it keeps the flower its line had.
+- 2026-12-09: an older guide test checked that the posts section ends on a
+  line with ✕; the Christmas line, now last, has none. The test reads the
+  line before it. Seen once under a heavy load, and gone on the next run: the
+  screen test "removing it brings the button back…" reads the suggestions
+  without waiting for them.
 
 ## RED
 
@@ -31,6 +36,7 @@ Task 1: ` Test Files  4 failed | 1 passed (5)` · `      Tests  13 failed | 75 p
 
 Task 3: ` Test Files  3 failed (3)` · `      Tests  11 failed | 97 passed (108)`
 Task 2: ` Test Files  8 failed | 1 passed (9)` · `      Tests  17 failed | 391 passed (408)`
+Task 4: ` Test Files  1 failed (1)` · `      Tests  4 failed | 35 passed (39)`
 
 ## GREEN
 
@@ -39,3 +45,5 @@ Task 1: ` Test Files  5 passed (5)` · `      Tests  88 passed (88)`
 Task 3: ` Test Files  3 passed (3)` · `      Tests  108 passed (108)`; whole suite ` Test Files  143 passed (143)` · `      Tests  2641 passed (2641)`
 
 Task 2: ` Test Files  9 passed (9)` · `      Tests  408 passed (408)`; whole suite ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`
+
+Task 4: ` Test Files  2 passed (2)` · `      Tests  46 passed (46)`, the messages test included
