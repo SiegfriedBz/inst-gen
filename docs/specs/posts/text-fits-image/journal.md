@@ -218,7 +218,9 @@ Seen besides, not from this item:
 - Svarga's Christmas post 1 says "your afternoon stays calm" on a night
   image: code records "describes the setting", and the light is the other
   one.
-- The maintainer's verdict on these posts is still to come.
+
+**The maintainer's verdict** (2026-12-09), on the 12 posts and the 2 new
+texts, read from the replay: "Yes, they're right".
 
 ## RED
 
@@ -243,3 +245,4 @@ Seen besides, not from this item:
 - Task 7 (usage-meter, posts-route-fix, posts-route, usage-routes): `Test Files  4 passed (4)`, `Tests  68 passed (68)`
 - Task 8 (posts-fixtures-replay.test.ts): `Test Files  1 passed (1)`, `Tests  33 passed (33)`
 - Task 9, the `posts-24` recordings (posts-fixtures-replay.test.ts): `Test Files  1 passed (1)`, `Tests  33 passed (33)`; `pnpm check`: `Test Files  143 passed (143)`, `Tests  2590 passed (2590)`
+- Task 10, the phone tests (Playwright, the whole suite, on port 3117 from a scratch config, with a text key that isn't real): `73 passed`, `1 skipped`
