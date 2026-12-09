@@ -102,6 +102,14 @@ describe('otherPart', () => {
     expect(otherPart(text, part)).toBe(expected);
   });
 
+  // The spec's own scenario, "Words that are not the guest's body".
+  it('reads the legs alone in a text with a treatment name, "come back" and "their hands"', () => {
+    const text =
+      'Tired legs after the climb? Two therapists come back to your villa for a Four-Hands Massage, and their hands work in step.';
+    expect(otherPart(text, 'legs', TREATMENTS)).toBeNull();
+    expect(partsNamed(text, TREATMENTS)).toEqual([{ part: 'legs', word: 'legs' }]);
+  });
+
   it("takes the business's treatment names out first", () => {
     expect(otherPart('10% off our 90-minute Four-Hands Massage 🌸', 'legs', TREATMENTS)).toBeNull();
     expect(otherPart('A therapist comes for Foot Reflexology.', 'legs', TREATMENTS)).toBeNull();

@@ -152,6 +152,10 @@
   recording again.
 - 2026-12-09, Task 9: the maintainer's OK for the run, "Yes, record now", and
   the text key line copied into this worktree by them.
+- 2026-12-09, Task 10: the spec's scenarios were gone through one by one
+  against the tests. One had no test of its own words, "Words that are not
+  the guest's body": its sentence is now in the reader's tests, and passed
+  at once.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -222,6 +226,69 @@ Seen besides, not from this item:
 **The maintainer's verdict** (2026-12-09), on the 12 posts and the 2 new
 texts, read from the replay: "Yes, they're right".
 
+## The final review (2026-12-09)
+
+A fresh reviewer read the whole branch up to the fixtures' commit
+(`7b27fca..a838b34`), before the recordings were made, so that a fix
+wouldn't mean recording twice. Its verdict: ready with fixes, nothing
+critical, and no finding that touches the prompt, so the recordings stand.
+It replayed the older recordings itself and found the same five posts.
+
+Fixed in one pass, each with a test that failed first:
+
+- **"Write new texts" could give back the owner's own words.** The second
+  answer was only compared with the first one. It is now refused when it is
+  the caption the owner asked to replace, or opens on its question: the
+  first answer stays, with its note.
+- **The reader raised false alarms.** It missed the image's own part in a
+  list ("Stiff neck and lower back", "neck, shoulders, and back", "Back and
+  shoulders tight", "your entire back and shoulders"), took "works on your
+  feet and calves" for a text off a foot massage, and read idioms as parts
+  ("Came back sore from…", "Put your feet up", "from your head to your
+  toes", "a weight off your shoulders", "clear your head") and the
+  therapist's own body ("with her forearms"). "Backache" and "headache" are
+  now words of the back and the head.
+- **After a second request, code's records and the log still described the
+  text that went.** They now drop what was said of it, take what code said
+  of the second text, and read the records about several posts together
+  again on the final texts. What was said of an image prompt stays.
+- **A slow answer from the pool could push the step past its 60 seconds**
+  (by 2 at most). The request now gets what is left after the pool answered,
+  and none starts once the owner is gone.
+- **Two tests couldn't fail.** The test of the recorded posts now says
+  outright: no fault, no note, no record, on the 12 posts and 2 new texts
+  the maintainer accepted; so they hold the reader when its lists grow. With
+  the older Svarga recording put back for a moment, it failed. The test of
+  "the time that is left" for a second post now runs on a clock; with the
+  time taken once for both posts, for a moment, it failed.
+- A comment said no reason carries a list of parts any more: `laptop` still
+  names the parts code can deal it, as the words to use. The three `posts-24`
+  laptop questions named the arms and hands, so the prompt stays.
+
+The spec gives "on your feet" among the set phrases that name nothing. Code
+now reads it that way only as an idiom ("back on your feet", "a day on your
+feet", "on your feet all day", "off your feet"): "works on your feet" names
+the feet. The spec's words stay as approved.
+
+Left as they are, for later:
+
+- An offer post with no offer line (no treatment for it, or a line the owner
+  edited away) has its question skipped by the reader; its answer is read.
+- On a new attempt, a post held back lets the other tile show first as
+  "Suggestion 1 of 1"; it moves to second place when the final line comes.
+- A page loaded before the deploy refuses a final line that holds the new
+  note, so that attempt fails on that phone. Only when a note is left; the
+  owners reload once after the deploy.
+- A fixture's second requests are kept by position: keep the post's id with
+  each before the first one is recorded.
+- Two lists of body words: `BODY_WORDS` (variety.ts) and `PART_WORDS`
+  (parts.ts).
+- The therapist's own body in a list ("with her palms, elbows and knees") is
+  read as the guest's.
+- Not proven by a real call: that the real model mends a text when asked
+  again. No second request was needed in the ten recorded calls; the unit
+  tests hold the path with made-up answers.
+
 ## RED
 
 - Task 1, no laptop days on the legs (posts-reasons.test.ts): `Tests  2 failed | 28 passed (30)`
@@ -233,6 +300,7 @@ texts, read from the replay: "Yes, they're right".
 - Task 6, the run (posts-run, posts-log): `Test Files  2 failed (2)`, `Tests  18 failed | 47 passed (65)`
 - Task 7, the pool (usage-meter, posts-route-fix): `Test Files  2 failed (2)`, `Tests  7 failed | 14 passed (21)`
 - Task 8, the fixtures (posts-fixtures-replay.test.ts): `Test Files  1 failed (1)`, `Tests  12 failed | 21 passed (33)`
+- The final review's fixes: new texts and the owner's own words (posts-run), `Tests  2 failed | 62 passed (64)`; the reader's false alarms (posts-parts), `Tests  16 failed | 56 passed (72)`; a slow pool and an owner gone (posts-part-fix), `Tests  2 failed | 18 passed (20)`; which posts were replaced (posts-part-fix), `Tests  6 failed | 14 passed (20)`; the records after a second request (posts-run), `Tests  3 failed | 64 passed (67)`
 
 ## GREEN
 
@@ -246,3 +314,6 @@ texts, read from the replay: "Yes, they're right".
 - Task 8 (posts-fixtures-replay.test.ts): `Test Files  1 passed (1)`, `Tests  33 passed (33)`
 - Task 9, the `posts-24` recordings (posts-fixtures-replay.test.ts): `Test Files  1 passed (1)`, `Tests  33 passed (33)`; `pnpm check`: `Test Files  143 passed (143)`, `Tests  2590 passed (2590)`
 - Task 10, the phone tests (Playwright, the whole suite, on port 3117 from a scratch config, with a text key that isn't real): `73 passed`, `1 skipped`
+- The final review's fixes, `pnpm check`: `Test Files  143 passed (143)`, `Tests  2621 passed (2621)`
+- The phone tests again, on the final code: `73 passed`, `1 skipped`
+- Task 10, the last `pnpm check`, after the spec's own sentence was added to the reader's tests: `Test Files  143 passed (143)`, `Tests  2622 passed (2622)`; the four replays print no note and no record of a part

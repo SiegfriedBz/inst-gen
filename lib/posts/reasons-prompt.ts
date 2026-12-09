@@ -31,8 +31,10 @@ const GOAL = `Who reads these posts: a tourist or expat near the business, on th
 // `partFrom` says where a post finds the part of the body its image shows:
 // its line under "### Reasons" in a plan, its "bodyPart" in a caption update
 // and new texts. Every reason whose question names a part takes it from
-// there, and none carries a list of its own
-// (docs/specs/posts/text-fits-image, "What the model is told").
+// there (docs/specs/posts/text-fits-image, "What the model is told").
+// firstNight lost its own list; laptop still names the parts code can deal
+// it, the arms and the hands among them, as the words to use and not as a
+// choice: its three posts-24 questions named the arms and hands, 3 of 3.
 const reasonRules = (
   intro: string,
   partFrom: string,
