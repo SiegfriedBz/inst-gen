@@ -65,6 +65,20 @@
   image model follows a composition asked in words roughly, not to the pixel
   (spec, "Known limits"). RED ` Tests  6 failed | 140 passed (146)`, GREEN
   ` Tests  146 passed (146)`.
+- 2026-12-09: the second four images (images-15, about $0.20, the first four
+  kept aside): the clothes are the spas' own (white tunic and trousers at
+  Sen, dark brown tunic and dark trousers at Svarga) and each image is
+  balanced, the touch off the centre. But three of the four posts still lost
+  the touch: the image model put it on a tray near the bottom of the story
+  again, whatever "level with the massage" and "never at the bottom edge"
+  said (seven of the eight images so far). Fighting it with more words would
+  cost a round each try. Instead the post of an image with a special time's
+  touch is cut lower: 470 rows down the story, leaving its last 100
+  (`storyAndPost(data, 'low')`). Tried for free first, by cutting the
+  eight stories again: all eight posts show the massage and the touch, and no
+  head is cut (the tallest therapist's bun sits at the top edge). The
+  request's words stay images-15. RED ` Tests  2 failed | 17 passed (19)`,
+  GREEN ` Tests  19 passed (19)`.
 
 ## RED
 

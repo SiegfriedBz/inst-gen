@@ -70,7 +70,9 @@ export async function makePostImage(
     entry.modelMs = Date.now() - started;
     if (!file) return end({ ok: false, code: 'image_blocked' });
     entry.usd = IMAGE_USD;
-    const out = await storyAndPost(file.data);
+    // An image with a special time's touch keeps it in the post too
+    // (docs/specs/posts/christmas-offer, "The post shows it too").
+    const out = await storyAndPost(file.data, body.setup?.occasion ? 'low' : 'centred');
     entry.size = `${out.inWidth}x${out.inHeight}`;
     entry.storyBytes = out.story.length;
     entry.postBytes = out.post.length;

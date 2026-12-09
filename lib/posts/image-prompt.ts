@@ -14,7 +14,9 @@ import { castLine, type Light, type Locals, poseLine, type Setup } from './setup
 // (docs/specs/posts/christmas-offer); images-14 puts the touch beside the
 // guest, level with the massage, so the post's centred 4:5 crop keeps it,
 // and images-15 balances the two on the golden ratio, neither in the centre
-// (amended twice on 2026-12-09). Bump the version with every change.
+// (amended twice on 2026-12-09). The image model still leaves the touch low
+// most of the time, so the post of such an image is cut lower
+// (lib/posts/image-crop.ts). Bump the version with every change.
 
 export const IMAGE_PROMPT_VERSION = 'images-15';
 
@@ -83,9 +85,9 @@ const TOUCHES: Record<Occasion, (locals?: Locals) => string> = {
 
 // Where the two sit in the frame: the massage on one golden-section line, the
 // touch toward the other, at the same height, so the image is balanced with
-// neither in its centre, and the post, the story's centred 4:5 crop, keeps
-// both (docs/specs/posts/christmas-offer, amended 2026-12-09). Asked in
-// words: the image model follows it roughly, not to the pixel.
+// neither in its centre (docs/specs/posts/christmas-offer, amended
+// 2026-12-09). Asked in words: the image model follows it roughly, not to the
+// pixel, and often keeps the touch on a tray near the bottom.
 function balance(occasion: Occasion): string {
   const touch = `the ${OCCASION_INFO[occasion].name} touch`;
   return (
@@ -100,9 +102,9 @@ export function occasionTouch(occasion: Occasion, locals?: Locals): string {
   return TOUCHES[occasion](locals) + balance(occasion);
 }
 
-// The subject stays where the post's centred 4:5 crop keeps it: in the middle
-// of the frame, or, when a special time's touch shares the frame, at
-// mid-height, off its centre.
+// The subject stays where the post's 4:5 cut keeps it: in the middle of the
+// frame, or, when a special time's touch shares the frame, at mid-height,
+// off its centre.
 const FRAMING = {
   centred: 'Keep the subject in the middle of the frame, with calm space above and below it. ',
   balanced: 'Keep the subject at mid-height in the frame, with calm space above and below it. ',

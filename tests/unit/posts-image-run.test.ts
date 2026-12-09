@@ -5,7 +5,7 @@ import type { ImageBody } from '@/lib/posts/image';
 import { formatImageLog, type ImageLog } from '@/lib/posts/image-log';
 import { imagePrompt } from '@/lib/posts/image-prompt';
 import { makePostImage } from '@/lib/posts/image-run';
-import { fakeImageModel, tallPng } from './helpers/images';
+import { bandedPng, fakeImageModel, rowColour, tallPng } from './helpers/images';
 
 const body: ImageBody = {
   postId: 'post-3',
@@ -61,6 +61,37 @@ describe('makePostImage', () => {
     expect(model.prompts[0]).toContain(
       'a small snow globe with snow and shining glitter inside, holding a tiny Vietnamese conical hat.',
     );
+  });
+
+  // docs/specs/posts/christmas-offer, "The post shows it too".
+  test('a Christmas set-up: the post is cut lower, to keep the touch', async () => {
+    const banded = await bandedPng();
+    const model = fakeImageModel(async () => ({ data: banded, mediaType: 'image/png' }));
+    const setup = {
+      look: 'plain',
+      guests: 'woman',
+      therapists: 1,
+      bodyPart: 'back',
+      scene: 'place',
+      locals: 'Vietnamese',
+      light: 'day',
+    } as const;
+    const postTop = async (withSetup: ImageBody['setup']) => {
+      const out = await makePostImage(
+        { ...body, scene: 'place', setup: withSetup },
+        'sen',
+        { model },
+        new AbortController().signal,
+      );
+      if (!out.ok) throw new Error(`expected ok, got ${out.code}`);
+      return rowColour(Buffer.from(out.response.post, 'base64'), 0);
+    };
+    // Without an occasion the post is the story's middle: its first row is
+    // still in the red band. With one, it starts lower, in the green.
+    expect((await postTop(setup)).r).toBeGreaterThan(200);
+    const low = await postTop({ ...setup, occasion: 'christmas' });
+    expect(low.g).toBeGreaterThan(200);
+    expect(low.r).toBeLessThan(80);
   });
 
   test('the model gets the post prompt then the style line', async () => {
