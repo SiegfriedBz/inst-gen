@@ -39,6 +39,9 @@
   (2.28). Seen, not from this item: "Your back relaxes completely" in
   Svarga's surf post, a word the prompt asks to avoid, and two misspelt
   hashtags there, "bestsplacanggu" and "dayspacangbul".
+- 2026-12-09: the maintainer read the four recorded posts, with the two
+  slips above told, and was asked "Would you post these 4 as they are?".
+  Their verdict: "Yes, as they are".
 
 ## RED
 
