@@ -46,12 +46,32 @@ export type SearchFixture = {
   answer: SearchModelAnswer;
 };
 
-// A post plan recorded for a fixture by `pnpm eval:posts --record`.
+// A post plan recorded for a fixture by `pnpm eval:posts --record`, with the
+// second requests its step made beside it, in their order
+// (docs/specs/posts/text-fits-image, "Testing it"): none when it made none.
 export type PostsFixture = {
   modelId: string;
   promptVersion: string;
   recording: Recording;
+  fixes?: Recording[];
 };
+
+// A fixture from the posts calls a step made, in their order: the first is
+// its plan, or its new texts; the rest are its second requests.
+export function postsFixture(
+  modelId: string,
+  promptVersion: string,
+  calls: Recording[],
+): PostsFixture {
+  const [recording, ...fixes] = calls;
+  if (!recording) throw new Error('no posts call to keep');
+  return { modelId, promptVersion, recording, ...(fixes.length > 0 ? { fixes } : {}) };
+}
+
+// What a replayed model takes from a fixture, so a replay makes no request.
+export function replayOf(fixture: PostsFixture): { posts: Recording; fixes?: Recording[] } {
+  return { posts: fixture.recording, ...(fixture.fixes ? { fixes: fixture.fixes } : {}) };
+}
 
 export type Fixture = {
   manifest: Manifest;

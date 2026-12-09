@@ -2,8 +2,14 @@
 // with code's checks, for the developer to judge against the spec's rubric
 // (docs/specs/posts/generate-copy, "Tests and evaluation"). The profile comes
 // from the fixture's recorded brand read and search, so only the plan spends
-// quota: 1 Gemini request per fixture, from the app's daily pool. A few slugs
-// at a time; never on a pilot day.
+// quota: 1 Gemini request per fixture, from the app's daily pool, and 1 more
+// for each post asked again because its text named another part of the body
+// than its image (docs/specs/posts/text-fits-image). A few slugs at a time;
+// never on a pilot day.
+//
+// --record keeps every posts call of the step, in order: the first is the
+// recording, the rest its second requests, so a replay makes no request. A
+// step with a call that was cut is not saved: run it again.
 //
 // With --offer, each plan carries the fixture's offer (fixtureOffer: 10% off
 // its first two treatments) and --record saves it as posts-offer.json
@@ -33,7 +39,7 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Recording, recordingTextModel, replayTextModel } from '@/lib/ai/replay';
-import { geminiTextModel, TEXT_MODELS } from '@/lib/ai/text-model';
+import { geminiTextModel, TEXT_MODELS, type TextModel } from '@/lib/ai/text-model';
 import {
   FIXTURES_DIR,
   fixtureChristmasOffer,
@@ -41,7 +47,8 @@ import {
   fixtureProfile,
   fixtureRecent,
   loadFixture,
-  type PostsFixture,
+  postsFixture,
+  replayOf,
 } from '@/lib/brand/fixtures';
 import type { PlanResult } from '@/lib/posts/batch';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
@@ -119,6 +126,46 @@ function print(result: PlanResult): void {
   for (const d of result.dropped) console.log(`  dropped ${d.field}: ${d.reason}`);
 }
 
+// The requests made to the real model, second requests and cut calls included.
+let requests = 0;
+
+// The real model, every posts call kept in order and every one started
+// counted: a call that was cut is started and never kept.
+function recorder(profile: Awaited<ReturnType<typeof fixtureProfile>>) {
+  const calls: Recording[] = [];
+  let started = 0;
+  const inner = recordingTextModel(
+    geminiTextModel({ postsModelId: modelId }),
+    { modelId, promptVersion: promptVersionFor(profile) },
+    () => {},
+    () => {},
+    (r) => {
+      calls.push(r);
+    },
+  );
+  const model: TextModel = {
+    ...inner,
+    streamPostPlan(input, signal) {
+      started += 1;
+      requests += 1;
+      return inner.streamPostPlan(input, signal);
+    },
+    streamPostRewrite(input, signal) {
+      started += 1;
+      requests += 1;
+      return inner.streamPostRewrite(input, signal);
+    },
+  };
+  // The fixture to save: none when a call was cut.
+  const fixture = () => {
+    if (started !== calls.length) {
+      throw new Error(`${started - calls.length} posts call(s) cut: not saved, run it again`);
+    }
+    return postsFixture(modelId, promptVersionFor(profile), calls);
+  };
+  return { model, fixture };
+}
+
 // The recorded plan's posts, as an attempt keeps them, with no request.
 async function replayedPlan(
   dir: string,
@@ -131,7 +178,7 @@ async function replayedPlan(
   for await (const line of streamPlan(
     { profile, recent: fixtureRecent(slug, false) },
     {
-      model: replayTextModel(NO_BRAND_READ, { posts: recorded.recording }),
+      model: replayTextModel(NO_BRAND_READ, replayOf(recorded)),
       modelId: recorded.modelId,
       random: seededRandom(slug),
     },
@@ -153,18 +200,9 @@ async function writeNewTexts(slug: string, dir: string): Promise<void> {
   const [post, other] = plan.posts;
   const replayed = replay ? loadFixture(dir).newTexts : null;
   if (replay && !replayed) throw new Error('no new-texts.json to replay');
-  let recording: Recording | null = null;
-  const model = replayed
-    ? replayTextModel(NO_BRAND_READ, { posts: replayed.recording })
-    : recordingTextModel(
-        geminiTextModel({ postsModelId: modelId }),
-        { modelId, promptVersion: promptVersionFor(profile) },
-        () => {},
-        () => {},
-        (r) => {
-          recording = r;
-        },
-      );
+  const real = replayed ? null : recorder(profile);
+  const model = replayed ? replayTextModel(NO_BRAND_READ, replayOf(replayed)) : real?.model;
+  if (!model) throw new Error('no model');
   let result: PlanResult | null = null;
   let failed = '';
   let cause = '';
@@ -190,13 +228,8 @@ async function writeNewTexts(slug: string, dir: string): Promise<void> {
   print({ ...plan, posts: [post], dropped: [] });
   console.log(`\n${slug} · new texts · after, ${Date.now() - started} ms`);
   print(result);
-  if (record && recording) {
-    const saved: PostsFixture = {
-      modelId,
-      promptVersion: promptVersionFor(profile),
-      recording,
-    };
-    writeFileSync(join(dir, 'new-texts.json'), `${JSON.stringify(saved, null, 2)}\n`);
+  if (record && real) {
+    writeFileSync(join(dir, 'new-texts.json'), `${JSON.stringify(real.fixture(), null, 2)}\n`);
   }
 }
 
@@ -221,18 +254,9 @@ for (const slug of slugs) {
         ? fixture?.postsChristmas
         : fixture?.posts;
     if (replay && !replayed) throw new Error(`no ${FILE} to replay`);
-    let recording: Recording | null = null;
-    const model = replayed
-      ? replayTextModel(NO_BRAND_READ, { posts: replayed.recording })
-      : recordingTextModel(
-          geminiTextModel({ postsModelId: modelId }),
-          { modelId, promptVersion: promptVersionFor(profile) },
-          () => {},
-          () => {},
-          (r) => {
-            recording = r;
-          },
-        );
+    const real = replayed ? null : recorder(profile);
+    const model = replayed ? replayTextModel(NO_BRAND_READ, replayOf(replayed)) : real?.model;
+    if (!model) throw new Error('no model');
     let result: PlanResult | null = null;
     let failed = '';
     let cause = '';
@@ -264,13 +288,8 @@ for (const slug of slugs) {
     made++;
     console.log(`\n${slug} · ${Date.now() - started} ms · ${result.posts.length} posts`);
     print(result);
-    if (record && recording) {
-      const saved: PostsFixture = {
-        modelId,
-        promptVersion: promptVersionFor(profile),
-        recording,
-      };
-      writeFileSync(join(dir, FILE), `${JSON.stringify(saved, null, 2)}\n`);
+    if (record && real) {
+      writeFileSync(join(dir, FILE), `${JSON.stringify(real.fixture(), null, 2)}\n`);
     }
   } catch (error) {
     console.log(
@@ -280,5 +299,5 @@ for (const slug of slugs) {
 }
 
 console.log(
-  `\nposts eval: ${made}/${slugs.length} made · prompt ${[...versions].join(', ')} · model ${modelId}${replay ? ' · replayed, no request' : ''}`,
+  `\nposts eval: ${made}/${slugs.length} made · prompt ${[...versions].join(', ')} · model ${modelId}${replay ? ' · replayed, no request' : ` · ${requests} request(s)`}`,
 );

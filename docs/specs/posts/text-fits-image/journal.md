@@ -124,6 +124,20 @@
   run a `takeFix`; the evals and the tests hand none, and always ask. When
   the usage store can't be reached, a text request is let through, as
   today: so is a second request.
+- 2026-12-09, Task 8: a fixture file is `{ modelId, promptVersion,
+  recording, fixes? }`: the step's first posts call, then its second
+  requests in the order they were made. `postsFixture` builds it and
+  `replayOf` hands it to a replayed model; the replay tests, `eval:posts` and
+  `eval:images` all go through them. The plan had the test of the recorded
+  posts fail first; it couldn't on its own, since the run already set the
+  note, so the helpers' own tests are the ones that failed first.
+- 2026-12-09, Task 8: `eval:posts --record` doesn't save a step in which a
+  posts call was cut (started and never finished): a second request missing
+  from the file would shift the ones after it onto the wrong post. It says
+  so and the run is made again. Its last line counts the requests made.
+- 2026-12-09, Task 8: the older recordings replayed through the script, with
+  no request: the five posts of the Goal print their note and their record,
+  the seven others and both new texts none.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -138,6 +152,7 @@
 - Task 5, the second request (posts-part-fix.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet)
 - Task 6, the run (posts-run, posts-log): `Test Files  2 failed (2)`, `Tests  18 failed | 47 passed (65)`
 - Task 7, the pool (usage-meter, posts-route-fix): `Test Files  2 failed (2)`, `Tests  7 failed | 14 passed (21)`
+- Task 8, the fixtures (posts-fixtures-replay.test.ts): `Test Files  1 failed (1)`, `Tests  12 failed | 21 passed (33)`
 
 ## GREEN
 
@@ -148,3 +163,4 @@
 - Task 5 (posts-part-fix.test.ts): `Test Files  1 passed (1)`, `Tests  17 passed (17)`
 - Task 6 (posts-run, posts-log): `Test Files  2 passed (2)`, `Tests  65 passed (65)`; the whole suite, `Test Files  142 passed (142)`, `Tests  2570 passed (2570)`
 - Task 7 (usage-meter, posts-route-fix, posts-route, usage-routes): `Test Files  4 passed (4)`, `Tests  68 passed (68)`
+- Task 8 (posts-fixtures-replay.test.ts): `Test Files  1 passed (1)`, `Tests  33 passed (33)`

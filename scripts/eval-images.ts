@@ -25,6 +25,7 @@ import {
   fixtureProfile,
   fixtureRecent,
   loadFixture,
+  replayOf,
 } from '@/lib/brand/fixtures';
 import type { Post } from '@/lib/posts/batch';
 import type { ImageLog } from '@/lib/posts/image-log';
@@ -61,7 +62,7 @@ async function recordedPosts(slug: string): Promise<{ posts: Post[]; staffLook?:
   if (!recorded) throw new Error(`no ${FILE} for ${slug}`);
   // With the cached photos, so the therapists' look the read saw is kept.
   const profile = await fixtureProfile(dir, { imageCache: join(CACHE_DIR, slug) });
-  const text = replayTextModel(recorded.recording, { posts: recorded.recording });
+  const text = replayTextModel(recorded.recording, replayOf(recorded));
   const body = christmas
     ? { profile, recent: fixtureRecent(slug, true), offer: fixtureChristmasOffer(profile) }
     : { profile, recent: [] };
