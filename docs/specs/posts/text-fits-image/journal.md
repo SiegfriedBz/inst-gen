@@ -57,10 +57,18 @@
   other's change.
 - 2026-12-09: the maintainer approved the spec, asked by its name: "Yes,
   approve it".
+- 2026-12-09, Task 1: the test that a new attempt never deals laptop days
+  with the legs or the feet passed from its first run, as the spec says it
+  would ("A new attempt already deals it that way"): it holds the rule. The
+  two that failed are for a post saved without a reason.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
 
 ## RED
 
+- Task 1, no laptop days on the legs (posts-reasons.test.ts): `Tests  2 failed | 28 passed (30)`
+
 ## GREEN
+
+- Task 1 (posts-reasons.test.ts): `Tests  30 passed (30)`
