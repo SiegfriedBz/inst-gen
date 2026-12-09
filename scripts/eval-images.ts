@@ -81,6 +81,14 @@ async function recordedPosts(slug: string): Promise<{ posts: Post[]; staffLook?:
 let spent = 0;
 for (const slug of slugs) {
   try {
+    // Without the saved site photos the replayed read drops what it saw in
+    // them, the therapists' look among them: no image is made so, since its
+    // clothes would be the model's (docs/specs/posts/christmas-offer, journal).
+    if (!existsSync(join(CACHE_DIR, slug))) {
+      const missing = `${CACHE_DIR}/${slug} is missing: the therapists' look would be dropped; copy it from another checkout`;
+      if (model) throw new Error(missing);
+      console.log(`\n${slug} · ⚠️ ${missing}`);
+    }
     const { posts, staffLook } = await recordedPosts(slug);
     if (!model) {
       console.log(`\n${slug} · ${posts.length} image requests, none sent`);

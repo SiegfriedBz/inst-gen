@@ -36,6 +36,15 @@
   figure in a conical hat on the tray, by the lotus; Svarga's two show them
   by the frangipani, the globe holding a Balinese temple gate. The
   maintainer's verdict: "images are perfect".
+- 2026-12-09: then, "images are perfect for every aspect except the
+  therapists clothes! the previous rules should apply". The four were made
+  without the spas' look: this checkout had no `.fixtures-cache/`, so the
+  replayed read dropped what it saw in the photos, the look among them. In the
+  app, the look comes from the owner's profile and still goes with every
+  image. With the cache copied from another checkout, the four requests carry
+  it: a white tunic and white trousers at Sen, a dark brown tunic and dark
+  trousers at Svarga. `eval:images` now refuses to spend without the cache,
+  and its dry run says so.
 
 ## RED
 
