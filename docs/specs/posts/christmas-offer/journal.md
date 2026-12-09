@@ -20,6 +20,17 @@
   already pinned it: it now says `images-13`, with no second test.
 - 2026-12-09: the two offer buttons sit in one wrapping row above "Make 2
   suggestions", so they stand side by side when they fit on the phone.
+- 2026-12-09: the Christmas plans (posts-22, gemini-3.5-flash-lite) for Sen
+  and Svarga are `posts-christmas.json`. Svarga's first call was cut by Google
+  ("finish other", 319 tokens out) and made again: 3 text requests in all.
+  All four posts open on code's 🎄 line, ask about "this Christmas" with no
+  day named, have no "Offer ends", and their story text is the line; their
+  image prompts name no Christmas thing. The dry run of the four image
+  requests: one `place` and one `treatment` scene per spa, a conical hat
+  in Sen's globe, a Balinese temple gate in Svarga's. Seen, not from this
+  item: Sen's laptop post asks about the back on a set-up of the arms and
+  hands, Svarga's surf post says legs on an image of the back, and Svarga's
+  four-hands answer opens on "Ttwo therapists".
 
 ## RED
 
