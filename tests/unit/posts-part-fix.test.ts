@@ -46,7 +46,7 @@ describe('fixParts', () => {
     const kept = fitting('post-1');
     const out = await fixParts([kept], opts(ask));
     expect(ask).not.toHaveBeenCalled();
-    expect(out).toEqual({ posts: [kept], dropped: [], fixes: 0, misses: 0 });
+    expect(out).toEqual({ posts: [kept], dropped: [], fixes: 0, misses: 0, replaced: [] });
   });
 
   it('takes the second text when it fits, and keeps the rest of the post', async () => {
@@ -89,6 +89,7 @@ describe('fixParts', () => {
       expect(out.posts[0].unchecked).toEqual([NOTE]);
       expect(out.posts[0].storyUnchecked).toEqual([NOTE]);
       expect(out.dropped).toEqual([KEPT]);
+      expect(out.replaced).toEqual([]);
       expect({ fixes: out.fixes, misses: out.misses }).toEqual({ fixes: 0, misses: 1 });
     },
   );
@@ -124,6 +125,7 @@ describe('fixParts', () => {
       ['post-2', BACK.caption],
     ]);
     expect(out.fixes).toBe(2);
+    expect(out.replaced).toEqual(['post-1', 'post-2']);
     expect(out.dropped.map((d) => d.reason)).toEqual([
       'post-1: asked again ("legs" on an image of the back)',
       'post-2: asked again ("legs" on an image of the back)',
@@ -182,6 +184,63 @@ describe('fixParts', () => {
     expect(done).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
     expect((await pending).misses).toBe(1);
+  });
+
+  // From the final review: the second post's request gets what is left then,
+  // not what was left when the first one started.
+  it('gives the second post the time that is left when its turn comes', async () => {
+    vi.useFakeTimers();
+    // Ten seconds are left of the step; the first request takes three.
+    const started = Date.now();
+    const msLeft = () => 10_000 - (Date.now() - started);
+    let cuts = 0;
+    const ask: SecondAsk = (asked, _other, signal) =>
+      asked.id === 'post-1'
+        ? new Promise((resolve) => setTimeout(() => resolve({ ...asked, ...BACK }), 3_000))
+        : new Promise(() => {
+            signal.addEventListener('abort', () => {
+              cuts += 1;
+            });
+          });
+    const pending = fixParts([onLegs('post-1'), onLegs('post-2')], opts(ask, { msLeft }));
+    await vi.advanceTimersByTimeAsync(9_999);
+    expect(cuts).toBe(0);
+    await vi.advanceTimersByTimeAsync(1);
+    const out = await pending;
+    expect(cuts).toBe(1);
+    expect({ fixes: out.fixes, misses: out.misses }).toEqual({ fixes: 1, misses: 1 });
+  });
+
+  // From the final review: a slow take from the pool never pushes the request
+  // past the step's time (decision 0005).
+  it('counts the time the pool took against the request', async () => {
+    vi.useFakeTimers();
+    const started = Date.now();
+    const msLeft = () => 6_500 - (Date.now() - started);
+    const take = () => new Promise<boolean>((resolve) => setTimeout(() => resolve(true), 1_500));
+    const never: SecondAsk = () => new Promise(() => {});
+    let done = false;
+    const pending = fixParts([onLegs()], opts(never, { msLeft, take })).then((out) => {
+      done = true;
+      return out;
+    });
+    await vi.advanceTimersByTimeAsync(6_499);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(done).toBe(true);
+    expect((await pending).misses).toBe(1);
+  });
+
+  it('makes no request when the owner leaves while the pool answers', async () => {
+    const gone = new AbortController();
+    const take = async () => {
+      gone.abort();
+      return true;
+    };
+    const ask = vi.fn(answers(BACK));
+    const out = await fixParts([onLegs()], opts(ask, { take, signal: gone.signal }));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.misses).toBe(1);
   });
 
   it("takes from the app's pool only for a post that needs a request, and makes none when it is empty", async () => {

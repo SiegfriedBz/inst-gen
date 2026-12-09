@@ -44,6 +44,10 @@ async function askOnce(
   const limit = new AbortController();
   const timer = setTimeout(() => limit.abort(), ms);
   const both = AbortSignal.any([signal, limit.signal]);
+  if (both.aborted) {
+    clearTimeout(timer);
+    return null;
+  }
   const ended = new Promise<null>((resolve) => {
     both.addEventListener('abort', () => resolve(null), { once: true });
   });
@@ -65,9 +69,18 @@ async function askOnce(
 export async function fixParts(
   posts: Post[],
   opts: FixOptions,
-): Promise<{ posts: Post[]; dropped: Dropped[]; fixes: number; misses: number }> {
+): Promise<{
+  posts: Post[];
+  dropped: Dropped[];
+  fixes: number;
+  misses: number;
+  // The ids of the posts whose text was replaced: code's other records about
+  // their first text no longer hold.
+  replaced: string[];
+}> {
   const out = [...posts];
   const dropped: Dropped[] = [];
+  const replaced: string[] = [];
   let fixes = 0;
   let misses = 0;
   for (const [i, post] of out.entries()) {
@@ -75,19 +88,32 @@ export async function fixParts(
     if (!fault) continue;
     const words = [...new Set([fault.caption, fault.story].flatMap((w) => w?.split(', ') ?? []))];
     const what = `"${words.join(', ')}" on an image of the ${post.setup?.bodyPart}`;
-    const ms = Math.min(FIX_MS, opts.msLeft());
     // The time first, so nothing is taken from the pool for no request.
-    const asks = !opts.signal.aborted && ms >= FIX_MIN_MS && (await (opts.take?.() ?? true));
+    const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
+    const taken = worth() && (await (opts.take?.() ?? true));
+    // The pool can be slow to answer: the request gets what is left after
+    // it, so the step never runs past its own time (decision 0005).
+    const ms = Math.min(FIX_MS, opts.msLeft());
     const other = out.find((_, j) => j !== i);
-    const fresh = asks ? await askOnce(opts.ask, post, other, ms, opts.signal) : null;
+    const fresh =
+      taken && ms > 0 && !opts.signal.aborted
+        ? await askOnce(opts.ask, post, other, ms, opts.signal)
+        : null;
     if (fresh && !partFault(fresh, opts.treatments)) {
       out[i] = fresh;
       fixes += 1;
+      replaced.push(post.id);
       dropped.push({ field: 'part', reason: `${post.id}: asked again (${what})` });
     } else {
       misses += 1;
       dropped.push({ field: 'part', reason: `${post.id}: ${what}` });
     }
   }
-  return { posts: out.map((p) => withPartFlags(p, opts.treatments)), dropped, fixes, misses };
+  return {
+    posts: out.map((p) => withPartFlags(p, opts.treatments)),
+    dropped,
+    fixes,
+    misses,
+    replaced,
+  };
 }

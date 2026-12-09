@@ -12,6 +12,7 @@ import {
   type RewriteBody,
 } from './batch';
 import {
+  batchRecords,
   carries,
   checkNewTexts,
   checkPlan,
@@ -45,6 +46,7 @@ import {
 } from './reasons-prompt';
 import { dealSetups, type Reason, type Setup } from './setup';
 import type { PostsLine } from './stream';
+import { repeatsQuestion } from './variety';
 
 // The post plan and its rewrite, end to end: one streamed model call, each
 // post checked as soon as it is complete, the batch checked at the end
@@ -98,20 +100,31 @@ type Step<T> = {
   // The posts complete in a partial: all but the last, which may still grow.
   complete: (partial: T, done: boolean) => ModelPost[] | null;
   finish: (final: T, streamed: Post[], dropped: Dropped[]) => { posts: Post[]; dropped: Dropped[] };
-  // The second request, for a business that comes to its guests only.
-  ask?: SecondAsk;
+  // The second request, for a business that comes to its guests only, and
+  // what code recorded about each second text, by post id.
+  second?: Second;
+  // A post that goes out beside the step's own, read with them: the
+  // attempt's other post, for new texts.
+  beside?: Post;
 };
+
+type Second = { ask: SecondAsk; records: Map<string, Dropped[]> };
+
+const keyOf = (d: Dropped) => `${d.field}\u0000${d.reason}`;
 
 // The second request for a post whose text names another part than its
 // image: the one "Write new texts" makes, for the same image, read to its
-// end and checked as new texts are. A failure is the caller's to catch.
+// end and checked as new texts are. A failure is the caller's to catch. It
+// keeps what code recorded about the second text itself: the records read on
+// several posts together are read again by the run, on the final texts.
 function secondAsk(
   body: { profile: PlanBody['profile']; offer?: Offer },
   input: Parameters<typeof newTextsUserText>[0],
   spa: boolean,
   deps: PostsDeps,
-): SecondAsk {
-  return async (post, other, signal) => {
+): Second {
+  const records = new Map<string, Dropped[]>();
+  const ask: SecondAsk = async (post, other, signal) => {
     const stream = deps.model.streamPostRewrite(
       {
         system: reasonsNewTextsPrompt(!!body.offer, spa, reasonsOf(post.setup ? [post.setup] : [])),
@@ -122,8 +135,49 @@ function secondAsk(
     for await (const _partial of stream) {
       // Read to its end: the final answer comes with the last partial.
     }
-    return checkNewTexts(await stream.final, post, other, body.profile, body.offer).posts[0];
+    const checked = checkNewTexts(await stream.final, post, other, body.profile, body.offer);
+    const [fresh] = checked.posts;
+    const together = new Set(
+      batchRecords(other ? [fresh, other] : [fresh], body.profile).map(keyOf),
+    );
+    records.set(
+      post.id,
+      checked.dropped.filter((d) => !together.has(keyOf(d))),
+    );
+    return fresh;
   };
+  return { ask, records };
+}
+
+// Code's records once a second request replaced a text
+// (docs/specs/posts/text-fits-image, "Code's records"; the final review,
+// 2026-12-09): what was said of the text that went is gone, what code said
+// of the second text is in, and the records read on several posts together
+// are read again on the final texts. What was said of an image prompt stays:
+// the image doesn't change.
+function recordsAfter(
+  before: { posts: Post[]; dropped: Dropped[] },
+  after: { posts: Post[]; replaced: string[] },
+  second: Second,
+  profile: PlanBody['profile'],
+  beside?: Post,
+): Dropped[] {
+  const read = (posts: Post[]) => batchRecords(beside ? [...posts, beside] : posts, profile);
+  const stale = new Set(read(before.posts).map(keyOf));
+  const ofReplaced = (d: Dropped) =>
+    after.replaced.some(
+      (id) => d.reason.startsWith(id) && /^[:' ]/.test(d.reason.slice(id.length)),
+    );
+  const kept = before.dropped.filter(
+    (d) => d.field === 'image' || !(stale.has(keyOf(d)) || ofReplaced(d)),
+  );
+  const all = [
+    ...kept,
+    ...after.replaced.flatMap((id) => second.records.get(id) ?? []),
+    ...read(after.posts),
+  ];
+  const seen = new Set<string>();
+  return all.filter((d) => !seen.has(keyOf(d)) && seen.add(keyOf(d)));
 }
 
 async function* run<T>(
@@ -185,7 +239,7 @@ async function* run<T>(
       streamed.push(checked.post);
       // A post whose text names another part than its image isn't shown until
       // that is settled: the owner never sees a text about to be replaced.
-      if (step.ask && partFault(checked.post, treatments)) continue;
+      if (step.second && partFault(checked.post, treatments)) continue;
       yield { type: 'post', index: streamed.length - 1, post: checked.post };
     }
   }
@@ -211,22 +265,27 @@ async function* run<T>(
     // The second requests run inside what is left of the step's time
     // (decision 0005), and never fail it.
     const deadline = started + (deps.timeoutMs ?? POSTS_TIMEOUT_MS);
-    const fixed = step.ask
+    const fixed = step.second
       ? await fixParts(checked.posts, {
           treatments,
-          ask: step.ask,
+          ask: step.second.ask,
           msLeft: () => deadline - Date.now(),
           take: deps.takeFix,
           signal,
         })
-      : { posts: checked.posts, dropped: [], fixes: 0, misses: 0 };
+      : { posts: checked.posts, dropped: [], fixes: 0, misses: 0, replaced: [] };
     // The owner left during a second request: there is nobody to answer.
     if (signal.aborted) return;
     entry.partFixes = fixed.fixes;
     entry.partMisses = fixed.misses;
     const result: PlanResult = {
       posts: fixed.posts,
-      dropped: [...checked.dropped, ...fixed.dropped],
+      dropped: [
+        ...(step.second && fixed.replaced.length > 0
+          ? recordsAfter(checked, fixed, step.second, profile, step.beside)
+          : checked.dropped),
+        ...fixed.dropped,
+      ],
       promptVersion: promptVersionFor(profile),
       model,
       profileHash: profileHash(profile),
@@ -303,7 +362,7 @@ export function streamPlan(
         return done ? posts : posts.slice(0, -1);
       },
       finish: (_final, streamed, dropped) => checkPlan(streamed, dropped, body.profile, body.offer),
-      ...(guests ? { ask: secondAsk(body, input, spa, deps) } : {}),
+      ...(guests ? { second: secondAsk(body, input, spa, deps) } : {}),
     },
     deps,
     signal,
@@ -345,7 +404,7 @@ export function streamRewrite(
       // A rewrite's posts are only shown once all are checked.
       complete: () => null,
       finish: (final) => checkRewrite(final, posts, body.profile, body.offer),
-      ...(guests ? { ask: secondAsk(body, input, spa, deps) } : {}),
+      ...(guests ? { second: secondAsk(body, input, spa, deps) } : {}),
     },
     deps,
     signal,
@@ -367,6 +426,7 @@ export function streamNewTexts(
   // The post keeps its reason, or gets one, and takes no fact
   // (docs/specs/posts/reasons-to-book, docs/specs/posts/clear-structure).
   const post = guests ? newTextsPost(body.post, body.other, deps.random ?? Math.random) : body.post;
+  const second = guests ? secondAsk(body, input, spa, deps) : null;
   return run(
     body.profile,
     {
@@ -384,10 +444,21 @@ export function streamNewTexts(
       complete: () => null,
       finish: (final) => checkNewTexts(final, post, body.other, body.profile, body.offer),
       // One post is asked for: the attempt's other post goes beside it again.
-      ...(guests
+      // The second answer is new against the words the owner asked to
+      // replace too, not only against the first answer: one that gives them
+      // back, or their question, is no answer (the final review, 2026-12-09).
+      ...(second
         ? {
-            ask: (fresh: Post, _alone: Post | undefined, s: AbortSignal) =>
-              secondAsk(body, input, spa, deps)(fresh, body.other, s),
+            second: {
+              records: second.records,
+              ask: async (fresh: Post, _alone: Post | undefined, s: AbortSignal) => {
+                const again = await second.ask(fresh, body.other, s);
+                const old =
+                  again && (again.caption === post.caption || repeatsQuestion(again, post));
+                return old ? null : again;
+              },
+            },
+            ...(body.other ? { beside: body.other } : {}),
           }
         : {}),
     },

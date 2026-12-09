@@ -506,6 +506,19 @@ function overused<K extends string>(values: K[], max: number): [K, number][] {
   return [...counts].filter(([, n]) => n > max);
 }
 
+// The records code reads on the texts of several posts together, once they
+// are final: sentences two posts share, words of the other time of day, the
+// copy rules, and the reasons' records. The run reads them again after a
+// second request replaced a text (docs/specs/posts/text-fits-image).
+export function batchRecords(posts: Post[], profile: Profile): Dropped[] {
+  return [
+    ...repeatRecords(posts),
+    ...posts.flatMap(lightRecords),
+    ...copyRecords(posts, profile),
+    ...reasonRecords(posts, profile),
+  ];
+}
+
 export function checkPlan(
   posts: Post[],
   dropped: Dropped[],
@@ -535,12 +548,7 @@ export function checkPlan(
   if (offer && kept.slice(0, 2).some((p) => p.type !== 'offer')) {
     out.push({ field: 'mix', reason: 'offer posts are not posts 1 and 2' });
   }
-  out.push(
-    ...repeatRecords(kept),
-    ...kept.flatMap(lightRecords),
-    ...copyRecords(kept, profile),
-    ...reasonRecords(kept, profile),
-  );
+  out.push(...batchRecords(kept, profile));
   return { posts: kept, dropped: out };
 }
 
@@ -573,12 +581,7 @@ export function checkRewrite(
     const { storyText: _story, storyUnchecked: _flags, ...rest } = post;
     return { ...rest, ...checked.words };
   });
-  dropped.push(
-    ...repeatRecords(posts),
-    ...posts.flatMap(lightRecords),
-    ...copyRecords(posts, profile),
-    ...reasonRecords(posts, profile),
-  );
+  dropped.push(...batchRecords(posts, profile));
   return { posts, dropped };
 }
 
@@ -621,12 +624,6 @@ export function checkNewTexts(
   const pair = other ? [fresh, other] : [fresh];
   return {
     posts: [fresh],
-    dropped: [
-      ...checked.dropped,
-      ...repeatRecords(pair),
-      ...pair.flatMap(lightRecords),
-      ...copyRecords(pair, profile),
-      ...reasonRecords(pair, profile),
-    ],
+    dropped: [...checked.dropped, ...batchRecords(pair, profile)],
   };
 }

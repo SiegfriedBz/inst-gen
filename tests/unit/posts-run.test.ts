@@ -1171,6 +1171,42 @@ describe('a text that names another part of the body than its image', () => {
     expect(calls).toHaveLength(2);
   });
 
+  // From the final review: the second answer is checked against the words the
+  // owner asked to replace, not only against the first answer.
+  test('"Write new texts" never gives back the words the owner asked to replace', async () => {
+    // The same question as the post has now, with another answer.
+    const now = backPost('a', 'Sore back after the surf at Echo Beach? 🌸\n\n🛵 Other words 😊');
+    const { model, calls } = counting(second('a', LEGS), [second('a', BACK)]);
+    const [fresh] = finalOf(
+      await drain(streamNewTexts({ profile: svargaProfile(), post: now }, deps(model), signal())),
+    ).posts;
+    expect(calls).toHaveLength(2);
+    expect(fresh.caption.startsWith('Sore legs after the surf at Echo Beach? 🌸')).toBe(true);
+    expect(fresh.unchecked).toContainEqual({ kind: 'part', text: 'legs' });
+  });
+
+  test('"Write new texts" never gives back the same caption, word for word', async () => {
+    // The caption as the checks leave it, taken from a first run.
+    const first = counting(second('a', BACK));
+    const [written] = finalOf(
+      await drain(
+        streamNewTexts(
+          { profile: svargaProfile(), post: backPost('a') },
+          deps(first.model),
+          signal(),
+        ),
+      ),
+    ).posts;
+    const now = backPost('a', written.caption);
+    const { model } = counting(second('a', LEGS), [second('a', BACK)]);
+    const [fresh] = finalOf(
+      await drain(streamNewTexts({ profile: svargaProfile(), post: now }, deps(model), signal())),
+    ).posts;
+    expect(fresh.caption).not.toBe(now.caption);
+    expect(fresh.caption.startsWith('Sore legs after the surf at Echo Beach? 🌸')).toBe(true);
+    expect(fresh.unchecked).toContainEqual({ kind: 'part', text: 'legs' });
+  });
+
   test('"Update captions" asks once more for the post that names another part only', async () => {
     const answer = answerOf([
       { id: 'a', ...BACK, hashtags: [], altText: 'x' },
@@ -1194,6 +1230,92 @@ describe('a text that names another part of the body than its image', () => {
       true,
     );
     expect(entries[0]).toMatchObject({ kind: 'rewrite', partFixes: 1, partMisses: 0 });
+  });
+
+  // From the final review: after a second request, the records and the log
+  // describe the text the owner gets, not the one that went.
+  test('the records follow the text that replaced the first', async () => {
+    const first = {
+      caption:
+        'Tired feet after a long walk? 🌸\n\nA therapist comes to you. It is IDR 990k tonight.',
+      storyText: 'Tired feet? We come to you 🌸',
+    };
+    const priced = {
+      caption:
+        'Rain over Canggu and no wish to go out? 🌸\n\nA therapist comes to your villa tonight. It is IDR 450k for 90 minutes.',
+      storyText: 'Rain in Canggu? We come to you 🌸',
+    };
+    const { model } = counting(planOf([{ ...modelPost(0), ...first }, modelPost(1)]), [
+      second('post-1', priced),
+    ]);
+    const entries: PostsLog[] = [];
+    const result = finalOf(
+      await drain(streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal())),
+    );
+    const reasons = result.dropped.map((d) => d.reason);
+    // Nothing about the text that went: its price, and no place named.
+    expect(reasons.filter((r) => r.includes('990k'))).toEqual([]);
+    expect(reasons).not.toContain('post-1 names no place');
+    // The second text's own record.
+    expect(
+      reasons.filter((r) => r.startsWith('post-1: price removed') && r.includes('450k')),
+    ).toHaveLength(1);
+    expect(entries[0].priceFixes).toBe(1);
+    // What was said of the image prompt and of the other post stays, once.
+    expect(reasons.filter((r) => r.endsWith('in the image prompt')).length).toBeGreaterThan(0);
+    expect(new Set(reasons).size).toBe(reasons.length);
+    expect(reasons).toContain(
+      `post-1: asked again ("feet" on an image of the ${result.posts[0].setup?.bodyPart})`,
+    );
+  });
+
+  test('a record about the two posts together is read again on the final texts', async () => {
+    // Both first texts end on a sentence that starts with "You"; the second
+    // text of post 1 doesn't.
+    const one = {
+      caption:
+        'Tired feet after walking around Canggu? 🌸\n\nA therapist comes to your Canggu villa. You rest your feet for the evening.',
+      storyText: 'Tired feet? We come to your villa 🌸',
+    };
+    const two = {
+      ...modelPost(1),
+      caption:
+        'Kids asleep in your Canggu villa? 🌺\n\nA therapist comes to your room. You never leave the villa.',
+      storyText: 'Kids asleep? We come to you 🌺',
+    };
+    const after = {
+      caption:
+        'Rain over Canggu and no wish to go out? 🌸\n\nA therapist comes to your villa tonight. Then the evening is yours.',
+      storyText: 'Rain in Canggu? We come to you 🌸',
+    };
+    const plan = planOf([{ ...modelPost(0), ...one }, two]);
+    const unfixed = finalOf(
+      await drain(streamPlan(body(), deps(counting(plan).model), signal())),
+    ).dropped.map((d) => d.reason);
+    expect(unfixed).toContain('endings start with "You" in post-1, post-2');
+    const fixed = finalOf(
+      await drain(
+        streamPlan(body(), deps(counting(plan, [second('post-1', after)]).model), signal()),
+      ),
+    ).dropped.map((d) => d.reason);
+    expect(fixed.filter((r) => r.startsWith('endings start with'))).toEqual([]);
+  });
+
+  test('"Write new texts": the records follow the second text too', async () => {
+    const priced = { ...LEGS, caption: `${LEGS.caption} It is IDR 990k tonight.` };
+    const { model } = counting(second('a', priced), [second('a', BACK)]);
+    const result = finalOf(
+      await drain(
+        streamNewTexts(
+          { profile: svargaProfile(), post: backPost('a'), other: backPost('b') },
+          deps(model),
+          signal(),
+        ),
+      ),
+    );
+    const reasons = result.dropped.map((d) => d.reason);
+    expect(reasons.filter((r) => r.includes('990k'))).toEqual([]);
+    expect(new Set(reasons).size).toBe(reasons.length);
   });
 
   test('a spa its guests come to: no text is read, no second request, no note', async () => {
