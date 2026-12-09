@@ -116,9 +116,14 @@ which code adds to the image request:
   - Bali (Svarga): a Balinese temple gate, and the same for the rest of
     Indonesia (*Claude's call*);
   - anywhere else: no thing named, the image model picks (*Claude's call*);
-- both on the tray or a side table, near the place's flower: small and to
-  the side, but sharp enough to see; never in front of the massage, never
-  covering a guest or a therapist.
+- both on a small table or tray right beside the guest, at the height of the
+  bed or mattress, level with the massage in the middle band of the image, so
+  the post's 4:5 crop shows them as well as the story: small, but sharp
+  enough to see; never in front of the massage, never covering a guest or a
+  therapist. *Amended 2026-12-09: in the first four images they sat on a tray
+  at the bottom edge, which the post's crop cut off; the maintainer: "both
+  stories and posts images should have visible xmas attributes, not just the
+  stories".*
 
 **Wider photos only.** Two of the four scenes code deals are close-ups with
 no tray or table in them: `detail` (a close view of the hands on the body)

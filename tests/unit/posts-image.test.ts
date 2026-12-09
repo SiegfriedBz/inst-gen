@@ -92,7 +92,7 @@ describe('the image prompt', () => {
       'Keep the subject in the middle of the frame, with calm space above and below it.',
     );
     expect(p).toMatch(/no text, letters, labels, logos or watermarks/i);
-    expect(IMAGE_PROMPT_VERSION).toBe('images-13');
+    expect(IMAGE_PROMPT_VERSION).toBe('images-14');
   });
 
   test('the two sentences, word for word, for two therapists', () => {
@@ -582,7 +582,7 @@ describe('the Christmas touch', () => {
   test('at Sen, the globe holds a conical hat', () => {
     const p = imagePrompt(back, undefined, christmas('Vietnamese'));
     expect(p).toContain(
-      'A discreet touch of Christmas on the tray or a side table, near the flower: a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside, holding a tiny Vietnamese conical hat. They are small and to the side, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. No other Christmas decoration.',
+      'A discreet touch of Christmas on a small table or tray right beside the guest, at the height of the bed or mattress: a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside, holding a tiny Vietnamese conical hat. They sit level with the massage, in the middle band of the frame: never in the foreground at the bottom edge, never at the top. They are small, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. No other Christmas decoration.',
     );
   });
 
@@ -594,7 +594,7 @@ describe('the Christmas touch', () => {
 
   test('anywhere else, the globe holds nothing named', () => {
     const p = imagePrompt(back, undefined, christmas('Southeast Asian'));
-    expect(p).toContain('shining glitter inside. They are small');
+    expect(p).toContain('shining glitter inside. They sit level with the massage');
     expect(p).not.toContain('holding');
   });
 

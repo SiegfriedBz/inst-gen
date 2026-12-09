@@ -11,9 +11,11 @@ import { castLine, type Light, type Locals, poseLine, type Setup } from './setup
 // pose and two sentences on normal bodies and a professional massage follow
 // the cast (docs/specs/posts/normal-bodies); a Christmas offer's touch after
 // the flower, and no Christmas thing from the post's own prompt
-// (docs/specs/posts/christmas-offer). Bump the version with every change.
+// (docs/specs/posts/christmas-offer); images-14 puts the touch beside the
+// guest, level with the massage, so the post's centred 4:5 crop keeps it
+// (amended 2026-12-09). Bump the version with every change.
 
-export const IMAGE_PROMPT_VERSION = 'images-13';
+export const IMAGE_PROMPT_VERSION = 'images-14';
 
 // The wording of the 2026-11-23 test (docs/specs/posts/normal-bodies), the
 // therapists counted as the cast counts them (amended 2026-11-23): one, or a
@@ -70,9 +72,11 @@ const TOUCHES: Record<Occasion, (locals?: Locals) => string> = {
   christmas: (locals) => {
     const thing = GLOBE[locals ?? 'Southeast Asian'];
     return (
-      'A discreet touch of Christmas on the tray or a side table, near the flower: ' +
+      'A discreet touch of Christmas on a small table or tray right beside the guest, at the height of the bed or mattress: ' +
       `a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside${thing ? `, holding ${thing}` : ''}. ` +
-      'They are small and to the side, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. ' +
+      // The post is the story's centred 4:5 crop: the touch stays in its band.
+      'They sit level with the massage, in the middle band of the frame: never in the foreground at the bottom edge, never at the top. ' +
+      'They are small, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. ' +
       'No other Christmas decoration. '
     );
   },

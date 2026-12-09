@@ -45,6 +45,13 @@
   it: a white tunic and white trousers at Sen, a dark brown tunic and dark
   trousers at Svarga. `eval:images` now refuses to spend without the cache,
   and its dry run says so.
+- 2026-12-09: and "both stories and posts images should have visible xmas
+  attributes, not just the stories": the post is the story's centred 4:5
+  crop, and the touch sat on a tray at the bottom edge, which the crop cut
+  off. images-14 puts it on a small table or tray right beside the guest, at
+  the height of the bed or mattress, level with the massage in the middle band
+  of the frame; the spec is amended so. RED ` Tests  5 failed | 140 passed (145)`,
+  GREEN ` Tests  145 passed (145)`.
 
 ## RED
 
