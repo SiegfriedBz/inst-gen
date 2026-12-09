@@ -118,6 +118,12 @@
   the recording and each rewrite call after it with the next second request;
   with none recorded, that call fails. So the older recordings replay to
   their first texts, with the note on the five posts.
+- 2026-12-09, Task 7: a second request is its own metered action,
+  `partFixes`, tied to the posts' model and to no owner limit, so it takes
+  from the app's daily pool and from nothing else. The three routes hand the
+  run a `takeFix`; the evals and the tests hand none, and always ask. When
+  the usage store can't be reached, a text request is let through, as
+  today: so is a second request.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -131,6 +137,7 @@
 - Task 4, the prompt (posts-reasons-prompt, posts-prompt, posts-run): `Test Files  2 failed | 1 passed (3)`, `Tests  12 failed | 140 passed (152)`; then, for the sentence that says what each line under "### Reasons" holds, `Tests  1 failed | 27 passed (28)`
 - Task 5, the second request (posts-part-fix.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet)
 - Task 6, the run (posts-run, posts-log): `Test Files  2 failed (2)`, `Tests  18 failed | 47 passed (65)`
+- Task 7, the pool (usage-meter, posts-route-fix): `Test Files  2 failed (2)`, `Tests  7 failed | 14 passed (21)`
 
 ## GREEN
 
@@ -140,3 +147,4 @@
 - Task 4 (the three files): `Test Files  3 passed (3)`, `Tests  153 passed (153)`; the whole suite, `Test Files  141 passed (141)`, `Tests  2536 passed (2536)`
 - Task 5 (posts-part-fix.test.ts): `Test Files  1 passed (1)`, `Tests  17 passed (17)`
 - Task 6 (posts-run, posts-log): `Test Files  2 passed (2)`, `Tests  65 passed (65)`; the whole suite, `Test Files  142 passed (142)`, `Tests  2570 passed (2570)`
+- Task 7 (usage-meter, posts-route-fix, posts-route, usage-routes): `Test Files  4 passed (4)`, `Tests  68 passed (68)`

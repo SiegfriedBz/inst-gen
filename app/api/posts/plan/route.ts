@@ -3,7 +3,7 @@ import { getCurrentOwner } from '@/lib/pilot/current-owner';
 import { POSTS_ERROR_STATUS, planBodySchema } from '@/lib/posts/batch';
 import { streamPlan } from '@/lib/posts/run';
 import { encodePostsLine } from '@/lib/posts/stream';
-import { takeUsage, usageRefusal } from '@/lib/usage/meter';
+import { takePartFix, takeUsage, usageRefusal } from '@/lib/usage/meter';
 import { giveBackOnError } from '@/lib/usage/stream';
 
 // Plans two posts from the brand profile and streams them as
@@ -32,7 +32,10 @@ export async function POST(request: Request): Promise<Response> {
   }
   const usage = await takeUsage({ ownerId, action: 'attempts' });
   if (!usage.ok) return usageRefusal(usage.code, usage.resetsAt);
-  const lines = giveBackOnError(streamPlan(body, defaultPostsDeps(), request.signal), usage.ticket);
+  // A second request for a text that names another part than its image counts
+  // in the app's pool, never in the owner's day (docs/specs/posts/text-fits-image).
+  const deps = { ...defaultPostsDeps(), takeFix: () => takePartFix(ownerId) };
+  const lines = giveBackOnError(streamPlan(body, deps, request.signal), usage.ticket);
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async pull(controller) {

@@ -3,7 +3,7 @@ import { getCurrentOwner } from '@/lib/pilot/current-owner';
 import { newTextsBodySchema, POSTS_ERROR_STATUS } from '@/lib/posts/batch';
 import { streamNewTexts } from '@/lib/posts/run';
 import { encodePostsLine } from '@/lib/posts/stream';
-import { takeUsage, usageRefusal } from '@/lib/usage/meter';
+import { takePartFix, takeUsage, usageRefusal } from '@/lib/usage/meter';
 import { giveBackOnError } from '@/lib/usage/stream';
 
 // New words for one suggestion, its images kept, streamed as NDJSON
@@ -32,10 +32,10 @@ export async function POST(request: Request): Promise<Response> {
   }
   const usage = await takeUsage({ ownerId, action: 'newTexts' });
   if (!usage.ok) return usageRefusal(usage.code, usage.resetsAt);
-  const lines = giveBackOnError(
-    streamNewTexts(body, defaultPostsDeps(), request.signal),
-    usage.ticket,
-  );
+  // A second request for a text that names another part than its image counts
+  // in the app's pool, never in the owner's day (docs/specs/posts/text-fits-image).
+  const deps = { ...defaultPostsDeps(), takeFix: () => takePartFix(ownerId) };
+  const lines = giveBackOnError(streamNewTexts(body, deps, request.signal), usage.ticket);
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async pull(controller) {
