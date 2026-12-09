@@ -31,6 +31,11 @@
   item: Sen's laptop post asks about the back on a set-up of the arms and
   hands, Svarga's surf post says legs on an image of the back, and Svarga's
   four-hands answer opens on "Ttwo therapists".
+- 2026-12-09: the four images (images-13, gemini-nano-banana-2.1, about
+  $0.20): Sen's two show red and gold baubles and a snow globe holding a
+  figure in a conical hat on the tray, by the lotus; Svarga's two show them
+  by the frangipani, the globe holding a Balinese temple gate. The
+  maintainer's verdict: "images are perfect".
 
 ## RED
 
