@@ -11,12 +11,12 @@ import { folded, plainSentences } from './variety';
 // The words of each part an image can show, in the singular; "whole body"
 // names none in particular.
 export const PART_WORDS: Record<Exclude<BodyPart, 'whole body'>, readonly string[]> = {
-  back: ['back'],
+  back: ['back', 'backache'],
   'shoulders and neck': ['shoulder', 'neck'],
   legs: ['leg', 'calf', 'thigh', 'knee'],
   feet: ['foot', 'ankle', 'heel', 'sole', 'toe'],
   'arms and hands': ['arm', 'forearm', 'hand', 'wrist', 'finger'],
-  head: ['head', 'scalp'],
+  head: ['head', 'headache', 'scalp'],
 };
 
 const PLURALS: Record<string, string> = { calf: 'calves', foot: 'feet' };
@@ -47,6 +47,7 @@ const MODIFIERS = new Set([
   'upper',
   'middle',
   'whole',
+  'entire',
   'own',
   'left',
   'right',
@@ -54,13 +55,27 @@ const MODIFIERS = new Set([
 ]);
 // What may follow the word: "back sore from the flight", "feet ache".
 const AFTER = new Set([...ACHES, 'ache', 'aches', 'hurts', 'pain']);
+// What may stand before a word an ache word follows; an ordinary word there
+// makes it something else: "came back sore".
+const BEFORE_ACHE = new Set(['your', 'the', 'a', 'and', 'or', ',']);
 const JOINS = new Set(['and', 'or', ',']);
+// Whose body it is, when not the guest's: "her forearms", "their hands".
+const THEIRS = new Set(['her', 'his', 'their']);
 
-// Set phrases that name no part: how the guest lies, and two idioms.
+// Set phrases that name no part: how the guest lies, and idioms. "On your
+// feet" is one only as an idiom ("back on your feet", "a day on your feet"):
+// a foot massage works on your feet (the final review, 2026-12-09).
 const SET_PHRASES = [
   /\b(?:lie|lies|lying|rest|rests|resting|flat) on your back\b/g,
-  /\bo(?:n|ff) your feet\b/g,
-  /\bhead to toes?\b/g,
+  /\bback on your feet\b/g,
+  /\b(?:day|days|hours|week|morning|afternoon|evening|night) on your feet\b/g,
+  /\bon your feet all (?:day|week|morning|afternoon|evening|night)\b/g,
+  /\boff your feet\b/g,
+  /\b(?:put |with )?your feet up\b/g,
+  /\b(?:your )?head to (?:your )?toes?\b/g,
+  /\btop to toe\b/g,
+  /\bweight off your shoulders\b/g,
+  /\bclear your head\b/g,
 ];
 
 type Form = { part: BodyPart; guarded: boolean };
@@ -111,18 +126,32 @@ function tokens(text: string): string[] {
   );
 }
 
-// A guarded word is the guest's own right after "your", after "your" and one
-// or two modifiers, next to a word for an ache, or joined to a body word
-// that counts ("arms and hands", "neck or back").
+// Where the word's own modifiers start: in "your tired lower back", the index
+// of "tired"; the word's own index when it has none.
+function modifiersStart(words: string[], i: number): number {
+  let start = i;
+  while (i - start < 2 && MODIFIERS.has(words[start - 1])) start -= 1;
+  return start;
+}
+
+// A guarded word is the guest's own after "your" (one or two modifiers may
+// stand between), with a word for an ache before it or right after it, or
+// joined to a body word that counts: "arms and hands", "neck and lower
+// back", "neck, shoulders, and back".
 function own(words: string[], i: number, counted: boolean[]): boolean {
-  const prev = words[i - 1];
-  if (prev === 'your' || ACHES.has(prev) || AFTER.has(words[i + 1])) return true;
-  if (MODIFIERS.has(prev)) {
-    const before = words[i - 2];
-    if (before === 'your' || ACHES.has(before)) return true;
-    if (MODIFIERS.has(before) && words[i - 3] === 'your') return true;
+  const start = modifiersStart(words, i);
+  const before = words[start - 1];
+  if (before === 'your' || words.slice(start, i).some((w) => ACHES.has(w))) return true;
+  // "Back sore from the flight?", never "came back sore".
+  if (
+    AFTER.has(words[i + 1]) &&
+    (before === undefined || before === BREAK || BEFORE_ACHE.has(before))
+  ) {
+    return true;
   }
-  return JOINS.has(prev) && counted[i - 2] === true;
+  if (!JOINS.has(before)) return false;
+  const joined = before !== ',' && words[start - 2] === ',' ? start - 3 : start - 2;
+  return counted[joined] === true;
 }
 
 export type Named = { part: BodyPart; word: string };
@@ -131,14 +160,24 @@ export type Named = { part: BodyPart; word: string };
 // with the word the text uses, in lower case.
 export function partsNamed(text: string, treatments: readonly string[] = []): Named[] {
   const words = tokens(cleaned(text, treatments));
+  const forms = words.map((word, i) => (THEIRS.has(words[i - 1]) ? undefined : FORMS.get(word)));
   const counted: boolean[] = [];
-  const named: Named[] = [];
-  for (const [i, word] of words.entries()) {
-    const form = FORMS.get(word);
+  for (const [i, form] of forms.entries()) {
     counted[i] = form !== undefined && (!form.guarded || own(words, i, counted));
-    if (form && counted[i]) named.push({ part: form.part, word });
   }
-  return named;
+  // A guarded word that opens a pair counts when the word it is joined to
+  // does: "Back and shoulders tight after the flight?".
+  for (let i = forms.length - 1; i >= 0; i -= 1) {
+    if (!forms[i]?.guarded || counted[i]) continue;
+    const join = words[i + 1];
+    if (join !== 'and' && join !== 'or') continue;
+    let next = i + 2;
+    while (next - i < 4 && MODIFIERS.has(words[next])) next += 1;
+    if (counted[next]) counted[i] = true;
+  }
+  return forms.flatMap((form, i) =>
+    form && counted[i] ? [{ part: form.part, word: words[i] }] : [],
+  );
 }
 
 // The text's own words for the parts it names, when it names at least one

@@ -68,6 +68,34 @@ describe('otherPart', () => {
     ['Relaxed from head to toe.', 'back', null],
     // A set-up of the whole body is never read.
     ['Sore legs after the surf?', 'whole body', null],
+    // From the final review: the image's own part in a list.
+    ['Stiff neck and lower back after your flight?', 'back', null],
+    ['She works your shoulders and lower back.', 'back', null],
+    ['Stiff neck, shoulders, and back after your flight?', 'back', null],
+    ['Back and shoulders tight after the flight?', 'back', null],
+    ['Arms and shoulders heavy after the paddle out?', 'arms and hands', null],
+    ['She works your entire back and shoulders.', 'back', null],
+    ['Legs tired, back aching after the hike?', 'shoulders and neck', 'legs, back'],
+    // "On your feet" is a set phrase only as an idiom; a foot massage works on them.
+    ['Your therapist works on your feet and calves.', 'feet', null],
+    ['Your therapist works on your feet for an hour.', 'back', 'feet'],
+    ['A long day on your feet around Hoi An?', 'legs', null],
+    ['On your feet all day at the Marble Mountains?', 'back', null],
+    ['Put your feet up: a therapist comes to your villa tonight.', 'back', null],
+    // More words used another way.
+    ['Came back sore from the Marble Mountains?', 'legs', null],
+    ['Come back and rest your legs.', 'back', 'legs'],
+    ['Relaxed from your head to your toes.', 'back', null],
+    ['Relaxed from top to toe.', 'back', null],
+    ['A weight off your shoulders.', 'legs', null],
+    ['Clear your head before dinner.', 'legs', null],
+    // The therapist's own body is not the guest's.
+    ['She works slowly with her forearms.', 'back', null],
+    // One word for a part and its ache.
+    ['Long flight backache?', 'legs', 'backache'],
+    ['Long flight backache?', 'back', null],
+    ['A headache after a week of screens?', 'head', null],
+    ['A headache after a week of screens?', 'back', 'headache'],
   ];
 
   it.each(cases)('%s (image: %s)', (text, part, expected) => {

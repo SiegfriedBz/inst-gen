@@ -495,8 +495,11 @@ describe('a fixture with its second requests', () => {
 });
 
 // Every recorded post of Sen and Svarga, replayed with its second requests
-// (docs/specs/posts/text-fits-image, "The recordings"): none names another
-// part of the body than its image shows, unless it carries the note.
+// (docs/specs/posts/text-fits-image, "The recordings"). The maintainer read
+// these 12 posts and 2 new texts on 2026-12-09 ("Yes, they're right"): none
+// names another part of the body than its image shows, none carries the
+// note, and none was asked again. So they also hold the reader: a word list
+// that grows must still read them clean (the final review, 2026-12-09).
 describe('recorded parts of the body', () => {
   const noted = (post: PlanResult['posts'][number]) =>
     [...post.unchecked, ...(post.storyUnchecked ?? [])].some((flag) => flag.kind === 'part');
@@ -544,8 +547,10 @@ describe('recorded parts of the body', () => {
     const { result, treatments } = await replayed(slug, variant);
     expect(result.posts).toHaveLength(2);
     for (const post of result.posts) {
-      expect(partFault(post, treatments) === null || noted(post)).toBe(true);
+      expect(partFault(post, treatments)).toBeNull();
+      expect(noted(post)).toBe(false);
     }
+    expect(result.dropped.filter((d) => d.field === 'part')).toEqual([]);
   });
 
   test.each(['sen', 'svarga'])('%s, new texts', { timeout: 20_000 }, async (slug) => {
@@ -555,6 +560,7 @@ describe('recorded parts of the body', () => {
     const profile = await fixtureProfile(dir);
     const { result: plan, treatments } = await replayed(slug, 'plan');
     const [post, other] = plan.posts;
+    let final: PlanResult | null = null;
     for await (const line of streamNewTexts(
       { profile, post, other },
       {
@@ -564,9 +570,12 @@ describe('recorded parts of the body', () => {
       new AbortController().signal,
     )) {
       if (line.type === 'error') throw new Error(line.code);
-      if (line.type !== 'final') continue;
-      const [fresh] = line.result.posts;
-      expect(partFault(fresh, treatments) === null || noted(fresh)).toBe(true);
+      if (line.type === 'final') final = line.result;
     }
+    if (!final) throw new Error('no final line');
+    const [fresh] = final.posts;
+    expect(partFault(fresh, treatments)).toBeNull();
+    expect(noted(fresh)).toBe(false);
+    expect(final.dropped.filter((d) => d.field === 'part')).toEqual([]);
   });
 });
