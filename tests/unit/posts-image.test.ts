@@ -92,7 +92,7 @@ describe('the image prompt', () => {
       'Keep the subject in the middle of the frame, with calm space above and below it.',
     );
     expect(p).toMatch(/no text, letters, labels, logos or watermarks/i);
-    expect(IMAGE_PROMPT_VERSION).toBe('images-12');
+    expect(IMAGE_PROMPT_VERSION).toBe('images-13');
   });
 
   test('the two sentences, word for word, for two therapists', () => {
@@ -557,5 +557,59 @@ describe("the therapists' look", () => {
     expect(take('a'.repeat(300))).toBe(true);
     expect(take('a'.repeat(301))).toBe(false);
     expect(take('')).toBe(false);
+  });
+});
+
+// docs/specs/posts/christmas-offer, "What the images show": code's touch, by
+// where the business is, and no Christmas from the plan's image prompt.
+describe('the Christmas touch', () => {
+  const setup: Setup = {
+    look: 'plain',
+    guests: 'woman',
+    therapists: 1,
+    bodyPart: 'back',
+    scene: 'place',
+    locals: 'Vietnamese',
+    light: 'day',
+  };
+  const christmas = (locals: Setup['locals']): Setup => ({
+    ...setup,
+    locals,
+    occasion: 'christmas',
+  });
+  const back = 'A therapist works on the back.';
+
+  test('at Sen, the globe holds a conical hat', () => {
+    const p = imagePrompt(back, undefined, christmas('Vietnamese'));
+    expect(p).toContain(
+      'A discreet touch of Christmas on the tray or a side table, near the flower: a few red and gold Christmas baubles and a small snow globe with snow and shining glitter inside, holding a tiny Vietnamese conical hat. They are small and to the side, yet sharp enough to see; never in front of the massage, never covering a guest or a therapist. No other Christmas decoration.',
+    );
+  });
+
+  test.each(['Balinese', 'Indonesian'] as const)('%s: a Balinese temple gate', (locals) => {
+    expect(imagePrompt(back, undefined, christmas(locals))).toContain(
+      'holding a tiny Balinese temple gate.',
+    );
+  });
+
+  test('anywhere else, the globe holds nothing named', () => {
+    const p = imagePrompt(back, undefined, christmas('Southeast Asian'));
+    expect(p).toContain('shining glitter inside. They are small');
+    expect(p).not.toContain('holding');
+  });
+
+  test('no occasion, no touch', () => {
+    expect(imagePrompt(back, undefined, setup)).not.toMatch(/christmas|snow globe/i);
+  });
+
+  test("the plan's Christmas sentences go; code's cast and pose lines stay", () => {
+    const p = imagePrompt(
+      `${back} A Christmas tree glows behind her.`,
+      undefined,
+      christmas('Vietnamese'),
+    );
+    expect(p).not.toContain('Christmas tree');
+    expect(p).toContain(back);
+    expect(p).toContain(poseLine(christmas('Vietnamese')));
   });
 });

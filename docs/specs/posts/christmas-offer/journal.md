@@ -16,15 +16,20 @@
 - 2026-12-09: a story text that already opens on the offer line is kept only
   if it fits with the room code keeps for the 🎄; otherwise code writes it
   again, or reports it too long.
+- 2026-12-09: the image prompt's version test in `posts-image.test.ts`
+  already pinned it: it now says `images-13`, with no second test.
 
 ## RED
 
 Task 1: ` Test Files  5 failed (5)` · `      Tests  8 failed | 150 passed (158)`
 
 Task 2: ` Test Files  5 failed (5)` · `      Tests  9 failed | 136 passed (145)`
+Task 3: ` Test Files  4 failed (4)` · `      Tests  12 failed | 257 passed (269)`
 
 ## GREEN
 
 Task 1: ` Test Files  5 passed (5)` · `      Tests  171 passed (171)`
 
 Task 2: ` Test Files  5 passed (5)` · `      Tests  145 passed (145)`; whole suite ` Test Files  139 passed (139)` · `      Tests  2436 passed (2436)`
+
+Task 3: whole suite ` Test Files  139 passed (139)` · `      Tests  2448 passed (2448)`

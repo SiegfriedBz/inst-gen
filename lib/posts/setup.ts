@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { countryOf } from '@/lib/brand/country';
 import type { Profile } from '@/lib/brand/profile';
 import { hashText } from './input';
+import { OCCASIONS } from './occasions';
 import type { Offer } from './offer';
 import { SCENES, type Scene } from './scene';
 
@@ -186,6 +187,9 @@ export const setupSchema = z.object({
   question: z.enum(QUESTIONS).optional(),
   reason: z.enum(REASONS).optional(),
   fact: z.string().min(1).optional(),
+  // The special time of the post's offer: its image gets code's touch, the
+  // first one and every new one (docs/specs/posts/christmas-offer).
+  occasion: z.enum(OCCASIONS).optional(),
 });
 export type Setup = z.infer<typeof setupSchema>;
 
@@ -294,10 +298,15 @@ export function dealGuests(looks: readonly LookKey[], random: () => number): Set
   );
 }
 
+// The two scenes with a tray, a table or the room in them, for a special
+// time's touch (docs/specs/posts/christmas-offer, "Wider photos only").
+export const WIDE_SCENES = ['treatment', 'place'] as const satisfies readonly Scene[];
+
 // Each scene once to draw from, so the two differ; a couple never takes the
-// close-up, which can't show both guests on their beds.
-export function dealScenes(looks: readonly LookKey[], random: () => number): Scene[] {
-  const pool = shuffled(SCENES, random);
+// close-up, which can't show both guests on their beds. `wide` draws from
+// the wider scenes only.
+export function dealScenes(looks: readonly LookKey[], random: () => number, wide = false): Scene[] {
+  const pool = shuffled<Scene>(wide ? WIDE_SCENES : SCENES, random);
   const take = (fits: (scene: Scene) => boolean) => {
     const i = pool.findIndex(fits);
     return pool.splice(i === -1 ? 0 : i, 1)[0];
@@ -337,6 +346,7 @@ export function dealSetups(
   const scenes = dealScenes(
     looks.map(({ look }) => look),
     random,
+    offer?.occasion !== undefined,
   );
 
   // Half days and half nights, drawn last.
@@ -361,6 +371,7 @@ export function dealSetups(
     locals,
     light: lights[i] ?? 'day',
     question: questions[i],
+    ...(offer?.occasion ? { occasion: offer.occasion } : {}),
   }));
 }
 
