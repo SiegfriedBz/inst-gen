@@ -6,6 +6,7 @@ import { RadioGroup } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import type { Occasion } from '@/lib/posts/occasions';
 import {
   OFFER_LIMITS,
   type OfferAnswers,
@@ -16,7 +17,9 @@ import {
 
 // Today's special offer (docs/specs/posts/special-offer, "The sheet"): what
 // kind, on which treatments, until when. Taps only; the one box takes digits,
-// so a money amount can't be entered.
+// so a money amount can't be entered. For a special time, the first two
+// questions only, since the offer has no end date, and a line when it replaces
+// the offer that is set (docs/specs/posts/christmas-offer).
 
 const PERCENTS = [10, 15, 20];
 const LENGTHS: OfferLength[] = ['today', '3days', '1week'];
@@ -56,6 +59,8 @@ export function OfferSheet({
   answers: given,
   onDone,
   onAddTreatments,
+  occasion,
+  replaces,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -63,6 +68,8 @@ export function OfferSheet({
   answers: OfferAnswers;
   onDone: (answers: OfferAnswers) => void;
   onAddTreatments: () => void;
+  occasion?: Occasion;
+  replaces?: 'special' | Occasion;
 }) {
   const t = useTranslations('posts.offer');
   const close = useTranslations('posts.images')('close');
@@ -78,7 +85,7 @@ export function OfferSheet({
 
   const set = (patch: Partial<OfferAnswers>) => setAnswers((a) => ({ ...a, ...patch }));
   const now = new Date();
-  const ready = toOffer(answers, now) !== null;
+  const ready = toOffer(answers, now, occasion) !== null;
   const isGift = (name: string) => answers.kind === 'freeExtra' && answers.gift === name;
 
   function pickGift(name: string) {
@@ -98,7 +105,7 @@ export function OfferSheet({
       <SheetContent aria-describedby={undefined} className="max-h-[94dvh]">
         <div className="flex items-center justify-between gap-2 pt-2 pr-3 pl-5">
           <SheetTitle className="text-[17px] font-medium tracking-normal text-ink">
-            {t('title')}
+            {occasion ? t('christmas.title') : t('title')}
           </SheetTitle>
           <button
             type="button"
@@ -209,26 +216,33 @@ export function OfferSheet({
                   {t('rule', { minutes: OFFER_LIMITS.minutes })}
                 </p>
               </Question>
-              <Question title={t('until')}>
-                <div className="flex flex-wrap gap-2">
-                  {LENGTHS.map((length) => (
-                    <button
-                      key={length}
-                      type="button"
-                      aria-pressed={answers.length === length}
-                      onClick={() => set({ length })}
-                      className={chip}
-                    >
-                      {t(LENGTH_KEY[length])}
-                    </button>
-                  ))}
-                </div>
-                <p className="text-[13px] text-ink-secondary">
-                  {t('untilDate', { date: offerDate(offerUntil(now, answers.length)) })}
-                </p>
-              </Question>
+              {occasion ? null : (
+                <Question title={t('until')}>
+                  <div className="flex flex-wrap gap-2">
+                    {LENGTHS.map((length) => (
+                      <button
+                        key={length}
+                        type="button"
+                        aria-pressed={answers.length === length}
+                        onClick={() => set({ length })}
+                        className={chip}
+                      >
+                        {t(LENGTH_KEY[length])}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-[13px] text-ink-secondary">
+                    {t('untilDate', { date: offerDate(offerUntil(now, answers.length)) })}
+                  </p>
+                </Question>
+              )}
             </div>
             <div className="border-t border-edge/40 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+              {replaces ? (
+                <p className="mb-2 text-[13px] leading-normal text-ink-secondary">
+                  {t(replaces === 'special' ? 'replacesSpecial' : 'replacesChristmas')}
+                </p>
+              ) : null}
               <Button
                 type="button"
                 className="w-full"

@@ -18,6 +18,8 @@
   again, or reports it too long.
 - 2026-12-09: the image prompt's version test in `posts-image.test.ts`
   already pinned it: it now says `images-13`, with no second test.
+- 2026-12-09: the two offer buttons sit in one wrapping row above "Make 2
+  suggestions", so they stand side by side when they fit on the phone.
 
 ## RED
 
@@ -25,6 +27,7 @@ Task 1: ` Test Files  5 failed (5)` · `      Tests  8 failed | 150 passed (158)
 
 Task 2: ` Test Files  5 failed (5)` · `      Tests  9 failed | 136 passed (145)`
 Task 3: ` Test Files  4 failed (4)` · `      Tests  12 failed | 257 passed (269)`
+Task 4: ` Test Files  2 failed (2)` · `      Tests  8 failed | 90 passed (98)`
 
 ## GREEN
 
@@ -33,3 +36,5 @@ Task 1: ` Test Files  5 passed (5)` · `      Tests  171 passed (171)`
 Task 2: ` Test Files  5 passed (5)` · `      Tests  145 passed (145)`; whole suite ` Test Files  139 passed (139)` · `      Tests  2436 passed (2436)`
 
 Task 3: whole suite ` Test Files  139 passed (139)` · `      Tests  2448 passed (2448)`
+
+Task 4: ` Test Files  2 passed (2)` · `      Tests  98 passed (98)`; whole suite ` Test Files  139 passed (139)` · `      Tests  2459 passed (2459)`

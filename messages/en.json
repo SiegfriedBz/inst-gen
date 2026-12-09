@@ -329,7 +329,11 @@
       "badgeFree": "Free extra",
       "badgeEnded": "Offer ended",
       "lastDayDate": "last day {date}",
+      "replacesSpecial": "This replaces your special offer.",
+      "replacesChristmas": "This replaces your Christmas offer.",
       "christmas": {
+        "add": "🎄 Christmas offer",
+        "title": "Christmas offer",
         "line": "🎄 {what} · {count}",
         "badgeDiscount": "🎄 {percent}% off",
         "badgeFree": "🎄 Free extra"

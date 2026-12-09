@@ -1055,6 +1055,106 @@ describe('the special offer on Create Posts', () => {
   });
 });
 
+// docs/specs/posts/christmas-offer, "The button".
+describe('the Christmas offer on Create Posts', () => {
+  beforeEach(() => {
+    vi.setSystemTime(new Date(2026, 11, 9, 16, 0));
+  });
+  const christmasButton = () => screen.findByRole('button', { name: '🎄 Christmas offer' });
+  const planCalls = () =>
+    fetchMock.mock.calls.filter((c) => String(c[0]).endsWith('/api/posts/plan'));
+  const planBody = () => {
+    const call = planCalls()[0];
+    if (!call) throw new Error('no plan request');
+    return JSON.parse((call[1] as RequestInit).body as string);
+  };
+  const line = /^🎄 10% off · 1 treatment$/;
+
+  async function setChristmas() {
+    fireEvent.click(await christmasButton());
+    const sheet = await screen.findByRole('dialog', { name: 'Christmas offer' });
+    fireEvent.click(within(sheet).getByRole('checkbox', { name: 'Balinese massage' }));
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Done' }));
+    return screen.findByRole('button', { name: line });
+  }
+
+  test('in its season, its button sits after + Special offer', async () => {
+    await renderSection();
+    const special = await screen.findByRole('button', { name: '+ Special offer' });
+    const christmas = await christmasButton();
+    expect(
+      special.compareDocumentPosition(christmas) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  test.each([
+    ['30 November', new Date(2026, 10, 30, 16, 0)],
+    ['8 January', new Date(2027, 0, 8, 16, 0)],
+  ])('no button on %s', async (_, day) => {
+    vi.setSystemTime(day);
+    await renderSection();
+    await screen.findByRole('button', { name: '+ Special offer' });
+    expect(screen.queryByRole('button', { name: '🎄 Christmas offer' })).toBeNull();
+  });
+
+  test('Done shows its line with no end, and the next plan carries it with no end date', async () => {
+    await renderSection();
+    await setChristmas();
+    fetchMock.mockResolvedValue(ndjson([{ type: 'error', code: 'model_busy' }]));
+    fireEvent.click(await readyButton());
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(planBody().offer).toEqual({
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Balinese massage'],
+      occasion: 'christmas',
+    });
+    expect(planCalls()).toHaveLength(1);
+  });
+
+  test('tapping its line reopens the Christmas sheet on its answers', async () => {
+    await renderSection();
+    fireEvent.click(await setChristmas());
+    const sheet = await screen.findByRole('dialog', { name: 'Christmas offer' });
+    expect(
+      (within(sheet).getByRole('checkbox', { name: 'Balinese massage' }) as HTMLInputElement)
+        .checked,
+    ).toBe(true);
+    expect(within(sheet).queryByText('Until when?')).toBeNull();
+  });
+
+  test('one offer at a time: it replaces a special offer', async () => {
+    await renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: '+ Special offer' }));
+    const special = await screen.findByRole('dialog', { name: 'Special offer' });
+    fireEvent.click(within(special).getByRole('checkbox', { name: 'Balinese massage' }));
+    fireEvent.click(within(special).getByRole('button', { name: 'Done' }));
+    await screen.findByRole('button', { name: /^10% off · 1 treatment · until Wed 9 Dec$/ });
+    fireEvent.click(await christmasButton());
+    const sheet = await screen.findByRole('dialog', { name: 'Christmas offer' });
+    expect(within(sheet).getByText('This replaces your special offer.')).toBeTruthy();
+    fireEvent.click(within(sheet).getByRole('checkbox', { name: 'Balinese massage' }));
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Done' }));
+    expect(await screen.findByRole('button', { name: line })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /until Wed 9 Dec$/ })).toBeNull();
+    expect(await screen.findByRole('button', { name: '+ Special offer' })).toBeTruthy();
+  });
+
+  test('it stays past its season until removed', async () => {
+    vi.setSystemTime(new Date(2026, 11, 20, 16, 0));
+    const view = await renderSection();
+    await setChristmas();
+    view.unmount();
+    vi.setSystemTime(new Date(2027, 0, 10, 16, 0));
+    render(section(svargaProfile()));
+    expect(await screen.findByRole('button', { name: line })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '🎄 Christmas offer' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove the offer' }));
+    await waitFor(() => expect(screen.queryByRole('button', { name: line })).toBeNull());
+    expect(screen.queryByRole('button', { name: '🎄 Christmas offer' })).toBeNull();
+  });
+});
+
 describe('the offer badge', () => {
   const discount: Offer = {
     kind: 'discount',

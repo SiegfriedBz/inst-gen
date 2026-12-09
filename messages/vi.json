@@ -329,7 +329,11 @@
       "badgeFree": "Tặng thêm",
       "badgeEnded": "Ưu đãi đã kết thúc",
       "lastDayDate": "ngày cuối {date}",
+      "replacesSpecial": "Ưu đãi này sẽ thay cho ưu đãi đặc biệt của bạn.",
+      "replacesChristmas": "Ưu đãi này sẽ thay cho ưu đãi Giáng sinh của bạn.",
       "christmas": {
+        "add": "🎄 Ưu đãi Giáng sinh",
+        "title": "Ưu đãi Giáng sinh",
         "line": "🎄 {what} · {count}",
         "badgeDiscount": "🎄 Giảm {percent}%",
         "badgeFree": "🎄 Tặng thêm"
