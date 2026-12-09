@@ -645,23 +645,28 @@ export function PostsSection({
   return (
     <section className="mt-6 flex flex-col gap-3">
       <div className="flex flex-wrap items-start gap-2">
+        {/* A set offer's line takes the whole row, as it did alone. */}
         {setKind === 'special' && offer ? (
-          <OfferLine
-            offer={offer.offer}
-            onOpen={() => setSheet('special')}
-            onRemove={removeOffer}
-          />
+          <div className="w-full">
+            <OfferLine
+              offer={offer.offer}
+              onOpen={() => setSheet('special')}
+              onRemove={removeOffer}
+            />
+          </div>
         ) : (
           <button type="button" onClick={() => setSheet('special')} className={OFFER_BUTTON}>
             {t('offer.add')}
           </button>
         )}
         {setKind === 'christmas' && offer ? (
-          <OfferLine
-            offer={offer.offer}
-            onOpen={() => setSheet('christmas')}
-            onRemove={removeOffer}
-          />
+          <div className="w-full">
+            <OfferLine
+              offer={offer.offer}
+              onOpen={() => setSheet('christmas')}
+              onRemove={removeOffer}
+            />
+          </div>
         ) : season === 'christmas' ? (
           <button type="button" onClick={() => setSheet('christmas')} className={OFFER_BUTTON}>
             {t('offer.christmas.add')}

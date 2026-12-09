@@ -146,5 +146,5 @@ for (const slug of slugs) {
 }
 
 console.log(
-  `\nimages eval: ${slugs.length} fixture(s) · ${FILE} · prompt ${IMAGE_PROMPT_VERSION} · model ${IMAGE_MODEL} · ${model ? `about ${spent.toFixed(2)} spent (${IMAGE_USD} an image)` : 'dry run, nothing spent'}`,
+  `\nimages eval: ${slugs.length} fixture(s) · ${FILE} · prompt ${IMAGE_PROMPT_VERSION} · model ${IMAGE_MODEL} · ${model ? `about $${spent.toFixed(2)} spent ($${IMAGE_USD} an image)` : 'dry run, nothing spent'}`,
 );
