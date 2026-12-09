@@ -1,0 +1,93 @@
+import type { Dropped, Post } from './batch';
+import { partFault, withPartFlags } from './parts';
+
+// The second request (docs/specs/posts/text-fits-image): a post whose text
+// names another part of the body than its image shows is asked for once
+// more, and keeps its first text, with a note, when that doesn't settle it.
+// The image and its set-up never change.
+
+// A second request's own time, and the least worth starting one for: it
+// runs inside what is left of the step's 60 seconds (decision 0005).
+export const FIX_MS = 20_000;
+export const FIX_MIN_MS = 5_000;
+
+// Asks the model once more for one post's caption and story text, the
+// attempt's other post beside it. The post with its new texts, checked as
+// new texts are, or null when there is none to use.
+export type SecondAsk = (
+  post: Post,
+  other: Post | undefined,
+  signal: AbortSignal,
+) => Promise<Post | null>;
+
+export type FixOptions = {
+  // The business's treatment names: they name no part of the body.
+  treatments: readonly string[];
+  ask: SecondAsk;
+  // What is left of the step's time, in milliseconds.
+  msLeft: () => number;
+  // One from the app's daily pool of text requests; false when it is empty.
+  take?: () => Promise<boolean>;
+  // The owner's request: no second request once it is gone.
+  signal: AbortSignal;
+};
+
+// One ask, ended when its time is up or the owner is gone. Null for an ask
+// that fails, whatever the reason: it never fails the step.
+async function askOnce(
+  ask: SecondAsk,
+  post: Post,
+  other: Post | undefined,
+  ms: number,
+  signal: AbortSignal,
+): Promise<Post | null> {
+  const limit = new AbortController();
+  const timer = setTimeout(() => limit.abort(), ms);
+  const both = AbortSignal.any([signal, limit.signal]);
+  const ended = new Promise<null>((resolve) => {
+    both.addEventListener('abort', () => resolve(null), { once: true });
+  });
+  try {
+    const asking = ask(post, other, both);
+    // An ask that fails after its time is up has nobody left to tell.
+    asking.catch(() => {});
+    return await Promise.race([asking, ended]);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// The posts in their order, one second request at a time: a fresh text that
+// fits replaces its post's caption and story text; anything else leaves the
+// post as it was. Every post leaves with its note set, or none.
+export async function fixParts(
+  posts: Post[],
+  opts: FixOptions,
+): Promise<{ posts: Post[]; dropped: Dropped[]; fixes: number; misses: number }> {
+  const out = [...posts];
+  const dropped: Dropped[] = [];
+  let fixes = 0;
+  let misses = 0;
+  for (const [i, post] of out.entries()) {
+    const fault = partFault(post, opts.treatments);
+    if (!fault) continue;
+    const words = [...new Set([fault.caption, fault.story].flatMap((w) => w?.split(', ') ?? []))];
+    const what = `"${words.join(', ')}" on an image of the ${post.setup?.bodyPart}`;
+    const ms = Math.min(FIX_MS, opts.msLeft());
+    // The time first, so nothing is taken from the pool for no request.
+    const asks = !opts.signal.aborted && ms >= FIX_MIN_MS && (await (opts.take?.() ?? true));
+    const other = out.find((_, j) => j !== i);
+    const fresh = asks ? await askOnce(opts.ask, post, other, ms, opts.signal) : null;
+    if (fresh && !partFault(fresh, opts.treatments)) {
+      out[i] = fresh;
+      fixes += 1;
+      dropped.push({ field: 'part', reason: `${post.id}: asked again (${what})` });
+    } else {
+      misses += 1;
+      dropped.push({ field: 'part', reason: `${post.id}: ${what}` });
+    }
+  }
+  return { posts: out.map((p) => withPartFlags(p, opts.treatments)), dropped, fixes, misses };
+}

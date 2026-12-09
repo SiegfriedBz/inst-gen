@@ -1,0 +1,235 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Post } from '@/lib/posts/batch';
+import { FIX_MIN_MS, FIX_MS, fixParts, type SecondAsk } from '@/lib/posts/part-fix';
+import { post, setupAt } from './helpers/posts';
+
+// The second request (docs/specs/posts/text-fits-image): a post whose text
+// names another part of the body than its image is asked for once more.
+
+const back = setupAt('day', { reason: 'dayOut', bodyPart: 'back' });
+const LEGS = {
+  caption: 'Sore legs after the surf at Echo Beach? 🌸\n\n🛵 She works your legs loose 😊',
+  storyText: 'Surf in your legs? We come to you 🌸',
+};
+const BACK = {
+  caption: 'Sore back after the surf at Echo Beach? 🌸\n\n🛵 She works your back loose 😊',
+  storyText: 'Surf in your back? We come to you 🌸',
+};
+const onLegs = (id = 'post-1') => post({ id, ...LEGS, setup: back, hashtags: ['canggu'] });
+const fitting = (id = 'post-2') => post({ id, ...BACK, setup: back });
+
+const NOTE = { kind: 'part', text: 'legs' };
+const ASKED = { field: 'part', reason: 'post-1: asked again ("legs" on an image of the back)' };
+const KEPT = { field: 'part', reason: 'post-1: "legs" on an image of the back' };
+
+const answers =
+  (texts: Pick<Post, 'caption' | 'storyText'>): SecondAsk =>
+  async (asked) => ({ ...asked, ...texts });
+
+function opts(ask: SecondAsk, extra: Partial<Parameters<typeof fixParts>[1]> = {}) {
+  return {
+    treatments: [],
+    ask,
+    msLeft: () => 40_000,
+    signal: new AbortController().signal,
+    ...extra,
+  };
+}
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('fixParts', () => {
+  it('leaves a post whose texts fit: no request, no record, no note', async () => {
+    const ask = vi.fn(answers(BACK));
+    const kept = fitting('post-1');
+    const out = await fixParts([kept], opts(ask));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out).toEqual({ posts: [kept], dropped: [], fixes: 0, misses: 0 });
+  });
+
+  it('takes the second text when it fits, and keeps the rest of the post', async () => {
+    const ask = vi.fn(answers(BACK));
+    const first = onLegs();
+    const out = await fixParts([first], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0]).toEqual({ ...first, ...BACK });
+    expect(out.posts[0].unchecked).toEqual([]);
+    expect(out.dropped).toEqual([ASKED]);
+    expect({ fixes: out.fixes, misses: out.misses }).toEqual({ fixes: 1, misses: 0 });
+  });
+
+  const failures: [string, SecondAsk][] = [
+    ['has no usable answer', async () => null],
+    [
+      'fails',
+      async () => {
+        throw new Error('model failed');
+      },
+    ],
+    ['names another part again', answers(LEGS)],
+    [
+      'names yet another part',
+      answers({
+        caption: 'Stiff neck after the surf at Echo Beach? 🌸\n\n🛵 She comes to your villa 😊',
+        storyText: BACK.storyText,
+      }),
+    ],
+  ];
+  it.each(failures)(
+    'keeps the first text, with its note, when the second request %s',
+    async (_name, failing) => {
+      const ask = vi.fn(failing);
+      const first = onLegs();
+      const out = await fixParts([first], opts(ask));
+      expect(ask).toHaveBeenCalledTimes(1);
+      expect(out.posts[0].caption).toBe(LEGS.caption);
+      expect(out.posts[0].storyText).toBe(LEGS.storyText);
+      expect(out.posts[0].unchecked).toEqual([NOTE]);
+      expect(out.posts[0].storyUnchecked).toEqual([NOTE]);
+      expect(out.dropped).toEqual([KEPT]);
+      expect({ fixes: out.fixes, misses: out.misses }).toEqual({ fixes: 0, misses: 1 });
+    },
+  );
+
+  it('asks when only the story text names another part', async () => {
+    const ask = vi.fn(answers(BACK));
+    const storyOnly = post({
+      id: 'post-1',
+      caption: BACK.caption,
+      storyText: LEGS.storyText,
+      setup: back,
+    });
+    const out = await fixParts([storyOnly], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].storyText).toBe(BACK.storyText);
+    expect(out.dropped).toEqual([ASKED]);
+  });
+
+  it('asks for two posts one after the other, the second beside the first as fixed', async () => {
+    const seen: [string, string | undefined][] = [];
+    let running = 0;
+    const ask: SecondAsk = async (asked, other) => {
+      running += 1;
+      expect(running).toBe(1);
+      seen.push([asked.id, other?.caption]);
+      await Promise.resolve();
+      running -= 1;
+      return { ...asked, ...BACK };
+    };
+    const out = await fixParts([onLegs('post-1'), onLegs('post-2')], opts(ask));
+    expect(seen).toEqual([
+      ['post-1', LEGS.caption],
+      ['post-2', BACK.caption],
+    ]);
+    expect(out.fixes).toBe(2);
+    expect(out.dropped.map((d) => d.reason)).toEqual([
+      'post-1: asked again ("legs" on an image of the back)',
+      'post-2: asked again ("legs" on an image of the back)',
+    ]);
+  });
+
+  it('gives the other post, and none when the post stands alone', async () => {
+    const others: (Post | undefined)[] = [];
+    const ask: SecondAsk = async (asked, other) => {
+      others.push(other);
+      return { ...asked, ...BACK };
+    };
+    const beside = fitting('post-2');
+    await fixParts([onLegs('post-1'), beside], opts(ask));
+    await fixParts([onLegs('post-1')], opts(ask));
+    expect(others).toEqual([beside, undefined]);
+  });
+
+  it(`makes no request with under ${FIX_MIN_MS} ms left`, async () => {
+    const ask = vi.fn(answers(BACK));
+    const out = await fixParts([onLegs()], opts(ask, { msLeft: () => FIX_MIN_MS - 1 }));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.posts[0].unchecked).toEqual([NOTE]);
+    expect(out.dropped).toEqual([KEPT]);
+    expect(out.misses).toBe(1);
+  });
+
+  it('gives a request the time that is left, when that is less than its own', async () => {
+    vi.useFakeTimers();
+    let aborted = false;
+    const never: SecondAsk = (_post, _other, signal) =>
+      new Promise(() => {
+        signal.addEventListener('abort', () => {
+          aborted = true;
+        });
+      });
+    const pending = fixParts([onLegs()], opts(never, { msLeft: () => 9_000 }));
+    await vi.advanceTimersByTimeAsync(8_999);
+    expect(aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    const out = await pending;
+    expect(aborted).toBe(true);
+    expect(out.posts[0].unchecked).toEqual([NOTE]);
+    expect(out.misses).toBe(1);
+  });
+
+  it(`never gives a request more than ${FIX_MS} ms`, async () => {
+    vi.useFakeTimers();
+    const never: SecondAsk = () => new Promise(() => {});
+    let done = false;
+    const pending = fixParts([onLegs()], opts(never, { msLeft: () => 50_000 })).then((out) => {
+      done = true;
+      return out;
+    });
+    await vi.advanceTimersByTimeAsync(FIX_MS - 1);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect((await pending).misses).toBe(1);
+  });
+
+  it("takes from the app's pool only for a post that needs a request, and makes none when it is empty", async () => {
+    const full = vi.fn(async () => true);
+    await fixParts([fitting('post-1')], opts(answers(BACK), { take: full }));
+    expect(full).not.toHaveBeenCalled();
+    await fixParts([onLegs()], opts(answers(BACK), { take: full }));
+    expect(full).toHaveBeenCalledTimes(1);
+
+    const ask = vi.fn(answers(BACK));
+    const out = await fixParts([onLegs()], opts(ask, { take: async () => false }));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.posts[0].unchecked).toEqual([NOTE]);
+    expect(out.dropped).toEqual([KEPT]);
+  });
+
+  it('takes nothing from the pool when there is no time for a request', async () => {
+    const take = vi.fn(async () => true);
+    await fixParts([onLegs()], opts(answers(BACK), { take, msLeft: () => 1_000 }));
+    expect(take).not.toHaveBeenCalled();
+  });
+
+  it('makes no request once the owner is gone', async () => {
+    const gone = new AbortController();
+    gone.abort();
+    const ask = vi.fn(answers(BACK));
+    const out = await fixParts([onLegs()], opts(ask, { signal: gone.signal }));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.misses).toBe(1);
+  });
+
+  it("takes the business's treatment names out before reading", async () => {
+    const ask = vi.fn(answers(BACK));
+    const footPost = post({
+      id: 'post-1',
+      caption: 'Raining tonight? 🌸\n\n🛵 A therapist comes for a Leg Recovery Massage 😊',
+      setup: setupAt('night', { reason: 'stayIn', bodyPart: 'back' }),
+    });
+    const out = await fixParts([footPost], opts(ask, { treatments: ['Leg Recovery Massage'] }));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.posts[0].unchecked).toEqual([]);
+  });
+
+  it('leaves a post with no reason alone', async () => {
+    const ask = vi.fn(answers(BACK));
+    const plain = post({ id: 'post-1', ...LEGS });
+    const out = await fixParts([plain], opts(ask));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.posts).toEqual([plain]);
+  });
+});

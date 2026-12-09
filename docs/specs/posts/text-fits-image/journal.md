@@ -93,6 +93,12 @@
 - 2026-12-09, Task 4: the line that opens the reasons now says what each line
   under "### Reasons" holds: who is in the image, and which part of the body
   the massage is on.
+- 2026-12-09, Task 5: the second request's time is a timer of its own, not
+  `AbortSignal.timeout`, so the tests can move the clock. An ask that
+  ignores its signal is left behind when its time is up: the step goes on
+  with the first text. The time is looked at before the pool, so nothing is
+  taken from the pool for a request that isn't made; and no request starts
+  once the owner's own request is gone.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -104,6 +110,7 @@
 - Task 2, the reader (posts-parts.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet); then, for a line break between an ache word and a body word, `Tests  1 failed | 35 passed (36)`
 - Task 3, a post's fault and its note (posts-parts, posts-edit, posts-card-parts, posts-section): `Test Files  4 failed (4)`, `Tests  20 failed | 158 passed (178)`
 - Task 4, the prompt (posts-reasons-prompt, posts-prompt, posts-run): `Test Files  2 failed | 1 passed (3)`, `Tests  12 failed | 140 passed (152)`; then, for the sentence that says what each line under "### Reasons" holds, `Tests  1 failed | 27 passed (28)`
+- Task 5, the second request (posts-part-fix.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet)
 
 ## GREEN
 
@@ -111,3 +118,4 @@
 - Task 2 (posts-parts.test.ts): `Tests  36 passed (36)`
 - Task 3 (the four files and i18n-messages): `Test Files  5 passed (5)`, `Tests  185 passed (185)`
 - Task 4 (the three files): `Test Files  3 passed (3)`, `Tests  153 passed (153)`; the whole suite, `Test Files  141 passed (141)`, `Tests  2536 passed (2536)`
+- Task 5 (posts-part-fix.test.ts): `Test Files  1 passed (1)`, `Tests  17 passed (17)`
