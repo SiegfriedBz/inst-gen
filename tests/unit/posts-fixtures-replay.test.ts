@@ -16,9 +16,10 @@ import { dropForeignTags } from '@/lib/posts/foreign-tags';
 import { OCCASION_INFO } from '@/lib/posts/occasions';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
+import { PART_WORDS } from '@/lib/posts/parts';
 import { comesToGuests } from '@/lib/posts/reasons';
 import { streamNewTexts, streamPlan } from '@/lib/posts/run';
-import { type BodyPart, seededRandom } from '@/lib/posts/setup';
+import { seededRandom } from '@/lib/posts/setup';
 import { repeatRecords } from '@/lib/posts/variety';
 
 // The post plans recorded by `pnpm eval:posts --record`, replayed through the
@@ -329,17 +330,6 @@ describe('recorded reasons to book', () => {
   });
 });
 
-// The words for each part of the body an image shows (lib/posts/setup.ts);
-// "whole body" names none in particular.
-const PART_WORDS: Partial<Record<BodyPart, string[]>> = {
-  back: ['back'],
-  'shoulders and neck': ['shoulder', 'neck'],
-  legs: ['leg', 'calf', 'calves', 'thigh', 'knee'],
-  feet: ['foot', 'feet', 'ankle', 'sole', 'heel'],
-  'arms and hands': ['arm', 'hand', 'wrist'],
-  head: ['head', 'temple', 'scalp'],
-};
-
 // The new texts recorded by `pnpm eval:posts sen svarga --new-texts --record`
 // (docs/specs/platform/easier-to-use, "Tests"): the plan replayed to its two
 // posts, then the first one's new words, through today's checks.
@@ -402,7 +392,7 @@ describe('recorded new texts', () => {
       // A sore question names the part of the body the image shows
       // (Svarga's first real answer moved it to the shoulders, 2026-11-13).
       const part = fresh.setup?.bodyPart;
-      if (fresh.setup?.question === 'sore' && part && PART_WORDS[part]) {
+      if (fresh.setup?.question === 'sore' && part && part !== 'whole body') {
         const question = (fresh.offer ? paragraphsOf(fresh.caption)[1] : fresh.caption)
           ?.split('?')[0]
           .toLowerCase();

@@ -61,6 +61,16 @@
   with the legs or the feet passed from its first run, as the spec says it
   would ("A new attempt already deals it that way"): it holds the rule. The
   two that failed are for a post saved without a reason.
+- 2026-12-09, Task 2: the reader keeps two kinds of words. Plain ones
+  (neck, shoulder, leg, calf, thigh, knee, ankle, toe, forearm, wrist, scalp)
+  count wherever they stand. Guarded ones (back, head, hand, arm, finger,
+  foot, heel, sole) count only as the guest's own: after "your", with one or
+  two words like "tired lower" between, next to a word for an ache, or
+  joined to a body word that counts ("arms and hands"). "Finger" is guarded
+  too, for the therapist's. A line break ends a sentence as a stop does, so
+  "…stiff" at the end of a line says nothing of a "Back to…" on the next.
+- 2026-12-09, Task 2: the replay test's own word list is gone; it reads the
+  reader's. "Temple" left the head's words: in Bali it is a place.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -69,6 +79,9 @@
 
 - Task 1, no laptop days on the legs (posts-reasons.test.ts): `Tests  2 failed | 28 passed (30)`
 
+- Task 2, the reader (posts-parts.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet); then, for a line break between an ache word and a body word, `Tests  1 failed | 35 passed (36)`
+
 ## GREEN
 
 - Task 1 (posts-reasons.test.ts): `Tests  30 passed (30)`
+- Task 2 (posts-parts.test.ts): `Tests  36 passed (36)`
