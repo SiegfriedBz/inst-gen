@@ -99,6 +99,25 @@
   with the first text. The time is looked at before the pool, so nothing is
   taken from the pool for a request that isn't made; and no request starts
   once the owner's own request is gone.
+- 2026-12-09, Task 6: the test that a spa its guests come to gets no second
+  request and no note passed from its first run: nothing read any text yet.
+  It holds "Other businesses".
+- 2026-12-09, Task 6: the plan asked for a test with a first call of 2
+  seconds and 6 seconds for the step. The test uses 5.4 seconds for the step
+  and a first call of 0.6: the same rule (what is left is counted from the
+  step's start), in a fifth of the time.
+- 2026-12-09, Task 6: when the owner's request ends during a second request,
+  the step ends with no final line and logs `aborted`, as it does when the
+  request ends during the first call.
+- 2026-12-09, Task 6: for "Write new texts", the second request replaces the
+  first answer, which is the text it must differ from; the attempt's other
+  post goes beside it again.
+- 2026-12-09, Task 6: the log's `flags` still counts the captions' notes
+  only, the new one among them; a story text's note isn't in it, as before.
+- 2026-12-09, Task 6: a replayed model now answers its first posts call with
+  the recording and each rewrite call after it with the next second request;
+  with none recorded, that call fails. So the older recordings replay to
+  their first texts, with the note on the five posts.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
@@ -111,6 +130,7 @@
 - Task 3, a post's fault and its note (posts-parts, posts-edit, posts-card-parts, posts-section): `Test Files  4 failed (4)`, `Tests  20 failed | 158 passed (178)`
 - Task 4, the prompt (posts-reasons-prompt, posts-prompt, posts-run): `Test Files  2 failed | 1 passed (3)`, `Tests  12 failed | 140 passed (152)`; then, for the sentence that says what each line under "### Reasons" holds, `Tests  1 failed | 27 passed (28)`
 - Task 5, the second request (posts-part-fix.test.ts): `Test Files  1 failed (1)`, `Tests  no tests` (no module yet)
+- Task 6, the run (posts-run, posts-log): `Test Files  2 failed (2)`, `Tests  18 failed | 47 passed (65)`
 
 ## GREEN
 
@@ -119,3 +139,4 @@
 - Task 3 (the four files and i18n-messages): `Test Files  5 passed (5)`, `Tests  185 passed (185)`
 - Task 4 (the three files): `Test Files  3 passed (3)`, `Tests  153 passed (153)`; the whole suite, `Test Files  141 passed (141)`, `Tests  2536 passed (2536)`
 - Task 5 (posts-part-fix.test.ts): `Test Files  1 passed (1)`, `Tests  17 passed (17)`
+- Task 6 (posts-run, posts-log): `Test Files  2 passed (2)`, `Tests  65 passed (65)`; the whole suite, `Test Files  142 passed (142)`, `Tests  2570 passed (2570)`

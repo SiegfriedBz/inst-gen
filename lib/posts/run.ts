@@ -25,6 +25,8 @@ import { postsPromptInput } from './facts';
 import { postsModelInput, profileHash } from './input';
 import type { PostsLog } from './log';
 import type { Offer } from './offer';
+import { fixParts, type SecondAsk } from './part-fix';
+import { partFault, treatmentNames } from './parts';
 import {
   newTextsPrompt,
   newTextsUserText,
@@ -46,7 +48,10 @@ import type { PostsLine } from './stream';
 
 // The post plan and its rewrite, end to end: one streamed model call, each
 // post checked as soon as it is complete, the batch checked at the end
-// (docs/specs/posts/generate-copy). No retry: a retry spends free quota.
+// (docs/specs/posts/generate-copy). No retry: a retry spends free quota. One
+// exception, for a business that comes to its guests: a post whose text
+// names another part of the body than its image is asked for once more
+// (docs/specs/posts/text-fits-image, "The second request").
 
 export type PostsDeps = {
   model: TextModel;
@@ -56,6 +61,9 @@ export type PostsDeps = {
   log?: (entry: PostsLog) => void;
   // Deals the image set-ups; seeded in tests and evals.
   random?: () => number;
+  // One from the app's daily pool of text requests, for a second request;
+  // false when it is empty. Without it, a second request is always made.
+  takeFix?: () => Promise<boolean>;
 };
 
 export const POSTS_TIMEOUT_MS = 60_000;
@@ -90,7 +98,33 @@ type Step<T> = {
   // The posts complete in a partial: all but the last, which may still grow.
   complete: (partial: T, done: boolean) => ModelPost[] | null;
   finish: (final: T, streamed: Post[], dropped: Dropped[]) => { posts: Post[]; dropped: Dropped[] };
+  // The second request, for a business that comes to its guests only.
+  ask?: SecondAsk;
 };
+
+// The second request for a post whose text names another part than its
+// image: the one "Write new texts" makes, for the same image, read to its
+// end and checked as new texts are. A failure is the caller's to catch.
+function secondAsk(
+  body: { profile: PlanBody['profile']; offer?: Offer },
+  input: Parameters<typeof newTextsUserText>[0],
+  spa: boolean,
+  deps: PostsDeps,
+): SecondAsk {
+  return async (post, other, signal) => {
+    const stream = deps.model.streamPostRewrite(
+      {
+        system: reasonsNewTextsPrompt(!!body.offer, spa, reasonsOf(post.setup ? [post.setup] : [])),
+        text: newTextsUserText(input, post, other, body.offer),
+      },
+      signal,
+    );
+    for await (const _partial of stream) {
+      // Read to its end: the final answer comes with the last partial.
+    }
+    return checkNewTexts(await stream.final, post, other, body.profile, body.offer).posts[0];
+  };
+}
 
 async function* run<T>(
   profile: PlanBody['profile'],
@@ -118,6 +152,8 @@ async function* run<T>(
     priceFixes: 0,
     repeats: 0,
     lightMisses: 0,
+    partFixes: 0,
+    partMisses: 0,
     modelMs: null,
     totalMs: 0,
     outcome: 'aborted',
@@ -127,6 +163,7 @@ async function* run<T>(
   let seen = 0;
   // Offer posts kept so far: the first two carry the special offer.
   let offerPosts = 0;
+  const treatments = treatmentNames(profile);
   function* emit(raws: ModelPost[]): Generator<PostsLine> {
     for (; seen < raws.length; seen += 1) {
       // An attempt keeps two posts (docs/specs/posts/two-suggestions): the
@@ -146,6 +183,9 @@ async function* run<T>(
       if (!checked.post) continue;
       dropped.push(...setupFlags(checked.post));
       streamed.push(checked.post);
+      // A post whose text names another part than its image isn't shown until
+      // that is settled: the owner never sees a text about to be replaced.
+      if (step.ask && partFault(checked.post, treatments)) continue;
       yield { type: 'post', index: streamed.length - 1, post: checked.post };
     }
   }
@@ -168,9 +208,25 @@ async function* run<T>(
     const all = step.complete(final, true);
     if (all) yield* emit(all);
     const checked = step.finish(final, streamed, dropped);
+    // The second requests run inside what is left of the step's time
+    // (decision 0005), and never fail it.
+    const deadline = started + (deps.timeoutMs ?? POSTS_TIMEOUT_MS);
+    const fixed = step.ask
+      ? await fixParts(checked.posts, {
+          treatments,
+          ask: step.ask,
+          msLeft: () => deadline - Date.now(),
+          take: deps.takeFix,
+          signal,
+        })
+      : { posts: checked.posts, dropped: [], fixes: 0, misses: 0 };
+    // The owner left during a second request: there is nobody to answer.
+    if (signal.aborted) return;
+    entry.partFixes = fixed.fixes;
+    entry.partMisses = fixed.misses;
     const result: PlanResult = {
-      posts: checked.posts,
-      dropped: checked.dropped,
+      posts: fixed.posts,
+      dropped: [...checked.dropped, ...fixed.dropped],
       promptVersion: promptVersionFor(profile),
       model,
       profileHash: profileHash(profile),
@@ -247,6 +303,7 @@ export function streamPlan(
         return done ? posts : posts.slice(0, -1);
       },
       finish: (_final, streamed, dropped) => checkPlan(streamed, dropped, body.profile, body.offer),
+      ...(guests ? { ask: secondAsk(body, input, spa, deps) } : {}),
     },
     deps,
     signal,
@@ -288,6 +345,7 @@ export function streamRewrite(
       // A rewrite's posts are only shown once all are checked.
       complete: () => null,
       finish: (final) => checkRewrite(final, posts, body.profile, body.offer),
+      ...(guests ? { ask: secondAsk(body, input, spa, deps) } : {}),
     },
     deps,
     signal,
@@ -325,6 +383,13 @@ export function streamNewTexts(
         ),
       complete: () => null,
       finish: (final) => checkNewTexts(final, post, body.other, body.profile, body.offer),
+      // One post is asked for: the attempt's other post goes beside it again.
+      ...(guests
+        ? {
+            ask: (fresh: Post, _alone: Post | undefined, s: AbortSignal) =>
+              secondAsk(body, input, spa, deps)(fresh, body.other, s),
+          }
+        : {}),
     },
     deps,
     signal,
