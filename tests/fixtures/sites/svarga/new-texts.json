@@ -1,9 +1,9 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-21",
+  "promptVersion": "posts-24",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-21",
+    "promptVersion": "posts-24",
     "partials": [
       {
         "posts": []
@@ -12,7 +12,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after surfing the"
+            "caption": "Tight back after your morning surf at Echo Beach"
           }
         ]
       },
@@ -20,7 +20,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport"
+            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loos"
           }
         ]
       },
@@ -28,12 +28,10 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
+            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
             "hashtags": [
               "canggu",
-              "surfsportrecovery",
-              "balinese",
-              "massage"
+              "surfrecovery"
             ]
           }
         ]
@@ -42,14 +40,14 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
+            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
             "hashtags": [
               "canggu",
-              "surfsportrecovery",
-              "balinese",
-              "massage"
+              "surfrecovery",
+              "balimassage",
+              "spatanggu"
             ],
-            "altText": "A woman lying face down receiving a leg massage in a bright Canggu"
+            "altText": ""
           }
         ]
       },
@@ -57,15 +55,14 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
+            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
             "hashtags": [
               "canggu",
-              "surfsportrecovery",
-              "balinese",
-              "massage"
+              "surfrecovery",
+              "balimassage",
+              "spatanggu"
             ],
-            "altText": "A woman lying face down receiving a leg massage in a bright Canggu villa room with green plants outside.",
-            "storyText": "Sore back from the surf? We come to"
+            "altText": "Woman lying on a massage bed in a bright villa while a therapist works on her back."
           }
         ]
       },
@@ -73,15 +70,15 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
+            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
             "hashtags": [
               "canggu",
-              "surfsportrecovery",
-              "balinese",
-              "massage"
+              "surfrecovery",
+              "balimassage",
+              "spatanggu"
             ],
-            "altText": "A woman lying face down receiving a leg massage in a bright Canggu villa room with green plants outside.",
-            "storyText": "Sore back from the surf? We come to your villa 🌸"
+            "altText": "Woman lying on a massage bed in a bright villa while a therapist works on her back.",
+            "storyText": "Sore after surfing? A massage in your villa 🌺"
           }
         ]
       }
@@ -90,15 +87,15 @@
       "posts": [
         {
           "id": "post-1",
-          "caption": "Sore back after surfing the waves at Echo Beach this afternoon? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. Your back loosens up completely as you rest before the evening starts.",
+          "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
           "hashtags": [
             "canggu",
-            "surfsportrecovery",
-            "balinese",
-            "massage"
+            "surfrecovery",
+            "balimassage",
+            "spatanggu"
           ],
-          "altText": "A woman lying face down receiving a leg massage in a bright Canggu villa room with green plants outside.",
-          "storyText": "Sore back from the surf? We come to your villa 🌸"
+          "altText": "Woman lying on a massage bed in a bright villa while a therapist works on her back.",
+          "storyText": "Sore after surfing? A massage in your villa 🌺"
         }
       ]
     }

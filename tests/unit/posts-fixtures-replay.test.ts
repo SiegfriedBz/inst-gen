@@ -114,7 +114,8 @@ describe('recorded offer plans', () => {
 });
 
 // The Christmas plans recorded by `pnpm eval:posts sen svarga --christmas
-// --record` (docs/specs/posts/christmas-offer, "Testing it"), posts-22: both
+// --record` (docs/specs/posts/christmas-offer, "Testing it"), recorded again
+// with posts-24 (docs/specs/posts/text-fits-image): both
 // posts open on code's 🎄 line, once, the story text too; the question names
 // Christmas and no day of it; no "Offer ends"; the two wider scenes, each
 // set-up with its occasion; and no Christmas thing from the plan's own image
@@ -127,7 +128,7 @@ describe('recorded Christmas plans', () => {
       const dir = join(FIXTURES_DIR, slug);
       const fixture = loadFixture(dir);
       if (!fixture.postsChristmas) throw new Error(`no posts-christmas.json for ${slug}`);
-      expect(fixture.postsChristmas.promptVersion).toBe('posts-22');
+      expect(fixture.postsChristmas.promptVersion).toBe('posts-24');
       const profile = await fixtureProfile(dir);
       const offer = fixtureChristmasOffer(profile);
       const model = replayTextModel(noBrandRead, replayOf(fixture.postsChristmas));
@@ -283,7 +284,7 @@ describe('recorded story texts and flowers', () => {
   });
 });
 
-// The posts-21 recordings of Sen and Svarga, with and without an offer
+// The posts-24 recordings of Sen and Svarga, with and without an offer
 // (docs/specs/posts/reasons-to-book, "Tests and evaluation"): every set-up
 // has a reason, and no post speaks in the first person, holds a highlight
 // that turns a request away, speaks to two guests or names two therapists on
@@ -300,7 +301,7 @@ describe('recorded reasons to book', () => {
     const fixture = loadFixture(dir);
     const recording = withOffer ? fixture.postsOffer : fixture.posts;
     if (!recording) throw new Error(`no recording for ${slug}`);
-    expect(recording.promptVersion).toBe('posts-21');
+    expect(recording.promptVersion).toBe('posts-24');
     const profile = await fixtureProfile(dir);
     const offer = withOffer ? fixtureOffer(profile) : undefined;
     let result: PlanResult | null = null;

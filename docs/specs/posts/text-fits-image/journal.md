@@ -138,9 +138,87 @@
 - 2026-12-09, Task 8: the older recordings replayed through the script, with
   no request: the five posts of the Goal print their note and their record,
   the seven others and both new texts none.
+- 2026-12-09: the order with roadmap 2.29 is settled. Its spec is approved
+  (`22d000b` on `claude/christmas-offer-code`) and it is planned and built
+  only after this item is merged into `develop`. It will record the two
+  Christmas plans again on top of this change, so they are recorded here as
+  the plan says. Its code line sits under an offer post's first line and is
+  taken off before a caption is read again, so the reading of the question
+  and of the parts of the body never sees it. In 2.29 a Christmas question
+  no longer names Christmas; this item's Christmas recordings still follow
+  today's rule.
+- 2026-12-09, Task 9: the whole-branch review was started before the
+  recordings: a finding in the prompt or in the run would otherwise mean
+  recording again.
+- 2026-12-09, Task 9: the maintainer's OK for the run, "Yes, record now", and
+  the text key line copied into this worktree by them.
 - 2026-12-09: Graft's map was empty in this worktree. `graft build
   --no-ignore` built it, but its server still answers from an empty map until
   it is reconnected, so the files were read directly.
+
+## The recordings, `posts-24` (2026-12-09)
+
+Ten Flash-Lite requests in all (`gemini-3.5-flash-lite`), no image, no call
+cut: the two plans, the two offer plans, the two Christmas plans and the two
+new texts, and two of them made a second time. Sen's first Christmas plan
+asked "Stiff hands and arms after days of work on your laptop in Da Nang?",
+with no Christmas in it, which the Christmas offer's replay test requires
+(its two answers also ran to 24 and 21 words). Sen's first new texts gave
+back its story text word for word, which the new-texts test refuses. Both
+were recorded again, inside the 10 to 15 requests asked for, and kept.
+
+**No second request was made**: no first text named another part of the body
+than its image. So no fixture holds a `fixes`, and the second request is held
+by the unit tests only.
+
+| Post | Reason | Its image shows | Its question | The question names | The rest names | The story text names | Asked again | Note |
+|---|---|---|---|---|---|---|---|---|
+| Sen, no offer, 1 | twoOfYou | shoulders and neck | "Are both of you carrying tight shoulders after climbing the Marble Mountains?" | shoulders | shoulders | shoulders | no | no |
+| Sen, no offer, 2 | firstNight | back | "Stiff back from a long flight into Da Nang?" | back | back | none | no | no |
+| Sen, offer, 1 | laptop | arms and hands | "Stiff arms and hands after days of work on your laptop in Da Nang?" | arms, hands | arms, hands | (the offer line) | no | no |
+| Sen, offer, 2 | dayOut | legs | "Tired legs after exploring the Marble Mountains in Da Nang?" | legs | legs | (the offer line) | no | no |
+| Sen, Christmas, 1 | laptop | arms and hands | "Stiff arms and hands after days of work on a laptop this Christmas?" | arms, hands | arms, hands | (the offer line) | no | no |
+| Sen, Christmas, 2 | dayOut | legs | "Tired legs after exploring the Marble Mountains this Christmas?" | legs | legs | (the offer line) | no | no |
+| Svarga, no offer, 1 | dayOut | back | "Sore back after a long surf at Echo Beach?" | back | back | back | no | no |
+| Svarga, no offer, 2 | laptop | arms and hands | "Tired arms and hands after days of laptop work in Seminyak?" | arms, hands | arms, hands | none | no | no |
+| Svarga, offer, 1 | stayIn | arms and hands | "Stuck inside as the rain hits your Canggu villa?" | none | arms, hands | (the offer line) | no | no |
+| Svarga, offer, 2 | firstNight | legs | "Sore legs after that long flight to Bali?" | legs | legs | (the offer line) | no | no |
+| Svarga, Christmas, 1 | dayOut | back | "Stiff back after a surf at Echo Beach this Christmas?" | back | back | (the offer line) | no | no |
+| Svarga, Christmas, 2 | stayIn | shoulders and neck | "Raining hard this Christmas and you would rather stay in your Canggu villa?" | none | shoulders, neck | (the offer line) | no | no |
+| Sen, new texts | twoOfYou | shoulders and neck | "Did the two of you hike up the Marble Mountains and end up with aching shoulders and neck?" | shoulders, neck | shoulders | shoulders | no | no |
+| Svarga, new texts | dayOut | back | "Tight back after your morning surf at Echo Beach?" | back | back | none | no | no |
+
+| Check | `posts-21` and `posts-22` | `posts-24` |
+|---|---|---|
+| Posts whose first text names another part than their image | 5 of 12 | 0 of 12 |
+| Second requests | (none existed) | 0 |
+| Posts left with the note | (5, replayed through today's checks) | 0 |
+| New texts that name another part | 0 of 2 | 0 of 2 |
+
+The spec's bar is at most 2 of the 12 first texts and no note left: passed
+on the first round. The three posts that had the fault now read: Sen's laptop
+posts "Stiff arms and hands after days of work on your laptop…" (the image's
+part, where they said the back, or the neck and shoulders), Svarga's surf
+posts "Sore back after a long surf at Echo Beach?" and "Stiff back after a
+surf at Echo Beach this Christmas?" (they said the legs), and the story text
+of Sen's two-of-you post "Marble Mountains in your shoulders?" (it said the
+legs).
+
+Seen besides, not from this item:
+
+- "Completely" in Sen's laptop offer post ("Your arms and hands loosen up
+  completely") and in Svarga's new texts: a word the prompt bars.
+- Sentences past 12 words: 18 in Sen's first-night answer, 18 and 17 in Sen's
+  new texts (its question too), 15 and 14 elsewhere. A "Fix first" fault of
+  2026-11-23, out of scope here.
+- In the four plain posts the model still ends its caption on a third
+  paragraph that is only a treatment's name, once another one's ("Surf &
+  Sport Recovery Massage" under Sen's Couple Massage). Code drops it, as
+  before.
+- Svarga's Christmas post 1 says "your afternoon stays calm" on a night
+  image: code records "describes the setting", and the light is the other
+  one.
+- The maintainer's verdict on these posts is still to come.
 
 ## RED
 
@@ -164,3 +242,4 @@
 - Task 6 (posts-run, posts-log): `Test Files  2 passed (2)`, `Tests  65 passed (65)`; the whole suite, `Test Files  142 passed (142)`, `Tests  2570 passed (2570)`
 - Task 7 (usage-meter, posts-route-fix, posts-route, usage-routes): `Test Files  4 passed (4)`, `Tests  68 passed (68)`
 - Task 8 (posts-fixtures-replay.test.ts): `Test Files  1 passed (1)`, `Tests  33 passed (33)`
+- Task 9, the `posts-24` recordings (posts-fixtures-replay.test.ts): `Test Files  1 passed (1)`, `Tests  33 passed (33)`; `pnpm check`: `Test Files  143 passed (143)`, `Tests  2590 passed (2590)`
