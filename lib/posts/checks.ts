@@ -111,8 +111,9 @@ function offerFlags(caption: string, { offer, carries }: OfferContext): Flag[] {
       flags.push({ kind: 'offer', text: `${n}%` });
     }
   }
-  if (carries && !mentionsDay(caption, offer.until)) {
-    flags.push({ kind: 'offer', text: offer.lastDay });
+  // An offer for a special time has no last day (docs/specs/posts/christmas-offer).
+  if (carries && offer.until && !mentionsDay(caption, offer.until)) {
+    flags.push({ kind: 'offer', text: offer.lastDay ?? offer.until });
   }
   return flags;
 }

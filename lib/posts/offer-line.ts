@@ -31,7 +31,7 @@ export function offerTreatment(
 }
 
 export function statesOffer(sentence: string, offer: Offer): boolean {
-  if (mentionsDay(sentence, offer.until)) return true;
+  if (offer.until && mentionsDay(sentence, offer.until)) return true;
   if (offer.kind === 'discount') {
     return new RegExp(`(?<!\\d)${offer.percent}\\s?%`).test(sentence);
   }

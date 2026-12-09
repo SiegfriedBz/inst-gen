@@ -1,10 +1,13 @@
 import { z } from 'zod';
 import { LIMITS, type Profile } from '@/lib/brand/profile';
+import { OCCASIONS, type Occasion } from './occasions';
 
 // Today's special offer (docs/specs/posts/special-offer): a percentage off,
 // or a free treatment with a paid one, always on 90-minute sessions or
 // longer, until a day on the phone's calendar. The owner's answers are taps,
-// never free text, so no money amount can reach a caption.
+// never free text, so no money amount can reach a caption. An offer for a
+// special time (docs/specs/posts/christmas-offer) has no end date: it lasts
+// until the owner removes it.
 
 export const OFFER_LIMITS = { percentMin: 1, percentMax: 90, minutes: 90 } as const;
 
@@ -39,8 +42,9 @@ export function englishDay(until: string): string {
 const name = z.string().trim().min(1);
 const shared = {
   treatments: z.array(name).min(1).max(LIMITS.offerings),
-  until: z.iso.date(),
-  lastDay: z.string(),
+  until: z.iso.date().optional(),
+  lastDay: z.string().optional(),
+  occasion: z.enum(OCCASIONS).optional(),
 };
 
 export const offerSchema = z
@@ -52,7 +56,14 @@ export const offerSchema = z
     }),
     z.object({ kind: z.literal('freeExtra'), gift: name, ...shared }),
   ])
-  .refine((offer) => offer.lastDay === englishDay(offer.until), {
+  .refine(
+    (offer) =>
+      offer.occasion
+        ? offer.until === undefined && offer.lastDay === undefined
+        : offer.until !== undefined,
+    { message: 'an offer has an end date unless it is for a special time', path: ['until'] },
+  )
+  .refine((offer) => offer.until === undefined || offer.lastDay === englishDay(offer.until), {
     message: 'lastDay must be the until date in English',
     path: ['lastDay'],
   });
@@ -86,14 +97,18 @@ export function offerUntil(today: Date, length: OfferLength): string {
   return `${end.getFullYear()}-${pad(end.getMonth() + 1)}-${pad(end.getDate())}`;
 }
 
-// Past midnight at the end of its last day, on the phone's clock.
+// Past midnight at the end of its last day, on the phone's clock; an offer
+// with no end date never is.
 export function isOver(offer: Offer, now: Date): boolean {
-  return offerUntil(now, 'today') > offer.until;
+  return offer.until !== undefined && offerUntil(now, 'today') > offer.until;
 }
 
-export function toOffer(answers: OfferAnswers, today: Date): Offer | null {
+// For a special time, the offer has no end date: the sheet's length is not read.
+export function toOffer(answers: OfferAnswers, today: Date, occasion?: Occasion): Offer | null {
   const until = offerUntil(today, answers.length);
-  const base = { treatments: answers.treatments, until, lastDay: englishDay(until) };
+  const base = occasion
+    ? { treatments: answers.treatments, occasion }
+    : { treatments: answers.treatments, until, lastDay: englishDay(until) };
   const offer =
     answers.kind === 'discount'
       ? { kind: 'discount' as const, percent: answers.percent, ...base }

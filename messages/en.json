@@ -328,7 +328,12 @@
       "badgeDiscount": "{percent}% off",
       "badgeFree": "Free extra",
       "badgeEnded": "Offer ended",
-      "lastDayDate": "last day {date}"
+      "lastDayDate": "last day {date}",
+      "christmas": {
+        "line": "🎄 {what} · {count}",
+        "badgeDiscount": "🎄 {percent}% off",
+        "badgeFree": "🎄 Free extra"
+      }
     }
   },
   "reviews": {

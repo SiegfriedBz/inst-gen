@@ -90,3 +90,17 @@ test('Forget deletes the offer too', async () => {
   await forgetBrand('sen');
   expect(await loadOffer('sen', profile(), local(25, 16))).toBeNull();
 });
+
+// docs/specs/posts/christmas-offer: no end date, past 7 January too.
+test('a Christmas offer stays until the owner removes it', async () => {
+  const christmas = record({
+    offer: {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Thai Massage', 'Foot Reflexology'],
+      occasion: 'christmas',
+    },
+  });
+  await saveOffer(christmas);
+  expect(await loadOffer('sen', profile(), new Date(2027, 0, 10, 12))).toEqual(christmas);
+});

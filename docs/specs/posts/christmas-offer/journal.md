@@ -1,0 +1,20 @@
+# Christmas offer: journal
+
+## Calls made along the way
+
+- 2026-12-09: the offer's 🎄 is put in front by code as its last step, so the
+  emoji checks stay as they are (plan, Task 2).
+- 2026-12-09: the sentence splitter moved from `lib/posts/story.ts` to its own
+  module, `lib/posts/sentences.ts`, which `story.ts` re-exports:
+  `lib/posts/occasions.ts` needs it, and importing `story.ts` there would loop
+  (`story.ts` → `batch.ts` → `offer.ts` → `occasions.ts`).
+- 2026-12-09: the offer schema's end-date rule is a refine of its own
+  (path `until`); the English-day refine keeps its message and path.
+
+## RED
+
+Task 1: ` Test Files  5 failed (5)` · `      Tests  8 failed | 150 passed (158)`
+
+## GREEN
+
+Task 1: ` Test Files  5 passed (5)` · `      Tests  171 passed (171)`

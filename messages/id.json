@@ -328,7 +328,12 @@
       "badgeDiscount": "Diskon {percent}%",
       "badgeFree": "Bonus gratis",
       "badgeEnded": "Promo berakhir",
-      "lastDayDate": "hari terakhir {date}"
+      "lastDayDate": "hari terakhir {date}",
+      "christmas": {
+        "line": "🎄 {what} · {count}",
+        "badgeDiscount": "🎄 Diskon {percent}%",
+        "badgeFree": "🎄 Bonus gratis"
+      }
     }
   },
   "reviews": {
