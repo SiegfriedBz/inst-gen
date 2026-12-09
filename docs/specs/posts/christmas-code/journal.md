@@ -37,6 +37,7 @@ Task 1: ` Test Files  4 failed | 1 passed (5)` · `      Tests  13 failed | 75 p
 Task 3: ` Test Files  3 failed (3)` · `      Tests  11 failed | 97 passed (108)`
 Task 2: ` Test Files  8 failed | 1 passed (9)` · `      Tests  17 failed | 391 passed (408)`
 Task 4: ` Test Files  1 failed (1)` · `      Tests  4 failed | 35 passed (39)`
+Task 5, step 1: ` Test Files  2 failed (2)` · `      Tests  4 failed | 31 passed (35)`
 
 ## GREEN
 
@@ -47,3 +48,5 @@ Task 3: ` Test Files  3 passed (3)` · `      Tests  108 passed (108)`; whole su
 Task 2: ` Test Files  9 passed (9)` · `      Tests  408 passed (408)`; whole suite ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`
 
 Task 4: ` Test Files  2 passed (2)` · `      Tests  46 passed (46)`, the messages test included
+
+Task 5, step 1: ` Test Files  2 passed (2)` · `      Tests  35 passed (35)`, on the plans 2.28 recorded: each caption gets its code line and each story text its code; their questions still say "this Christmas", as the rule was then, and carry the note "Christmas" until the plans are recorded again
