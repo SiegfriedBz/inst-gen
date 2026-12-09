@@ -28,6 +28,7 @@ Task 1: ` Test Files  5 failed (5)` · `      Tests  8 failed | 150 passed (158)
 Task 2: ` Test Files  5 failed (5)` · `      Tests  9 failed | 136 passed (145)`
 Task 3: ` Test Files  4 failed (4)` · `      Tests  12 failed | 257 passed (269)`
 Task 4: ` Test Files  2 failed (2)` · `      Tests  8 failed | 90 passed (98)`
+Task 5: ` Test Files  1 failed (1)` · `      Tests  4 failed | 35 passed (39)`
 
 ## GREEN
 
@@ -38,3 +39,5 @@ Task 2: ` Test Files  5 passed (5)` · `      Tests  145 passed (145)`; whole su
 Task 3: whole suite ` Test Files  139 passed (139)` · `      Tests  2448 passed (2448)`
 
 Task 4: ` Test Files  2 passed (2)` · `      Tests  98 passed (98)`; whole suite ` Test Files  139 passed (139)` · `      Tests  2459 passed (2459)`
+
+Task 5: ` Test Files  2 passed (2)` · `      Tests  46 passed (46)`, the messages test included

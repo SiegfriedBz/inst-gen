@@ -468,7 +468,8 @@
       "offerTreatments": "Centang perawatan yang mendapat promo. Promo selalu untuk sesi 90 menit atau lebih.",
       "offerUntil": "Pilih sampai kapan: hari ini, 3 hari atau 1 minggu. Promo berakhir tengah malam di hari terakhirnya, menurut jam ponsel Anda.",
       "offerDone": "Ketuk <b>{done}</b>. 2 saran berikutnya sama-sama menyebutkan promo dan bertanda <b>{badge}</b> (atau <b>{free}</b>).",
-      "offerLine": "Promo tetap ada di atas <b>{button}</b> sampai hari terakhirnya berakhir. Ketuk untuk mengubahnya, atau ✕ untuk menghapusnya. Saran yang sudah dibuat tetap seperti adanya."
+      "offerLine": "Promo tetap ada di atas <b>{button}</b> sampai hari terakhirnya berakhir. Ketuk untuk mengubahnya, atau ✕ untuk menghapusnya. Saran yang sudah dibuat tetap seperti adanya.",
+      "offerChristmas": "Dari 1 Desember sampai 7 Januari, <b>{button}</b> membuat promo Natal dengan cara yang sama. Promo ini tidak punya tanggal akhir: ketuk ✕ setelah Natal selesai."
     },
     "instagram": {
       "title": "Memposting di Instagram",
