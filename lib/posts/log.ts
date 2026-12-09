@@ -26,6 +26,11 @@ export type PostsLog = {
   // time of day (docs/specs/posts/day-and-night-copy).
   repeats: number;
   lightMisses: number;
+  // Posts asked for once more because their text named another part of the
+  // body than their image, and those left with the note
+  // (docs/specs/posts/text-fits-image): counts only, never the text.
+  partFixes: number;
+  partMisses: number;
   // null when the step ended before the model answered.
   modelMs: number | null;
   totalMs: number;
@@ -50,6 +55,8 @@ export function formatPostsLog(log: PostsLog): string {
     `price_fixes=${log.priceFixes}`,
     `repeats=${log.repeats}`,
     `light_misses=${log.lightMisses}`,
+    `part_fixes=${log.partFixes}`,
+    `part_misses=${log.partMisses}`,
     `model_ms=${log.modelMs ?? '-'}`,
     `total_ms=${log.totalMs}`,
     `outcome=${log.outcome}`,

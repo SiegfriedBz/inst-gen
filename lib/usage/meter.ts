@@ -17,7 +17,10 @@ import { getUsageStore, type Take, type UsageStore } from './store';
 // from every app-wide count the call spends, or refuse with when it comes
 // back. A failure that isn't the owner's gives the owner's count back.
 
-export type MeteredAction = LimitedAction | 'searches' | 'firstImages';
+// `partFixes`: a second request for a post whose text names another part of
+// the body than its image (docs/specs/posts/text-fits-image, "What it
+// costs"). It counts in the app's pool only: no owner has a limit of them.
+export type MeteredAction = LimitedAction | 'searches' | 'firstImages' | 'partFixes';
 
 export type Ticket = { ownerKey: string | null; ownerId: string; action: MeteredAction };
 
@@ -52,6 +55,7 @@ const ACTION_MODEL: Partial<Record<MeteredAction, string>> = {
   reads: TEXT_MODELS.brand,
   searches: TEXT_MODELS.light,
   attempts: TEXT_MODELS.posts,
+  partFixes: TEXT_MODELS.posts,
   rewrites: TEXT_MODELS.posts,
   newTexts: TEXT_MODELS.posts,
   translations: TEXT_MODELS.light,
@@ -152,6 +156,15 @@ export async function takeUsage(input: {
     }
     return { ok: true, ticket: { ownerKey: null, ownerId, action } };
   }
+}
+
+// One from the app's daily pool for a second request, by itself: true when
+// there was one to take. The owner's own counts don't move.
+export async function takePartFix(
+  ownerId: string,
+  opts: { now?: Date; env?: Env; store?: UsageStore } = {},
+): Promise<boolean> {
+  return (await takeUsage({ ownerId, action: 'partFixes', ...opts })).ok;
 }
 
 export async function giveBackUsage(ticket: Ticket, store?: UsageStore): Promise<void> {

@@ -1,15 +1,18 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-21",
+  "promptVersion": "posts-24",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-21",
+    "promptVersion": "posts-24",
     "partials": [
       {
+        "posts": []
+      },
+      {
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang"
+            "topic": "Couple massage for shoulders and neck after"
           }
         ]
       },
@@ -17,9 +20,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo"
+            "caption": "Are both of you carrying tight"
           }
         ]
       },
@@ -27,9 +30,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before"
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage"
           }
         ]
       },
@@ -37,13 +40,14 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massage"
+              "mykhe",
+              ""
             ]
           }
         ]
@@ -52,16 +56,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman"
+            "altText": "A man and woman lying face down on side-by-side massage beds"
           }
         ]
       },
@@ -69,17 +73,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:1"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo"
           }
         ]
       },
@@ -87,17 +91,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with"
           }
         ]
       },
@@ -105,17 +109,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working"
           }
         ]
       },
@@ -123,17 +127,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants"
           }
         ]
       },
@@ -141,18 +145,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text."
           }
         ]
       },
@@ -160,22 +163,42 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
+          },
+          {}
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
+            "scene": "guest",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
+            "hashtags": [
+              "danang",
+              "couplemassage",
+              "mykhe",
+              "massageindanang"
+            ],
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after"
+            "topic": "Back massage on your first night in Da Nang after a long flight"
           }
         ]
       },
@@ -183,24 +206,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a"
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight"
           }
         ]
       },
@@ -208,24 +231,24 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage."
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest"
           }
         ]
       },
@@ -233,27 +256,27 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
             "hashtags": [
               "danang",
-              "th"
+              ""
             ]
           }
         ]
@@ -262,31 +285,31 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
             "hashtags": [
               "danang",
               "thaimassage",
-              "sontra",
-              "massagedanang"
+              "anthuong",
+              "spaindanang"
             ],
-            "altText": ""
+            "altText": "Close view of a therapist's hands pressing firmly onto the back of a man lying face"
           }
         ]
       },
@@ -294,32 +317,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
             "hashtags": [
               "danang",
               "thaimassage",
-              "sontra",
-              "massagedanang"
+              "anthuong",
+              "spaindanang"
             ],
-            "altText": "Close view of hands pressing on a guest's back on a floor mattress.",
-            "imagePrompt": "Vertical 9"
+            "altText": "Close view of a therapist's hands pressing firmly onto the back of a man lying face down on a floor mattress.",
+            "imagePrompt": "Vertical 9:16 close view photo of a"
           }
         ]
       },
@@ -327,32 +350,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
             "hashtags": [
               "danang",
               "thaimassage",
-              "sontra",
-              "massagedanang"
+              "anthuong",
+              "spaindanang"
             ],
-            "altText": "Close view of hands pressing on a guest's back on a floor mattress.",
-            "imagePrompt": "Vertical 9:16 photo of a Thai massage in a warm hotel room at night. A man lies face down on a comfortable"
+            "altText": "Close view of a therapist's hands pressing firmly onto the back of a man lying face down on a floor mattress.",
+            "imagePrompt": "Vertical 9:16 close view photo of a man as one guest lying face down on a floor mattress in loose cotton clothes. A female therapist is kneeling beside his hip, pressing both palms on"
           }
         ]
       },
@@ -360,32 +383,32 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
             "hashtags": [
               "danang",
               "thaimassage",
-              "sontra",
-              "massagedanang"
+              "anthuong",
+              "spaindanang"
             ],
-            "altText": "Close view of hands pressing on a guest's back on a floor mattress.",
-            "imagePrompt": "Vertical 9:16 photo of a Thai massage in a warm hotel room at night. A man lies face down on a comfortable floor mattress in loose cotton clothes. A woman therapist kneels beside his hip, pressing both palms on his back. The room glows"
+            "altText": "Close view of a therapist's hands pressing firmly onto the back of a man lying face down on a floor mattress.",
+            "imagePrompt": "Vertical 9:16 close view photo of a man as one guest lying face down on a floor mattress in loose cotton clothes. A female therapist is kneeling beside his hip, pressing both palms on his back. The scene is a warm apartment in Da Nang at night, with lamps and candles giving a golden glow. The garden"
           }
         ]
       },
@@ -393,32 +416,33 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
             "hashtags": [
               "danang",
               "thaimassage",
-              "sontra",
-              "massagedanang"
+              "anthuong",
+              "spaindanang"
             ],
-            "altText": "Close view of hands pressing on a guest's back on a floor mattress.",
-            "imagePrompt": "Vertical 9:16 photo of a Thai massage in a warm hotel room at night. A man lies face down on a comfortable floor mattress in loose cotton clothes. A woman therapist kneels beside his hip, pressing both palms on his back. The room glows with warm lamps, and the window shows a dark blue evening sky with lanterns outside. Clean linens, still air, no"
+            "altText": "Close view of a therapist's hands pressing firmly onto the back of a man lying face down on a floor mattress.",
+            "imagePrompt": "Vertical 9:16 close view photo of a man as one guest lying face down on a floor mattress in loose cotton clothes. A female therapist is kneeling beside his hip, pressing both palms on his back. The scene is a warm apartment in Da Nang at night, with lamps and candles giving a golden glow. The garden outside is lit by lanterns under a deep blue sky. Calm and inviting. No text.",
+            "storyText": "Long flight"
           }
         ]
       },
@@ -426,33 +450,33 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Couple Massage in Da Nang",
+            "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
             "scene": "guest",
-            "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+            "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
             "hashtags": [
               "danang",
               "couplemassage",
-              "massageindanang",
-              "anthuong"
+              "mykhe",
+              "massageindanang"
             ],
-            "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-            "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-            "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+            "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+            "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+            "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
           },
           {
             "type": "moment",
-            "topic": "Thai Massage after a long flight",
+            "topic": "Back massage on your first night in Da Nang after a long flight",
             "scene": "detail",
-            "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+            "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
             "hashtags": [
               "danang",
               "thaimassage",
-              "sontra",
-              "massagedanang"
+              "anthuong",
+              "spaindanang"
             ],
-            "altText": "Close view of hands pressing on a guest's back on a floor mattress.",
-            "imagePrompt": "Vertical 9:16 photo of a Thai massage in a warm hotel room at night. A man lies face down on a comfortable floor mattress in loose cotton clothes. A woman therapist kneels beside his hip, pressing both palms on his back. The room glows with warm lamps, and the window shows a dark blue evening sky with lanterns outside. Clean linens, still air, no text.",
-            "storyText": "Flight stiff back? A therapist at your room tonight 🌺"
+            "altText": "Close view of a therapist's hands pressing firmly onto the back of a man lying face down on a floor mattress.",
+            "imagePrompt": "Vertical 9:16 close view photo of a man as one guest lying face down on a floor mattress in loose cotton clothes. A female therapist is kneeling beside his hip, pressing both palms on his back. The scene is a warm apartment in Da Nang at night, with lamps and candles giving a golden glow. The garden outside is lit by lanterns under a deep blue sky. Calm and inviting. No text.",
+            "storyText": "Long flight backache? A therapist comes to your room tonight 🌷"
           }
         ]
       }
@@ -461,33 +485,33 @@
       "posts": [
         {
           "type": "offer",
-          "topic": "Couple Massage in Da Nang",
+          "topic": "Couple massage for shoulders and neck after exploring Marble Mountains",
           "scene": "guest",
-          "caption": "Are both of you tired after climbing the Marble Mountains today? 🌸\n\nTwo therapists arrive at your An Thuong hotel room for a Couple Massage. You lie side by side, and your shoulders ease before dinner.",
+          "caption": "Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸\n\nTwo therapists arrive at your My Khe suite for a Couple Massage side by side. Your shoulders loosen while your afternoon stays wide open.\n\nSurf & Sport Recovery Massage",
           "hashtags": [
             "danang",
             "couplemassage",
-            "massageindanang",
-            "anthuong"
+            "mykhe",
+            "massageindanang"
           ],
-          "altText": "A man and woman relaxing on side by side massage beds with two therapists working on them.",
-          "imagePrompt": "Vertical 9:16 photo of a couple massage in a bright hotel room. A man and a woman lie face down on two massage beds side by side, a little apart. Two women therapists stand at the outer side of each bed, one working on each guest's shoulders and neck. The room has soft late afternoon light from a wide window, with green plants outside. Clean white linens, warm tones, no text.",
-          "storyText": "Marble Mountains in your legs? A Couple Massage today 🌸"
+          "altText": "A man and woman lying face down on side-by-side massage beds as two therapists work on their shoulders in a sunny hotel room.",
+          "imagePrompt": "Vertical 9:16 photo from above of a man and a woman as two guests, both lying face down on two massage beds side by side with a little space between them in a bright Da Nang hotel room. Two female therapists stand at the outer side of each bed, one working on each guest. The focus is on the shoulders and neck. Late afternoon light filters through a wide window onto green plants outside, creating soft shade inside with lamps lit. Warm and calm atmosphere. No text.",
+          "storyText": "Marble Mountains in your shoulders? Two therapists come to you 🌸"
         },
         {
           "type": "moment",
-          "topic": "Thai Massage after a long flight",
+          "topic": "Back massage on your first night in Da Nang after a long flight",
           "scene": "detail",
-          "caption": "Is your back stiff from a long flight to Da Nang? 🌺\n\nA therapist comes to your Son Tra apartment tonight for a Thai Massage. She works your back loose, and you rest well.",
+          "caption": "Stiff back from a long flight into Da Nang? 🌷\n\nTonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat. Then you rest easily for the rest of the evening.\n\nThai Massage",
           "hashtags": [
             "danang",
             "thaimassage",
-            "sontra",
-            "massagedanang"
+            "anthuong",
+            "spaindanang"
           ],
-          "altText": "Close view of hands pressing on a guest's back on a floor mattress.",
-          "imagePrompt": "Vertical 9:16 photo of a Thai massage in a warm hotel room at night. A man lies face down on a comfortable floor mattress in loose cotton clothes. A woman therapist kneels beside his hip, pressing both palms on his back. The room glows with warm lamps, and the window shows a dark blue evening sky with lanterns outside. Clean linens, still air, no text.",
-          "storyText": "Flight stiff back? A therapist at your room tonight 🌺"
+          "altText": "Close view of a therapist's hands pressing firmly onto the back of a man lying face down on a floor mattress.",
+          "imagePrompt": "Vertical 9:16 close view photo of a man as one guest lying face down on a floor mattress in loose cotton clothes. A female therapist is kneeling beside his hip, pressing both palms on his back. The scene is a warm apartment in Da Nang at night, with lamps and candles giving a golden glow. The garden outside is lit by lanterns under a deep blue sky. Calm and inviting. No text.",
+          "storyText": "Long flight backache? A therapist comes to your room tonight 🌷"
         }
       ]
     }

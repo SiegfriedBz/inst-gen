@@ -205,9 +205,12 @@ export function planUserText(
     if (kinds.length) text = `${text}\n\n### Questions\n${kinds.join('\n')}`;
     // Each post's reason to book, then its fact, for a business that comes to
     // its guests (docs/specs/posts/reasons-to-book).
-    // Each with who is in its image (amended 2026-11-23).
+    // Each with who is in its image (amended 2026-11-23), and where the
+    // massage is, in plain words (docs/specs/posts/text-fits-image).
     const reasons = setups.flatMap((s, i) =>
-      s.reason ? [`${i + 1}. ${s.reason}: ${peopleOf(s)}`] : [],
+      s.reason
+        ? [`${i + 1}. ${s.reason}: ${peopleOf(s)}; the massage is on the ${s.bodyPart}`]
+        : [],
     );
     if (reasons.length) text = `${text}\n\n### Reasons\n${reasons.join('\n')}`;
     const facts = setups.flatMap((s, i) => (s.fact ? [`${i + 1}. ${s.fact}`] : []));

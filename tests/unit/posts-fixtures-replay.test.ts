@@ -9,6 +9,9 @@ import {
   fixtureProfile,
   fixtureRecent,
   loadFixture,
+  type PostsFixture,
+  postsFixture,
+  replayOf,
 } from '@/lib/brand/fixtures';
 import type { PlanResult } from '@/lib/posts/batch';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
@@ -16,9 +19,10 @@ import { dropForeignTags } from '@/lib/posts/foreign-tags';
 import { OCCASION_INFO } from '@/lib/posts/occasions';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
+import { PART_WORDS, partFault, treatmentNames } from '@/lib/posts/parts';
 import { comesToGuests } from '@/lib/posts/reasons';
 import { streamNewTexts, streamPlan } from '@/lib/posts/run';
-import { type BodyPart, seededRandom } from '@/lib/posts/setup';
+import { seededRandom } from '@/lib/posts/setup';
 import { repeatRecords } from '@/lib/posts/variety';
 
 // The post plans recorded by `pnpm eval:posts --record`, replayed through the
@@ -47,7 +51,7 @@ describe('recorded post plans', () => {
     const fixture = loadFixture(dir);
     if (!fixture.posts) throw new Error(`no posts.json for ${slug}`);
     const profile = await fixtureProfile(dir);
-    const model = replayTextModel(noBrandRead, { posts: fixture.posts.recording });
+    const model = replayTextModel(noBrandRead, replayOf(fixture.posts));
     let final = null;
     for await (const line of streamPlan(
       { profile, recent: fixtureRecent(slug, false) },
@@ -91,7 +95,7 @@ describe('recorded offer plans', () => {
     if (!fixture.postsOffer) throw new Error(`no posts-offer.json for ${slug}`);
     const profile = await fixtureProfile(dir);
     const offer = fixtureOffer(profile);
-    const model = replayTextModel(noBrandRead, { posts: fixture.postsOffer.recording });
+    const model = replayTextModel(noBrandRead, replayOf(fixture.postsOffer));
     let final = null;
     for await (const line of streamPlan(
       { profile, recent: fixtureRecent(slug, true), offer },
@@ -110,7 +114,8 @@ describe('recorded offer plans', () => {
 });
 
 // The Christmas plans recorded by `pnpm eval:posts sen svarga --christmas
-// --record` (docs/specs/posts/christmas-offer, "Testing it"), posts-22: both
+// --record` (docs/specs/posts/christmas-offer, "Testing it"), recorded again
+// with posts-24 (docs/specs/posts/text-fits-image): both
 // posts open on code's 🎄 line, once, the story text too; the question names
 // Christmas and no day of it; no "Offer ends"; the two wider scenes, each
 // set-up with its occasion; and no Christmas thing from the plan's own image
@@ -123,10 +128,10 @@ describe('recorded Christmas plans', () => {
       const dir = join(FIXTURES_DIR, slug);
       const fixture = loadFixture(dir);
       if (!fixture.postsChristmas) throw new Error(`no posts-christmas.json for ${slug}`);
-      expect(fixture.postsChristmas.promptVersion).toBe('posts-22');
+      expect(fixture.postsChristmas.promptVersion).toBe('posts-24');
       const profile = await fixtureProfile(dir);
       const offer = fixtureChristmasOffer(profile);
-      const model = replayTextModel(noBrandRead, { posts: fixture.postsChristmas.recording });
+      const model = replayTextModel(noBrandRead, replayOf(fixture.postsChristmas));
       let final: PlanResult | null = null;
       for await (const line of streamPlan(
         { profile, recent: fixtureRecent(slug, true), offer },
@@ -186,7 +191,7 @@ describe('recorded story texts and flowers', () => {
     if (!recording) throw new Error(`no recording for ${slug}`);
     const profile = await fixtureProfile(dir);
     const offer = withOffer ? fixtureOffer(profile) : undefined;
-    const model = replayTextModel(noBrandRead, { posts: recording.recording });
+    const model = replayTextModel(noBrandRead, replayOf(recording));
     for await (const line of streamPlan(
       { profile, recent: fixtureRecent(slug, withOffer), ...(offer ? { offer } : {}) },
       { model, random: seededRandom(withOffer ? `${slug}:offer` : slug) },
@@ -279,7 +284,7 @@ describe('recorded story texts and flowers', () => {
   });
 });
 
-// The posts-21 recordings of Sen and Svarga, with and without an offer
+// The posts-24 recordings of Sen and Svarga, with and without an offer
 // (docs/specs/posts/reasons-to-book, "Tests and evaluation"): every set-up
 // has a reason, and no post speaks in the first person, holds a highlight
 // that turns a request away, speaks to two guests or names two therapists on
@@ -296,14 +301,14 @@ describe('recorded reasons to book', () => {
     const fixture = loadFixture(dir);
     const recording = withOffer ? fixture.postsOffer : fixture.posts;
     if (!recording) throw new Error(`no recording for ${slug}`);
-    expect(recording.promptVersion).toBe('posts-21');
+    expect(recording.promptVersion).toBe('posts-24');
     const profile = await fixtureProfile(dir);
     const offer = withOffer ? fixtureOffer(profile) : undefined;
     let result: PlanResult | null = null;
     for await (const line of streamPlan(
       { profile, recent: fixtureRecent(slug, withOffer), ...(offer ? { offer } : {}) },
       {
-        model: replayTextModel(noBrandRead, { posts: recording.recording }),
+        model: replayTextModel(noBrandRead, replayOf(recording)),
         random: seededRandom(withOffer ? `${slug}:offer` : slug),
       },
       new AbortController().signal,
@@ -329,17 +334,6 @@ describe('recorded reasons to book', () => {
   });
 });
 
-// The words for each part of the body an image shows (lib/posts/setup.ts);
-// "whole body" names none in particular.
-const PART_WORDS: Partial<Record<BodyPart, string[]>> = {
-  back: ['back'],
-  'shoulders and neck': ['shoulder', 'neck'],
-  legs: ['leg', 'calf', 'calves', 'thigh', 'knee'],
-  feet: ['foot', 'feet', 'ankle', 'sole', 'heel'],
-  'arms and hands': ['arm', 'hand', 'wrist'],
-  head: ['head', 'temple', 'scalp'],
-};
-
 // The new texts recorded by `pnpm eval:posts sen svarga --new-texts --record`
 // (docs/specs/platform/easier-to-use, "Tests"): the plan replayed to its two
 // posts, then the first one's new words, through today's checks.
@@ -358,7 +352,7 @@ describe('recorded new texts', () => {
       for await (const line of streamPlan(
         { profile, recent: fixtureRecent(slug, false) },
         {
-          model: replayTextModel(noBrandRead, { posts: fixture.posts.recording }),
+          model: replayTextModel(noBrandRead, replayOf(fixture.posts)),
           random: seededRandom(slug),
         },
         signal,
@@ -371,7 +365,7 @@ describe('recorded new texts', () => {
       for await (const line of streamNewTexts(
         { profile, post, other },
         {
-          model: replayTextModel(noBrandRead, { posts: fixture.newTexts.recording }),
+          model: replayTextModel(noBrandRead, replayOf(fixture.newTexts)),
           random: seededRandom(`${slug}:texts`),
         },
         signal,
@@ -402,7 +396,7 @@ describe('recorded new texts', () => {
       // A sore question names the part of the body the image shows
       // (Svarga's first real answer moved it to the shoulders, 2026-11-13).
       const part = fresh.setup?.bodyPart;
-      if (fresh.setup?.question === 'sore' && part && PART_WORDS[part]) {
+      if (fresh.setup?.question === 'sore' && part && part !== 'whole body') {
         const question = (fresh.offer ? paragraphsOf(fresh.caption)[1] : fresh.caption)
           ?.split('?')[0]
           .toLowerCase();
@@ -415,4 +409,173 @@ describe('recorded new texts', () => {
       expect(opening).toEqual([]);
     },
   );
+});
+
+// A fixture keeps the second requests its step made beside its recording, so
+// a replay makes no request (docs/specs/posts/text-fits-image, "Testing it").
+describe('a fixture with its second requests', () => {
+  const call = (caption: string) => {
+    const answer = { posts: [{ id: 'post-1', caption, hashtags: [], altText: '' }] };
+    return { modelId: 'm', promptVersion: 'posts-24', partials: [answer], final: answer };
+  };
+
+  test('the first posts call is the recording, the rest its second requests, in order', () => {
+    const [a, b, c] = [call('a'), call('b'), call('c')];
+    expect(postsFixture('m', 'posts-24', [a, b, c])).toEqual({
+      modelId: 'm',
+      promptVersion: 'posts-24',
+      recording: a,
+      fixes: [b, c],
+    });
+  });
+
+  test('a step with one call keeps no second request', () => {
+    const fixture = postsFixture('m', 'posts-24', [call('a')]);
+    expect('fixes' in fixture).toBe(false);
+    expect(replayOf(fixture)).toEqual({ posts: fixture.recording });
+  });
+
+  test('a step with no call is no fixture', () => {
+    expect(() => postsFixture('m', 'posts-24', [])).toThrow('no posts call to keep');
+  });
+
+  test('replayed, a plan gets the second text it was recorded with, and makes no other call', async () => {
+    const dir = join(FIXTURES_DIR, 'svarga');
+    const profile = await fixtureProfile(dir);
+    const first = {
+      type: 'offer',
+      topic: 'Feet',
+      scene: 'treatment',
+      caption:
+        'Tired feet after walking around Canggu? 🌸\n\nA therapist comes to your Canggu villa. You rest your feet for the evening.',
+      storyText: 'Tired feet? We come to your villa 🌸',
+      hashtags: ['canggu'],
+      altText: 'A massage in a villa',
+      imagePrompt: 'A massage in a villa room.',
+    };
+    const fits = {
+      ...first,
+      caption:
+        'Rain over Canggu and no wish to go out? 🌸\n\nA therapist comes to your villa tonight. You stay in and rest.',
+      storyText: 'Rain in Canggu? We come to you 🌸',
+    };
+    const plan = { posts: [first, fits] };
+    const second = {
+      posts: [
+        {
+          id: 'post-1',
+          caption: fits.caption,
+          storyText: fits.storyText,
+          hashtags: [],
+          altText: '',
+        },
+      ],
+    };
+    const fixture: PostsFixture = postsFixture('m', 'posts-24', [
+      { modelId: 'm', promptVersion: 'posts-24', partials: [plan], final: plan },
+      { modelId: 'm', promptVersion: 'posts-24', partials: [second], final: second },
+    ]);
+    let final: PlanResult | null = null;
+    for await (const line of streamPlan(
+      { profile, recent: [] },
+      { model: replayTextModel(noBrandRead, replayOf(fixture)), random: seededRandom('fix') },
+      new AbortController().signal,
+    )) {
+      if (line.type === 'final') final = line.result;
+    }
+    if (!final) throw new Error('no final line');
+    expect(final.posts[0].caption.startsWith('Rain over Canggu and no wish to go out?')).toBe(true);
+    expect(
+      final.dropped.map((d) => d.reason).filter((r) => r.includes('asked again')),
+    ).toHaveLength(1);
+    for (const post of final.posts) {
+      expect(post.unchecked.filter((f) => f.kind === 'part')).toEqual([]);
+    }
+  });
+});
+
+// Every recorded post of Sen and Svarga, replayed with its second requests
+// (docs/specs/posts/text-fits-image, "The recordings"). The maintainer read
+// these 12 posts and 2 new texts on 2026-12-09 ("Yes, they're right"): none
+// names another part of the body than its image shows, none carries the
+// note, and none was asked again. So they also hold the reader: a word list
+// that grows must still read them clean (the final review, 2026-12-09).
+describe('recorded parts of the body', () => {
+  const noted = (post: PlanResult['posts'][number]) =>
+    [...post.unchecked, ...(post.storyUnchecked ?? [])].some((flag) => flag.kind === 'part');
+
+  async function replayed(
+    slug: string,
+    variant: 'plan' | 'offer' | 'christmas',
+  ): Promise<{ result: PlanResult; treatments: string[] }> {
+    const dir = join(FIXTURES_DIR, slug);
+    const fixture = loadFixture(dir);
+    const recorded =
+      variant === 'offer'
+        ? fixture.postsOffer
+        : variant === 'christmas'
+          ? fixture.postsChristmas
+          : fixture.posts;
+    if (!recorded) throw new Error(`no ${variant} recording for ${slug}`);
+    const profile = await fixtureProfile(dir);
+    const offer =
+      variant === 'offer'
+        ? fixtureOffer(profile)
+        : variant === 'christmas'
+          ? fixtureChristmasOffer(profile)
+          : undefined;
+    for await (const line of streamPlan(
+      { profile, recent: fixtureRecent(slug, variant !== 'plan'), ...(offer ? { offer } : {}) },
+      {
+        model: replayTextModel(noBrandRead, replayOf(recorded)),
+        random: seededRandom(variant === 'plan' ? slug : `${slug}:${variant}`),
+      },
+      new AbortController().signal,
+    )) {
+      if (line.type === 'error') throw new Error(line.code);
+      if (line.type === 'final')
+        return { result: line.result, treatments: treatmentNames(profile) };
+    }
+    throw new Error('no final line');
+  }
+
+  const plans = ['sen', 'svarga'].flatMap((slug) =>
+    (['plan', 'offer', 'christmas'] as const).map((variant) => [slug, variant] as const),
+  );
+
+  test.each(plans)('%s, %s', { timeout: 20_000 }, async (slug, variant) => {
+    const { result, treatments } = await replayed(slug, variant);
+    expect(result.posts).toHaveLength(2);
+    for (const post of result.posts) {
+      expect(partFault(post, treatments)).toBeNull();
+      expect(noted(post)).toBe(false);
+    }
+    expect(result.dropped.filter((d) => d.field === 'part')).toEqual([]);
+  });
+
+  test.each(['sen', 'svarga'])('%s, new texts', { timeout: 20_000 }, async (slug) => {
+    const dir = join(FIXTURES_DIR, slug);
+    const fixture = loadFixture(dir);
+    if (!fixture.newTexts) throw new Error(`no new-texts.json for ${slug}`);
+    const profile = await fixtureProfile(dir);
+    const { result: plan, treatments } = await replayed(slug, 'plan');
+    const [post, other] = plan.posts;
+    let final: PlanResult | null = null;
+    for await (const line of streamNewTexts(
+      { profile, post, other },
+      {
+        model: replayTextModel(noBrandRead, replayOf(fixture.newTexts)),
+        random: seededRandom(`${slug}:texts`),
+      },
+      new AbortController().signal,
+    )) {
+      if (line.type === 'error') throw new Error(line.code);
+      if (line.type === 'final') final = line.result;
+    }
+    if (!final) throw new Error('no final line');
+    const [fresh] = final.posts;
+    expect(partFault(fresh, treatments)).toBeNull();
+    expect(noted(fresh)).toBe(false);
+    expect(final.dropped.filter((d) => d.field === 'part')).toEqual([]);
+  });
 });

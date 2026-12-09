@@ -6,7 +6,7 @@ import type { PostsLog } from '@/lib/posts/log';
 import type { Offer } from '@/lib/posts/offer';
 import { planPrompt } from '@/lib/posts/prompt';
 import { LOOK_REASONS } from '@/lib/posts/reasons';
-import { reasonsPlanPrompt } from '@/lib/posts/reasons-prompt';
+import { reasonsNewTextsPrompt, reasonsPlanPrompt } from '@/lib/posts/reasons-prompt';
 import { streamNewTexts, streamPlan, streamRewrite } from '@/lib/posts/run';
 import { SAMPLES } from '@/lib/posts/samples';
 import { dealSetups, seededRandom, setupLine } from '@/lib/posts/setup';
@@ -613,7 +613,7 @@ describe('reasons to book in the runs', () => {
     hours,
   });
 
-  test('a plan with posts-22, its reasons and no facts, and the types code gives', async () => {
+  test('a plan with posts-24, its reasons and no facts, and the types code gives', async () => {
     const { model, seen } = spying(planOf(tipped()));
     const entries: PostsLog[] = [];
     const result = await finalOf(
@@ -625,8 +625,8 @@ describe('reasons to book in the runs', () => {
     expect(seen[0].text).toContain('### Reasons');
     // No fact is dealt (docs/specs/posts/clear-structure).
     expect(seen[0].text).not.toContain('### Facts');
-    expect(result.promptVersion).toBe('posts-22');
-    expect(entries[0].promptVersion).toBe('posts-22');
+    expect(result.promptVersion).toBe('posts-24');
+    expect(entries[0].promptVersion).toBe('posts-24');
     expect(result.posts.map((p) => p.type)).toEqual(['offer', 'moment']);
     for (const p of result.posts) expect(p.setup?.reason).toBeDefined();
   });
@@ -861,5 +861,513 @@ describe('reasons to book in the runs', () => {
     expect(result.posts[0].setup?.reason).toBe('laptop');
     expect(result.posts[0].setup?.fact).toBeUndefined();
     expect(seen[0].text).not.toContain('"fact"');
+  });
+});
+
+// docs/specs/posts/text-fits-image: a text that names another part of the
+// body than its image is asked for once more, and keeps a note otherwise.
+describe('a text that names another part of the body than its image', () => {
+  const signal = () => new AbortController().signal;
+  const answerOf = (posts: unknown[]) => {
+    const answer = { posts };
+    return { modelId: 'm', promptVersion: 'posts-24', partials: [answer], final: answer };
+  };
+  const planOf = (posts: ReturnType<typeof modelPost>[]) => ({
+    modelId: 'm',
+    promptVersion: 'posts-24',
+    partials: posts.map((_, i) => ({ posts: posts.slice(0, i + 1) })),
+    final: { posts },
+  });
+  // Svarga's one offering is a plain massage: its images show the back, the
+  // shoulders and neck, the legs or the arms and hands, never the feet. So a
+  // text about the feet names another part whatever the deal.
+  const FEET = {
+    caption:
+      'Tired feet after walking around Canggu? 🌸\n\nA therapist comes to your Canggu villa. You rest your feet for the evening.',
+    storyText: 'Tired feet? We come to your villa 🌸',
+  };
+  // A text that names no part fits any image.
+  const NO_PART = {
+    caption:
+      'Rain over Canggu and no wish to go out? 🌸\n\nA therapist comes to your villa tonight. You stay in and rest.',
+    storyText: 'Rain in Canggu? We come to you 🌸',
+  };
+  const NOTE = { kind: 'part', text: 'feet' };
+  const footPlan = () => planOf([{ ...modelPost(0), ...FEET }, modelPost(1)]);
+  const second = (id: string, texts = NO_PART) =>
+    answerOf([{ id, ...texts, hashtags: [], altText: '' }]);
+
+  // The model's calls, as the run makes them.
+  function counting(recording: object, fixes?: object[], delayMs?: number) {
+    const calls: { kind: 'plan' | 'rewrite'; system: string; text: string }[] = [];
+    const inner = replayTextModel(brand, {
+      posts: recording as ReturnType<typeof planRecording>,
+      ...(fixes ? { fixes: fixes as ReturnType<typeof planRecording>[] } : {}),
+      ...(delayMs ? { delayMs } : {}),
+    });
+    const model: TextModel = {
+      ...inner,
+      streamPostPlan(input, s) {
+        calls.push({ kind: 'plan', ...input });
+        return inner.streamPostPlan(input, s);
+      },
+      streamPostRewrite(input, s) {
+        calls.push({ kind: 'rewrite', ...input });
+        return inner.streamPostRewrite(input, s);
+      },
+    };
+    return { model, calls };
+  }
+  const finalOf = (lines: PostsLine[]) => {
+    const final = lines.at(-1);
+    if (final?.type !== 'final') throw new Error('no final');
+    return final.result;
+  };
+
+  test('a new attempt asks once more for that post, and never shows its first text', async () => {
+    const { model, calls } = counting(footPlan(), [second('post-1')]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal()),
+    );
+    expect(lines.map((l) => l.type)).toEqual(['post', 'final']);
+    expect(lines[0]).toMatchObject({ type: 'post', index: 1, post: { id: 'post-2' } });
+    const result = finalOf(lines);
+    const [fixed, other] = result.posts;
+    expect(fixed.caption.startsWith('Rain over Canggu and no wish to go out? 🌸')).toBe(true);
+    expect(fixed.storyText).toBe(NO_PART.storyText);
+    expect(fixed.unchecked).toEqual([]);
+    // The image, its set-up, the hashtags and the alt text stay.
+    expect(fixed.setup?.reason).toBeDefined();
+    expect(fixed.imagePrompt).toBe(modelPost(0).imagePrompt);
+    expect(fixed.hashtags).toEqual(['canggu', 'balimassage', 'aftersurf']);
+    expect(fixed.altText).toBe(modelPost(0).altText);
+    expect(other.id).toBe('post-2');
+    expect(result.dropped).toContainEqual({
+      field: 'part',
+      reason: `post-1: asked again ("feet" on an image of the ${fixed.setup?.bodyPart})`,
+    });
+    // One second request: the one "Write new texts" makes, for that post.
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
+    expect(calls[1].system).toBe(
+      reasonsNewTextsPrompt(false, true, fixed.setup?.reason ? [fixed.setup.reason] : []),
+    );
+    expect(calls[1].text).toContain('"captionNow": "Tired feet after walking around Canggu? 🌸');
+    expect(calls[1].text).toContain(`"bodyPart": "${fixed.setup?.bodyPart}"`);
+    expect(calls[1].text).toContain('### Other post');
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({
+      kind: 'plan',
+      partFixes: 1,
+      partMisses: 0,
+      outcome: 'final',
+    });
+  });
+
+  test('a second text that names another part too leaves the first, with its note', async () => {
+    const again = {
+      caption:
+        'Sore feet after the markets of Canggu? 🌸\n\nA therapist comes to your villa and you rest.',
+      storyText: 'Sore feet? We come to you 🌸',
+    };
+    const { model, calls } = counting(footPlan(), [second('post-1', again)]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal()),
+    );
+    const result = finalOf(lines);
+    const [kept] = result.posts;
+    expect(kept.caption.startsWith('Tired feet after walking around Canggu? 🌸')).toBe(true);
+    expect(kept.storyText).toBe(FEET.storyText);
+    expect(kept.unchecked).toContainEqual(NOTE);
+    expect(kept.storyUnchecked).toContainEqual(NOTE);
+    expect(result.dropped).toContainEqual({
+      field: 'part',
+      reason: `post-1: "feet" on an image of the ${kept.setup?.bodyPart}`,
+    });
+    // Never a third.
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
+    // The log counts the captions' notes, as before: this one is one of them.
+    expect(entries[0]).toMatchObject({ partFixes: 0, partMisses: 1, flags: 1 });
+  });
+
+  test('a second request that fails never fails the attempt', async () => {
+    // No recorded second request: the replayed model fails it.
+    const { model, calls } = counting(footPlan());
+    const lines = await drain(streamPlan(body(), deps(model), signal()));
+    expect(lines.map((l) => l.type)).toEqual(['post', 'final']);
+    const [kept, other] = finalOf(lines).posts;
+    expect(kept.unchecked).toContainEqual(NOTE);
+    expect(other.unchecked).toEqual([]);
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
+  });
+
+  test('a second answer that repeats the question is not taken', async () => {
+    const same = {
+      caption: FEET.caption.replace('You rest your feet', 'You rest'),
+      storyText: 'x 🌸',
+    };
+    const { model } = counting(footPlan(), [second('post-1', same)]);
+    const [kept] = finalOf(await drain(streamPlan(body(), deps(model), signal()))).posts;
+    expect(kept.caption.startsWith('Tired feet after walking around Canggu? 🌸')).toBe(true);
+    expect(kept.unchecked).toContainEqual(NOTE);
+  });
+
+  test('texts that fit are shown as they come, with no second request', async () => {
+    const { model, calls } = counting(planRecording(2));
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal()),
+    );
+    expect(lines.map((l) => l.type)).toEqual(['post', 'post', 'final']);
+    expect(calls.map((c) => c.kind)).toEqual(['plan']);
+    expect(entries[0]).toMatchObject({ partFixes: 0, partMisses: 0 });
+  });
+
+  test('both posts of an attempt are asked for, one after the other', async () => {
+    const both = planOf([
+      { ...modelPost(0), ...FEET },
+      {
+        ...modelPost(1),
+        caption:
+          'Aching feet after a day in Seminyak? 🌺\n\nA therapist comes to your villa. Your feet rest tonight.',
+        storyText: 'Aching feet? We come to you 🌺',
+      },
+    ]);
+    const later = {
+      caption:
+        'Kids asleep and nobody to mind them? 🌺\n\nA therapist comes to your villa. You never leave the room.',
+      storyText: 'Kids asleep? We come to you 🌺',
+    };
+    const { model, calls } = counting(both, [second('post-1'), second('post-2', later)]);
+    const lines = await drain(streamPlan(body(), deps(model), signal()));
+    expect(lines.map((l) => l.type)).toEqual(['final']);
+    const result = finalOf(lines);
+    expect(result.posts.map((p) => p.caption.split('?')[0])).toEqual([
+      'Rain over Canggu and no wish to go out',
+      'Kids asleep and nobody to mind them',
+    ]);
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite', 'rewrite']);
+    // The second is asked beside the first as fixed.
+    expect(calls[2].text).toContain('### Other post\nCaption: Rain over Canggu');
+  });
+
+  test('an offer post keeps its line first after a second request', async () => {
+    const offer: Offer = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Balinese massage'],
+      until: '2026-12-01',
+      lastDay: 'Tuesday 1 December',
+    };
+    const { model, calls } = counting(footPlan(), [second('post-1')]);
+    const result = finalOf(await drain(streamPlan({ ...body(), offer }, deps(model), signal())));
+    const [fixed] = result.posts;
+    expect(fixed.offer).toBe(true);
+    const [line, question] = fixed.caption.split('\n\n');
+    expect(
+      line.startsWith('10% off our 90-minute Balinese massage, until Tuesday 1 December'),
+    ).toBe(true);
+    expect(question.startsWith('Rain over Canggu and no wish to go out?')).toBe(true);
+    expect(fixed.unchecked.filter((f) => f.kind === 'part')).toEqual([]);
+    expect(calls[1].text).toContain('### Special offer');
+  });
+
+  test("the app's pool is empty: no second request, the note", async () => {
+    const { model, calls } = counting(footPlan(), [second('post-1')]);
+    const takeFix = async () => false;
+    const result = finalOf(await drain(streamPlan(body(), { ...deps(model), takeFix }, signal())));
+    expect(calls.map((c) => c.kind)).toEqual(['plan']);
+    expect(result.posts[0].unchecked).toContainEqual(NOTE);
+  });
+
+  test("a second request counts in the app's pool once", async () => {
+    let taken = 0;
+    const takeFix = async () => {
+      taken += 1;
+      return true;
+    };
+    const { model } = counting(footPlan(), [second('post-1')]);
+    await drain(streamPlan(body(), { ...deps(model), takeFix }, signal()));
+    expect(taken).toBe(1);
+  });
+
+  test("no second request with under 5 seconds left of the step's time", async () => {
+    // Two partials, 300 ms each: about 4.8 of the step's 5.4 seconds are left.
+    const { model, calls } = counting(footPlan(), [second('post-1')], 300);
+    const lines = await drain(streamPlan(body(), deps(model, { timeoutMs: 5_400 }), signal()));
+    expect(lines.at(-1)?.type).toBe('final');
+    expect(calls.map((c) => c.kind)).toEqual(['plan']);
+    expect(finalOf(lines).posts[0].unchecked).toContainEqual(NOTE);
+  });
+
+  test('the owner leaves during the second request: no final, and no error', async () => {
+    const gone = new AbortController();
+    const inner = replayTextModel(brand, {
+      posts: footPlan() as ReturnType<typeof planRecording>,
+      fixes: [second('post-1') as ReturnType<typeof planRecording>],
+    });
+    const model: TextModel = {
+      ...inner,
+      streamPostRewrite(input, s) {
+        gone.abort();
+        return inner.streamPostRewrite(input, s);
+      },
+    };
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), gone.signal),
+    );
+    expect(lines.map((l) => l.type)).toEqual(['post']);
+    expect(entries[0].outcome).toBe('aborted');
+  });
+
+  const backPost = (id: string, caption = 'Old words about your back.') =>
+    post({
+      id,
+      caption,
+      setup: setupAt('day', { reason: 'dayOut', bodyPart: 'back', locals: 'Balinese' }),
+    });
+  const LEGS = {
+    caption:
+      'Sore legs after the surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa. She works your legs loose.',
+    storyText: 'Surf in your legs? We come to you 🌸',
+  };
+  const BACK = {
+    caption:
+      'Sore back after the surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa. She works your back loose.',
+    storyText: 'Surf in your back? We come to you 🌸',
+  };
+
+  test('"Write new texts" asks once more by itself, in one step', async () => {
+    const { model, calls } = counting(second('a', LEGS), [second('a', BACK)]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamNewTexts(
+        { profile: svargaProfile(), post: backPost('a'), other: backPost('b') },
+        deps(model, { log: (e) => entries.push(e) }),
+        signal(),
+      ),
+    );
+    const [fresh] = finalOf(lines).posts;
+    expect(fresh.caption.startsWith('Sore back after the surf at Echo Beach? 🌸')).toBe(true);
+    expect(fresh.storyText).toBe(BACK.storyText);
+    expect(fresh.unchecked).toEqual([]);
+    expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({ kind: 'texts', partFixes: 1, partMisses: 0 });
+  });
+
+  test('"Write new texts" keeps a text that still names another part, with its note', async () => {
+    const { model, calls } = counting(second('a', LEGS), [second('a', LEGS)]);
+    const [fresh] = finalOf(
+      await drain(
+        streamNewTexts({ profile: svargaProfile(), post: backPost('a') }, deps(model), signal()),
+      ),
+    ).posts;
+    expect(fresh.caption.startsWith('Sore legs after the surf at Echo Beach? 🌸')).toBe(true);
+    expect(fresh.unchecked).toContainEqual({ kind: 'part', text: 'legs' });
+    expect(fresh.storyUnchecked).toContainEqual({ kind: 'part', text: 'legs' });
+    expect(calls).toHaveLength(2);
+  });
+
+  // From the final review: the second answer is checked against the words the
+  // owner asked to replace, not only against the first answer.
+  test('"Write new texts" never gives back the words the owner asked to replace', async () => {
+    // The same question as the post has now, with another answer.
+    const now = backPost('a', 'Sore back after the surf at Echo Beach? 🌸\n\n🛵 Other words 😊');
+    const { model, calls } = counting(second('a', LEGS), [second('a', BACK)]);
+    const [fresh] = finalOf(
+      await drain(streamNewTexts({ profile: svargaProfile(), post: now }, deps(model), signal())),
+    ).posts;
+    expect(calls).toHaveLength(2);
+    expect(fresh.caption.startsWith('Sore legs after the surf at Echo Beach? 🌸')).toBe(true);
+    expect(fresh.unchecked).toContainEqual({ kind: 'part', text: 'legs' });
+  });
+
+  test('"Write new texts" never gives back the same caption, word for word', async () => {
+    // The caption as the checks leave it, taken from a first run.
+    const first = counting(second('a', BACK));
+    const [written] = finalOf(
+      await drain(
+        streamNewTexts(
+          { profile: svargaProfile(), post: backPost('a') },
+          deps(first.model),
+          signal(),
+        ),
+      ),
+    ).posts;
+    const now = backPost('a', written.caption);
+    const { model } = counting(second('a', LEGS), [second('a', BACK)]);
+    const [fresh] = finalOf(
+      await drain(streamNewTexts({ profile: svargaProfile(), post: now }, deps(model), signal())),
+    ).posts;
+    expect(fresh.caption).not.toBe(now.caption);
+    expect(fresh.caption.startsWith('Sore legs after the surf at Echo Beach? 🌸')).toBe(true);
+    expect(fresh.unchecked).toContainEqual({ kind: 'part', text: 'legs' });
+  });
+
+  test('"Update captions" asks once more for the post that names another part only', async () => {
+    const answer = answerOf([
+      { id: 'a', ...BACK, hashtags: [], altText: 'x' },
+      { id: 'b', ...LEGS, hashtags: [], altText: 'x' },
+    ]);
+    const { model, calls } = counting(answer, [second('b', NO_PART)]);
+    const entries: PostsLog[] = [];
+    const result = finalOf(
+      await drain(
+        streamRewrite(
+          { profile: svargaProfile(), posts: [backPost('a'), backPost('b')] },
+          deps(model, { log: (e) => entries.push(e) }),
+          signal(),
+        ),
+      ),
+    );
+    expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(calls[1].text).toContain('"id": "b"');
+    expect(result.posts[0].caption.startsWith('Sore back after the surf')).toBe(true);
+    expect(result.posts[1].caption.startsWith('Rain over Canggu and no wish to go out?')).toBe(
+      true,
+    );
+    expect(entries[0]).toMatchObject({ kind: 'rewrite', partFixes: 1, partMisses: 0 });
+  });
+
+  // From the final review: after a second request, the records and the log
+  // describe the text the owner gets, not the one that went.
+  test('the records follow the text that replaced the first', async () => {
+    const first = {
+      caption:
+        'Tired feet after a long walk? 🌸\n\nA therapist comes to you. It is IDR 990k tonight.',
+      storyText: 'Tired feet? We come to you 🌸',
+    };
+    const priced = {
+      caption:
+        'Rain over Canggu and no wish to go out? 🌸\n\nA therapist comes to your villa tonight. It is IDR 450k for 90 minutes.',
+      storyText: 'Rain in Canggu? We come to you 🌸',
+    };
+    const { model } = counting(planOf([{ ...modelPost(0), ...first }, modelPost(1)]), [
+      second('post-1', priced),
+    ]);
+    const entries: PostsLog[] = [];
+    const result = finalOf(
+      await drain(streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal())),
+    );
+    const reasons = result.dropped.map((d) => d.reason);
+    // Nothing about the text that went: its price, and no place named.
+    expect(reasons.filter((r) => r.includes('990k'))).toEqual([]);
+    expect(reasons).not.toContain('post-1 names no place');
+    // The second text's own record.
+    expect(
+      reasons.filter((r) => r.startsWith('post-1: price removed') && r.includes('450k')),
+    ).toHaveLength(1);
+    expect(entries[0].priceFixes).toBe(1);
+    // What was said of the image prompt and of the other post stays, once.
+    expect(reasons.filter((r) => r.endsWith('in the image prompt')).length).toBeGreaterThan(0);
+    expect(new Set(reasons).size).toBe(reasons.length);
+    expect(reasons).toContain(
+      `post-1: asked again ("feet" on an image of the ${result.posts[0].setup?.bodyPart})`,
+    );
+  });
+
+  test('a record about the two posts together is read again on the final texts', async () => {
+    // Both first texts end on a sentence that starts with "You"; the second
+    // text of post 1 doesn't.
+    const one = {
+      caption:
+        'Tired feet after walking around Canggu? 🌸\n\nA therapist comes to your Canggu villa. You rest your feet for the evening.',
+      storyText: 'Tired feet? We come to your villa 🌸',
+    };
+    const two = {
+      ...modelPost(1),
+      caption:
+        'Kids asleep in your Canggu villa? 🌺\n\nA therapist comes to your room. You never leave the villa.',
+      storyText: 'Kids asleep? We come to you 🌺',
+    };
+    const after = {
+      caption:
+        'Rain over Canggu and no wish to go out? 🌸\n\nA therapist comes to your villa tonight. Then the evening is yours.',
+      storyText: 'Rain in Canggu? We come to you 🌸',
+    };
+    const plan = planOf([{ ...modelPost(0), ...one }, two]);
+    const unfixed = finalOf(
+      await drain(streamPlan(body(), deps(counting(plan).model), signal())),
+    ).dropped.map((d) => d.reason);
+    expect(unfixed).toContain('endings start with "You" in post-1, post-2');
+    const fixed = finalOf(
+      await drain(
+        streamPlan(body(), deps(counting(plan, [second('post-1', after)]).model), signal()),
+      ),
+    ).dropped.map((d) => d.reason);
+    expect(fixed.filter((r) => r.startsWith('endings start with'))).toEqual([]);
+  });
+
+  test('"Write new texts": the records follow the second text too', async () => {
+    const priced = { ...LEGS, caption: `${LEGS.caption} It is IDR 990k tonight.` };
+    const { model } = counting(second('a', priced), [second('a', BACK)]);
+    const result = finalOf(
+      await drain(
+        streamNewTexts(
+          { profile: svargaProfile(), post: backPost('a'), other: backPost('b') },
+          deps(model),
+          signal(),
+        ),
+      ),
+    );
+    const reasons = result.dropped.map((d) => d.reason);
+    expect(reasons.filter((r) => r.includes('990k'))).toEqual([]);
+    expect(new Set(reasons).size).toBe(reasons.length);
+  });
+
+  test('a spa its guests come to: no text is read, no second request, no note', async () => {
+    const { model, calls } = counting(footPlan(), [second('post-1')]);
+    const lines = await drain(streamPlan(spaBody(), deps(model), signal()));
+    expect(lines.map((l) => l.type)).toEqual(['post', 'post', 'final']);
+    expect(calls.map((c) => c.kind)).toEqual(['plan']);
+    for (const p of finalOf(lines).posts) {
+      expect(p.unchecked.filter((f) => f.kind === 'part')).toEqual([]);
+    }
+  });
+});
+
+// The replayed model's second requests (docs/specs/posts/text-fits-image,
+// "Testing it"): a fixture keeps them beside its plan.
+describe('a replayed model with second requests', () => {
+  const recording = (caption: string) => {
+    const answer = { posts: [{ id: 'a', caption, hashtags: [], altText: '' }] };
+    return { modelId: 'm', promptVersion: 'p', partials: [answer], final: answer };
+  };
+  const input = { system: 's', text: 't' };
+  const signal = () => new AbortController().signal;
+
+  test('the first posts call replays the recording, the next ones the second requests, in order', async () => {
+    const model = replayTextModel(brand, {
+      posts: recording('first'),
+      fixes: [recording('second'), recording('third')],
+    });
+    const captions: string[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      const stream = model.streamPostRewrite(input, signal());
+      for await (const _ of stream) {
+        // read to the end
+      }
+      captions.push((await stream.final).posts[0].caption);
+    }
+    expect(captions).toEqual(['first', 'second', 'third']);
+  });
+
+  test('a second request with none recorded fails', async () => {
+    const model = replayTextModel(brand, { posts: recording('first') });
+    const first = model.streamPostPlan(input, signal());
+    for await (const _ of first) {
+      // read to the end
+    }
+    const again = model.streamPostRewrite(input, signal());
+    await expect(
+      (async () => {
+        for await (const _ of again) {
+          // read to the end
+        }
+      })(),
+    ).rejects.toThrow('no recorded second request');
   });
 });

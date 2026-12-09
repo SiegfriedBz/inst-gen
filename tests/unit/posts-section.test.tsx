@@ -410,6 +410,19 @@ describe('the posts section', () => {
     expect(within(sheet).getByText(/^📍 Canggu 🕑 09h00 - 22h00 every day 👉/)).toBeTruthy();
   });
 
+  // docs/specs/posts/text-fits-image, "The note".
+  test('a post whose text names another part than its image says what to check', async () => {
+    await saveBatch(batch([post({ unchecked: [{ kind: 'part', text: 'legs' }] })]));
+    await renderSection();
+    expect(await screen.findByRole('button', { name: /Check the text$/ })).toBeTruthy();
+    const sheet = await openTile(1, 1);
+    expect(
+      within(sheet).getByText(
+        'This text speaks of "legs", and the image shows another part of the body. Check it before posting, or tap "Write new texts".',
+      ),
+    ).toBeTruthy();
+  });
+
   test('a flagged post says what to check', async () => {
     await saveBatch(batch([post({ unchecked: [{ kind: 'price', text: '450k' }] })]));
     await renderSection();

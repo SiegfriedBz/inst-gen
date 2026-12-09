@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { isUsageCode } from '@/lib/usage/codes';
 import { nextReset } from '@/lib/usage/day';
-import { giveBackUsage, poolKey, takeUsage, usageRefusal } from '@/lib/usage/meter';
+import {
+  giveBackUsage,
+  ownerKey,
+  poolKey,
+  takePartFix,
+  takeUsage,
+  usageRefusal,
+} from '@/lib/usage/meter';
 import { memoryStore, type UsageStore } from '@/lib/usage/store';
 
 const now = new Date('2026-10-26T05:00:00Z');
@@ -146,5 +153,39 @@ describe('the refusal and the log', () => {
   test('one line per take, owner, action and outcome only', async () => {
     for (let i = 0; i < 4; i++) await take('sen', 'attempts');
     expect(info).toHaveBeenLastCalledWith('usage owner=sen action=attempts outcome=limit_reached');
+  });
+});
+
+// docs/specs/posts/text-fits-image, "What it costs": a second request for a
+// post's text counts in the app's daily pool, never in an owner's count.
+describe("a second request for a post's text", () => {
+  const day = '2026-10-25';
+  const pool = () => store.read([poolKey(day, 'gemini-3.5-flash-lite')]);
+
+  test("takes one from the posts model's pool, and nothing from the owner's day", async () => {
+    expect(await takePartFix('sen', { now, store })).toBe(true);
+    expect(await pool()).toEqual([1]);
+    expect(
+      await store.read([
+        ownerKey(day, 'sen', 'attempts'),
+        ownerKey(day, 'sen', 'newTexts'),
+        ownerKey(day, 'sen', 'rewrites'),
+        ownerKey(day, 'sen', 'partFixes'),
+      ]),
+    ).toEqual([0, 0, 0, 0]);
+  });
+
+  test('an owner at the end of their attempts still gets it', async () => {
+    for (let i = 0; i < 3; i++) await take('sen', 'attempts');
+    expect((await take('sen', 'attempts')).ok).toBe(false);
+    expect(await takePartFix('sen', { now, store })).toBe(true);
+    expect(await pool()).toEqual([4]);
+  });
+
+  test('answers false once the pool is empty, and takes nothing more', async () => {
+    const env = { TEXT_DAILY_REQUESTS: 'gemini-3.5-flash-lite=1' };
+    expect(await takePartFix('sen', { now, env, store })).toBe(true);
+    expect(await takePartFix('sen', { now, env, store })).toBe(false);
+    expect(await pool()).toEqual([1]);
   });
 });

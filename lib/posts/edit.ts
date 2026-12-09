@@ -3,6 +3,7 @@ import type { Flag, PlanResult, Post, PostBatch } from './batch';
 import { cleanHashtags, findFlags, type OfferContext } from './checks';
 import { profileHash } from './input';
 import type { Offer } from './offer';
+import { treatmentNames, withPartFlags } from './parts';
 
 // The owner's edits to a post, and which posts a change to the business
 // details leaves out of date (docs/specs/posts/editor-download, "Editing a
@@ -38,21 +39,27 @@ export function applyEdit(post: Post, edit: PostEdit, profile: Profile, offer?: 
   const caption = edit.caption.trim();
   // The text copied before is no longer the text on screen.
   const { copiedAt: _copied, ...rest } = post;
-  return {
-    ...rest,
-    caption,
-    hashtags: parseHashtags(edit.hashtags),
-    altText: edit.altText.trim(),
-    unchecked: findFlags(caption, profile, offerContext(post, offer)),
-    // The story text stays, but is checked against today's profile too
-    // (docs/specs/posts/story-text).
-    ...(post.storyText
-      ? { storyUnchecked: findFlags(post.storyText, profile, offerContext(post, offer)) }
-      : {}),
-    edited: true,
-    altToCheck: false,
-    profileHash: profileHash(profile),
-  };
+  // The owner's words are read for a part of the body too: the note goes when
+  // they fit the image, and comes when they name another part
+  // (docs/specs/posts/text-fits-image, "The note").
+  return withPartFlags(
+    {
+      ...rest,
+      caption,
+      hashtags: parseHashtags(edit.hashtags),
+      altText: edit.altText.trim(),
+      unchecked: findFlags(caption, profile, offerContext(post, offer)),
+      // The story text stays, but is checked against today's profile too
+      // (docs/specs/posts/story-text).
+      ...(post.storyText
+        ? { storyUnchecked: findFlags(post.storyText, profile, offerContext(post, offer)) }
+        : {}),
+      edited: true,
+      altToCheck: false,
+      profileHash: profileHash(profile),
+    },
+    treatmentNames(profile),
+  );
 }
 
 // A post is checked against its batch's offer, if the batch has one.
@@ -78,9 +85,11 @@ export function staleUnedited(batch: PostBatch, profile: Profile): Post[] {
 // rewritten; in an older batch, which nothing rewrites, every one
 // (docs/specs/platform/home-tabs).
 export function flagsFor(post: Post, batch: PostBatch, profile: Profile, newest = true): Flag[] {
-  return (post.edited || !newest) && isPostStale(post, batch, profile)
-    ? findFlags(post.caption, profile, offerContext(post, batch.offer))
-    : post.unchecked;
+  if (!(post.edited || !newest) || !isPostStale(post, batch, profile)) return post.unchecked;
+  const unchecked = findFlags(post.caption, profile, offerContext(post, batch.offer));
+  // Its note on a part of the body is read again with the rest
+  // (docs/specs/posts/text-fits-image).
+  return withPartFlags({ ...post, unchecked }, treatmentNames(profile)).unchecked;
 }
 
 // The story text's flags, checked the same way (docs/specs/posts/story-text).
@@ -91,9 +100,11 @@ export function storyFlagsFor(
   newest = true,
 ): Flag[] {
   if (!post.storyText) return [];
-  return (post.edited || !newest) && isPostStale(post, batch, profile)
-    ? findFlags(post.storyText, profile, offerContext(post, batch.offer))
-    : (post.storyUnchecked ?? []);
+  if (!(post.edited || !newest) || !isPostStale(post, batch, profile)) {
+    return post.storyUnchecked ?? [];
+  }
+  const storyUnchecked = findFlags(post.storyText, profile, offerContext(post, batch.offer));
+  return withPartFlags({ ...post, storyUnchecked }, treatmentNames(profile)).storyUnchecked ?? [];
 }
 
 // The batch made last. A rewrite moves its batch to the top of the list, so

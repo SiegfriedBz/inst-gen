@@ -235,7 +235,8 @@
       "price": "This price isn't on your website: {text}. Check it before posting.",
       "duration": "This duration isn't on your website: {text}. Check it before posting.",
       "banned": "Instagram may not allow \"{text}\". Better to change it.",
-      "offer": "Check the offer in this text before posting: {text}."
+      "offer": "Check the offer in this text before posting: {text}.",
+      "part": "This text speaks of \"{text}\", and the image shows another part of the body. Check it before posting, or tap \"Write new texts\"."
     },
     "stale": "Your business details changed since these posts were made.",
     "update": "Update captions",
