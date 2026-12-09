@@ -196,3 +196,49 @@ describe('emojiFixes', () => {
     ]);
   });
 });
+
+// docs/specs/posts/christmas-offer, "What the posts say": code's line, the
+// 🎄 in front, once; no end date.
+describe('a Christmas offer post', () => {
+  const christmas: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Balinese massage'],
+    occasion: 'christmas',
+  };
+  const christmasPost = (caption: string, storyText?: string) =>
+    checkPost(
+      raw(caption, { type: 'offer', ...(storyText ? { storyText } : {}) }),
+      svargaProfile(),
+      'post-1',
+      { offer: christmas, carries: true },
+      setupAt('day', { treatment: 'Balinese massage' }),
+    );
+
+  it('opens on its 🎄 and its line, the story text too, with no end', () => {
+    const { post: checked } = christmasPost(
+      'Christmas for the two of you after a day in Ubud? A therapist comes to your villa. Your legs feel light.',
+    );
+    expect(checked?.caption).toBe(
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸\n\nChristmas for the two of you after a day in Ubud? 🌸\n\n🛵 A therapist comes to your villa. Your legs feel light 😊',
+    );
+    expect(checked?.storyText).toBe(
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸',
+    );
+    expect(checked?.cta).not.toContain('Offer ends');
+  });
+
+  it("the model's own 🎄 is not doubled", () => {
+    const { post: checked } = christmasPost(
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage. 🌸\n\nChristmas for the two of you after a day in Ubud?\n\nA therapist comes to your villa. Your legs feel light.',
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage. 🌸',
+    );
+    expect(checked?.caption.match(/🎄/gu)).toHaveLength(1);
+    expect(checked?.caption).toMatch(
+      /^🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸\n\n/,
+    );
+    expect(checked?.storyText).toBe(
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸',
+    );
+  });
+});

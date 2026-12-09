@@ -1,5 +1,6 @@
 import { POSTS_LIMITS } from './batch';
 import { emojisIn, FLOWERS } from './emoji';
+import { OCCASION_INFO } from './occasions';
 import { mentionsDay, OFFER_LIMITS, type Offer } from './offer';
 import { paragraphsOf } from './paragraphs';
 import { sentences } from './story';
@@ -7,15 +8,45 @@ import { sentences } from './story';
 // An offer post's line, written by code from the offer and the post's
 // treatment, put first in its caption, its question after it, and used as its
 // story text (docs/specs/posts/offer-line-first; first again since
-// docs/specs/posts/short-captions was amended 2026-11-12).
+// docs/specs/posts/short-captions was amended 2026-11-12). An offer for a
+// special time opens on its name and has no end date
+// (docs/specs/posts/christmas-offer).
 
 const FLOWER = '🌸';
 
 export function offerLine(offer: Offer, treatment: string): string {
+  if (offer.occasion) {
+    const opener = `${OCCASION_INFO[offer.occasion].name} offer: `;
+    const length = `${OFFER_LIMITS.minutes}-minute ${treatment}.`;
+    return offer.kind === 'discount'
+      ? `${opener}${offer.percent}% off our ${length}`
+      : `${opener}free ${offer.gift} with a ${length}`;
+  }
   const session = `${OFFER_LIMITS.minutes}-minute ${treatment}, until ${offer.lastDay}.`;
   return offer.kind === 'discount'
     ? `${offer.percent}% off our ${session}`
     : `Free ${offer.gift} with a ${session}`;
+}
+
+// The occasion's emoji in front of a text, once: code puts it there as its
+// last step, so the emoji checks never see it.
+export function withOccasionEmoji(text: string, offer: Offer): string {
+  if (!offer.occasion) return text;
+  const { emoji } = OCCASION_INFO[offer.occasion];
+  return text.startsWith(emoji) ? text : `${emoji} ${text}`;
+}
+
+// A text the model opened on the occasion's emoji, as the owner sees it on a
+// rewrite, without it.
+export function withoutOccasionEmoji(text: string, offer: Offer): string {
+  if (!offer.occasion) return text;
+  const { emoji } = OCCASION_INFO[offer.occasion];
+  const start = text.trimStart();
+  if (!start.startsWith(emoji)) return text;
+  return start
+    .slice(emoji.length)
+    .replace(/^\uFE0F/, '')
+    .trimStart();
 }
 
 // The set-up's treatment when it is on offer, else the first on offer that
@@ -88,18 +119,22 @@ function flowerAfter(line: string, caption: string): string | null {
   return caption.startsWith(line) ? leadingFlower(caption.slice(line.length)) : null;
 }
 
+// `reserve` keeps room for what code puts in front of it last: a Christmas
+// offer's 🎄 (docs/specs/posts/christmas-offer).
 export function offerStory(
   line: string,
   caption: string,
   story: string | undefined,
   spa: boolean,
+  reserve = 0,
 ): { storyText?: string; fix: 'set' | 'too long' | null } {
-  if (story?.startsWith(line)) {
+  const fits = (text: string) => text.length + reserve <= POSTS_LIMITS.storyChars;
+  if (story?.startsWith(line) && fits(story)) {
     const after = story.slice(line.length).trim();
     if (spa ? isFlower(after) : after === '') return { storyText: story, fix: null };
   }
   const text = spa ? `${line} ${flowerAfter(line, caption) ?? FLOWER}` : line;
-  if (text.length > POSTS_LIMITS.storyChars) return { fix: 'too long' };
+  if (!fits(text)) return { fix: 'too long' };
   return { storyText: text, fix: 'set' };
 }
 

@@ -19,8 +19,10 @@ import type { Reason } from './setup';
 // rules unchanged. Every other business keeps lib/posts/prompt.ts's prompt,
 // posts-19 since docs/specs/posts/normal-bodies. Bump the version with every
 // change, so eval verdicts trace back to it: posts-21 since
-// docs/specs/posts/clear-structure (two paragraphs, no fact, the app's lines).
-export const REASONS_PROMPT_VERSION = 'posts-21';
+// docs/specs/posts/clear-structure (two paragraphs, no fact, the app's lines);
+// posts-22 since docs/specs/posts/christmas-offer (a Christmas offer's rules,
+// in the user text).
+export const REASONS_PROMPT_VERSION = 'posts-22';
 
 const GOAL = `Who reads these posts: a tourist or expat near the business, on their phone, often in their hotel room, apartment or villa. What a post is for: it makes them want a massage today from this business, which comes to them, so they message it. Its edge over any spa: the guest never leaves their room, with no taxi there and back and nothing to get dressed for afterwards.`;
 

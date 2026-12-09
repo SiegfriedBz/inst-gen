@@ -10,11 +10,21 @@
   (`story.ts` → `batch.ts` → `offer.ts` → `occasions.ts`).
 - 2026-12-09: the offer schema's end-date rule is a refine of its own
   (path `until`); the English-day refine keeps its message and path.
+- 2026-12-09: the Christmas caption tests live in
+  `tests/unit/posts-clear-structure.test.ts`, beside the other offer posts of a
+  business that comes to its guests, rather than in `posts-checks.test.ts`.
+- 2026-12-09: a story text that already opens on the offer line is kept only
+  if it fits with the room code keeps for the 🎄; otherwise code writes it
+  again, or reports it too long.
 
 ## RED
 
 Task 1: ` Test Files  5 failed (5)` · `      Tests  8 failed | 150 passed (158)`
 
+Task 2: ` Test Files  5 failed (5)` · `      Tests  9 failed | 136 passed (145)`
+
 ## GREEN
 
 Task 1: ` Test Files  5 passed (5)` · `      Tests  171 passed (171)`
+
+Task 2: ` Test Files  5 passed (5)` · `      Tests  145 passed (145)`; whole suite ` Test Files  139 passed (139)` · `      Tests  2436 passed (2436)`

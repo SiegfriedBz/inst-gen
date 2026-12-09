@@ -32,7 +32,7 @@ describe('reasonsPlanPrompt', () => {
 
   // posts-21: docs/specs/posts/clear-structure.
   it('is posts-21', () => {
-    expect(REASONS_PROMPT_VERSION).toBe('posts-21');
+    expect(REASONS_PROMPT_VERSION).toBe('posts-22');
   });
 
   it('opens on what a post is for, before any rule', () => {

@@ -29,7 +29,11 @@ export const OCCASION_INFO: Record<
     // To 7 January: Christmas for Russian and other Orthodox guests.
     from: { month: 12, day: 1 },
     to: { month: 1, day: 7 },
-    rules: [],
+    rules: [
+      'For: Christmas, with no end date: never write one.',
+      "Each offer post's question names Christmas once, as part of the guest's moment, and never one day of it (Christmas Eve, Christmas Day, 25 December): guests keep Christmas on different days.",
+      'The image prompts never name Christmas or a Christmas thing: the app adds its own.',
+    ],
     things:
       /\b(?:christmas|xmas|santa|baubles?|ornaments?|tinsel|wreaths?|reindeer|mistletoe|holly|poinsettias?|snow\w*|fairy lights|string lights|festive|gingerbread|candy canes?)\b/i,
   },

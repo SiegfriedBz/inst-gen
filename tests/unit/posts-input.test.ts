@@ -80,6 +80,22 @@ describe('ctaFor', () => {
   });
 });
 
+// docs/specs/posts/christmas-offer: a Christmas offer has no end date.
+describe('a Christmas offer', () => {
+  it('has no "Offer ends" line', () => {
+    const profile = spaProfile();
+    profile.contact.whatsapp = { value: '+84 905 123 456', source: profile.siteUrl };
+    expect(
+      ctaFor(profile, {
+        kind: 'discount',
+        percent: 10,
+        treatments: ['Thai Massage'],
+        occasion: 'christmas',
+      }),
+    ).toBe('👉 Book Your Wellness on WhatsApp today: +84 905 123 456');
+  });
+});
+
 describe('postCta', () => {
   it("gives the offer's end only to a post that carries the offer", () => {
     const profile = spaProfile();
