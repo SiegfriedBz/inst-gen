@@ -4,7 +4,7 @@ import { FLOWERS } from './emoji';
 import type { PostsModelInput } from './input';
 import { OCCASION_INFO } from './occasions';
 import { OFFER_LIMITS, type Offer } from './offer';
-import { offerLine, offerTreatment } from './offer-line';
+import { offerLine, offerTreatment, withoutCodeLine, withoutStoryCode } from './offer-line';
 import { peopleOf, QUESTIONS, type Question, type Setup, setupLine } from './setup';
 
 // The post plan's prompts (docs/specs/posts/generate-copy, "What the model
@@ -240,6 +240,16 @@ ${questionKinds('The questions: each post\'s "question" names its kind; a post w
 ${captionRules(spa, withOffer, 'its "light"')}${withOffer ? rewriteOfferRules(spa) : ''}`;
 }
 
+// A post's words as the model is shown them: never the code the app writes
+// (docs/specs/posts/christmas-code, the final review of 2026-12-09).
+function captionShown(caption: string, offer?: Offer): string {
+  return offer ? withoutCodeLine(caption, offer) : caption;
+}
+
+function storyShown(story: string, offer?: Offer): string {
+  return offer ? withoutStoryCode(story, offer) : story;
+}
+
 export function rewriteUserText(input: PostsModelInput, posts: Post[], offer?: Offer): string {
   const kept = posts.map(
     ({ id, type, topic, scene, setup, caption, imagePrompt, offer: carries }) => ({
@@ -264,7 +274,7 @@ export function rewriteUserText(input: PostsModelInput, posts: Post[], offer?: O
       ...(setup?.reason && setup.treatment ? { treatment: setup.treatment } : {}),
       ...(setup?.reason ? { bodyPart: setup.bodyPart } : {}),
       ...(setup?.fact ? { fact: setup.fact } : {}),
-      caption,
+      caption: captionShown(caption, offer),
       imagePrompt,
       ...(offer && carries ? { offer: true } : {}),
     }),
@@ -319,15 +329,15 @@ export function newTextsUserText(
     ...(setup?.reason ? { bodyPart: setup.bodyPart } : {}),
     ...(setup?.fact ? { fact: setup.fact } : {}),
     // The words now, named so the model doesn't take them for its answer.
-    captionNow: caption,
-    ...(storyText ? { storyTextNow: storyText } : {}),
+    captionNow: captionShown(caption, offer),
+    ...(storyText ? { storyTextNow: storyShown(storyText, offer) } : {}),
     imagePrompt,
     ...(carries ? { offer: true } : {}),
   };
   let text = `${profileText(input)}\n\n### Post\n${JSON.stringify(sent, null, 2)}`;
   if (other) {
-    const story = other.storyText ? `\nStory text: ${other.storyText}` : '';
-    text = `${text}\n\n### Other post\nCaption: ${other.caption}${story}`;
+    const story = other.storyText ? `\nStory text: ${storyShown(other.storyText, offer)}` : '';
+    text = `${text}\n\n### Other post\nCaption: ${captionShown(other.caption, offer)}${story}`;
   }
   if (!offer) return text;
   const line = carries ? lineOf(offer, setup?.treatment, caption) : null;

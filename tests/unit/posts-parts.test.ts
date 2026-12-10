@@ -348,7 +348,19 @@ describe('a caption with its code line', () => {
     expect(partFault(carrying(caption, 'legs'))).toBeNull();
     expect(partFault(carrying(caption, 'back'))).toEqual({ caption: 'legs', story: null });
     expect(partFault(carrying(caption, 'back'))).toEqual(
-      partFault(carrying(withoutCodeLine(caption), 'back')),
+      partFault(
+        carrying(
+          withoutCodeLine(caption, {
+            kind: 'discount',
+            percent: 10,
+            treatments: ['Thai Massage'],
+            occasion: 'christmas',
+            until: '2026-12-14',
+            lastDay: 'Monday 14 December',
+          }),
+          'back',
+        ),
+      ),
     );
   });
 });

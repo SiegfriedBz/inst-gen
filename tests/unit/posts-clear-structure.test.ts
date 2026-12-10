@@ -259,6 +259,23 @@ describe('a Christmas offer post', () => {
     expect(checked?.unchecked).toContainEqual({ kind: 'offer', text: 'Christmas' });
   });
 
+  // The final review of 2026-12-09: a copy of code's line in another form
+  // took the question and the answer's place, with no note.
+  it('a copy of the code line in another form leaves the question and answer, recorded', () => {
+    const LINE = '🎄 Christmas offer: 10% off our 90-minute Balinese massage. 🌸';
+    const REST =
+      '\n\nTired legs after a day in Ubud?\n\nA therapist comes to your villa. Your legs feel light.';
+    for (const copy of [
+      `${LINE}\nCode XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE} Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE}\n🌸 🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+    ]) {
+      const { post: checked, dropped } = christmasPost(copy);
+      expect(checked?.caption).toBe(CAPTION);
+      expect(dropped).toContainEqual({ field: 'offer', reason: 'post-1: code line removed' });
+    }
+  });
+
   it('a long story text loses the word "Code"', () => {
     const free: Offer = {
       kind: 'freeExtra',

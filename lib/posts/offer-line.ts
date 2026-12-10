@@ -60,12 +60,46 @@ export function storyLine(offer: Offer, treatment: string, short = false): strin
   return `${opener} ${CODE_EMOJI} ${short ? '' : 'Code '}${code}${rest}`;
 }
 
-// A caption without the code line: every line that opens on its emoji goes.
-export function withoutCodeLine(text: string): string {
+// A code of the offer's special time, whatever its day, with the emoji and
+// the word "Code" that may go before it.
+function codePattern(offer: Offer): RegExp | null {
+  if (!offer.occasion) return null;
+  const word = OCCASION_INFO[offer.occasion].code;
+  return new RegExp(`(?:${CODE_EMOJI}\\s*)?(?:code\\s+)?${word}-\\d{4}`, 'iu');
+}
+
+const HAS_WORDS = /[\p{L}\p{N}]/u;
+
+// A caption without code's line, nor any copy of it, recognised by its code
+// in whatever form the model wrote it (the final review of 2026-12-09): the
+// first line keeps what comes before a code, the offer line merged with it;
+// another line loses each sentence that holds a code, and goes when nothing
+// is left. A line that holds no code stays, even one that opens on 🎁.
+export function withoutCodeLine(text: string, offer: Offer): string {
+  const code = codePattern(offer);
+  if (!code) return text;
   return text
     .split('\n')
-    .filter((line) => !line.trimStart().startsWith(CODE_EMOJI))
+    .flatMap((line, i) => {
+      const found = code.exec(line);
+      if (!found) return [line];
+      const kept =
+        i === 0
+          ? line.slice(0, found.index).trimEnd()
+          : sentences(line)
+              .filter((sentence) => !code.test(sentence))
+              .join('')
+              .trim();
+      return HAS_WORDS.test(kept) ? [kept] : [];
+    })
     .join('\n');
+}
+
+// The story text without its code, as the model is shown it: the app writes
+// the code, the model never sees one (docs/specs/posts/christmas-code).
+export function withoutStoryCode(text: string, offer: Offer): string {
+  const code = codePattern(offer);
+  return code ? text.replace(new RegExp(`\\s*${code.source}`, 'iu'), '') : text;
 }
 
 // The code line right under the caption's first line, once. Code puts it
@@ -73,7 +107,7 @@ export function withoutCodeLine(text: string): string {
 export function withCodeLine(caption: string, offer: Offer): string {
   const line = codeLine(offer);
   if (!line) return caption;
-  const [first, ...rest] = withoutCodeLine(caption).split('\n');
+  const [first, ...rest] = withoutCodeLine(caption, offer).split('\n');
   return [first, line, ...rest].join('\n');
 }
 

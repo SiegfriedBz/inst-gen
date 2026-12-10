@@ -13,6 +13,7 @@ import {
   withOccasionEmoji,
   withoutCodeLine,
   withoutOccasionEmoji,
+  withoutStoryCode,
 } from '@/lib/posts/offer-line';
 
 // An offer post's line, put by code (docs/specs/posts/offer-line-first), first
@@ -248,9 +249,58 @@ describe('a Christmas code', () => {
       '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs today? 🌷';
     expect(withCodeLine(shown, until14)).toBe(withCode);
     expect(withCodeLine(withCode, until14)).toBe(withCode);
-    expect(withoutCodeLine(withCode)).toBe(shown);
+    expect(withoutCodeLine(withCode, until14)).toBe(shown);
     // An offer with no code leaves the caption as it is.
     expect(withCodeLine(shown, offer)).toBe(shown);
+  });
+
+  // The final review of 2026-12-09: the model may copy code's line in another
+  // form; each goes, and only what holds a code.
+  it('a copy of its line goes, in any form', () => {
+    const LINE = '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸';
+    const REST = '\n\nTired legs today? 🌷\n\n🛵 A therapist comes to your room. You rest 😊';
+    for (const copy of [
+      `${LINE}\n🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE}\nCode XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE} 🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE}\n🌸 🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `🎁 Code XMAS-1214, valid until Monday 14 December\n${LINE}${REST}`,
+    ]) {
+      expect(withoutCodeLine(copy, until14)).toBe(`${LINE}${REST}`);
+    }
+  });
+
+  it('a sentence with a code goes, the rest of its paragraph stays', () => {
+    expect(
+      withoutCodeLine(
+        'Hook?\n\nA therapist comes to your villa. Use code XMAS-1225 to book.',
+        until14,
+      ),
+    ).toBe('Hook?\n\nA therapist comes to your villa.');
+  });
+
+  it("a line of the model's own that opens on 🎁 stays", () => {
+    const own = 'Hook?\n\n🎁 A therapist comes to your villa. Your legs feel light.';
+    expect(withoutCodeLine(own, until14)).toBe(own);
+    // An offer with no code leaves every line.
+    expect(withoutCodeLine(`Hook?\n🎁 Code XMAS-1214, valid until Monday 14 December`, offer)).toBe(
+      'Hook?\n🎁 Code XMAS-1214, valid until Monday 14 December',
+    );
+  });
+
+  it('the story text the model is shown has no code', () => {
+    expect(
+      withoutStoryCode(
+        '🎄 Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Thai Massage 🌷',
+        until14,
+      ),
+    ).toBe('🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌷');
+    expect(
+      withoutStoryCode(
+        '🎄 Christmas offer 🎁 XMAS-1214: 10% off our 90-minute Thai Massage 🌷',
+        until14,
+      ),
+    ).toBe('🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌷');
   });
 
   it('its line says the code and the last day in words', () => {

@@ -349,9 +349,12 @@ function checkedWords(
   // (docs/specs/posts/christmas-code): those the model wrote, or copied from
   // the owner's caption, go first.
   const occasion = context?.carries && context.offer.occasion ? context.offer : null;
+  const uncoded = occasion ? withoutCodeLine(raw.caption, occasion) : raw.caption;
+  const codeDropped: Dropped[] =
+    uncoded === raw.caption ? [] : [{ field: 'offer', reason: `${id}: code line removed` }];
   const given = occasion
     ? {
-        caption: withoutOccasionEmoji(withoutCodeLine(raw.caption), occasion),
+        caption: withoutOccasionEmoji(uncoded, occasion),
         storyText: raw.storyText && withoutOccasionEmoji(raw.storyText, occasion),
       }
     : raw;
@@ -436,6 +439,7 @@ function checkedWords(
         : {}),
     },
     dropped: [
+      ...codeDropped,
       ...offered.dropped,
       ...priced.dropped,
       ...dropped,

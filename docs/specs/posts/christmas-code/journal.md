@@ -42,6 +42,16 @@
 - 2026-12-09: the maintainer read the four recorded posts, with the two
   slips above told, and was asked "Would you post these 4 as they are?".
   Their verdict: "Yes, as they are".
+- 2026-12-10: the final review of the branch, by a fresh reviewer, found
+  nothing critical and one important fault: code knew its line only by a
+  leading 🎁, while a caption update, new texts and 2.28's second request
+  showed the model the line. A copy of it in another form (no 🎁, merged
+  into the first line, a flower before it) took the place of the question and
+  the answer, with no note. Fixed: the model is never shown a code (the
+  caption and the story text it reads, the other post's too); code knows its
+  line by the code itself, in any form, and records "code line removed"; a
+  line of the model's own that opens on 🎁 stays. RED ` Tests  7 failed |
+  198 passed (205)`, GREEN ` Tests  205 passed (205)`.
 
 ## RED
 
@@ -68,3 +78,34 @@ Task 5, step 1: ` Test Files  2 passed (2)` · `      Tests  35 passed (35)`, on
 Task 5, step 3: on the new recordings, ` Test Files  2 passed (2)` · `      Tests  35 passed (35)`, 2.28's replay tests among them; whole suite ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`
 
 Before the review: `pnpm check` → ` Test Files  143 passed (143)` · `      Tests  2657 passed (2657)`; `pnpm test:e2e` → `73 passed`, 1 skipped as before; a new phone test for the Christmas sheet at 320px in Vietnamese, its clock set to 12 December → `3 passed` in its file
+
+At the end: `pnpm check` → ` Test Files  143 passed (143)` · `      Tests  2664 passed (2664)`
+
+## Left for later
+
+From the final review; none of them blocks the item.
+
+- A story text of exactly 120 characters drops the word "Code": the length
+  is measured before the stop before the flower goes. Four more of Sen's and
+  Svarga's pairs than the spec counts, none left out.
+- A Christmas sheet left open past midnight on 7 January still makes an
+  offer, with a code for a day after the season.
+- A treatment whose own name holds "Christmas" would get the note on code's
+  line.
+- Reopening an offer set with a chip moves its last day, so its code, from
+  the day it was reopened; shown before "Done".
+- Hashtags are not read for Christmas: the prompt asks, nothing checks.
+- A date the model writes under the offer line isn't noted.
+- The phone test of the Christmas sheet sets its clock in Vietnam's time:
+  west of UTC-4 it would see 11 December.
+- No test takes a Christmas post through `checkNewTexts` or
+  `checkRewrite` end to end, and the store test doesn't read the store to
+  see the old record gone.
+- An owner who deletes only the 🎁 from the code line makes it a paragraph of
+  its own.
+- Three comments still say "no end date"; `|| !offer.until` in
+  `offerFlags` changes nothing.
+- The Christmas rule says never to name Christmas in a story text, while the
+  offer rules ask for the offer line there; code writes the story text.
+- "Pick a day" shows a date field: the calendar opens on a second tap. Worth
+  a look on an iPhone.

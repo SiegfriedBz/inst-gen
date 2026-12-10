@@ -296,6 +296,41 @@ describe('newTextsPrompt', () => {
   });
 });
 
+// docs/specs/posts/christmas-code: the app writes the code; the model never
+// sees it, in a caption update, new texts or the other post (the final review
+// of 2026-12-09).
+describe('a Christmas post shown to the model', () => {
+  const christmas: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Balinese massage'],
+    occasion: 'christmas',
+    until: '2026-12-14',
+    lastDay: 'Monday 14 December',
+  };
+  const withCode = post({
+    id: 'post-1',
+    offer: true,
+    caption:
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs today? 🌸\n\n🛵 A therapist comes to your villa 😊',
+    storyText: '🎄 Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Balinese massage 🌸',
+  });
+  const input = postsModelInput(svargaProfile());
+
+  it('shows no code in new texts, for the post or the other one', () => {
+    const text = newTextsUserText(input, withCode, { ...withCode, id: 'post-2' }, christmas);
+    expect(text).not.toMatch(/XMAS-|🎁/u);
+    expect(text).toContain('Tired legs today?');
+    expect(text).toContain('🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸');
+  });
+
+  it('shows no code in a caption update', () => {
+    const text = rewriteUserText(input, [withCode], christmas);
+    expect(text).not.toMatch(/XMAS-|🎁/u);
+    expect(text).toContain('Tired legs today?');
+  });
+});
+
 describe('the special offer', () => {
   const offer: Offer = {
     kind: 'discount',
