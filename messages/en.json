@@ -330,12 +330,15 @@
       "badgeFree": "Free extra",
       "badgeEnded": "Offer ended",
       "lastDayDate": "last day {date}",
+      "pickDay": "Pick a day",
       "replacesSpecial": "This replaces your special offer.",
       "replacesChristmas": "This replaces your Christmas offer.",
       "christmas": {
         "add": "🎄 Christmas offer",
         "title": "Christmas offer",
         "line": "🎄 {what} · {count}",
+        "lineUntil": "🎄 {what} · {count} · until {date}",
+        "untilCode": "until {date} · code {code}",
         "badgeDiscount": "🎄 {percent}% off",
         "badgeFree": "🎄 Free extra"
       }
@@ -470,7 +473,7 @@
       "offerUntil": "Pick until when: today, 3 days or 1 week. It ends at midnight on its last day, on your phone's clock.",
       "offerDone": "Tap <b>{done}</b>. Your next 2 suggestions both tell the offer and are marked <b>{badge}</b> (or <b>{free}</b>).",
       "offerLine": "The offer stays above <b>{button}</b> until its last day ends. Tap it to change it, or ✕ to remove it. Suggestions already made keep what they say.",
-      "offerChristmas": "From 1 December to 7 January, <b>{button}</b> sets a Christmas offer the same way. It has no end date: tap ✕ when Christmas is over."
+      "offerChristmas": "From 1 December to 7 January, <b>{button}</b> sets a Christmas offer the same way. Pick its last day: each post then shows a code, like XMAS-1214, that guests give you when they book. After that day, the code is no longer good."
     },
     "instagram": {
       "title": "Posting on Instagram",

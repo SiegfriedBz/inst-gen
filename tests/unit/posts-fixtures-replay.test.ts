@@ -16,7 +16,7 @@ import {
 import type { PlanResult } from '@/lib/posts/batch';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { dropForeignTags } from '@/lib/posts/foreign-tags';
-import { OCCASION_INFO } from '@/lib/posts/occasions';
+import { CODE_EMOJI, OCCASION_INFO } from '@/lib/posts/occasions';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
 import { PART_WORDS, partFault, treatmentNames } from '@/lib/posts/parts';
@@ -115,11 +115,15 @@ describe('recorded offer plans', () => {
 
 // The Christmas plans recorded by `pnpm eval:posts sen svarga --christmas
 // --record` (docs/specs/posts/christmas-offer, "Testing it"), recorded again
-// with posts-24 (docs/specs/posts/text-fits-image): both
-// posts open on code's 🎄 line, once, the story text too; the question names
-// Christmas and no day of it; no "Offer ends"; the two wider scenes, each
-// set-up with its occasion; and no Christmas thing from the plan's own image
-// prompt (the final review of 2026-12-09).
+// with posts-24 (docs/specs/posts/text-fits-image) and then with posts-25
+// (docs/specs/posts/christmas-code, where only the offer line names
+// Christmas): both
+// posts open on code's 🎄 line, once; no "Offer ends"; the two wider scenes,
+// each set-up with its occasion; and no Christmas thing from the plan's own
+// image prompt (the final review of 2026-12-09). With the offer's last day
+// (docs/specs/posts/christmas-code): its code line right under the offer
+// line, the question still the next paragraph, and the story text on one
+// line with the code early.
 describe('recorded Christmas plans', () => {
   test.each(['sen', 'svarga'])(
     '%s replays with its Christmas offer',
@@ -128,7 +132,7 @@ describe('recorded Christmas plans', () => {
       const dir = join(FIXTURES_DIR, slug);
       const fixture = loadFixture(dir);
       if (!fixture.postsChristmas) throw new Error(`no posts-christmas.json for ${slug}`);
-      expect(fixture.postsChristmas.promptVersion).toBe('posts-24');
+      expect(fixture.postsChristmas.promptVersion).toBe('posts-25');
       const profile = await fixtureProfile(dir);
       const offer = fixtureChristmasOffer(profile);
       const model = replayTextModel(noBrandRead, replayOf(fixture.postsChristmas));
@@ -146,7 +150,7 @@ describe('recorded Christmas plans', () => {
       expect(final.posts).toHaveLength(2);
       expect(final.posts.map((p) => p.scene).sort()).toEqual(['place', 'treatment']);
       const { emoji, things } = OCCASION_INFO.christmas;
-      const count = (text: string) => emojisIn(text).filter((e) => e === emoji).length;
+      const count = (text: string, one: string) => emojisIn(text).filter((e) => e === one).length;
       for (const post of final.posts) {
         expect(post.offer).toBe(true);
         expect(post.setup?.occasion).toBe('christmas');
@@ -154,17 +158,29 @@ describe('recorded Christmas plans', () => {
         if (!treatment) throw new Error(`no treatment on offer in ${post.id}`);
         // As the owner sees it: the 🎄, then code's line without its stop.
         const shown = `${emoji} ${offerLine(offer, treatment).replace(/\.$/, '')}`;
-        const [line, question] = paragraphsOf(post.caption);
+        const [first, question] = paragraphsOf(post.caption);
+        const [line, code, ...more] = first.split('\n');
         expect(line.startsWith(shown)).toBe(true);
-        expect(post.storyText?.startsWith(shown)).toBe(true);
-        expect(count(post.caption)).toBe(1);
-        expect(count(post.storyText ?? '')).toBe(1);
-        expect(question).toMatch(/Christmas/);
+        expect(code).toBe('🎁 Code XMAS-1214, valid until Monday 14 December');
+        expect(more).toEqual([]);
+        expect(question).toMatch(/\?/);
+        expect(post.storyText).toMatch(/^🎄 Christmas offer 🎁 (?:Code )?XMAS-1214: /);
+        expect(post.storyText).not.toContain('\n');
+        for (const text of [post.caption, post.storyText ?? '']) {
+          expect(count(text, emoji)).toBe(1);
+          expect(count(text, CODE_EMOJI)).toBe(1);
+        }
         expect(post.caption).not.toMatch(
           /Christmas (?:Eve|Day)|\b2[45](?:st|th)? (?:of )?Dec|Dec\w* 2[45]\b/i,
         );
         expect(post.cta).not.toContain('Offer ends');
         expect(post.imagePrompt).not.toMatch(things);
+        // Christmas only at the top: not under code's lines, not in a
+        // hashtag, and no note left for the owner.
+        expect(paragraphsOf(post.caption).slice(1).join('\n')).not.toMatch(/christmas|xmas/i);
+        expect(post.hashtags.join(' ')).not.toMatch(/christmas|xmas/i);
+        expect(post.unchecked.filter((f) => f.kind === 'offer')).toEqual([]);
+        expect((post.storyUnchecked ?? []).filter((f) => f.kind === 'offer')).toEqual([]);
       }
     },
   );

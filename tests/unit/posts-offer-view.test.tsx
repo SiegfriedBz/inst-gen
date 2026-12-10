@@ -28,15 +28,22 @@ function shown(node: React.ReactNode) {
 }
 
 describe('a Christmas offer on screen', () => {
-  test('its line has no end', () => {
-    shown(<OfferLine offer={christmas} onOpen={() => {}} onRemove={() => {}} />);
-    expect(screen.getByRole('button', { name: '🎄 10% off · 1 treatment' })).toBeTruthy();
+  // docs/specs/posts/christmas-code: with its last day.
+  const until14: Offer = { ...christmas, until: '2026-12-14', lastDay: 'Monday 14 December' };
+
+  test('its line says until when', () => {
+    shown(<OfferLine offer={until14} onOpen={() => {}} onRemove={() => {}} />);
+    expect(
+      screen.getByRole('button', { name: '🎄 10% off · 1 treatment · until Mon 14 Dec' }),
+    ).toBeTruthy();
   });
 
-  test('its badge never says it ended', () => {
-    shown(<OfferBadge offer={christmas} until now={new Date(2027, 2, 1)} />);
+  test('its badge, then "Offer ended" after its last day', () => {
+    shown(<OfferBadge offer={until14} now={new Date(2026, 11, 14, 12)} />);
     expect(screen.getByText('🎄 10% off')).toBeTruthy();
-    expect(screen.queryByText('Offer ended')).toBeNull();
+    cleanup();
+    shown(<OfferBadge offer={until14} now={new Date(2026, 11, 15, 12)} />);
+    expect(screen.getByText('Offer ended')).toBeTruthy();
   });
 
   test('a free extra', () => {
@@ -47,10 +54,20 @@ describe('a Christmas offer on screen', () => {
           gift: 'Foot Massage',
           treatments: ['Thai Massage'],
           occasion: 'christmas',
+          until: '2026-12-14',
+          lastDay: 'Monday 14 December',
         }}
-        now={new Date(2027, 2, 1)}
+        now={new Date(2026, 11, 12)}
       />,
     );
     expect(screen.getByText('🎄 Free extra')).toBeTruthy();
+  });
+
+  // One that 2.27 saved with no last day still draws, on a suggestion kept
+  // from before.
+  test('a badge with no last day never says it ended', () => {
+    shown(<OfferBadge offer={christmas} until now={new Date(2027, 2, 1)} />);
+    expect(screen.getByText('🎄 10% off')).toBeTruthy();
+    expect(screen.queryByText('Offer ended')).toBeNull();
   });
 });

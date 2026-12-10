@@ -122,7 +122,9 @@ describe('the owner guide', () => {
     const lists = posts?.querySelectorAll('ol') ?? [];
     expect(lists).toHaveLength(1);
     expect(lists[0].querySelectorAll('li')).toHaveLength(4);
-    expect(posts?.lastElementChild?.textContent).toContain('✕');
+    // The special offer's own line, with its ✕, comes right before the
+    // Christmas line (docs/specs/posts/christmas-code).
+    expect(posts?.lastElementChild?.previousElementSibling?.textContent).toContain('✕');
   });
 
   // docs/specs/posts/christmas-offer, "The owner guide".
@@ -130,12 +132,13 @@ describe('the owner guide', () => {
     const m = messagesFor(locale);
     const last = show(locale).querySelector('#posts')?.lastElementChild?.textContent ?? '';
     expect(last).toContain(m.posts.offer.christmas.add);
-    expect(last).toContain('✕');
+    // docs/specs/posts/christmas-code: the last day and the code.
+    expect(last).toContain('XMAS-1214');
   });
 
   test('the Christmas line in English, word for word', () => {
     expect(show('en').querySelector('#posts')?.lastElementChild?.textContent).toBe(
-      'From 1 December to 7 January, 🎄 Christmas offer sets a Christmas offer the same way. It has no end date: tap ✕ when Christmas is over.',
+      'From 1 December to 7 January, 🎄 Christmas offer sets a Christmas offer the same way. Pick its last day: each post then shows a code, like XMAS-1214, that guests give you when they book. After that day, the code is no longer good.',
     );
   });
 

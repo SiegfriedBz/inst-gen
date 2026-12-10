@@ -197,46 +197,133 @@ describe('emojiFixes', () => {
   });
 });
 
-// docs/specs/posts/christmas-offer, "What the posts say": code's line, the
-// 🎄 in front, once; no end date.
+// docs/specs/posts/christmas-offer and docs/specs/posts/christmas-code, "What
+// the posts say": code's 🎄 line, its code line right under it, the story
+// text on one line with the code early, and Christmas only at the top.
 describe('a Christmas offer post', () => {
   const christmas: Offer = {
     kind: 'discount',
     percent: 10,
     treatments: ['Balinese massage'],
     occasion: 'christmas',
+    until: '2026-12-14',
+    lastDay: 'Monday 14 December',
   };
-  const christmasPost = (caption: string, storyText?: string) =>
+  const checkWith = (given: Offer, treatment: string, caption: string, storyText?: string) =>
     checkPost(
       raw(caption, { type: 'offer', ...(storyText ? { storyText } : {}) }),
       svargaProfile(),
       'post-1',
-      { offer: christmas, carries: true },
-      setupAt('day', { treatment: 'Balinese massage' }),
+      { offer: given, carries: true },
+      setupAt('day', { treatment }),
     );
+  const christmasPost = (caption: string, storyText?: string) =>
+    checkWith(christmas, 'Balinese massage', caption, storyText);
+  const CAPTION =
+    '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs after a day in Ubud? 🌸\n\n🛵 A therapist comes to your villa. Your legs feel light 😊';
+  const STORY = '🎄 Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Balinese massage 🌸';
 
-  it('opens on its 🎄 and its line, the story text too, with no end', () => {
+  it('opens on its 🎄 line, its code line under it, and the story text on one line', () => {
     const { post: checked } = christmasPost(
-      'Christmas for the two of you after a day in Ubud? A therapist comes to your villa. Your legs feel light.',
+      'Tired legs after a day in Ubud? A therapist comes to your villa. Your legs feel light.',
     );
-    expect(checked?.caption).toBe(
-      '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸\n\nChristmas for the two of you after a day in Ubud? 🌸\n\n🛵 A therapist comes to your villa. Your legs feel light 😊',
-    );
-    expect(checked?.storyText).toBe(
-      '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸',
-    );
+    expect(checked?.caption).toBe(CAPTION);
+    expect(checked?.storyText).toBe(STORY);
     expect(checked?.cta).not.toContain('Offer ends');
+    expect(checked?.unchecked.filter((f) => f.kind === 'offer')).toEqual([]);
+    expect((checked?.storyUnchecked ?? []).filter((f) => f.kind === 'offer')).toEqual([]);
   });
 
   it("the model's own 🎄 is not doubled", () => {
     const { post: checked } = christmasPost(
-      '🎄 Christmas offer: 10% off our 90-minute Balinese massage. 🌸\n\nChristmas for the two of you after a day in Ubud?\n\nA therapist comes to your villa. Your legs feel light.',
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage. 🌸\n\nTired legs after a day in Ubud?\n\nA therapist comes to your villa. Your legs feel light.',
       '🎄 Christmas offer: 10% off our 90-minute Balinese massage. 🌸',
     );
-    expect(checked?.caption.match(/🎄/gu)).toHaveLength(1);
-    expect(checked?.caption).toMatch(
-      /^🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸\n\n/,
+    expect(checked?.caption).toBe(CAPTION);
+    expect(checked?.storyText).toBe(STORY);
+  });
+
+  // New texts: the model reads the owner's caption, code's lines included.
+  it('a copied code line is not doubled', () => {
+    const { post: checked } = christmasPost(CAPTION, STORY);
+    expect(checked?.caption).toBe(CAPTION);
+    expect(checked?.caption.match(/🎁/gu)).toHaveLength(1);
+    expect(checked?.storyText).toBe(STORY);
+    expect(checked?.storyText?.match(/🎄|🎁/gu)).toHaveLength(2);
+  });
+
+  it('Christmas under the first lines gets the note', () => {
+    const { post: checked } = christmasPost(
+      'Tired legs after a day in Ubud this Christmas? A therapist comes to your villa. Your legs feel light.',
     );
+    expect(checked?.unchecked).toContainEqual({ kind: 'offer', text: 'Christmas' });
+  });
+
+  // The final review of 2026-12-09: a copy of code's line in another form
+  // took the question and the answer's place, with no note.
+  it('a copy of the code line in another form leaves the question and answer, recorded', () => {
+    const LINE = '🎄 Christmas offer: 10% off our 90-minute Balinese massage. 🌸';
+    const REST =
+      '\n\nTired legs after a day in Ubud?\n\nA therapist comes to your villa. Your legs feel light.';
+    for (const copy of [
+      `${LINE}\nCode XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE} Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE}\n🌸 🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+    ]) {
+      const { post: checked, dropped } = christmasPost(copy);
+      expect(checked?.caption).toBe(CAPTION);
+      expect(dropped).toContainEqual({ field: 'offer', reason: 'post-1: code line removed' });
+    }
+  });
+
+  it('a long story text loses the word "Code"', () => {
+    const free: Offer = {
+      kind: 'freeExtra',
+      gift: 'Surf & Sport Recovery Massage',
+      treatments: ['Balinese Lulur Scrub & Massage'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    };
+    const { post: checked } = checkWith(
+      free,
+      'Balinese Lulur Scrub & Massage',
+      'Tired legs after a day in Ubud? A therapist comes to your villa. Your legs feel light.',
+    );
+    expect(checked?.storyText).toBe(
+      '🎄 Christmas offer 🎁 XMAS-1214: free Surf & Sport Recovery Massage with a 90-minute Balinese Lulur Scrub & Massage 🌸',
+    );
+  });
+
+  it('one that still passes 120 characters is left out and recorded', () => {
+    const free: Offer = {
+      kind: 'freeExtra',
+      gift: 'Surf & Sport Recovery Massage for Two',
+      treatments: ['Balinese Lulur Scrub & Massage'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    };
+    const { post: checked, dropped } = checkWith(
+      free,
+      'Balinese Lulur Scrub & Massage',
+      'Tired legs after a day in Ubud? A therapist comes to your villa. Your legs feel light.',
+    );
+    expect(checked?.storyText).toBeUndefined();
+    expect(dropped).toContainEqual({
+      field: 'offer',
+      reason: 'post-1: offer line too long for the story text',
+    });
+  });
+
+  // An offer 2.27 saved with no last day: its posts keep 2.27's shape.
+  it('an offer with no last day gets no code line', () => {
+    const { post: checked } = checkWith(
+      { kind: 'discount', percent: 10, treatments: ['Balinese massage'], occasion: 'christmas' },
+      'Balinese massage',
+      'Tired legs after a day in Ubud? A therapist comes to your villa. Your legs feel light.',
+    );
+    expect(checked?.caption).not.toContain('🎁');
     expect(checked?.storyText).toBe(
       '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸',
     );

@@ -31,7 +31,7 @@
 // new-texts.json; --replay prints it through today's checks, with no request.
 //
 // With --christmas, each plan carries the fixture's Christmas offer
-// (fixtureChristmasOffer: 10% off its first two treatments, no end date),
+// (fixtureChristmasOffer: 10% off its first two treatments, until 14 December),
 // with the seed "<slug>:christmas", and --record saves it as
 // posts-christmas.json (docs/specs/posts/christmas-offer, "Testing it").
 //

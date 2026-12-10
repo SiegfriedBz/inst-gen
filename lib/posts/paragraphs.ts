@@ -1,10 +1,14 @@
 import { type Dropped, POSTS_LIMITS } from './batch';
+import { CODE_EMOJI } from './occasions';
 import { wholeSentences } from './story';
 
 // A caption of at most three paragraphs, its hook counted
 // (docs/specs/posts/short-captions, "At most three short paragraphs"). A
 // paragraph is the text between line breaks; a line with no letter or digit
 // (a flower alone) belongs to the paragraph before it, or to the first one.
+// So does the line code writes under an offer line, with the offer's code
+// (docs/specs/posts/christmas-code): whoever reads a caption's paragraphs
+// still finds the question right after the offer line.
 
 const WORDS = /[\p{L}\p{N}]/u;
 
@@ -14,7 +18,8 @@ function groups(caption: string): string[][] {
   for (const raw of caption.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
-    if (WORDS.test(line) || out.length === 0) out.push([line]);
+    const own = WORDS.test(line) && !line.startsWith(CODE_EMOJI);
+    if (own || out.length === 0) out.push([line]);
     else out[out.length - 1].push(line);
   }
   // A caption that opens on a letterless line: it joins the first paragraph.

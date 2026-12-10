@@ -23,8 +23,10 @@ import type { Reason } from './setup';
 // posts-22 since docs/specs/posts/christmas-offer (a Christmas offer's rules,
 // in the user text); posts-24 since docs/specs/posts/text-fits-image (each
 // post's part of the body in plain words, for every reason and for the story
-// text), the other businesses' prompt having taken posts-23.
-export const REASONS_PROMPT_VERSION = 'posts-24';
+// text), the other businesses' prompt having taken posts-23; posts-25 since
+// docs/specs/posts/christmas-code (the Christmas rules of the user text: never
+// Christmas, a code or the last day from the model).
+export const REASONS_PROMPT_VERSION = 'posts-25';
 
 const GOAL = `Who reads these posts: a tourist or expat near the business, on their phone, often in their hotel room, apartment or villa. What a post is for: it makes them want a massage today from this business, which comes to them, so they message it. Its edge over any spa: the guest never leaves their room, with no taxi there and back and nothing to get dressed for afterwards.`;
 

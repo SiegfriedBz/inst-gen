@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { inSeason, occasionInSeason, withoutOccasionThings } from '@/lib/posts/occasions';
+import {
+  inSeason,
+  OCCASION_INFO,
+  occasionInSeason,
+  seasonEnd,
+  withoutOccasionThings,
+} from '@/lib/posts/occasions';
 
 // The special times (docs/specs/posts/christmas-offer): Christmas runs from
 // 1 December to 7 January, both days included, on the phone's calendar.
@@ -15,6 +21,23 @@ describe('the Christmas season', () => {
   ])('%s: %s', (day, expected) => {
     expect(inSeason('christmas', day)).toBe(expected);
     expect(occasionInSeason(day)).toBe(expected ? 'christmas' : null);
+  });
+});
+
+// docs/specs/posts/christmas-code: the last day an offer of the season can have.
+describe('the end of the Christmas season', () => {
+  test('is 7 January, next year from December', () => {
+    expect(seasonEnd('christmas', new Date(2026, 11, 12))).toBe('2027-01-07');
+    expect(seasonEnd('christmas', new Date(2026, 11, 1))).toBe('2027-01-07');
+  });
+
+  test('and this year in January', () => {
+    expect(seasonEnd('christmas', new Date(2027, 0, 5))).toBe('2027-01-07');
+    expect(seasonEnd('christmas', new Date(2027, 0, 7))).toBe('2027-01-07');
+  });
+
+  test('its code word is XMAS', () => {
+    expect(OCCASION_INFO.christmas.code).toBe('XMAS');
   });
 });
 

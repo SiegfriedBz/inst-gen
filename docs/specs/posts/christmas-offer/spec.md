@@ -32,6 +32,8 @@ later, each with its own button and touches, in their own specs.
 
 ## Behaviour
 
+> Changed by `posts/christmas-code` (2026-12-09): a Christmas offer has a last day again, picked in its sheet, and ends by itself after it; each of its posts carries a code line under its offer line, and its question no longer names Christmas.
+
 ### The button
 
 - From 1 December to 7 January, both days included, by the phone's calendar,

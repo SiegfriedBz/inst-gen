@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import type { Offer } from '@/lib/posts/offer';
 import {
+  codeLine,
+  offerCode,
   offerLine,
   offerStory,
   offerTreatment,
   putOfferLineFirst,
   statesOffer,
+  storyLine,
+  withCodeLine,
   withOccasionEmoji,
+  withoutCodeLine,
   withoutOccasionEmoji,
+  withoutStoryCode,
 } from '@/lib/posts/offer-line';
 
 // An offer post's line, put by code (docs/specs/posts/offer-line-first), first
@@ -178,5 +184,126 @@ describe('a Christmas offer line', () => {
     const line = `Christmas offer: 10% off our 90-minute ${'X'.repeat(77)}.`;
     expect(offerStory(line, '', undefined, true).fix).toBe('set');
     expect(offerStory(line, '', undefined, true, 3)).toEqual({ fix: 'too long' });
+  });
+});
+
+// docs/specs/posts/christmas-code, "The code": XMAS- and the last day's
+// month and day, two digits each.
+describe('a Christmas code', () => {
+  const until14: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Thai Massage'],
+    occasion: 'christmas',
+    until: '2026-12-14',
+    lastDay: 'Monday 14 December',
+  };
+
+  it('is XMAS- and the last day', () => {
+    expect(offerCode(until14)).toBe('XMAS-1214');
+    expect(offerCode({ ...until14, until: '2027-01-07', lastDay: 'Thursday 7 January' })).toBe(
+      'XMAS-0107',
+    );
+  });
+
+  it('only a Christmas offer with a last day has one', () => {
+    expect(offerCode(offer)).toBeNull();
+    expect(
+      offerCode({
+        kind: 'discount',
+        percent: 10,
+        treatments: ['Thai Massage'],
+        occasion: 'christmas',
+      }),
+    ).toBeNull();
+    expect(codeLine(offer)).toBeNull();
+  });
+
+  it('its story line puts the code right after the offer', () => {
+    expect(storyLine(until14, 'Thai Massage')).toBe(
+      'Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Thai Massage.',
+    );
+    expect(storyLine(until14, 'Thai Massage', true)).toBe(
+      'Christmas offer 🎁 XMAS-1214: 10% off our 90-minute Thai Massage.',
+    );
+    expect(
+      storyLine(
+        {
+          kind: 'freeExtra',
+          gift: 'Foot Massage',
+          treatments: ['Thai Massage'],
+          occasion: 'christmas',
+          until: '2026-12-14',
+          lastDay: 'Monday 14 December',
+        },
+        'Thai Massage',
+      ),
+    ).toBe('Christmas offer 🎁 Code XMAS-1214: free Foot Massage with a 90-minute Thai Massage.');
+    expect(storyLine(offer, 'Thai Massage')).toBeNull();
+  });
+
+  it('its line goes right under the first line of a caption, once', () => {
+    const shown =
+      '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n\nTired legs today? 🌷';
+    const withCode =
+      '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs today? 🌷';
+    expect(withCodeLine(shown, until14)).toBe(withCode);
+    expect(withCodeLine(withCode, until14)).toBe(withCode);
+    expect(withoutCodeLine(withCode, until14)).toBe(shown);
+    // An offer with no code leaves the caption as it is.
+    expect(withCodeLine(shown, offer)).toBe(shown);
+  });
+
+  // The final review of 2026-12-09: the model may copy code's line in another
+  // form; each goes, and only what holds a code.
+  it('a copy of its line goes, in any form', () => {
+    const LINE = '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸';
+    const REST = '\n\nTired legs today? 🌷\n\n🛵 A therapist comes to your room. You rest 😊';
+    for (const copy of [
+      `${LINE}\n🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE}\nCode XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE} 🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `${LINE}\n🌸 🎁 Code XMAS-1214, valid until Monday 14 December${REST}`,
+      `🎁 Code XMAS-1214, valid until Monday 14 December\n${LINE}${REST}`,
+    ]) {
+      expect(withoutCodeLine(copy, until14)).toBe(`${LINE}${REST}`);
+    }
+  });
+
+  it('a sentence with a code goes, the rest of its paragraph stays', () => {
+    expect(
+      withoutCodeLine(
+        'Hook?\n\nA therapist comes to your villa. Use code XMAS-1225 to book.',
+        until14,
+      ),
+    ).toBe('Hook?\n\nA therapist comes to your villa.');
+  });
+
+  it("a line of the model's own that opens on 🎁 stays", () => {
+    const own = 'Hook?\n\n🎁 A therapist comes to your villa. Your legs feel light.';
+    expect(withoutCodeLine(own, until14)).toBe(own);
+    // An offer with no code leaves every line.
+    expect(withoutCodeLine(`Hook?\n🎁 Code XMAS-1214, valid until Monday 14 December`, offer)).toBe(
+      'Hook?\n🎁 Code XMAS-1214, valid until Monday 14 December',
+    );
+  });
+
+  it('the story text the model is shown has no code', () => {
+    expect(
+      withoutStoryCode(
+        '🎄 Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Thai Massage 🌷',
+        until14,
+      ),
+    ).toBe('🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌷');
+    expect(
+      withoutStoryCode(
+        '🎄 Christmas offer 🎁 XMAS-1214: 10% off our 90-minute Thai Massage 🌷',
+        until14,
+      ),
+    ).toBe('🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌷');
+  });
+
+  it('its line says the code and the last day in words', () => {
+    expect(codeLine(until14)).toBe('🎁 Code XMAS-1214, valid until Monday 14 December');
   });
 });

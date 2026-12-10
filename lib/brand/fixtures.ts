@@ -123,14 +123,17 @@ export function fixtureOffer(profile: Profile): Offer {
 }
 
 // The Christmas offer the Christmas plans are made and replayed with: 10% off
-// the fixture's first two treatments, with no end date
-// (docs/specs/posts/christmas-offer, "Testing it").
+// the fixture's first two treatments, until Monday 14 December 2026, so its
+// code is XMAS-1214 (docs/specs/posts/christmas-offer and
+// docs/specs/posts/christmas-code, "Testing it").
 export function fixtureChristmasOffer(profile: Profile): Offer {
   return {
     kind: 'discount',
     percent: 10,
     treatments: profile.offerings.slice(0, 2).map((o) => o.name),
     occasion: 'christmas',
+    until: '2026-12-14',
+    lastDay: englishDay('2026-12-14'),
   };
 }
 

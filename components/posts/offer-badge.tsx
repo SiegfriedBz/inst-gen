@@ -8,19 +8,20 @@ import { useOfferDate } from './offer-sheet';
 // (docs/specs/posts/special-offer, "Which posts carry it"): the app's own
 // label, never on the downloaded images nor in the copied text. Past the
 // offer's last day, "Offer ended", in grey (docs/specs/posts/two-days,
-// amended 2026-11-23). A Christmas offer's badge has its 🎄 and never ends
-// (docs/specs/posts/christmas-offer).
+// amended 2026-11-23). A Christmas offer's badge has its 🎄
+// (docs/specs/posts/christmas-offer) and ends with its last day too
+// (docs/specs/posts/christmas-code).
 export function offerBadgeText(
   t: (key: string, values?: Record<string, number>) => string,
   offer: Offer,
   now: Date = new Date(),
 ) {
+  if (isOver(offer, now)) return t('badgeEnded');
   if (offer.occasion) {
     return offer.kind === 'discount'
       ? t('christmas.badgeDiscount', { percent: offer.percent })
       : t('christmas.badgeFree');
   }
-  if (isOver(offer, now)) return t('badgeEnded');
   return offer.kind === 'discount'
     ? t('badgeDiscount', { percent: offer.percent })
     : t('badgeFree');

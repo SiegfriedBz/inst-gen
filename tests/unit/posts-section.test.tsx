@@ -1081,7 +1081,8 @@ describe('the Christmas offer on Create Posts', () => {
     if (!call) throw new Error('no plan request');
     return JSON.parse((call[1] as RequestInit).body as string);
   };
-  const line = /^🎄 10% off · 1 treatment$/;
+  // The clock is Wednesday 9 December 2026; "Today" is the sheet's default.
+  const line = /^🎄 10% off · 1 treatment · until Wed 9 Dec$/;
 
   async function setChristmas() {
     fireEvent.click(await christmasButton());
@@ -1110,7 +1111,7 @@ describe('the Christmas offer on Create Posts', () => {
     expect(screen.queryByRole('button', { name: '🎄 Christmas offer' })).toBeNull();
   });
 
-  test('Done shows its line with no end, and the next plan carries it with no end date', async () => {
+  test('Done shows its line with its last day, and the next plan carries it', async () => {
     await renderSection();
     await setChristmas();
     fetchMock.mockResolvedValue(ndjson([{ type: 'error', code: 'model_busy' }]));
@@ -1121,6 +1122,8 @@ describe('the Christmas offer on Create Posts', () => {
       percent: 10,
       treatments: ['Balinese massage'],
       occasion: 'christmas',
+      until: '2026-12-09',
+      lastDay: 'Wednesday 9 December',
     });
     expect(planCalls()).toHaveLength(1);
   });
@@ -1133,7 +1136,7 @@ describe('the Christmas offer on Create Posts', () => {
       (within(sheet).getByRole('checkbox', { name: 'Balinese massage' }) as HTMLInputElement)
         .checked,
     ).toBe(true);
-    expect(within(sheet).queryByText('Until when?')).toBeNull();
+    expect(within(sheet).getByText('until Wed 9 Dec · code XMAS-1209')).toBeTruthy();
   });
 
   test('one offer at a time: it replaces a special offer', async () => {
@@ -1149,22 +1152,32 @@ describe('the Christmas offer on Create Posts', () => {
     fireEvent.click(within(sheet).getByRole('checkbox', { name: 'Balinese massage' }));
     fireEvent.click(within(sheet).getByRole('button', { name: 'Done' }));
     expect(await screen.findByRole('button', { name: line })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /until Wed 9 Dec$/ })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /^10% off · 1 treatment · until Wed 9 Dec$/ }),
+    ).toBeNull();
     expect(await screen.findByRole('button', { name: '+ Special offer' })).toBeTruthy();
   });
 
-  test('it stays past its season until removed', async () => {
+  // docs/specs/posts/christmas-code: it ends by itself, like the special offer.
+  test('it ends by itself after its last day', async () => {
     vi.setSystemTime(new Date(2026, 11, 20, 16, 0));
     const view = await renderSection();
-    await setChristmas();
+    fireEvent.click(await christmasButton());
+    const sheet = await screen.findByRole('dialog', { name: 'Christmas offer' });
+    fireEvent.click(within(sheet).getByRole('checkbox', { name: 'Balinese massage' }));
+    fireEvent.click(within(sheet).getByRole('button', { name: '3 days' }));
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Done' }));
+    const until22 = /^🎄 10% off · 1 treatment · until Tue 22 Dec$/;
+    expect(await screen.findByRole('button', { name: until22 })).toBeTruthy();
     view.unmount();
-    vi.setSystemTime(new Date(2027, 0, 10, 16, 0));
+    vi.setSystemTime(new Date(2026, 11, 22, 23, 0));
+    const last = render(section(svargaProfile()));
+    expect(await screen.findByRole('button', { name: until22 })).toBeTruthy();
+    last.unmount();
+    vi.setSystemTime(new Date(2026, 11, 23, 9, 0));
     render(section(svargaProfile()));
-    expect(await screen.findByRole('button', { name: line })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: '🎄 Christmas offer' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Remove the offer' }));
-    await waitFor(() => expect(screen.queryByRole('button', { name: line })).toBeNull());
-    expect(screen.queryByRole('button', { name: '🎄 Christmas offer' })).toBeNull();
+    expect(await christmasButton()).toBeTruthy();
+    expect(screen.queryByRole('button', { name: until22 })).toBeNull();
   });
 });
 
