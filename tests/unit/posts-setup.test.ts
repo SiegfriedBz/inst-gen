@@ -690,3 +690,32 @@ describe('the pose', () => {
     }
   });
 });
+
+// docs/specs/posts/christmas-offer, "Wider photos only": a Christmas offer's
+// two images are the two wider scenes, and each set-up carries the occasion.
+describe('a Christmas offer', () => {
+  const christmas: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Aroma Massage', 'Balinese Massage'],
+    occasion: 'christmas',
+  };
+
+  it('deals the two wider scenes and marks each set-up', () => {
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
+      const setups = deal(withOfferings(EIGHT), christmas, seed);
+      expect(setups.map((s) => s.scene).sort()).toEqual(['place', 'treatment']);
+      expect(setups.every((s) => s.occasion === 'christmas')).toBe(true);
+    }
+  });
+
+  it('leaves a dated offer as it was, with no occasion', () => {
+    const setups = deal(withOfferings(EIGHT), offerOn(['Aroma Massage']), 'a');
+    expect(setups.some((s) => 'occasion' in s)).toBe(false);
+  });
+
+  it('is a set-up field the image request takes', () => {
+    const [setup] = deal(withOfferings(EIGHT), christmas, 'a');
+    expect(setupSchema.parse(setup).occasion).toBe('christmas');
+  });
+});

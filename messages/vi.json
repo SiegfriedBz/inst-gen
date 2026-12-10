@@ -235,7 +235,8 @@
       "price": "Giá này không có trên trang web của bạn: {text}. Hãy kiểm tra trước khi đăng.",
       "duration": "Thời lượng này không có trên trang web của bạn: {text}. Hãy kiểm tra trước khi đăng.",
       "banned": "Instagram có thể không cho phép \"{text}\". Nên đổi từ này.",
-      "offer": "Kiểm tra ưu đãi trong nội dung này trước khi đăng: {text}."
+      "offer": "Kiểm tra ưu đãi trong nội dung này trước khi đăng: {text}.",
+      "part": "Nội dung này nhắc đến \"{text}\", nhưng hình ảnh lại cho thấy một phần cơ thể khác. Hãy kiểm tra trước khi đăng, hoặc chạm \"Viết chữ mới\"."
     },
     "stale": "Thông tin doanh nghiệp của bạn đã thay đổi kể từ khi tạo các bài đăng này.",
     "update": "Cập nhật chú thích",
@@ -328,7 +329,19 @@
       "badgeDiscount": "Giảm {percent}%",
       "badgeFree": "Tặng thêm",
       "badgeEnded": "Ưu đãi đã kết thúc",
-      "lastDayDate": "ngày cuối {date}"
+      "lastDayDate": "ngày cuối {date}",
+      "pickDay": "Chọn ngày",
+      "replacesSpecial": "Ưu đãi này sẽ thay cho ưu đãi đặc biệt của bạn.",
+      "replacesChristmas": "Ưu đãi này sẽ thay cho ưu đãi Giáng sinh của bạn.",
+      "christmas": {
+        "add": "🎄 Ưu đãi Giáng sinh",
+        "title": "Ưu đãi Giáng sinh",
+        "line": "🎄 {what} · {count}",
+        "lineUntil": "🎄 {what} · {count} · đến {date}",
+        "untilCode": "đến {date} · mã {code}",
+        "badgeDiscount": "🎄 Giảm {percent}%",
+        "badgeFree": "🎄 Tặng thêm"
+      }
     }
   },
   "reviews": {
@@ -459,7 +472,8 @@
       "offerTreatments": "Đánh dấu các liệu trình được áp dụng. Ưu đãi luôn dành cho buổi từ 90 phút trở lên.",
       "offerUntil": "Chọn đến khi nào: hôm nay, 3 ngày hoặc 1 tuần. Ưu đãi kết thúc lúc nửa đêm ngày cuối cùng, theo giờ trên điện thoại của bạn.",
       "offerDone": "Chạm <b>{done}</b>. Cả 2 gợi ý tiếp theo đều nhắc đến ưu đãi và có dấu <b>{badge}</b> (hoặc <b>{free}</b>).",
-      "offerLine": "Ưu đãi nằm phía trên <b>{button}</b> cho đến hết ngày cuối cùng. Chạm vào để đổi, hoặc chạm ✕ để bỏ. Các gợi ý đã tạo giữ nguyên nội dung."
+      "offerLine": "Ưu đãi nằm phía trên <b>{button}</b> cho đến hết ngày cuối cùng. Chạm vào để đổi, hoặc chạm ✕ để bỏ. Các gợi ý đã tạo giữ nguyên nội dung.",
+      "offerChristmas": "Từ 1/12 đến 7/1, <b>{button}</b> tạo ưu đãi Giáng sinh theo cách tương tự. Chọn ngày cuối cùng: mỗi bài đăng sẽ hiện một mã, ví dụ XMAS-1214, để khách đọc cho bạn khi đặt lịch. Sau ngày đó, mã không còn dùng được."
     },
     "instagram": {
       "title": "Đăng lên Instagram",

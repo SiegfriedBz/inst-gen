@@ -1,15 +1,22 @@
 import { z } from 'zod';
 import { LIMITS, type Profile } from '@/lib/brand/profile';
+import { OCCASIONS, type Occasion, seasonEnd } from './occasions';
 
 // Today's special offer (docs/specs/posts/special-offer): a percentage off,
 // or a free treatment with a paid one, always on 90-minute sessions or
 // longer, until a day on the phone's calendar. The owner's answers are taps,
-// never free text, so no money amount can reach a caption.
+// never free text, so no money amount can reach a caption. An offer for a
+// special time (docs/specs/posts/christmas-offer) has a last day too, a chip's
+// or a day the owner picks, never after its season
+// (docs/specs/posts/christmas-code); 2.27 saved such offers with none.
 
 export const OFFER_LIMITS = { percentMin: 1, percentMax: 90, minutes: 90 } as const;
 
-export type OfferLength = 'today' | '3days' | '1week';
-const LENGTH_DAYS: Record<OfferLength, number> = { today: 0, '3days': 2, '1week': 6 };
+// 'day' is a day of the owner's own, kept in the answers: a special time's
+// sheet only.
+export type OfferLength = 'today' | '3days' | '1week' | 'day';
+export type OfferChip = Exclude<OfferLength, 'day'>;
+const LENGTH_DAYS: Record<OfferChip, number> = { today: 0, '3days': 2, '1week': 6 };
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTH_NAMES = [
@@ -39,8 +46,9 @@ export function englishDay(until: string): string {
 const name = z.string().trim().min(1);
 const shared = {
   treatments: z.array(name).min(1).max(LIMITS.offerings),
-  until: z.iso.date(),
-  lastDay: z.string(),
+  until: z.iso.date().optional(),
+  lastDay: z.string().optional(),
+  occasion: z.enum(OCCASIONS).optional(),
 };
 
 export const offerSchema = z
@@ -52,7 +60,13 @@ export const offerSchema = z
     }),
     z.object({ kind: z.literal('freeExtra'), gift: name, ...shared }),
   ])
-  .refine((offer) => offer.lastDay === englishDay(offer.until), {
+  // An offer for a special time saved by 2.27 has no end date: it still
+  // parses, so a saved batch that carries it stays on the phone.
+  .refine((offer) => offer.occasion !== undefined || offer.until !== undefined, {
+    message: 'an offer has an end date',
+    path: ['until'],
+  })
+  .refine((offer) => offer.until === undefined || offer.lastDay === englishDay(offer.until), {
     message: 'lastDay must be the until date in English',
     path: ['lastDay'],
   });
@@ -65,6 +79,8 @@ export type OfferAnswers = {
   gift: string | null;
   treatments: string[];
   length: OfferLength;
+  // The day picked, when `length` is 'day'.
+  day?: string;
 };
 
 export const DEFAULT_ANSWERS: OfferAnswers = {
@@ -76,7 +92,7 @@ export const DEFAULT_ANSWERS: OfferAnswers = {
 };
 
 // The last day from the phone's own calendar: "Today" ends today.
-export function offerUntil(today: Date, length: OfferLength): string {
+export function offerUntil(today: Date, length: OfferChip): string {
   const end = new Date(
     today.getFullYear(),
     today.getMonth(),
@@ -86,14 +102,41 @@ export function offerUntil(today: Date, length: OfferLength): string {
   return `${end.getFullYear()}-${pad(end.getMonth() + 1)}-${pad(end.getDate())}`;
 }
 
-// Past midnight at the end of its last day, on the phone's clock.
+// Past midnight at the end of its last day, on the phone's clock; an offer
+// with no end date never is.
 export function isOver(offer: Offer, now: Date): boolean {
-  return offerUntil(now, 'today') > offer.until;
+  return offer.until !== undefined && offerUntil(now, 'today') > offer.until;
 }
 
-export function toOffer(answers: OfferAnswers, today: Date): Offer | null {
-  const until = offerUntil(today, answers.length);
-  const base = { treatments: answers.treatments, until, lastDay: englishDay(until) };
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+// The offer's last day from the sheet's answers: a chip's, or the day the
+// owner picked. For a special time it is never after its season: a chip that
+// would pass it gives the season's last day, and a picked day must lie from
+// today to that day. Only a special time's sheet has a day to pick.
+export function lastDayOf(answers: OfferAnswers, today: Date, occasion?: Occasion): string | null {
+  if (answers.length !== 'day') {
+    const chip = offerUntil(today, answers.length);
+    if (!occasion) return chip;
+    const end = seasonEnd(occasion, today);
+    // ISO days compare as text.
+    if (chip > end) return end;
+    return chip;
+  }
+  const day = answers.day;
+  if (!occasion || !day || !ISO_DAY.test(day)) return null;
+  return day >= offerUntil(today, 'today') && day <= seasonEnd(occasion, today) ? day : null;
+}
+
+export function toOffer(answers: OfferAnswers, today: Date, occasion?: Occasion): Offer | null {
+  const until = lastDayOf(answers, today, occasion);
+  if (!until) return null;
+  const base = {
+    treatments: answers.treatments,
+    until,
+    lastDay: englishDay(until),
+    ...(occasion ? { occasion } : {}),
+  };
   const offer =
     answers.kind === 'discount'
       ? { kind: 'discount' as const, percent: answers.percent, ...base }

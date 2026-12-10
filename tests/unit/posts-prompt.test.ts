@@ -92,7 +92,7 @@ describe('planPrompt', () => {
   });
 
   it('has a version', () => {
-    expect(POSTS_PROMPT_VERSION).toBe('posts-19');
+    expect(POSTS_PROMPT_VERSION).toBe('posts-26');
   });
 });
 
@@ -296,6 +296,41 @@ describe('newTextsPrompt', () => {
   });
 });
 
+// docs/specs/posts/christmas-code: the app writes the code; the model never
+// sees it, in a caption update, new texts or the other post (the final review
+// of 2026-12-09).
+describe('a Christmas post shown to the model', () => {
+  const christmas: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Balinese massage'],
+    occasion: 'christmas',
+    until: '2026-12-14',
+    lastDay: 'Monday 14 December',
+  };
+  const withCode = post({
+    id: 'post-1',
+    offer: true,
+    caption:
+      '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired legs today? 🌸\n\n🛵 A therapist comes to your villa 😊',
+    storyText: '🎄 Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Balinese massage 🌸',
+  });
+  const input = postsModelInput(svargaProfile());
+
+  it('shows no code in new texts, for the post or the other one', () => {
+    const text = newTextsUserText(input, withCode, { ...withCode, id: 'post-2' }, christmas);
+    expect(text).not.toMatch(/XMAS-|🎁/u);
+    expect(text).toContain('Tired legs today?');
+    expect(text).toContain('🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸');
+  });
+
+  it('shows no code in a caption update', () => {
+    const text = rewriteUserText(input, [withCode], christmas);
+    expect(text).not.toMatch(/XMAS-|🎁/u);
+    expect(text).toContain('Tired legs today?');
+  });
+});
+
 describe('the special offer', () => {
   const offer: Offer = {
     kind: 'discount',
@@ -365,6 +400,32 @@ describe('the special offer', () => {
       '- Free: Foot Reflexology, with a paid session',
     );
     expect(planUserText(postsModelInput(svargaProfile()), [])).not.toContain('Special offer');
+  });
+
+  // docs/specs/posts/christmas-offer, "What the posts say".
+  it('a Christmas offer: its rules and its lines, with no date', () => {
+    const christmas: Offer = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Balinese massage'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    };
+    const setups = dealSetups(svargaProfile(), christmas, seededRandom('t'));
+    const text = planUserText(postsModelInput(svargaProfile()), [], christmas, setups);
+    expect(
+      text.endsWith(
+        "### Special offer\n- 10% off\n- On: Balinese massage\n- Sessions: 90 minutes or longer\n- For: Christmas. The app writes its code and its last day: never write a code, a date or a day of the week.\n- Never name Christmas: not in a question, an answer, a story text or a hashtag. Each question is its post's usual one.\n- The image prompts never name Christmas or a Christmas thing: the app adds its own.\n- Post 1's offer line: Christmas offer: 10% off our 90-minute Balinese massage.\n- Post 2's offer line: Christmas offer: 10% off our 90-minute Balinese massage.",
+      ),
+    ).toBe(true);
+    // The model never sees the last day: the app writes it, with the code.
+    expect(text).not.toContain('- Until:');
+    expect(text).not.toContain('14 December');
+    expect(text).not.toContain('XMAS');
+    expect(planUserText(postsModelInput(svargaProfile()), [], offer, setups)).not.toContain(
+      'Christmas',
+    );
   });
 
   it("gives a rewrite each carrying post's line, by id", () => {

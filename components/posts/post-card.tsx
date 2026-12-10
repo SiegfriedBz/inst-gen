@@ -25,8 +25,10 @@ import { SheetPart } from './sheet-part';
 // description.
 
 // What's worth a word to the owner: a price, a duration, a word Instagram
-// may refuse, or a caption off the special offer. The first-line check isn't shown.
-export const SHOWN_FLAGS: Flag['kind'][] = ['price', 'duration', 'banned', 'offer'];
+// may refuse, a caption off the special offer, or a text that names another
+// part of the body than its image (docs/specs/posts/text-fits-image). The
+// first-line check isn't shown.
+export const SHOWN_FLAGS: Flag['kind'][] = ['price', 'duration', 'banned', 'offer', 'part'];
 
 // "Edit the text" and "Write new texts": links under the post text.
 const TEXT_LINK =

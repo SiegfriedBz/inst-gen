@@ -14,7 +14,8 @@ const answersSchema = z.object({
   percent: z.number(),
   gift: z.string().nullable(),
   treatments: z.array(z.string()),
-  length: z.enum(['today', '3days', '1week']),
+  length: z.enum(['today', '3days', '1week', 'day']),
+  day: z.iso.date().optional(),
 }) satisfies z.ZodType<OfferAnswers>;
 
 export const offerRecordSchema = z.object({
@@ -45,7 +46,10 @@ export async function loadOffer(
   const db = await openStore();
   if (!db) return null;
   const parsed = offerRecordSchema.safeParse(await db.get('offers', ownerId));
-  const live = parsed.success && !isOver(parsed.data.offer, now);
+  // An offer for a special time that 2.27 saved with no last day goes: the
+  // owner sets it again, with one (docs/specs/posts/christmas-code).
+  const dated = parsed.success && parsed.data.offer.until !== undefined;
+  const live = parsed.success && dated && !isOver(parsed.data.offer, now);
   const offer = live ? pruneOffer(parsed.data.offer, profile) : null;
   if (!parsed.success || !offer) {
     await db.delete('offers', ownerId);

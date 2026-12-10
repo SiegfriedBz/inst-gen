@@ -57,9 +57,18 @@ export const REASON_PARTS: Record<Reason, readonly BodyPart[]> = {
 };
 
 // A reason for a post that has none (saved before reasons): one its look
-// takes that no other post has, staying in when none is left.
-export function reasonFor(look: LookKey, taken: readonly Reason[], random: () => number): Reason {
-  const choices = LOOK_REASONS[look].filter((reason) => !taken.includes(reason));
+// takes that no other post has, staying in when none is left. Never laptop
+// days on an image of the legs (docs/specs/posts/text-fits-image, "The image
+// decides": the maintainer's word, 2026-12-09).
+export function reasonFor(
+  look: LookKey,
+  taken: readonly Reason[],
+  random: () => number,
+  part?: BodyPart,
+): Reason {
+  const choices = LOOK_REASONS[look].filter(
+    (reason) => !taken.includes(reason) && !(reason === 'laptop' && part === 'legs'),
+  );
   return choices.length ? pick(choices, random) : 'stayIn';
 }
 
@@ -137,7 +146,7 @@ export function dealReasonSetups(
   });
   const looks = picks.map(({ look }) => look);
   const guests = dealGuests(looks, random);
-  const scenes = dealScenes(looks, random);
+  const scenes = dealScenes(looks, random, offer?.occasion !== undefined);
   // The first night is a night; otherwise one day and one night.
   const night = picks.findIndex(({ reason }) => reason === 'firstNight');
   const lights: Light[] =
@@ -158,6 +167,7 @@ export function dealReasonSetups(
     locals,
     light: lights[i],
     reason,
+    ...(offer?.occasion ? { occasion: offer.occasion } : {}),
   }));
 }
 
@@ -183,7 +193,8 @@ export function withReasons(posts: Post[], random: () => number): Post[] {
     }
     const others = [...out, ...posts.slice(i + 1)];
     const taken = others.flatMap((p) => (p.setup?.reason ? [p.setup.reason] : []));
-    const reason = post.setup.reason ?? reasonFor(post.setup.look, taken, random);
+    const reason =
+      post.setup.reason ?? reasonFor(post.setup.look, taken, random, post.setup.bodyPart);
     out.push(withSetup(post, reason));
   }
   return out;
@@ -194,6 +205,7 @@ export function withReasons(posts: Post[], random: () => number): Post[] {
 export function newTextsPost(post: Post, other: Post | undefined, random: () => number): Post {
   if (!post.setup) return post;
   const taken = other?.setup?.reason ? [other.setup.reason] : [];
-  const reason = post.setup.reason ?? reasonFor(post.setup.look, taken, random);
+  const reason =
+    post.setup.reason ?? reasonFor(post.setup.look, taken, random, post.setup.bodyPart);
   return withSetup(post, reason);
 }

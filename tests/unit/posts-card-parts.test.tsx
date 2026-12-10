@@ -114,3 +114,26 @@ describe('the three parts', () => {
     ).toBeNull();
   });
 });
+
+// docs/specs/posts/text-fits-image, "The note".
+describe('a text that names another part of the body than its image', () => {
+  const NOTE =
+    'This text speaks of "legs", and the image shows another part of the body. Check it before posting, or tap "Write new texts".';
+
+  test("the caption's note shows under the post text", () => {
+    show(post({ unchecked: [{ kind: 'part', text: 'legs' }], storyText: 'Long flight? 🌸' }));
+    const text = screen.getByRole('region', { name: 'Post text' });
+    expect(within(text).getByRole('note').textContent).toBe(NOTE);
+    expect(
+      within(screen.getByRole('region', { name: 'Story text (optional)' })).queryByRole('note'),
+    ).toBeNull();
+  });
+
+  test("the story text's note shows under the story text", () => {
+    show(post({ storyText: 'Surf in your legs? 🌸' }), {
+      storyFlags: [{ kind: 'part', text: 'legs' }],
+    });
+    const story = screen.getByRole('region', { name: 'Story text (optional)' });
+    expect(within(story).getByRole('note').textContent).toBe(NOTE);
+  });
+});

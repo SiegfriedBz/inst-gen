@@ -356,6 +356,38 @@ describe('edits and the special offer', () => {
     expect(edited.offer).toBe(true);
   });
 
+  // docs/specs/posts/christmas-code: the owner can remove the code line, and
+  // is told the offer's last day is missing, as for any dated offer.
+  test('an edited Christmas caption without its code is noted', () => {
+    const christmas: Offer = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Vietnamese Traditional Massage'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    };
+    const line = '🎄 Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸';
+    const without = applyEdit(
+      post({ offer: true }),
+      { caption: `${line}\n\nStiff back today?`, hashtags: '', altText: 'x' },
+      profile,
+      christmas,
+    );
+    expect(kinds(without)).toEqual(['Monday 14 December']);
+    const kept = applyEdit(
+      post({ offer: true }),
+      {
+        caption: `${line}\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nStiff back today?`,
+        hashtags: '',
+        altText: 'x',
+      },
+      profile,
+      christmas,
+    );
+    expect(kinds(kept)).toEqual([]);
+  });
+
   test("an out-of-date post's flags use the batch's offer", () => {
     const stale = post({ edited: true, offer: true, caption: '20% off, until 27 Oct.' });
     const flags = flagsFor(stale, { ...batch([stale], 'old'), offer }, profile);
@@ -390,5 +422,53 @@ describe('the story text', () => {
     expect(storyFlagsFor(edited, batch([edited], 'old'), profile)).toEqual([
       { kind: 'price', text: '450k' },
     ]);
+  });
+});
+
+// A text that names another part of the body than its image
+// (docs/specs/posts/text-fits-image, "The note").
+describe('the note on a part of the body', () => {
+  const back = setupAt('day', { reason: 'dayOut', bodyPart: 'back' });
+  const legs = 'Sore legs after the surf at My Khe? 🌸\n\n🛵 A therapist comes to your villa 😊';
+  const fits = 'Sore back after the surf at My Khe? 🌸\n\n🛵 A therapist comes to your villa 😊';
+  const note = { kind: 'part', text: 'legs' } as const;
+
+  test('goes when the owner edits the caption so that it fits', () => {
+    const before = post({ caption: legs, setup: back, unchecked: [note] });
+    const edited = applyEdit(before, { caption: fits, hashtags: 'spa', altText: 'x' }, profile);
+    expect(edited.unchecked).toEqual([]);
+  });
+
+  test("comes when the owner's edit names another part", () => {
+    const before = post({ caption: fits, setup: back });
+    const edited = applyEdit(before, { caption: legs, hashtags: 'spa', altText: 'x' }, profile);
+    expect(edited.unchecked).toEqual([note]);
+  });
+
+  test('a story text keeps its note when the caption is edited', () => {
+    const before = post({
+      caption: legs,
+      storyText: 'Surf in your legs? We come to you 🌸',
+      setup: back,
+      unchecked: [note],
+      storyUnchecked: [note],
+    });
+    const edited = applyEdit(before, { caption: fits, hashtags: 'spa', altText: 'x' }, profile);
+    expect(edited.unchecked).toEqual([]);
+    expect(edited.storyUnchecked).toEqual([note]);
+  });
+
+  test('an out-of-date edited post keeps it while its text names another part', () => {
+    const stale = post({
+      caption: legs,
+      storyText: 'Surf in your legs? We come to you 🌸',
+      setup: back,
+      edited: true,
+      unchecked: [note],
+      storyUnchecked: [note],
+    });
+    const b = batch([stale], 'old');
+    expect(flagsFor(stale, b, profile)).toEqual([note]);
+    expect(storyFlagsFor(stale, b, profile)).toEqual([note]);
   });
 });

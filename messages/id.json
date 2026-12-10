@@ -235,7 +235,8 @@
       "price": "Harga ini tidak ada di situs Anda: {text}. Periksa sebelum memposting.",
       "duration": "Durasi ini tidak ada di situs Anda: {text}. Periksa sebelum memposting.",
       "banned": "Instagram mungkin tidak mengizinkan \"{text}\". Sebaiknya diganti.",
-      "offer": "Periksa penawaran di teks ini sebelum memposting: {text}."
+      "offer": "Periksa penawaran di teks ini sebelum memposting: {text}.",
+      "part": "Teks ini menyebut \"{text}\", padahal gambarnya menunjukkan bagian tubuh yang lain. Periksa sebelum memposting, atau ketuk \"Tulis teks baru\"."
     },
     "stale": "Detail bisnis Anda berubah sejak postingan ini dibuat.",
     "update": "Perbarui keterangan",
@@ -328,7 +329,19 @@
       "badgeDiscount": "Diskon {percent}%",
       "badgeFree": "Bonus gratis",
       "badgeEnded": "Promo berakhir",
-      "lastDayDate": "hari terakhir {date}"
+      "lastDayDate": "hari terakhir {date}",
+      "pickDay": "Pilih tanggal",
+      "replacesSpecial": "Ini menggantikan promo spesial Anda.",
+      "replacesChristmas": "Ini menggantikan promo Natal Anda.",
+      "christmas": {
+        "add": "🎄 Promo Natal",
+        "title": "Promo Natal",
+        "line": "🎄 {what} · {count}",
+        "lineUntil": "🎄 {what} · {count} · sampai {date}",
+        "untilCode": "sampai {date} · kode {code}",
+        "badgeDiscount": "🎄 Diskon {percent}%",
+        "badgeFree": "🎄 Bonus gratis"
+      }
     }
   },
   "reviews": {
@@ -459,7 +472,8 @@
       "offerTreatments": "Centang perawatan yang mendapat promo. Promo selalu untuk sesi 90 menit atau lebih.",
       "offerUntil": "Pilih sampai kapan: hari ini, 3 hari atau 1 minggu. Promo berakhir tengah malam di hari terakhirnya, menurut jam ponsel Anda.",
       "offerDone": "Ketuk <b>{done}</b>. 2 saran berikutnya sama-sama menyebutkan promo dan bertanda <b>{badge}</b> (atau <b>{free}</b>).",
-      "offerLine": "Promo tetap ada di atas <b>{button}</b> sampai hari terakhirnya berakhir. Ketuk untuk mengubahnya, atau ✕ untuk menghapusnya. Saran yang sudah dibuat tetap seperti adanya."
+      "offerLine": "Promo tetap ada di atas <b>{button}</b> sampai hari terakhirnya berakhir. Ketuk untuk mengubahnya, atau ✕ untuk menghapusnya. Saran yang sudah dibuat tetap seperti adanya.",
+      "offerChristmas": "Dari 1 Desember sampai 7 Januari, <b>{button}</b> membuat promo Natal dengan cara yang sama. Pilih hari terakhirnya: setiap postingan lalu menampilkan kode, seperti XMAS-1214, yang disebutkan tamu saat memesan. Setelah hari itu, kode tidak berlaku lagi."
     },
     "instagram": {
       "title": "Memposting di Instagram",

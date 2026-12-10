@@ -19,35 +19,48 @@ import type { Reason } from './setup';
 // rules unchanged. Every other business keeps lib/posts/prompt.ts's prompt,
 // posts-19 since docs/specs/posts/normal-bodies. Bump the version with every
 // change, so eval verdicts trace back to it: posts-21 since
-// docs/specs/posts/clear-structure (two paragraphs, no fact, the app's lines).
-export const REASONS_PROMPT_VERSION = 'posts-21';
+// docs/specs/posts/clear-structure (two paragraphs, no fact, the app's lines);
+// posts-22 since docs/specs/posts/christmas-offer (a Christmas offer's rules,
+// in the user text); posts-24 since docs/specs/posts/text-fits-image (each
+// post's part of the body in plain words, for every reason and for the story
+// text), the other businesses' prompt having taken posts-23; posts-25 since
+// docs/specs/posts/christmas-code (the Christmas rules of the user text: never
+// Christmas, a code or the last day from the model).
+export const REASONS_PROMPT_VERSION = 'posts-25';
 
 const GOAL = `Who reads these posts: a tourist or expat near the business, on their phone, often in their hotel room, apartment or villa. What a post is for: it makes them want a massage today from this business, which comes to them, so they message it. Its edge over any spa: the guest never leaves their room, with no taxi there and back and nothing to get dressed for afterwards.`;
 
+// `partFrom` says where a post finds the part of the body its image shows:
+// its line under "### Reasons" in a plan, its "bodyPart" in a caption update
+// and new texts. Every reason whose question names a part takes it from
+// there (docs/specs/posts/text-fits-image, "What the model is told").
+// firstNight lost its own list; laptop still names the parts code can deal
+// it, the arms and the hands among them, as the words to use and not as a
+// choice: its three posts-24 questions named the arms and hands, 3 of 3.
 const reasonRules = (
   intro: string,
   partFrom: string,
 ) => `${intro} Each post sells its reason, to the guests its set-up shows:
-- dayOut: the guest's body after a day out: a walk, a climb, a hike, a surf. Its question names the part of the body its ${partFrom}, in its own word (legs, feet, shoulders, neck, back, arms, hands, head; for "whole body", one its treatment's description names), and the day out it comes from: one of the essence's moments about a day out, or one of the business's real places, never the same moment in both posts.
+- dayOut: the guest's body after a day out: a walk, a climb, a hike, a surf. Its question names the part of the body its ${partFrom} gives, in its own word (legs, feet, shoulders, neck, back, arms, hands, head; for "whole body", one its treatment's description names), and the day out it comes from: one of the essence's moments about a day out, or one of the business's real places, never the same moment in both posts.
 - stayIn: the guest would rather not go out: it's late, it's raining, or the kids are asleep. Its question names that moment; the answer says they don't have to go anywhere.
-- twoOfYou: two guests, a couple or friends, both massaged at the same time, side by side, each with their own therapist. Its question speaks to both of them, as "both of you" or "the two of you", and names the part of the body its ${partFrom} and the day out they had together: one of the essence's moments about a day out, or one of the business's real places, never the other post's; or, on a night post, their evening in.
-- firstNight: the guest has just landed after a long flight. Its question names the flight in their body: a stiff back, neck or legs.
-- laptop: days of work on a laptop. Its question names the screen days in their neck, shoulders or back.
+- twoOfYou: two guests, a couple or friends, both massaged at the same time, side by side, each with their own therapist. Its question speaks to both of them, as "both of you" or "the two of you", and names the part of the body its ${partFrom} gives and the day out they had together: one of the essence's moments about a day out, or one of the business's real places, never the other post's; or, on a night post, their evening in.
+- firstNight: the guest has just landed after a long flight. Its question names the flight in the part of the body its ${partFrom} gives, in its own word.
+- laptop: days of work on a laptop. Its question names the screen days in the part of the body its ${partFrom} gives, in its own word: the neck, the shoulders, the back, the arms or the hands; the head on a head massage.
 A moment of the essence about a flight is firstNight's, one about a laptop or work is laptop's, the others are dayOut's.`;
 
-type Shows = { treatment: string; people: string; part: string };
+type Shows = { treatment: string; people: string; partFrom: string };
 
 // The plan reads them in its set-up and "### Reasons"; a caption update and
 // new texts, in each post's own fields.
 const PLAN_SHOWS: Shows = {
   treatment: "its set-up's treatment",
   people: 'its line under "### Reasons"',
-  part: "its set-up's part of the body",
+  partFrom: 'line under "### Reasons"',
 };
 const UPDATE_SHOWS: Shows = {
   treatment: 'its "treatment"',
   people: 'its "therapists"',
-  part: 'its "bodyPart"',
+  partFrom: '"bodyPart"',
 };
 
 // One flower after the question, and after an offer post's line; the app
@@ -68,7 +81,8 @@ const captionRules = (
 - The first line is the question, alone on its line: the post's reason, asked to the guest with "you" or "your", in a tourist's own words, about the moment they are living. It ends with "?", at most 12 words and 125 characters: it is all Instagram shows before "more". Never in the first person (I, my, me, we, our, us): the business writes the post, and the question is about the guest. Never a question that names only a mood: a long day, a break, unwinding, stress.${withOffer ? ' A post that carries the special offer opens on its offer line instead, alone on its first line; its question follows, alone on its line.' : ''}
 - The paragraph after the question answers it: what the guest gets and how easy it is, in two short sentences of at most ${POSTS_LIMITS.sentenceAsked} words each. It says a therapist comes to the guest's own hotel room, apartment or villa, as the profile writes it, and what changes for the rest of their day or evening, the guest's body and plans named in a few words. It may name the post's treatment. A person does the acting: "we", the therapist or "you"; never the pressure, the strokes, the massage, the oil or the towels. Nothing else in the caption is a question.
 - The caption speaks to the guests its set-up shows: two guests on a couple massage are both massaged at once, side by side, each with a therapist; one guest is massaged alone.
-- The caption names only what its image shows: ${shows.treatment}, never another of the business's treatments; as many therapists as ${shows.people} says, "two therapists" only when it says two, otherwise "a therapist", "your therapist" or "she"; and for dayOut, twoOfYou and laptop, ${shows.part}.
+- The caption names only what its image shows: ${shows.treatment}, never another of the business's treatments; as many therapists as ${shows.people} says, "two therapists" only when it says two, otherwise "a therapist", "your therapist" or "she"; and the part of the body its ${shows.partFrom} gives. Whatever its reason, a caption or a story text that names a part of the guest's body names that one, never another.
+- The samples name parts of their own: a post takes its part from its own ${shows.partFrom}, never from a sample.
 - Never describe the setting: the light, the sky, the sunset, the garden, the room, the lamps, candles or linens, the oil's colour, or how quiet, calm or peaceful it is. Never describe what the photo shows: the image prompt's light, room and garden are for the image only. The story text follows the same rule.
 - Each caption names one of the business's real places, as its profile writes it, in its question or the paragraph right after it: its town or area, a place it serves, or a landmark among its place symbols. A flower, a plant, an oil or an object is never a place.
 - A caption or story text that says when follows its post's light, ${lightFrom}: a day post speaks of the guest's afternoon, with the evening still ahead, never of sleep, bed or waking up; a night post of the guest's evening, the day done, never of the afternoon, the midday sun or the morning just past.
@@ -87,7 +101,7 @@ ${HASHTAG_RULES}
 
 ${ALT_RULES}
 
-Story text: its own line for the post's Instagram story, which the owner pastes on the story image above a link sticker to WhatsApp, read in two seconds: at most ${POSTS_LIMITS.storyWords} words and ${POSTS_LIMITS.storyAsked} characters, emoji included, one idea. It names the post's moment in a few words and says the business comes to the guest, at the post's time of day. Never advice, never the treatment's name alone, never the caption's first sentence, never a price. English. No hashtags, no phone number, no link and no call to action, and never the words book, reserve, WhatsApp, message, DM or click: the sticker asks. It follows the captions' rules on the setting, the clichés and the light.`;
+Story text: its own line for the post's Instagram story, which the owner pastes on the story image above a link sticker to WhatsApp, read in two seconds: at most ${POSTS_LIMITS.storyWords} words and ${POSTS_LIMITS.storyAsked} characters, emoji included, one idea. It names the post's moment in a few words and says the business comes to the guest, at the post's time of day. Never advice, never the treatment's name alone, never the caption's first sentence, never a price. English. No hashtags, no phone number, no link and no call to action, and never the words book, reserve, WhatsApp, message, DM or click: the sticker asks. It follows the captions' rules on the setting, the clichés and the light. It names no other part of the body than its post's.`;
 
 // A caption update and new texts read each post's reason.
 const REWRITE_REASONS =
@@ -109,7 +123,7 @@ ${withOffer ? 'Posts 1 and 2 are both offer posts.' : 'Post 1 is an offer post a
 
 The topic: one line, at most 12 words, saying what the post is about.
 
-${reasonRules('The reasons: code gives each post its reason to book today, under "### Reasons": post 1 takes reason 1, and so on.', 'set-up gives')}
+${reasonRules('The reasons: code gives each post its reason to book today, under "### Reasons": post 1 takes reason 1, and so on. Each line also says who is in its image and which part of the body the massage is on.', PLAN_SHOWS.partFrom)}
 
 ${captionRules(spa, withOffer, 'the last word of its set-up', PLAN_SHOWS)}
 
@@ -128,7 +142,7 @@ export function reasonsRewritePrompt(
 
 ${GOAL}
 
-${reasonRules(REWRITE_REASONS, 'image prompt shows')}
+${reasonRules(REWRITE_REASONS, UPDATE_SHOWS.partFrom)}
 
 ${captionRules(spa, withOffer, 'its "light"', UPDATE_SHOWS)}
 
@@ -143,11 +157,11 @@ export function reasonsNewTextsPrompt(
 ): string {
   return `The owner of a small business wants new words for one of their Instagram posts, for the same image. You write a new caption and a new story text for the post under "### Post", as its owner would, to guests nearby. Keep its scene, light and image prompt: they don't change. Answer that post, with its id. Give "hashtags" as [] and "altText" as "": the post keeps its own.
 
-Something different: "captionNow" and "storyTextNow" are its words now, which the owner wants replaced. Open on a different question for its reason, and reuse no sentence of its caption now, nor of its story text now. An answer that repeats its question is refused. For dayOut and twoOfYou, the part of the body stays its "bodyPart": ask after another day out, or in other words. Never the opening or the ending of the post under "### Other post": it goes out beside this one.
+Something different: "captionNow" and "storyTextNow" are its words now, which the owner wants replaced. Open on a different question for its reason, and reuse no sentence of its caption now, nor of its story text now. An answer that repeats its question is refused. The part of the body stays its "bodyPart", whatever its reason: ask in other words, or, for dayOut and twoOfYou, after another day out. Never the opening or the ending of the post under "### Other post": it goes out beside this one.
 
 ${GOAL}
 
-${reasonRules(REWRITE_REASONS, 'image prompt shows')}
+${reasonRules(REWRITE_REASONS, UPDATE_SHOWS.partFrom)}
 
 ${captionRules(spa, withOffer, 'its "light"', UPDATE_SHOWS)}
 

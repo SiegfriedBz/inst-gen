@@ -45,6 +45,11 @@ export function replayTextModel(
     searchAnswer?: SearchModelAnswer;
     // A post plan or rewrite; without one, both posts calls fail.
     posts?: Recording;
+    // The second requests a posts step made, in their order
+    // (docs/specs/posts/text-fits-image): the first posts call replays
+    // `posts`, each rewrite call after it the next of these, and one with
+    // none left fails.
+    fixes?: Recording[];
     // A caption's translation, its `final` the text, or `{ caption, story }`
     // for a caption with its story text; without one, it fails.
     translation?: Recording;
@@ -54,11 +59,17 @@ export function replayTextModel(
     answers?: Recording;
   } = {},
 ): TextModel {
-  function replay<T>(recording: Recording | undefined, signal: AbortSignal) {
+  // The posts calls made so far, a plan or a rewrite.
+  let postsCalls = 0;
+  function replay<T>(
+    recording: Recording | undefined,
+    signal: AbortSignal,
+    missing = 'no recorded posts',
+  ) {
     async function* run(): AsyncGenerator<DeepPartial<T>, T> {
       if (opts.error) throw new ModelError(opts.error, `replayed ${opts.error}`);
       if (opts.hang) await waitForAbort(signal);
-      if (!recording) throw new ModelError('failed', 'no recorded posts');
+      if (!recording) throw new ModelError('failed', missing);
       for (const partial of recording.partials) {
         if (opts.delayMs) await sleep(opts.delayMs, signal);
         if (signal.aborted) throw signal.reason;
@@ -70,10 +81,17 @@ export function replayTextModel(
   }
   return {
     streamPostPlan(_input, signal) {
+      postsCalls += 1;
       return replay<ModelPostPlan>(opts.posts, signal);
     },
     streamPostRewrite(_input, signal) {
-      return replay<ModelRewrite>(opts.posts, signal);
+      postsCalls += 1;
+      if (postsCalls === 1) return replay<ModelRewrite>(opts.posts, signal);
+      return replay<ModelRewrite>(
+        opts.fixes?.[postsCalls - 2],
+        signal,
+        'no recorded second request',
+      );
     },
     async translateCaption(_text, _locale, signal) {
       if (opts.error) throw new ModelError(opts.error, `replayed ${opts.error}`);

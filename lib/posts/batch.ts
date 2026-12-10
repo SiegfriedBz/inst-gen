@@ -55,8 +55,10 @@ export const POSTS_LIMITS = {
 
 const text = z.string().min(1);
 
-// What code flagged in a caption, for the owner to check before posting.
-export const FLAG_KINDS = ['price', 'duration', 'banned', 'firstLine', 'offer'] as const;
+// What code flagged in a caption, for the owner to check before posting;
+// `part` when a text names another part of the body than its image shows
+// (docs/specs/posts/text-fits-image, "The note").
+export const FLAG_KINDS = ['price', 'duration', 'banned', 'firstLine', 'offer', 'part'] as const;
 const flagSchema = z.object({ kind: z.enum(FLAG_KINDS), text: z.string() });
 export type Flag = z.infer<typeof flagSchema>;
 

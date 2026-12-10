@@ -33,6 +33,7 @@ import { type ImageEvent, resumeImages, startImages } from '@/lib/posts/image-cl
 import { imagePosts } from '@/lib/posts/image-pick';
 import { imageKey, loadImages, type SavedImage } from '@/lib/posts/image-store';
 import { ctaFor, postCta, profileHash } from '@/lib/posts/input';
+import { type Occasion, occasionInSeason } from '@/lib/posts/occasions';
 import { DEFAULT_ANSWERS, isOver, type OfferAnswers, toOffer } from '@/lib/posts/offer';
 import { clearOffer, loadOffer, type OfferRecord, saveOffer } from '@/lib/posts/offer-store';
 import { clearBefore, loadBatches, recentPosts, saveBatch } from '@/lib/posts/store';
@@ -91,7 +92,9 @@ export function PostsSection({
   const [batches, setBatches] = useState<PostBatch[]>([]);
   // Today's special offer (docs/specs/posts/special-offer), kept on the phone.
   const [offer, setOffer] = useState<OfferRecord | null>(null);
-  const [offerOpen, setOfferOpen] = useState(false);
+  // The sheet open, if any: the special offer's, or a special time's
+  // (docs/specs/posts/christmas-offer).
+  const [sheet, setSheet] = useState<'special' | Occasion | null>(null);
   const [running, setRunning] = useState<Running | null>(null);
   const [error, setError] = useState<PostsErrorCode | UsageCode | 'offline' | null>(null);
   // Which step the error line is about: a plan's limit and a rewrite's differ.
@@ -392,13 +395,18 @@ export function PostsSection({
     };
   }, [ownerId, profile]);
 
+  // One offer at a time: Done replaces the offer that is set, whatever its kind.
   function keepOffer(answers: OfferAnswers) {
-    const made = toOffer(answers, new Date());
+    const made = toOffer(
+      answers,
+      new Date(),
+      sheet === 'special' ? undefined : (sheet ?? undefined),
+    );
     if (!made) return;
     const record = { ownerId, answers, offer: made, createdAt: new Date().toISOString() };
     offerChanges.current += 1;
     setOffer(record);
-    setOfferOpen(false);
+    setSheet(null);
     offerWrite.current = saveOffer(record);
   }
 
@@ -630,27 +638,53 @@ export function PostsSection({
       onNewImage: imagesOn ? newImage : undefined,
     };
   }
+  // The kind of offer that is set, and the special time whose button shows
+  // today, on the phone's calendar (docs/specs/posts/christmas-offer).
+  const setKind: 'special' | Occasion | null = offer ? (offer.offer.occasion ?? 'special') : null;
+  const season = occasionInSeason(new Date());
   return (
     <section className="mt-6 flex flex-col gap-3">
-      {offer ? (
-        <OfferLine offer={offer.offer} onOpen={() => setOfferOpen(true)} onRemove={removeOffer} />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setOfferOpen(true)}
-          className="press min-h-11 self-start rounded-control border border-accent bg-field px-4 text-[15px] text-accent-tint-ink outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          {t('offer.add')}
-        </button>
-      )}
+      <div className="flex flex-wrap items-start gap-2">
+        {/* A set offer's line takes the whole row, as it did alone. */}
+        {setKind === 'special' && offer ? (
+          <div className="w-full">
+            <OfferLine
+              offer={offer.offer}
+              onOpen={() => setSheet('special')}
+              onRemove={removeOffer}
+            />
+          </div>
+        ) : (
+          <button type="button" onClick={() => setSheet('special')} className={OFFER_BUTTON}>
+            {t('offer.add')}
+          </button>
+        )}
+        {setKind === 'christmas' && offer ? (
+          <div className="w-full">
+            <OfferLine
+              offer={offer.offer}
+              onOpen={() => setSheet('christmas')}
+              onRemove={removeOffer}
+            />
+          </div>
+        ) : season === 'christmas' ? (
+          <button type="button" onClick={() => setSheet('christmas')} className={OFFER_BUTTON}>
+            {t('offer.christmas.add')}
+          </button>
+        ) : null}
+      </div>
       <OfferSheet
-        open={offerOpen}
-        onOpenChange={setOfferOpen}
+        open={sheet !== null}
+        onOpenChange={(open) => {
+          if (!open) setSheet(null);
+        }}
         treatments={profile.offerings.map((o) => o.name)}
-        answers={offer?.answers ?? DEFAULT_ANSWERS}
+        answers={offer && setKind === sheet ? offer.answers : DEFAULT_ANSWERS}
+        occasion={sheet === 'special' ? undefined : (sheet ?? undefined)}
+        replaces={offer && sheet !== null && setKind !== sheet ? (setKind ?? undefined) : undefined}
         onDone={keepOffer}
         onAddTreatments={() => {
-          setOfferOpen(false);
+          setSheet(null);
           onAddTreatments?.();
         }}
       />
@@ -896,6 +930,9 @@ export function PostsSection({
 
 // Two tiles to a row: an attempt is two suggestions
 // (docs/specs/posts/two-suggestions).
+// The offer buttons above "Make 2 suggestions", side by side when they fit.
+const OFFER_BUTTON =
+  'press min-h-11 rounded-control border border-accent bg-field px-4 text-[15px] text-accent-tint-ink outline-none focus-visible:ring-2 focus-visible:ring-accent';
 const GRID = 'grid grid-cols-2 gap-x-2 gap-y-3';
 
 // Today and yesterday, above their attempts (docs/specs/posts/two-days).

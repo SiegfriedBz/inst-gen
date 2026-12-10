@@ -1,35 +1,7 @@
 import sharp from 'sharp';
 import { describe, expect, test } from 'vitest';
 import { storyAndPost } from '@/lib/posts/image-crop';
-
-// A 1536×2752 PNG, as Nano Banana 2.1 returns: red in the top fifth, blue in
-// the bottom fifth, green between.
-async function bandedPng(): Promise<Uint8Array> {
-  const width = 1536;
-  const height = 2752;
-  const band = Math.round(height / 5);
-  const solid = (h: number, r: number, g: number, b: number) =>
-    sharp({ create: { width, height: h, channels: 3, background: { r, g, b } } })
-      .png()
-      .toBuffer();
-  const [top, bottom] = await Promise.all([solid(band, 255, 0, 0), solid(band, 0, 0, 255)]);
-  const out = await sharp({
-    create: { width, height, channels: 3, background: { r: 0, g: 255, b: 0 } },
-  })
-    .composite([
-      { input: top, top: 0, left: 0 },
-      { input: bottom, top: height - band, left: 0 },
-    ])
-    .png()
-    .toBuffer();
-  return new Uint8Array(out);
-}
-
-async function rowColour(jpeg: Buffer, row: number) {
-  const { data, info } = await sharp(jpeg).raw().toBuffer({ resolveWithObject: true });
-  const i = (row * info.width + Math.floor(info.width / 2)) * info.channels;
-  return { r: data[i], g: data[i + 1], b: data[i + 2] };
-}
+import { bandedPng, rowColour } from './helpers/images';
 
 describe('storyAndPost', () => {
   test('a 1536×2752 PNG becomes a 1080×1920 story and a 1080×1350 post', async () => {
@@ -63,6 +35,24 @@ describe('storyAndPost', () => {
     expect(postMiddle.g).toBeGreaterThan(200);
     const justInside = await rowColour(out.post, 120);
     expect(justInside.g).toBeGreaterThan(200);
+  });
+
+  // docs/specs/posts/christmas-offer, "The post shows it too": the post of an
+  // image with a Christmas touch is cut lower, 470 rows down the story, so it
+  // keeps the tray near the bottom, and leaves the story's last 100 rows.
+  test('a low post starts 470 rows down the story', async () => {
+    const out = await storyAndPost(await bandedPng(), 'low');
+    expect(await sharp(out.post).metadata()).toMatchObject({ width: 1080, height: 1350 });
+    // The story is the same, whatever the post's cut.
+    expect((await rowColour(out.story, 0)).r).toBeGreaterThan(200);
+    // The red band ends at story row 384: the post starts below it, in green.
+    const top = await rowColour(out.post, 0);
+    expect(top.g).toBeGreaterThan(200);
+    expect(top.r).toBeLessThan(80);
+    // The blue band starts at story row 1536, the post's row 1066.
+    expect((await rowColour(out.post, 1050)).g).toBeGreaterThan(200);
+    expect((await rowColour(out.post, 1082)).b).toBeGreaterThan(200);
+    expect((await rowColour(out.post, 1349)).b).toBeGreaterThan(200);
   });
 
   test('metadata is stripped', async () => {

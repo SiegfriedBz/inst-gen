@@ -46,12 +46,32 @@ export type SearchFixture = {
   answer: SearchModelAnswer;
 };
 
-// A post plan recorded for a fixture by `pnpm eval:posts --record`.
+// A post plan recorded for a fixture by `pnpm eval:posts --record`, with the
+// second requests its step made beside it, in their order
+// (docs/specs/posts/text-fits-image, "Testing it"): none when it made none.
 export type PostsFixture = {
   modelId: string;
   promptVersion: string;
   recording: Recording;
+  fixes?: Recording[];
 };
+
+// A fixture from the posts calls a step made, in their order: the first is
+// its plan, or its new texts; the rest are its second requests.
+export function postsFixture(
+  modelId: string,
+  promptVersion: string,
+  calls: Recording[],
+): PostsFixture {
+  const [recording, ...fixes] = calls;
+  if (!recording) throw new Error('no posts call to keep');
+  return { modelId, promptVersion, recording, ...(fixes.length > 0 ? { fixes } : {}) };
+}
+
+// What a replayed model takes from a fixture, so a replay makes no request.
+export function replayOf(fixture: PostsFixture): { posts: Recording; fixes?: Recording[] } {
+  return { posts: fixture.recording, ...(fixture.fixes ? { fixes: fixture.fixes } : {}) };
+}
 
 export type Fixture = {
   manifest: Manifest;
@@ -61,6 +81,8 @@ export type Fixture = {
   posts: PostsFixture | null;
   // A plan made with `fixtureOffer` (docs/specs/posts/special-offer).
   postsOffer: PostsFixture | null;
+  // A plan made with `fixtureChristmasOffer` (docs/specs/posts/christmas-offer).
+  postsChristmas: PostsFixture | null;
   // New texts for the plan's first post (docs/specs/platform/easier-to-use).
   newTexts: PostsFixture | null;
 };
@@ -72,6 +94,7 @@ export function loadFixture(dir: string): Fixture {
   const searchPath = join(dir, 'search.json');
   const postsPath = join(dir, 'posts.json');
   const postsOfferPath = join(dir, 'posts-offer.json');
+  const postsChristmasPath = join(dir, 'posts-christmas.json');
   const newTextsPath = join(dir, 'new-texts.json');
   return {
     manifest: manifestSchema.parse(readJson(join(dir, 'manifest.json'))),
@@ -80,6 +103,9 @@ export function loadFixture(dir: string): Fixture {
     search: existsSync(searchPath) ? (readJson(searchPath) as SearchFixture) : null,
     posts: existsSync(postsPath) ? (readJson(postsPath) as PostsFixture) : null,
     postsOffer: existsSync(postsOfferPath) ? (readJson(postsOfferPath) as PostsFixture) : null,
+    postsChristmas: existsSync(postsChristmasPath)
+      ? (readJson(postsChristmasPath) as PostsFixture)
+      : null,
     newTexts: existsSync(newTextsPath) ? (readJson(newTextsPath) as PostsFixture) : null,
   };
 }
@@ -93,6 +119,21 @@ export function fixtureOffer(profile: Profile): Offer {
     treatments: profile.offerings.slice(0, 2).map((o) => o.name),
     until: '2026-11-01',
     lastDay: englishDay('2026-11-01'),
+  };
+}
+
+// The Christmas offer the Christmas plans are made and replayed with: 10% off
+// the fixture's first two treatments, until Monday 14 December 2026, so its
+// code is XMAS-1214 (docs/specs/posts/christmas-offer and
+// docs/specs/posts/christmas-code, "Testing it").
+export function fixtureChristmasOffer(profile: Profile): Offer {
+  return {
+    kind: 'discount',
+    percent: 10,
+    treatments: profile.offerings.slice(0, 2).map((o) => o.name),
+    occasion: 'christmas',
+    until: '2026-12-14',
+    lastDay: englishDay('2026-12-14'),
   };
 }
 

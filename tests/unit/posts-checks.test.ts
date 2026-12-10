@@ -774,6 +774,71 @@ describe('the special offer', () => {
     expect(offerFlags(findFlags(caption, profile(), { offer, carries: true }))).toEqual([]);
   });
 
+  // docs/specs/posts/christmas-code: the code says the last day, and
+  // Christmas is named only in code's lines.
+  describe('a Christmas offer', () => {
+    const christmas: Offer = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Thai Massage'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    };
+    const notes = (text: string) =>
+      offerFlags(findFlags(text, profile(), { offer: christmas, carries: true }));
+    const LINES =
+      '🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December';
+
+    it('its code says its last day', () => {
+      expect(notes(`${LINES}\n\nTired legs today?`)).toEqual([]);
+      // The story text holds the code and no date.
+      expect(
+        notes('🎄 Christmas offer 🎁 Code XMAS-1214: 10% off our 90-minute Thai Massage 🌷'),
+      ).toEqual([]);
+      expect(
+        notes('🎄 Christmas offer 🎁 XMAS-1214: 10% off our 90-minute Thai Massage 🌷'),
+      ).toEqual([]);
+    });
+
+    it('a text with neither its code nor its last day is noted', () => {
+      expect(
+        notes('🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸\n\nTired legs today?'),
+      ).toEqual(['Monday 14 December']);
+    });
+
+    it('Christmas under the first lines is noted, in any case', () => {
+      expect(notes(`${LINES}\n\nTired legs this Christmas?`)).toEqual(['Christmas']);
+      expect(notes(`${LINES}\n\nTired legs?\n\nA therapist comes for your xmas break.`)).toEqual([
+        'Christmas',
+      ]);
+    });
+
+    it('only for an offer of that special time', () => {
+      expect(
+        offerFlags(
+          findFlags('10% off until 27 Oct. A Christmas treat.', profile(), {
+            offer,
+            carries: true,
+          }),
+        ),
+      ).toEqual([]);
+    });
+
+    // One 2.27 saved, with no last day: nothing to say about a day.
+    it('an offer with no last day has none to note', () => {
+      const { until: _until, lastDay: _lastDay, ...endless } = christmas;
+      expect(
+        offerFlags(
+          findFlags('Christmas offer: 10% off our 90-minute Thai Massage.', profile(), {
+            offer: endless,
+            carries: true,
+          }),
+        ),
+      ).toEqual([]);
+    });
+  });
+
   it('an offer post without the last day is flagged', () => {
     expect(
       offerFlags(

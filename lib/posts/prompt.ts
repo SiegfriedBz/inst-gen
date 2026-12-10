@@ -2,8 +2,9 @@ import { BANNED_WORDS } from './banned';
 import { POSTS_LIMITS, type Post, type RecentPost } from './batch';
 import { FLOWERS } from './emoji';
 import type { PostsModelInput } from './input';
+import { OCCASION_INFO } from './occasions';
 import { OFFER_LIMITS, type Offer } from './offer';
-import { offerLine, offerTreatment } from './offer-line';
+import { offerLine, offerTreatment, withoutCodeLine, withoutStoryCode } from './offer-line';
 import { peopleOf, QUESTIONS, type Question, type Setup, setupLine } from './setup';
 
 // The post plan's prompts (docs/specs/posts/generate-copy, "What the model
@@ -17,9 +18,12 @@ import { peopleOf, QUESTIONS, type Question, type Setup, setupLine } from './set
 // two flowers and no setting from docs/specs/posts/short-captions; two kinds of
 // question, an answer with a person acting, the offer line first again and
 // story texts of ten words from its amendment of 2026-11-12; the set-ups in
-// the poses of docs/specs/posts/normal-bodies. Bump the version
-// with every change, so eval verdicts trace back to it.
-export const POSTS_PROMPT_VERSION = 'posts-19';
+// the poses of docs/specs/posts/normal-bodies; a Christmas offer's rules
+// under "### Special offer" from docs/specs/posts/christmas-offer, and never
+// Christmas, a code or the last day from the model since
+// docs/specs/posts/christmas-code (posts-26).
+// Bump the version with every change, so eval verdicts trace back to it.
+export const POSTS_PROMPT_VERSION = 'posts-26';
 
 // Code decides the emoji rule: flowers only for a spa
 // (docs/specs/posts/story-text, "Emojis").
@@ -130,11 +134,23 @@ function offerText(offer: Offer, lines: [string, string][] = []): string {
     offer.kind === 'discount'
       ? `- ${offer.percent}% off`
       : `- Free: ${offer.gift}, with a paid session`;
-  return `### Special offer
-${what}
-- On: ${offer.treatments.join(', ')}
-- Sessions: ${OFFER_LIMITS.minutes} minutes or longer
-- Until: ${offer.lastDay}${lines.map(([name, line]) => `\n- ${name}'s offer line: ${line}`).join('')}`;
+  // A Christmas offer has no end date, and rules of its own
+  // (docs/specs/posts/christmas-offer, "What the posts say").
+  // The app writes an occasion offer's last day itself, with its code
+  // (docs/specs/posts/christmas-code): the model never sees it.
+  const end = offer.lastDay && !offer.occasion ? [`- Until: ${offer.lastDay}`] : [];
+  const rules = offer.occasion
+    ? OCCASION_INFO[offer.occasion].rules.map((rule) => `- ${rule}`)
+    : [];
+  return [
+    '### Special offer',
+    what,
+    `- On: ${offer.treatments.join(', ')}`,
+    `- Sessions: ${OFFER_LIMITS.minutes} minutes or longer`,
+    ...end,
+    ...rules,
+    ...lines.map(([name, line]) => `- ${name}'s offer line: ${line}`),
+  ].join('\n');
 }
 
 // The line of a post, from its set-up's treatment or, for a post saved
@@ -193,9 +209,12 @@ export function planUserText(
     if (kinds.length) text = `${text}\n\n### Questions\n${kinds.join('\n')}`;
     // Each post's reason to book, then its fact, for a business that comes to
     // its guests (docs/specs/posts/reasons-to-book).
-    // Each with who is in its image (amended 2026-11-23).
+    // Each with who is in its image (amended 2026-11-23), and where the
+    // massage is, in plain words (docs/specs/posts/text-fits-image).
     const reasons = setups.flatMap((s, i) =>
-      s.reason ? [`${i + 1}. ${s.reason}: ${peopleOf(s)}`] : [],
+      s.reason
+        ? [`${i + 1}. ${s.reason}: ${peopleOf(s)}; the massage is on the ${s.bodyPart}`]
+        : [],
     );
     if (reasons.length) text = `${text}\n\n### Reasons\n${reasons.join('\n')}`;
     const facts = setups.flatMap((s, i) => (s.fact ? [`${i + 1}. ${s.fact}`] : []));
@@ -219,6 +238,16 @@ ${TYPE_JOBS}
 ${questionKinds('The questions: each post\'s "question" names its kind; a post without one keeps the kind of question it has.', 'image prompt shows')}
 
 ${captionRules(spa, withOffer, 'its "light"')}${withOffer ? rewriteOfferRules(spa) : ''}`;
+}
+
+// A post's words as the model is shown them: never the code the app writes
+// (docs/specs/posts/christmas-code, the final review of 2026-12-09).
+function captionShown(caption: string, offer?: Offer): string {
+  return offer ? withoutCodeLine(caption, offer) : caption;
+}
+
+function storyShown(story: string, offer?: Offer): string {
+  return offer ? withoutStoryCode(story, offer) : story;
 }
 
 export function rewriteUserText(input: PostsModelInput, posts: Post[], offer?: Offer): string {
@@ -245,7 +274,7 @@ export function rewriteUserText(input: PostsModelInput, posts: Post[], offer?: O
       ...(setup?.reason && setup.treatment ? { treatment: setup.treatment } : {}),
       ...(setup?.reason ? { bodyPart: setup.bodyPart } : {}),
       ...(setup?.fact ? { fact: setup.fact } : {}),
-      caption,
+      caption: captionShown(caption, offer),
       imagePrompt,
       ...(offer && carries ? { offer: true } : {}),
     }),
@@ -300,15 +329,15 @@ export function newTextsUserText(
     ...(setup?.reason ? { bodyPart: setup.bodyPart } : {}),
     ...(setup?.fact ? { fact: setup.fact } : {}),
     // The words now, named so the model doesn't take them for its answer.
-    captionNow: caption,
-    ...(storyText ? { storyTextNow: storyText } : {}),
+    captionNow: captionShown(caption, offer),
+    ...(storyText ? { storyTextNow: storyShown(storyText, offer) } : {}),
     imagePrompt,
     ...(carries ? { offer: true } : {}),
   };
   let text = `${profileText(input)}\n\n### Post\n${JSON.stringify(sent, null, 2)}`;
   if (other) {
-    const story = other.storyText ? `\nStory text: ${other.storyText}` : '';
-    text = `${text}\n\n### Other post\nCaption: ${other.caption}${story}`;
+    const story = other.storyText ? `\nStory text: ${storyShown(other.storyText, offer)}` : '';
+    text = `${text}\n\n### Other post\nCaption: ${captionShown(other.caption, offer)}${story}`;
   }
   if (!offer) return text;
   const line = carries ? lineOf(offer, setup?.treatment, caption) : null;

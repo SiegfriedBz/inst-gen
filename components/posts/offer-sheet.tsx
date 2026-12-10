@@ -6,20 +6,27 @@ import { RadioGroup } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import { type Occasion, seasonEnd } from '@/lib/posts/occasions';
 import {
+  lastDayOf,
   OFFER_LIMITS,
   type OfferAnswers,
-  type OfferLength,
+  type OfferChip,
   offerUntil,
   toOffer,
 } from '@/lib/posts/offer';
+import { codeFor } from '@/lib/posts/offer-line';
 
 // Today's special offer (docs/specs/posts/special-offer, "The sheet"): what
 // kind, on which treatments, until when. Taps only; the one box takes digits,
-// so a money amount can't be entered.
+// so a money amount can't be entered. For a special time, the same three
+// questions, with a day of the owner's own to pick on the phone's calendar and
+// the offer's code under the choices (docs/specs/posts/christmas-code), and a
+// line when it replaces the offer that is set
+// (docs/specs/posts/christmas-offer).
 
 const PERCENTS = [10, 15, 20];
-const LENGTHS: OfferLength[] = ['today', '3days', '1week'];
+const LENGTHS: OfferChip[] = ['today', '3days', '1week'];
 const LENGTH_KEY = { today: 'today', '3days': 'days3', '1week': 'week1' } as const;
 
 const chip =
@@ -56,6 +63,8 @@ export function OfferSheet({
   answers: given,
   onDone,
   onAddTreatments,
+  occasion,
+  replaces,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -63,6 +72,8 @@ export function OfferSheet({
   answers: OfferAnswers;
   onDone: (answers: OfferAnswers) => void;
   onAddTreatments: () => void;
+  occasion?: Occasion;
+  replaces?: 'special' | Occasion;
 }) {
   const t = useTranslations('posts.offer');
   const close = useTranslations('posts.images')('close');
@@ -78,7 +89,10 @@ export function OfferSheet({
 
   const set = (patch: Partial<OfferAnswers>) => setAnswers((a) => ({ ...a, ...patch }));
   const now = new Date();
-  const ready = toOffer(answers, now) !== null;
+  const ready = toOffer(answers, now, occasion) !== null;
+  // The last day the answers give, before any treatment is ticked; none while
+  // a day is still to pick.
+  const until = lastDayOf(answers, now, occasion);
   const isGift = (name: string) => answers.kind === 'freeExtra' && answers.gift === name;
 
   function pickGift(name: string) {
@@ -98,7 +112,7 @@ export function OfferSheet({
       <SheetContent aria-describedby={undefined} className="max-h-[94dvh]">
         <div className="flex items-center justify-between gap-2 pt-2 pr-3 pl-5">
           <SheetTitle className="text-[17px] font-medium tracking-normal text-ink">
-            {t('title')}
+            {occasion ? t('christmas.title') : t('title')}
           </SheetTitle>
           <button
             type="button"
@@ -216,19 +230,52 @@ export function OfferSheet({
                       key={length}
                       type="button"
                       aria-pressed={answers.length === length}
-                      onClick={() => set({ length })}
+                      onClick={() => set({ length, day: undefined })}
                       className={chip}
                     >
                       {t(LENGTH_KEY[length])}
                     </button>
                   ))}
+                  {occasion ? (
+                    <button
+                      type="button"
+                      aria-pressed={answers.length === 'day'}
+                      onClick={() => set({ length: 'day' })}
+                      className={chip}
+                    >
+                      {t('pickDay')}
+                    </button>
+                  ) : null}
                 </div>
-                <p className="text-[13px] text-ink-secondary">
-                  {t('untilDate', { date: offerDate(offerUntil(now, answers.length)) })}
-                </p>
+                {occasion && answers.length === 'day' ? (
+                  <input
+                    type="date"
+                    aria-label={t('pickDay')}
+                    min={offerUntil(now, 'today')}
+                    max={seasonEnd(occasion, now)}
+                    value={answers.day ?? ''}
+                    onChange={(event) => set({ day: event.target.value || undefined })}
+                    className="min-h-11 self-start rounded-control border border-edge bg-field px-3 text-[15px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  />
+                ) : null}
+                {until ? (
+                  <p className="text-[13px] text-ink-secondary">
+                    {occasion
+                      ? t('christmas.untilCode', {
+                          date: offerDate(until),
+                          code: codeFor(occasion, until),
+                        })
+                      : t('untilDate', { date: offerDate(until) })}
+                  </p>
+                ) : null}
               </Question>
             </div>
             <div className="border-t border-edge/40 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+              {replaces ? (
+                <p className="mb-2 text-[13px] leading-normal text-ink-secondary">
+                  {t(replaces === 'special' ? 'replacesSpecial' : 'replacesChristmas')}
+                </p>
+              ) : null}
               <Button
                 type="button"
                 className="w-full"

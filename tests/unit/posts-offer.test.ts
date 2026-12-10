@@ -2,8 +2,10 @@ import { describe, expect, test, vi } from 'vitest';
 import {
   DEFAULT_ANSWERS,
   englishDay,
+  isOver,
   mentionsDay,
   type Offer,
+  type OfferAnswers,
   offerFits,
   offerSchema,
   offerUntil,
@@ -148,5 +150,85 @@ describe('final review fixes', () => {
     } finally {
       spy.mockRestore();
     }
+  });
+});
+
+// docs/specs/posts/christmas-code: a Christmas offer has a last day, picked in
+// its sheet, never after 7 January; docs/specs/posts/christmas-offer for the
+// rest.
+describe('a Christmas offer', () => {
+  const answers = { ...DEFAULT_ANSWERS, treatments: ['Thai Massage'] };
+  // Saturday 12 December 2026, on the phone.
+  const today = new Date(2026, 11, 12);
+  const on = (length: OfferAnswers['length'], day?: string) =>
+    toOffer({ ...answers, length, ...(day ? { day } : {}) }, today, 'christmas');
+
+  test('ends on the day its chip gives', () => {
+    expect(on('3days')).toEqual({
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Thai Massage'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    });
+  });
+
+  test('or on a day the owner picks, from today to 7 January', () => {
+    expect(on('day', '2026-12-24')?.until).toBe('2026-12-24');
+    expect(on('day', '2026-12-12')?.until).toBe('2026-12-12');
+    expect(on('day', '2027-01-07')?.lastDay).toBe('Thursday 7 January');
+    expect(on('day')).toBeNull();
+    expect(on('day', '2026-12-11')).toBeNull();
+    expect(on('day', '2027-01-08')).toBeNull();
+    expect(on('day', 'not a day')).toBeNull();
+  });
+
+  test('a chip never passes 7 January', () => {
+    const late = toOffer({ ...answers, length: '1week' }, new Date(2027, 0, 5), 'christmas');
+    expect(late?.until).toBe('2027-01-07');
+    expect(late?.lastDay).toBe('Thursday 7 January');
+  });
+
+  test('the special offer has no day of its own', () => {
+    expect(toOffer({ ...answers, length: 'day', day: '2026-12-24' }, today)).toBeNull();
+  });
+
+  test('ends by itself after its last day', () => {
+    const christmas = on('3days') as Offer;
+    expect(isOver(christmas, new Date(2026, 11, 14, 23, 59))).toBe(false);
+    expect(isOver(christmas, new Date(2026, 11, 15))).toBe(true);
+  });
+
+  test('an offer without an occasion still needs its end date', () => {
+    expect(
+      offerSchema.safeParse({ kind: 'discount', percent: 10, treatments: ['Thai Massage'] })
+        .success,
+    ).toBe(false);
+  });
+
+  // 2.27 saved Christmas offers with no last day: a batch that carries one
+  // still parses, so its suggestions stay.
+  test('an offer saved before the code still parses', () => {
+    expect(
+      offerSchema.safeParse({
+        kind: 'discount',
+        percent: 10,
+        treatments: ['Thai Massage'],
+        occasion: 'christmas',
+      }).success,
+    ).toBe(true);
+  });
+
+  test('an offer saved before Christmas offers still parses, and ends on its last day', () => {
+    const old = {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Thai Massage'],
+      until: '2026-10-27',
+      lastDay: 'Tuesday 27 October',
+    };
+    expect(offerSchema.safeParse(old).success).toBe(true);
+    expect(isOver(offerSchema.parse(old), new Date(2026, 9, 28))).toBe(true);
   });
 });

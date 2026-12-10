@@ -90,3 +90,59 @@ test('Forget deletes the offer too', async () => {
   await forgetBrand('sen');
   expect(await loadOffer('sen', profile(), local(25, 16))).toBeNull();
 });
+
+// docs/specs/posts/christmas-code: a Christmas offer has a last day, and ends
+// after it like any offer.
+test('a Christmas offer ends after its last day', async () => {
+  const christmas = record({
+    offer: {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Thai Massage', 'Foot Reflexology'],
+      occasion: 'christmas',
+      until: '2026-12-14',
+      lastDay: 'Monday 14 December',
+    },
+  });
+  await saveOffer(christmas);
+  expect(await loadOffer('sen', profile(), new Date(2026, 11, 14, 23))).toEqual(christmas);
+  expect(await loadOffer('sen', profile(), new Date(2026, 11, 15, 0))).toBeNull();
+});
+
+// One saved by 2.27, with no last day, is dropped: the owner sets it again.
+test('a Christmas offer saved without a last day is dropped', async () => {
+  await saveOffer(
+    record({
+      offer: {
+        kind: 'discount',
+        percent: 10,
+        treatments: ['Thai Massage', 'Foot Reflexology'],
+        occasion: 'christmas',
+      },
+    }),
+  );
+  expect(await loadOffer('sen', profile(), new Date(2026, 11, 12, 12))).toBeNull();
+  // Gone from the phone, not only hidden.
+  expect(await loadOffer('sen', profile(), new Date(2026, 11, 12, 12))).toBeNull();
+});
+
+test('the answers keep a day the owner picked', async () => {
+  const picked = record({
+    answers: {
+      ...DEFAULT_ANSWERS,
+      treatments: ['Thai Massage', 'Foot Reflexology'],
+      length: 'day',
+      day: '2026-12-24',
+    },
+    offer: {
+      kind: 'discount',
+      percent: 10,
+      treatments: ['Thai Massage', 'Foot Reflexology'],
+      occasion: 'christmas',
+      until: '2026-12-24',
+      lastDay: 'Thursday 24 December',
+    },
+  });
+  await saveOffer(picked);
+  expect(await loadOffer('sen', profile(), new Date(2026, 11, 12, 12))).toEqual(picked);
+});

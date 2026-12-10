@@ -188,6 +188,56 @@ describe('reasonFor', () => {
       expect(['laptop', 'stayIn', 'firstNight']).toContain(reasonFor('head', [], random));
     }
   });
+
+  // docs/specs/posts/text-fits-image, "The image decides": the maintainer's
+  // "only a legs massage should not speak of 'laptop days'".
+  it('never gives laptop to an image of the legs', () => {
+    for (const seed of SEEDS) {
+      const random = seededRandom(seed);
+      expect(reasonFor('plain', [], random, 'legs')).not.toBe('laptop');
+      expect(reasonFor('plain', ['dayOut', 'stayIn', 'firstNight'], random, 'legs')).toBe('stayIn');
+    }
+  });
+
+  it('still gives laptop to an image of the arms and hands', () => {
+    expect(
+      reasonFor('plain', ['dayOut', 'stayIn', 'firstNight'], seededRandom('a'), 'arms and hands'),
+    ).toBe('laptop');
+  });
+});
+
+describe('a legs massage never speaks of laptop days', () => {
+  it('a post of the legs saved without a reason never becomes a laptop post', () => {
+    for (const seed of SEEDS) {
+      const saved = post({ setup: setupAt('day', { reason: undefined, bodyPart: 'legs' }) });
+      expect(withReasons([saved], seededRandom(seed))[0].setup?.reason).not.toBe('laptop');
+      expect(newTextsPost(saved, undefined, seededRandom(seed)).setup?.reason).not.toBe('laptop');
+    }
+  });
+
+  // A new attempt already deals it that way: this holds the rule.
+  it('a new attempt never deals laptop with the legs or the feet, whatever the look', () => {
+    const every = guestsProfile([
+      'Balinese Massage',
+      'Couple Massage',
+      'Thai Massage',
+      'Foot Reflexology',
+      'Four-Hands Massage',
+      'Hot Stone Massage',
+      'Balinese Lulur Scrub & Massage',
+      'Head Massage',
+      'Pregnancy Massage',
+    ]);
+    let laptops = 0;
+    for (let i = 0; i < 200; i++) {
+      for (const setup of dealt(every, `every${i}`)) {
+        if (setup.reason !== 'laptop') continue;
+        laptops += 1;
+        expect(['legs', 'feet']).not.toContain(setup.bodyPart);
+      }
+    }
+    expect(laptops).toBeGreaterThan(0);
+  });
 });
 
 // The free travel and the hours are the 📍 and 🕑 lines now; no fact is
@@ -268,5 +318,28 @@ describe('a look with two fixed parts', () => {
       }
     }
     expect(laptops).toBeGreaterThan(0);
+  });
+});
+
+// docs/specs/posts/christmas-offer, "Wider photos only".
+describe('a Christmas offer for a business that comes to its guests', () => {
+  const christmas: Offer = {
+    kind: 'discount',
+    percent: 10,
+    treatments: ['Balinese Massage', 'Couple Massage'],
+    occasion: 'christmas',
+  };
+
+  it('deals the two wider scenes and marks each set-up', () => {
+    for (const seed of SEEDS.slice(0, 10)) {
+      const setups = dealt(MIX, seed, [], christmas);
+      expect(setups.map((s) => s.scene).sort()).toEqual(['place', 'treatment']);
+      expect(setups.every((s) => s.occasion === 'christmas')).toBe(true);
+    }
+  });
+
+  it('leaves a dated offer as it was, with no occasion', () => {
+    const setups = dealt(MIX, 's0', [], offerOn(['Balinese Massage']));
+    expect(setups.some((s) => 'occasion' in s)).toBe(false);
   });
 });
