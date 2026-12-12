@@ -192,17 +192,13 @@ describe('photoFault', () => {
     ).toBeNull();
   });
 
+  // The final review of 2026-12-12: the first paragraph holds a photo word
+  // the rest of the caption would show, so the test reads what it says.
   it("never reads an offer post's first paragraph", () => {
-    expect(
-      photoFault(
-        post({
-          setup: laptop,
-          offer: true,
-          caption:
-            '🎄 Christmas offer: 10% off our 90-minute Hot Stone Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired back after a week on the laptop? 🌷\n\n🛵 A therapist comes to your villa tonight. The laptop gets the night off, and so does your back 😊',
-        }),
-      ),
-    ).toBeNull();
+    const caption =
+      '10% off our 90-minute Thai Massage. With warm oil, until Monday 14 December 🌸\n\nTired back after a week on the laptop? 🌷\n\n🛵 A therapist comes to your villa tonight. The laptop gets the night off, and so does your back 😊';
+    expect(photoFault(post({ setup: laptop, offer: true, caption }))).toBeNull();
+    expect(photoFault(post({ setup: laptop, caption }))).toEqual(['oil']);
   });
 
   it('never reads a post without a reason', () => {
