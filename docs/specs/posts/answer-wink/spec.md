@@ -291,8 +291,10 @@ prompt ships as `posts-28`.
   Any other line past the answer goes, as `posts/clear-structure` says. In
   the second round, both of Sen's Christmas winks went as a paragraph too
   many. *Claude's call.*
-- **The photo's words, as code reads them.** "Stones", the set-ups' plural:
-  a place's "stone steps" is no photo. Who acts is read back to the
+- **The photo's words, as code reads them.** "Stones", the set-ups' plural;
+  a single "stone" only for a business with a stone treatment, and a place's
+  "stone steps" never. Ordinary local phrases are no photo ("coconut palms",
+  "nothing pressing", "your bowl of pho"). Who acts is read back to the
   sentence's start or a comma, three words at most: after "your", the
   guest's own ("your scrolling thumbs", "your back finally stretches out");
   after her, his, their, she, they or a therapist, the therapist's ("your

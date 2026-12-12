@@ -195,14 +195,24 @@ important ones, both fixed with a failing test first (`pnpm test`: 144 files,
   Massage") and "she stretches out tired legs" are found, a minor finding
   graded up: they are the very lines this item removes.
 
-Left for later, minor: the offer-paragraph test of `photoFault` holds no
-photo word since "stone" went; some plausible winks still cost a needless
-second request ("nothing pressing", "the home stretch", coconut "palms", a
-"bowl of pho", a "pillow", a "pool towel", "temple stones"); a singular
-"stone" goes unseen; the faults' check lives in both the hold-back and the
-ask, and the words' quoting in both `part-fix.ts` and `prompt.ts`. How the
-real model answers `### Asked again` is untested: no recorded answer holds a
-photo word.
+Its four minor findings, fixed the same day at the maintainer's word ("Yes,
+fix them"), with a failing test first for each behaviour (`pnpm test`: 144
+files, 2726 tests):
+
+- The test that an offer post's first paragraph is never read held no photo
+  word since "stone" went. Its first paragraph now says "with warm oil", and
+  the test fails if code reads it.
+- Plausible winks cost a needless second request: "nothing pressing", "the
+  home stretch", "coconut palms", "your bowl of pho", "your pillow", "the
+  pool towel", "the temple stones" are now ordinary phrases.
+- A single "stone" went unseen: it now counts for a business with a stone
+  treatment only, its "stone steps" staying a place's. Sen and Svarga have
+  none.
+- The faults' check lived in both the hold-back and the ask, and the words'
+  quoting in two files: one `secondFault`, one `quoted`.
+
+Still untested: how the real model answers `### Asked again`, no recorded
+answer holding a photo word.
 
 ## The maintainer's verdict
 
