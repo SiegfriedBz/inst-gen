@@ -137,6 +137,15 @@ describe('photoWords', () => {
 
   // The first posts-27 recordings (2026-12-12): two winks asked again for
   // nothing. A place's stone is no photo; the set-ups' are stones.
+  // The final review of 2026-12-12: the stone set-up's own "one stone in her
+  // hand" went unseen. A single stone is the photo's only for a business with
+  // a stone treatment; its stone steps are still a place's.
+  it('finds a single stone where the business has a stone treatment', () => {
+    expect(photoWords('A warm stone along your spine.', ['Hot Stone Massage'])).toEqual(['stone']);
+    expect(photoWords('A warm stone along your spine.')).toEqual([]);
+    expect(photoWords('The stone steps are behind you.', ['Hot Stone Massage'])).toEqual([]);
+  });
+
   it("leaves a place's stone, and finds the set-up's stones", () => {
     expect(photoWords('You both trade the stone steps for side-by-side tables.')).toEqual([]);
     expect(photoWords('Warm stones along your back.')).toEqual(['stones']);

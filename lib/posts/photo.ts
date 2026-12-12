@@ -16,7 +16,9 @@ export const PHOTO_WORDS = {
     'massage table',
     'towel',
     'oil',
-    // The set-ups' stones; a place's stone is no photo ("the stone steps").
+    // The set-ups' stones; a single stone counts only for a business with a
+    // stone treatment (STONE), and a place's stone is no photo ("the stone
+    // steps").
     'stones',
     'scrub',
     'pillow',
@@ -70,7 +72,15 @@ const NOT_PHOTO = new Set([
   'your pillow',
   'temple stones',
   'stepping stones',
+  'stone step',
+  'stone steps',
+  'stone stairs',
 ]);
+// "One stone in her hand", the stone set-up's own words: the photo's only
+// where the business has a stone treatment (the final review, 2026-12-12).
+const STONE = 'stone';
+const hasStoneTreatment = (treatments: readonly string[]) =>
+  treatments.some((name) => /\bstones?\b/iu.test(name));
 const NO_PLURAL = new Set<string>(['stones', 'loose clothes', 'cotton clothes']);
 // Who acts, read back from a word to the start of its sentence or a comma, at
 // most three words: the guest after "your" ("your tired palms", "your back
@@ -94,7 +104,7 @@ const IRREGULAR: Record<string, readonly string[]> = { kneel: ['knelt'] };
 // The words of a treatment's name that don't make a short name of it.
 const NAME_STOPS = new Set(['and', 'or', 'of', 'the', 'a', 'an']);
 
-type Kind = 'does' | 'plain' | 'hands' | 'held';
+type Kind = 'does' | 'plain' | 'hands' | 'held' | 'stone';
 type Entry = { words: readonly string[]; kind: Kind };
 
 function plural(word: string): string {
@@ -122,6 +132,7 @@ const ENTRIES: readonly Entry[] = [
   ...HELD.flatMap((w) => [w, plural(w)]).map(entry('held')),
   ...PHOTO_WORDS.things.flatMap(nounForms).map(entry('plain')),
   ...PHOTO_WORDS.pose.map(entry('plain')),
+  entry('stone')(STONE),
 ].sort((a, b) => b.words.length - a.words.length);
 
 // Each treatment name's own words: "Lulur scrub" is a short name of
@@ -158,6 +169,7 @@ function heldFrom(words: readonly string[], i: number): number {
 export function photoWords(text: string, treatments: readonly string[] = []): string[] {
   const words = readWords(text, treatments);
   const names = nameWords(treatments);
+  const stoneAllowed = hasStoneTreatment(treatments);
   const found: string[] = [];
   for (let i = 0; i < words.length; i += 1) {
     const match = ENTRIES.find((e) => e.words.every((w, k) => words[i + k] === w));
@@ -167,6 +179,7 @@ export function photoWords(text: string, treatments: readonly string[] = []): st
     const after = words[i + match.words.length] ?? '';
     const from = match.kind === 'held' ? heldFrom(words, i) : i;
     if (from < 0) continue;
+    if (match.kind === 'stone' && !stoneAllowed) continue;
     if ((match.kind === 'hands' || match.kind === 'does') && guests(words, i)) continue;
     if (match.words.length === 1) {
       if (NOT_PHOTO.has(`${before} ${word}`) || NOT_PHOTO.has(`${word} ${after}`)) continue;
