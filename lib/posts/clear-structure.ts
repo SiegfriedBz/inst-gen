@@ -1,6 +1,7 @@
 import { graphemes, isEmoji, isFlower, tidy } from './emoji';
 import { hookOnItsLine } from './hook-line';
 import { onlyQuestion, paragraphsOf } from './paragraphs';
+import { wholeSentences } from './story';
 
 // The caption of a business that comes to its guests, as the maintainer's own
 // post on Sen's Instagram reads (docs/specs/posts/clear-structure, "The five
@@ -29,11 +30,33 @@ export type Parts = { line?: string; question?: string; answer?: string; rest: s
 
 export function partsOf(caption: string, lined: boolean): Parts {
   const all = paragraphsOf(caption);
-  if (!lined) return { question: all[0], answer: all[1], rest: all.slice(2) };
+  if (!lined) return { question: all[0], ...whole(all[1], all.slice(2)) };
   const [line, ...after] = all;
   return after[0] !== undefined && onlyQuestion(after[0])
-    ? { line, question: after[0], answer: after[1], rest: after.slice(2) }
-    : { line, answer: after[0], rest: after.slice(1) };
+    ? { line, question: after[0], ...whole(after[1], after.slice(2)) }
+    : { line, ...whole(after[0], after.slice(1)) };
+}
+
+const sentenceCount = (text: string) =>
+  wholeSentences(text).filter((s) => /[\p{L}\p{N}]/u.test(s)).length;
+
+// The answer and what comes after it. An answer of one sentence followed by a
+// line of one sentence that asks nothing is one answer split over two lines:
+// the model put its 😊 after the first sentence and its wink on a line of its
+// own (docs/specs/posts/answer-wink, the posts-28 recordings).
+function whole(answer: string | undefined, rest: string[]): Pick<Parts, 'answer' | 'rest'> {
+  const [next, ...more] = rest;
+  if (
+    answer === undefined ||
+    next === undefined ||
+    sentenceCount(answer) !== 1 ||
+    sentenceCount(next) !== 1 ||
+    /\?\s*$/.test(answer) ||
+    /\?\s*$/.test(next)
+  ) {
+    return { answer, rest };
+  }
+  return { answer: `${answer} ${next}`, rest: more };
 }
 
 // Every flower out of a text, each one listed.

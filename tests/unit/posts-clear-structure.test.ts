@@ -82,6 +82,41 @@ describe('the question, 🛵 the answer 😊', () => {
     });
   });
 
+  // The posts-28 recordings of 2026-12-12 (docs/specs/posts/answer-wink): the
+  // model put its 😊 after the answer's first sentence and its wink on a line
+  // of its own, which went as a paragraph too many.
+  it('an answer split over two lines, one sentence each, stays one answer', () => {
+    const { post: checked, dropped } = check(
+      'Stiff arms and hands after days of laptop work in Da Nang?\n\n🛵 A therapist comes to your hotel room. 😊\nYour keyboard hands can finally drop the mouse and rest.',
+    );
+    expect(checked?.caption).toBe(
+      'Stiff arms and hands after days of laptop work in Da Nang? 🌸\n\n🛵 A therapist comes to your hotel room. Your keyboard hands can finally drop the mouse and rest 😊',
+    );
+    expect(dropped.filter((d) => d.field === 'caption')).toEqual([]);
+  });
+
+  it('an offer post: an answer split over two lines stays one answer', () => {
+    const { post: checked } = offered(
+      '10% off our 90-minute Balinese massage, until Tuesday 27 October. 🌸\n\nSore legs after exploring the Marble Mountains in Da Nang?\n\n🛵 A therapist comes to your hotel room. 😊\nThe stone steps are behind you.',
+    );
+    expect(checked?.caption).toBe(
+      '10% off our 90-minute Balinese massage, until Tuesday 27 October 🌸\n\nSore legs after exploring the Marble Mountains in Da Nang? 🌸\n\n🛵 A therapist comes to your hotel room. The stone steps are behind you 😊',
+    );
+  });
+
+  it('a line after a whole answer still goes', () => {
+    const { post: checked, dropped } = check(
+      'Stiff back after your flight? 🌸\n\nA therapist comes to your room.\nYou sleep well. Then you wake up in Da Nang.',
+    );
+    expect(checked?.caption).toBe(
+      'Stiff back after your flight? 🌸\n\n🛵 A therapist comes to your room 😊',
+    );
+    expect(dropped).toContainEqual({
+      field: 'caption',
+      reason: 'post-1: paragraph dropped "You sleep well. Then you wake up in Da Nang."',
+    });
+  });
+
   it("the model's own 🛵 and 😊 are never doubled", () => {
     const { post: checked, dropped } = check(
       'Stiff back after your flight? 🌸 🛵\n\nA therapist comes to your room 😊 tonight. You sleep well.',
