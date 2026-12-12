@@ -194,6 +194,12 @@ export function photoWords(text: string, treatments: readonly string[] = []): st
   return found;
 }
 
+// Words as code's records and the second request quote them: "kneels",
+// "mattress".
+export function quoted(words: readonly string[]): string {
+  return words.map((word) => `"${word}"`).join(', ');
+}
+
 // The photo's words in a post's answer, the caption after its question; null
 // when it holds none. Only a post with a reason to book is read (a business
 // that comes to its guests).

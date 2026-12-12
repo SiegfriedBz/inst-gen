@@ -5,6 +5,7 @@ import type { PostsModelInput } from './input';
 import { OCCASION_INFO } from './occasions';
 import { OFFER_LIMITS, type Offer } from './offer';
 import { offerLine, offerTreatment, withoutCodeLine, withoutStoryCode } from './offer-line';
+import { quoted } from './photo';
 import { peopleOf, QUESTIONS, type Question, type Setup, setupLine } from './setup';
 
 // The post plan's prompts (docs/specs/posts/generate-copy, "What the model
@@ -343,8 +344,7 @@ export function newTextsUserText(
     text = `${text}\n\n### Other post\nCaption: ${captionShown(other.caption, offer)}${story}`;
   }
   if (photo?.length) {
-    const words = photo.map((w) => `"${w}"`).join(', ');
-    text = `${text}\n\n### Asked again\nIts answer says what the photo shows: ${words}. Its new answer names none of it, and its second sentence is a wink.`;
+    text = `${text}\n\n### Asked again\nIts answer says what the photo shows: ${quoted(photo)}. Its new answer names none of it, and its second sentence is a wink.`;
   }
   if (!offer) return text;
   const line = carries ? lineOf(offer, setup?.treatment, caption) : null;

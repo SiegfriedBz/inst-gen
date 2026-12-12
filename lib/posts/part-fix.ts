@@ -1,6 +1,6 @@
 import type { Dropped, Post } from './batch';
 import { partFault, withPartFlags } from './parts';
-import { photoFault } from './photo';
+import { photoFault, quoted } from './photo';
 
 // The second request (docs/specs/posts/text-fits-image): a post whose text
 // names another part of the body than its image shows is asked for once
@@ -66,7 +66,12 @@ async function askOnce(
   }
 }
 
-const quoted = (words: readonly string[]) => words.map((w) => `"${w}"`).join(', ');
+// A post code asks for once more: its text names another part of the body
+// than its image, or its answer describes its photo. A new attempt holds back
+// the posts this reads, and the second request asks for the same ones.
+export function secondFault(post: Post, treatments: readonly string[]): boolean {
+  return partFault(post, treatments) !== null || photoFault(post, treatments) !== null;
+}
 
 // The posts in their order, one second request at a time: a fresh text that
 // fits replaces its post's caption and story text; anything else leaves the
@@ -99,9 +104,9 @@ export async function fixParts(
   let photoFixes = 0;
   let photoMisses = 0;
   for (const [i, post] of out.entries()) {
+    if (!secondFault(post, opts.treatments)) continue;
     const fault = partFault(post, opts.treatments);
     const photo = photoFault(post, opts.treatments);
-    if (!fault && !photo) continue;
     // The time first, so nothing is taken from the pool for no request.
     const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
     const taken = worth() && (await (opts.take?.() ?? true));

@@ -26,8 +26,8 @@ import { postsPromptInput } from './facts';
 import { postsModelInput, profileHash } from './input';
 import type { PostsLog } from './log';
 import type { Offer } from './offer';
-import { fixParts, type SecondAsk } from './part-fix';
-import { partFault, treatmentNames } from './parts';
+import { fixParts, type SecondAsk, secondFault } from './part-fix';
+import { treatmentNames } from './parts';
 import { photoFault } from './photo';
 import {
   newTextsPrompt,
@@ -252,11 +252,7 @@ async function* run<T>(
       // A post whose text names another part than its image, or whose answer
       // describes its photo, isn't shown until that is settled: the owner
       // never sees a text about to be replaced.
-      if (
-        step.second &&
-        (partFault(checked.post, treatments) || photoFault(checked.post, treatments))
-      )
-        continue;
+      if (step.second && secondFault(checked.post, treatments)) continue;
       yield { type: 'post', index: streamed.length - 1, post: checked.post };
     }
   }
