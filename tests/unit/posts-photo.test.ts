@@ -98,6 +98,26 @@ describe('photoWords', () => {
     ).toEqual([]);
   });
 
+  // The final review of 2026-12-12: winks a guest in Da Nang or Bali may read,
+  // which cost a needless second request.
+  it('leaves the local phrases a wink may use', () => {
+    for (const wink of [
+      "Nothing pressing until tomorrow's calls.",
+      'The home stretch of your trip.',
+      'Coconut palms sway outside.',
+      'Your bowl of pho can wait.',
+      'Your pillow will wonder where you went.',
+      'The pool towel stays dry.',
+      'The temple stones keep the heat.',
+    ]) {
+      expect(photoWords(wink)).toEqual([]);
+    }
+  });
+
+  it("still finds the set-ups' own pillows and scrub", () => {
+    expect(photoWords('Propped on pillows, a bowl of scrub nearby.')).toEqual(['pillows', 'scrub']);
+  });
+
   it("takes the treatments' names out, short ones too", () => {
     expect(
       photoWords(

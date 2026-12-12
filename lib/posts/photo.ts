@@ -44,17 +44,32 @@ const WHOSE = new Set([
   'gentle',
   'firm',
 ]);
-// Ordinary phrases that hold a listed word.
+// Ordinary phrases that hold a listed word, the word and the one before or
+// after it; the local ones since the final review of 2026-12-12, winks a
+// guest in Da Nang or Bali may read. The list may grow.
 const NOT_PHOTO = new Set([
   'palm tree',
   'palm trees',
+  'coconut palm',
+  'coconut palms',
+  'palm lined',
   'beach towel',
   'beach towels',
+  'pool towel',
+  'pool towels',
   'yoga mat',
   'yoga mats',
   'smoothie bowl',
   'smoothie bowls',
+  'bowl of',
   'midnight oil',
+  'nothing pressing',
+  'pressing matter',
+  'pressing matters',
+  'home stretch',
+  'your pillow',
+  'temple stones',
+  'stepping stones',
 ]);
 const NO_PLURAL = new Set<string>(['stones', 'loose clothes', 'cotton clothes']);
 // Who acts, read back from a word to the start of its sentence or a comma, at
