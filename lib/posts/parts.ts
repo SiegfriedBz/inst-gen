@@ -126,6 +126,14 @@ function tokens(text: string): string[] {
   );
 }
 
+// The words a text holds as code reads them: lower case, the treatment names
+// and the set phrases taken out, commas kept, one break for whatever ends a
+// sentence or a line. The photo's words read them too
+// (docs/specs/posts/answer-wink).
+export function readWords(text: string, treatments: readonly string[] = []): string[] {
+  return tokens(cleaned(text, treatments));
+}
+
 // Where the word's own modifiers start: in "your tired lower back", the index
 // of "tired"; the word's own index when it has none.
 function modifiersStart(words: string[], i: number): number {
@@ -159,7 +167,7 @@ export type Named = { part: BodyPart; word: string };
 // The parts of the guest's body a text names, in the order they appear, each
 // with the word the text uses, in lower case.
 export function partsNamed(text: string, treatments: readonly string[] = []): Named[] {
-  const words = tokens(cleaned(text, treatments));
+  const words = readWords(text, treatments);
   const forms = words.map((word, i) => (THEIRS.has(words[i - 1]) ? undefined : FORMS.get(word)));
   const counted: boolean[] = [];
   for (const [i, form] of forms.entries()) {
@@ -209,6 +217,14 @@ function allWords(...found: (string | null)[]): string | null {
   return words.length ? [...new Set(words)].join(', ') : null;
 }
 
+// A post's question and the rest of its caption, its answer, as code reads
+// them: an offer post's first paragraph is code's own line, and is left out.
+export function captionTexts(post: Post): { question: string; rest: string } {
+  const body = post.offer ? paragraphsOf(post.caption).slice(1).join('\n\n') : post.caption;
+  const [question = '', ...rest] = plainSentences(body);
+  return { question, rest: rest.join('\n') };
+}
+
 // A post's three texts, each read on its own: its question, the rest of its
 // caption, and its story text. Only a post with a reason is read (a business
 // that comes to its guests); an offer post's first paragraph is code's own
@@ -216,11 +232,10 @@ function allWords(...found: (string | null)[]): string | null {
 export function partFault(post: Post, treatments: readonly string[] = []): PartFault | null {
   const part = post.setup?.reason ? post.setup.bodyPart : undefined;
   if (!part || part === 'whole body') return null;
-  const body = post.offer ? paragraphsOf(post.caption).slice(1).join('\n\n') : post.caption;
-  const [question = '', ...rest] = plainSentences(body);
+  const { question, rest } = captionTexts(post);
   const caption = allWords(
     otherPart(question, part, treatments),
-    otherPart(rest.join('\n'), part, treatments),
+    otherPart(rest, part, treatments),
   );
   const story = post.storyText ? otherPart(post.storyText, part, treatments) : null;
   return caption || story ? { caption, story } : null;
