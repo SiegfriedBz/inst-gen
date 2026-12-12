@@ -46,7 +46,15 @@ describe('fixParts', () => {
     const kept = fitting('post-1');
     const out = await fixParts([kept], opts(ask));
     expect(ask).not.toHaveBeenCalled();
-    expect(out).toEqual({ posts: [kept], dropped: [], fixes: 0, misses: 0, replaced: [] });
+    expect(out).toEqual({
+      posts: [kept],
+      dropped: [],
+      fixes: 0,
+      misses: 0,
+      photoFixes: 0,
+      photoMisses: 0,
+      replaced: [],
+    });
   });
 
   it('takes the second text when it fits, and keeps the rest of the post', async () => {
@@ -290,5 +298,107 @@ describe('fixParts', () => {
     const out = await fixParts([plain], opts(ask));
     expect(ask).not.toHaveBeenCalled();
     expect(out.posts).toEqual([plain]);
+  });
+});
+
+// docs/specs/posts/answer-wink, "The second request": an answer that
+// describes its photo is asked for once more, as a text that names another
+// part, and keeps no note.
+describe('fixParts, for an answer that describes its photo', () => {
+  const FLAT = {
+    caption:
+      'Sore back after the surf at Echo Beach? 🌸\n\n🛵 She kneels beside your hip on a floor mattress 😊',
+    storyText: BACK.storyText,
+  };
+  const WINK = {
+    caption:
+      "Sore back after the surf at Echo Beach? 🌸\n\n🛵 Tomorrow's waves will need that back 😊",
+    storyText: BACK.storyText,
+  };
+  const flat = (id = 'post-1') => post({ id, ...FLAT, setup: back });
+  const PHOTO_ASKED = { field: 'photo', reason: 'post-1: asked again ("kneels", "mattress")' };
+  const PHOTO_KEPT = { field: 'photo', reason: 'post-1: "kneels", "mattress"' };
+  const counts = (out: Awaited<ReturnType<typeof fixParts>>) => ({
+    fixes: out.fixes,
+    misses: out.misses,
+    photoFixes: out.photoFixes,
+    photoMisses: out.photoMisses,
+  });
+
+  it('asks again for an answer that describes its photo, and takes a wink', async () => {
+    const ask = vi.fn(answers(WINK));
+    const first = flat();
+    const out = await fixParts([first], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0]).toEqual({ ...first, ...WINK });
+    expect(out.posts[0].unchecked).toEqual([]);
+    expect(out.dropped).toEqual([PHOTO_ASKED]);
+    expect(out.replaced).toEqual(['post-1']);
+    expect(counts(out)).toEqual({ fixes: 0, misses: 0, photoFixes: 1, photoMisses: 0 });
+  });
+
+  it('keeps the first answer, with no note, when the second describes its photo too', async () => {
+    const ask = vi.fn(answers(FLAT));
+    const first = flat();
+    const out = await fixParts([first], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0]).toEqual(first);
+    expect(out.posts[0].unchecked).toEqual([]);
+    expect(out.dropped).toEqual([PHOTO_KEPT]);
+    expect(out.replaced).toEqual([]);
+    expect(counts(out)).toEqual({ fixes: 0, misses: 0, photoFixes: 0, photoMisses: 1 });
+  });
+
+  it('keeps the first answer when the second names another part', async () => {
+    const ask = vi.fn(answers(LEGS));
+    const first = flat();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(out.dropped).toEqual([PHOTO_KEPT]);
+    expect(counts(out)).toEqual({ fixes: 0, misses: 0, photoFixes: 0, photoMisses: 1 });
+  });
+
+  it('asks once for both faults', async () => {
+    const ask = vi.fn(answers(BACK));
+    const both = post({
+      id: 'post-1',
+      caption:
+        'Sore legs after the surf at Echo Beach? 🌸\n\n🛵 She kneels and works your legs loose 😊',
+      storyText: LEGS.storyText,
+      setup: back,
+    });
+    const out = await fixParts([both], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(BACK.caption);
+    expect(out.dropped).toEqual([
+      ASKED,
+      { field: 'photo', reason: 'post-1: asked again ("kneels")' },
+    ]);
+    expect(counts(out)).toEqual({ fixes: 1, misses: 0, photoFixes: 1, photoMisses: 0 });
+  });
+
+  it('a wrong part is worse than a flat line', async () => {
+    const ask = vi.fn(answers(FLAT));
+    const out = await fixParts([onLegs()], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(FLAT.caption);
+    expect(out.posts[0].unchecked).toEqual([]);
+    expect(out.dropped).toEqual([ASKED, PHOTO_KEPT]);
+    expect(out.replaced).toEqual(['post-1']);
+    expect(counts(out)).toEqual({ fixes: 1, misses: 0, photoFixes: 0, photoMisses: 1 });
+  });
+
+  it('records a flat answer that gets no request', async () => {
+    const ask = vi.fn(answers(WINK));
+    const out = await fixParts([flat()], opts(ask, { msLeft: () => 0 }));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.dropped).toEqual([PHOTO_KEPT]);
+    expect(counts(out)).toEqual({ fixes: 0, misses: 0, photoFixes: 0, photoMisses: 1 });
+  });
+
+  it("takes from the app's pool once for a flat answer", async () => {
+    const take = vi.fn(async () => true);
+    await fixParts([flat()], opts(answers(WINK), { take }));
+    expect(take).toHaveBeenCalledTimes(1);
   });
 });

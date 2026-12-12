@@ -1,9 +1,9 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-24",
+  "promptVersion": "posts-28",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-24",
+    "promptVersion": "posts-28",
     "partials": [
       {
         "posts": []
@@ -12,7 +12,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Tight back after your morning surf at Echo Beach"
+            "caption": "Tight back after catching waves at Echo"
           }
         ]
       },
@@ -20,7 +20,7 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loos"
+            "caption": "Tight back after catching waves at Echo Beach today? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your board"
           }
         ]
       },
@@ -28,10 +28,10 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
+            "caption": "Tight back after catching waves at Echo Beach today? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your board can rest while your back does the same.",
             "hashtags": [
               "canggu",
-              "surfrecovery"
+              ""
             ]
           }
         ]
@@ -40,14 +40,15 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
+            "caption": "Tight back after catching waves at Echo Beach today? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your board can rest while your back does the same.",
             "hashtags": [
               "canggu",
               "surfrecovery",
-              "balimassage",
+              "massage",
+              "bali",
               "spatanggu"
             ],
-            "altText": ""
+            "altText": "Woman lying face down on a massage bed in a sunny villa with a therapist working oil into"
           }
         ]
       },
@@ -55,30 +56,16 @@
         "posts": [
           {
             "id": "post-1",
-            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
+            "caption": "Tight back after catching waves at Echo Beach today? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your board can rest while your back does the same.",
             "hashtags": [
               "canggu",
               "surfrecovery",
-              "balimassage",
+              "massage",
+              "bali",
               "spatanggu"
             ],
-            "altText": "Woman lying on a massage bed in a bright villa while a therapist works on her back."
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "id": "post-1",
-            "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
-            "hashtags": [
-              "canggu",
-              "surfrecovery",
-              "balimassage",
-              "spatanggu"
-            ],
-            "altText": "Woman lying on a massage bed in a bright villa while a therapist works on her back.",
-            "storyText": "Sore after surfing? A massage in your villa 🌺"
+            "altText": "Woman lying face down on a massage bed in a sunny villa with a therapist working oil into her back.",
+            "storyText": "Sore back after surfing? A therapist comes to your villa 🌸"
           }
         ]
       }
@@ -87,15 +74,16 @@
       "posts": [
         {
           "id": "post-1",
-          "caption": "Tight back after your morning surf at Echo Beach? 🌺\n\nA therapist brings a Surf & Sport Recovery Massage to your Pererenan villa. Your back loosens up completely for the afternoon ahead.",
+          "caption": "Tight back after catching waves at Echo Beach today? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your board can rest while your back does the same.",
           "hashtags": [
             "canggu",
             "surfrecovery",
-            "balimassage",
+            "massage",
+            "bali",
             "spatanggu"
           ],
-          "altText": "Woman lying on a massage bed in a bright villa while a therapist works on her back.",
-          "storyText": "Sore after surfing? A massage in your villa 🌺"
+          "altText": "Woman lying face down on a massage bed in a sunny villa with a therapist working oil into her back.",
+          "storyText": "Sore back after surfing? A therapist comes to your villa 🌸"
         }
       ]
     }

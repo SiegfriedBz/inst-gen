@@ -1,0 +1,469 @@
+# A wink in the answer: implementation plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans
+> to implement this plan task-by-task, inline (AGENTS.md). Steps use checkbox
+> (`- [ ]`) syntax for tracking.
+
+**Goal:** For a business that comes to its guests, the answer after 🛵 ends on
+a wink about the guest's own day, never on what the photo shows, and code asks
+once more for a post whose answer describes its photo.
+
+**Architecture:** A new reader, `lib/posts/photo.ts`, finds the photo's words
+in a post's answer, using the tokens `lib/posts/parts.ts` already reads. The
+second request of `posts/text-fits-image` (`fixParts`) is asked for either
+fault, once a post, and records each. The prompt `posts-27` asks for the wink
+and Maré's samples show it.
+
+**Tech Stack:** TypeScript, Vitest, Gemini Flash-Lite through
+`lib/ai/text-model.ts`, pnpm.
+
+**Spec:** `docs/specs/posts/answer-wink/spec.md`
+
+## Global Constraints
+
+- Only posts with a reason to book are read (`post.setup?.reason`); every other
+  business keeps `posts-26` and is never read for photo words.
+- `REASONS_PROMPT_VERSION` becomes `posts-27`; `POSTS_PROMPT_VERSION` stays
+  `posts-26`.
+- The answer: two short sentences of at most 12 words each
+  (`POSTS_LIMITS.sentenceAsked`).
+- The prompt quotes no wink: none of the four approved Sen answers, no made-up
+  one. Maré's samples show it.
+- One second request a post, whatever asks for it; never a third. 20 s each,
+  none under 5 s left (`FIX_MS`, `FIX_MIN_MS`, unchanged).
+- No note for a photo fault; 2.28's part note is unchanged.
+- Records: `{ field: 'photo', reason: 'post-1: asked again ("kneels", "mattress", "pressing")' }`
+  and `{ field: 'photo', reason: 'post-1: "kneels", "mattress", "pressing"' }`.
+- Log line: `photo_fixes=<n> photo_misses=<n>` right after `part_misses`.
+- Every visible string in three languages: this item adds none.
+- Commits: Conventional Commits, scope `posts` (or `docs`), subject in lower
+  case; stage files by path.
+
+## Review Focus
+
+1. A first sentence that names a treatment by a short name ("a Lulur scrub",
+   "Hot stone") is no photo: no needless second request. Task 1 pins it.
+2. The guest's own hands on an arms-and-hands post ("your hands", "your
+   palms") are no photo. Task 1 pins it.
+3. Ordinary phrases holding a listed word ("palm trees", "beach towel", "yoga
+   mat", "midnight oil") are no photo. Task 1 pins it.
+4. A post whose first text names another part, and whose second text fixes
+   the part but describes its photo: the second text is kept, with a `part:`
+   fix and a `photo:` miss. Task 2 pins it.
+5. An offer post: its first paragraph (offer line and 🎁 code line) is never
+   read. Task 1 pins it.
+
+---
+
+### Task 1: The photo's words in an answer
+
+**Files:**
+- Create: `lib/posts/photo.ts`
+- Modify: `lib/posts/parts.ts` (export the token reader and the caption's
+  texts; `partFault` uses the latter, behaviour unchanged)
+- Test: `tests/unit/posts-photo.test.ts` (new), `tests/unit/posts-parts.test.ts`
+  (still green, untouched)
+
+**Interfaces:**
+- Produces, in `lib/posts/parts.ts`:
+  - `readWords(text: string, treatments?: readonly string[]): string[]`:
+    today's `tokens(cleaned(text, treatments))`, lower case, treatment names
+    and set phrases out, `.` for a break, `,` kept.
+  - `captionTexts(post: Post): { question: string; rest: string }`: today's
+    split in `partFault` (an offer post's first paragraph dropped, then
+    `plainSentences`, the first sentence the question, the others joined by
+    `\n`).
+- Produces, in `lib/posts/photo.ts`:
+  - `PHOTO_WORDS: { does: readonly string[]; hands: readonly string[]; things: readonly string[]; pose: readonly string[] }`
+  - `photoWords(text: string, treatments?: readonly string[]): string[]`: the
+    photo words the text holds, lower case, in their order, each once, as the
+    text writes them ("kneels", "massage beds", "her hands").
+  - `photoFault(post: Post, treatments?: readonly string[]): string[] | null`:
+    `photoWords(captionTexts(post).rest, treatments)` for a post with a
+    reason, or null when it holds none or the post has no reason.
+
+The lists (singular; code adds the forms below):
+
+| Key | Words |
+|---|---|
+| `does` | kneel, press, stretch, knead |
+| `hands` | palm, thumb, elbow |
+| `things` | mattress, mat, massage bed, massage table, towel, oil, stone, scrub, pillow, bowl, reclining chair, loose clothes, cotton clothes |
+| `pose` | face down, face up |
+
+Forms: kneels, kneeling, knelt; presses, pressed, pressing; stretches,
+stretched, stretching; kneads, kneaded, kneading; an `s` plural for every
+noun, `-es` after `ss` (mattresses). "Loose clothes", "cotton clothes", "face
+down" and "face up" have no other form.
+
+Rules the tests pin (the builder's calls, written in the journal):
+- `hand` and `finger` (and plurals) count only right after her, his, their,
+  therapist's, therapists', skilled, expert, warm, strong, gentle or firm, and
+  are returned with that word ("her hands").
+- `palm`, `thumb` and `elbow` don't count right after "your": the guest's own.
+- Not counted: "palm tree(s)", "beach towel(s)", "yoga mat(s)", "smoothie
+  bowl(s)", "midnight oil".
+- A treatment's short name: a listed word right after a word of one of the
+  business's treatment names (that word not being massage, and, or, of, the)
+  doesn't count: "Lulur scrub", "Hot stone", "Aroma oil", "Thai stretching".
+
+- [ ] **Step 1: Write the failing tests** in `tests/unit/posts-photo.test.ts`
+
+```ts
+const SVARGA = ['Traditional Balinese Massage', 'Four-Hands Massage', 'Couple Massage',
+  'Deep Tissue Tension Release', 'Surf & Sport Recovery Massage',
+  'Balinese Lulur Scrub & Massage', 'Foot Reflexology'];
+
+describe('photoWords', () => {
+  it("finds the maintainer's flat line", () =>
+    expect(photoWords('A therapist comes to your villa tonight. She kneels beside your hip on a floor mattress, pressing into your back so you rest well.'))
+      .toEqual(['kneels', 'mattress', 'pressing']));
+  it('finds the recorded flat lines it can', () => {
+    expect(photoWords('A therapist comes to your My Khe hotel room. She stretches your legs so your evening stays relaxed.')).toEqual(['stretches']);
+    expect(photoWords('Tonight a therapist comes to your An Thuong apartment and works your back on a firm floor mat.')).toEqual(['mat']);
+  });
+  it("finds the therapist's hands, with whose they are", () => {
+    expect(photoWords('Her hands find every knot.')).toEqual(['her hands']);
+    expect(photoWords('Two therapists come to your villa, and their hands work in step.')).toEqual(['their hands']);
+    expect(photoWords("The therapist's palms on your back.")).toEqual(['palms']);
+  });
+  it('finds two-word things and poses', () =>
+    expect(photoWords('Face down on two massage beds, in loose cotton clothes.'))
+      .toEqual(['face down', 'massage beds', 'cotton clothes']));
+  it('finds nothing in a wink', () => {
+    for (const wink of ['The laptop gets the night off, and so does your back.',
+      'Your back lands in Da Nang at last.',
+      'Your legs did the Marble Mountains, so the spa comes to them.',
+      'For once, nobody has to wait their turn.']) expect(photoWords(wink)).toEqual([]);
+  });
+  it("leaves the guest's own hands", () => {
+    expect(photoWords('Your hands get their holiday in Bali too.')).toEqual([]);
+    expect(photoWords('Your palms and wrists get the afternoon off.')).toEqual([]);
+  });
+  it('leaves ordinary phrases', () =>
+    expect(photoWords('Palm trees, a beach towel, a yoga mat, a smoothie bowl and the midnight oil.')).toEqual([]));
+  it("takes the treatments' names out, short ones too", () => {
+    expect(photoWords('A therapist brings a Balinese Lulur Scrub & Massage to your Seminyak hotel.', SVARGA)).toEqual([]);
+    expect(photoWords('A therapist brings a Lulur scrub to your villa.', SVARGA)).toEqual([]);
+    expect(photoWords('A therapist brings a Lulur scrub to your villa.')).toEqual(['scrub']);
+  });
+  it('misses what it has no word for (Known limits)', () =>
+    expect(photoWords('They work in sync on your shoulders and neck while you rest inside.')).toEqual([]));
+});
+
+describe('photoFault', () => {
+  const laptop = setupAt('night', { reason: 'laptop', bodyPart: 'back', look: 'thai' });
+  it('reads the answer only', () => {
+    expect(photoFault(post({ setup: laptop, caption: 'Tired back after days of work on a laptop in An Thuong? 🌷\n\n🛵 A therapist comes to your villa tonight. She kneels beside your hip on a floor mattress 😊' })))
+      .toEqual(['kneels', 'mattress']);
+    expect(photoFault(post({ setup: laptop, caption: 'Floor mattress tonight? 🌸\n\n🛵 A therapist comes to your villa 😊' }))).toBeNull();
+  });
+  it("never reads an offer post's first paragraph", () =>
+    expect(photoFault(post({ setup: laptop, offer: true, caption: '🎄 Christmas offer: 10% off our 90-minute Hot Stone Massage 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December\n\nTired back after a week on the laptop? 🌷\n\n🛵 A therapist comes to your villa tonight. The laptop gets the night off, and so does your back 😊' }))).toBeNull());
+  it('never reads a post without a reason', () =>
+    expect(photoFault(post({ caption: 'Sore back? 🌸\n\n🛵 She kneels beside you 😊' }))).toBeNull());
+});
+```
+
+(`post`, `setupAt` from `./helpers/posts`; `offer: true` stands for whatever
+`Post['offer']` takes, as `posts-parts.test.ts` builds an offer post.)
+
+- [ ] **Step 2: Run them to see them fail**
+
+Run: `pnpm vitest run tests/unit/posts-photo.test.ts`
+Expected: FAIL, `Cannot find module '@/lib/posts/photo'`.
+
+- [ ] **Step 3: Export `readWords` and `captionTexts` from `lib/posts/parts.ts`,
+  and write `lib/posts/photo.ts`**
+
+`partFault` uses `captionTexts`; nothing else in `parts.ts` changes. In
+`photo.ts`, match one-word entries on a token and two-word entries on two
+tokens in a row, over `readWords(text, treatments)`.
+
+- [ ] **Step 4: Run the posts tests**
+
+Run: `pnpm vitest run tests/unit/posts-photo.test.ts tests/unit/posts-parts.test.ts`
+Expected: PASS, both files.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add lib/posts/photo.ts lib/posts/parts.ts tests/unit/posts-photo.test.ts
+git commit -m "feat(posts): read the photo's words in a post's answer (roadmap 2.30)"
+```
+
+---
+
+### Task 2: The second request, for a photo too
+
+**Files:**
+- Modify: `lib/posts/part-fix.ts` (`fixParts`), `lib/posts/run.ts`,
+  `lib/posts/log.ts`, `lib/usage/meter.ts` (its comment on `partFixes` only),
+  `scripts/eval-posts.ts` and `AGENTS.md` (the cost line: "or its answer
+  described its photo")
+- Modify: `tests/unit/helpers/posts.ts`: `modelPost`'s caption becomes
+  `` `Caption ${i + 1}. Slow hands after a day in Canggu.` `` ("oil" is a photo
+  word now, and would send every run test with Svarga's profile a second
+  request)
+- Test: `tests/unit/posts-part-fix.test.ts`, `tests/unit/posts-run.test.ts`,
+  `tests/unit/posts-log.test.ts`, `tests/unit/posts-route-fix.test.ts`
+
+**Interfaces:**
+- Consumes: `photoFault(post, treatments)` (Task 1), `partFault` (today).
+- Produces: `fixParts(posts, opts)` returns
+  `{ posts; dropped; fixes; misses; photoFixes: number; photoMisses: number; replaced }`,
+  `fixes` and `misses` still the part's. `PostsLog` gains
+  `photoFixes: number` and `photoMisses: number`.
+
+What `fixParts` does with each post, in order:
+1. Asked again when `partFault(post) || photoFault(post)`, once, as today
+   (time, pool, signal unchanged).
+2. A fresh text replaces the first when `fresh && !partFault(fresh) && (!photoFault(fresh) || partFault(first))`.
+3. Part records as today, from the first text's part fault.
+4. Photo records: when the first answer held photo words and the kept text
+   holds none, `photo: id: asked again ("…")` with the first's words and
+   `photoFixes += 1`; whenever the kept text holds photo words, `photo: id: "…"`
+   with the kept text's words and `photoMisses += 1`.
+
+`run.ts` holds back a post with either fault until it is settled
+(`step.second && (partFault(…) || photoFault(…))`), and sets
+`entry.photoFixes` and `entry.photoMisses` from `fixParts`.
+
+- [ ] **Step 1: Write the failing tests**
+
+In `tests/unit/posts-part-fix.test.ts`, with
+`FLAT = { caption: 'Sore back after the surf at Echo Beach? 🌸\n\n🛵 She kneels beside your hip on a floor mattress 😊', storyText: BACK.storyText }`
+and `WINK = { caption: 'Sore back after the surf at Echo Beach? 🌸\n\n🛵 Tomorrow\'s waves will need that back 😊', storyText: BACK.storyText }`:
+- `'asks again for an answer that describes its photo, and takes a wink'`:
+  one call; the post takes `WINK`; `dropped` is
+  `[{ field: 'photo', reason: 'post-1: asked again ("kneels", "mattress")' }]`;
+  `{ fixes: 0, misses: 0, photoFixes: 1, photoMisses: 0 }`; no note.
+- `'keeps the first answer, with no note, when the second describes its photo too'`:
+  answers `FLAT`; the post is the first; `dropped` is
+  `[{ field: 'photo', reason: 'post-1: "kneels", "mattress"' }]`;
+  `photoMisses: 1`; `unchecked` holds no flag.
+- `'asks once for both faults'`: a post on `LEGS` whose answer holds
+  "kneels"; one call, never a second.
+- `'a wrong part is worse than a flat line'`: the first text is `LEGS`, the
+  fresh one `FLAT`; the fresh one is kept; `dropped` holds `ASKED` and
+  `{ field: 'photo', reason: 'post-1: "kneels", "mattress"' }`;
+  `{ fixes: 1, misses: 0, photoFixes: 0, photoMisses: 1 }`.
+- `'records a flat answer that gets no request'`: `msLeft: () => 0`;
+  `photo: post-1: "kneels", "mattress"`, `photoMisses: 1`, no call.
+- The first test's `toEqual` gains `photoFixes: 0, photoMisses: 0`.
+
+In `tests/unit/posts-run.test.ts`, in `describe('a text that names another
+part of the body than its image')`:
+- `'an answer that describes its photo is asked again, and never shown'`: a
+  plan whose post 1 caption is `'Grey skies over Canggu, and no plans to go
+  out? 🌸\n\nA therapist comes to your Canggu villa. She kneels beside your
+  hip on a floor mattress.'` (no part named, so only the photo asks; a
+  question other than `NO_PART`'s) and a recorded second answering
+  `NO_PART`; lines are `['post', 'final']`, post 1 opens on "Rain over
+  Canggu", calls are `['plan', 'rewrite']`, the records hold
+  `post-1: asked again ("kneels", "mattress")`, and the log entry has
+  `{ photoFixes: 1, photoMisses: 0, partFixes: 0, partMisses: 0 }`.
+- `'"Write new texts" asks once more for an answer that describes its photo'`:
+  as the test `'"Write new texts" asks once more by itself, in one step'`,
+  with the flat answer.
+
+In `tests/unit/posts-log.test.ts`: every entry gains `photoFixes`,
+`photoMisses`; the two lines read `… part_fixes=0 part_misses=0 photo_fixes=0 photo_misses=0 model_ms=…`
+and `… part_fixes=2 part_misses=1 photo_fixes=3 photo_misses=1 model_ms=…`.
+
+In `tests/unit/posts-route-fix.test.ts`: `'"Write new texts" for a flat
+answer: two from the pool, one new text'`, as its part twin, with the flat
+answer; `{ pool: 2, owner: 1 }`.
+
+- [ ] **Step 2: Run them to see them fail**
+
+Run: `pnpm vitest run tests/unit/posts-part-fix.test.ts tests/unit/posts-run.test.ts tests/unit/posts-log.test.ts tests/unit/posts-route-fix.test.ts`
+Expected: FAIL on the new tests (no `photo` record, no `photoFixes`).
+
+- [ ] **Step 3: Implement it** in `part-fix.ts`, `run.ts`, `log.ts`; change
+  the helper's caption, the comments and the cost lines.
+
+- [ ] **Step 4: Run the whole suite**
+
+Run: `pnpm test`
+Expected: PASS. The recordings of `posts-24` and `posts-25` replay; Sen's
+"floor mat" and "stretches" answers now get a `photo:` miss (no recorded
+second request), which no replay test reads yet.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add lib/posts/part-fix.ts lib/posts/run.ts lib/posts/log.ts lib/usage/meter.ts scripts/eval-posts.ts AGENTS.md tests/unit/helpers/posts.ts tests/unit/posts-part-fix.test.ts tests/unit/posts-run.test.ts tests/unit/posts-log.test.ts tests/unit/posts-route-fix.test.ts
+git commit -m "feat(posts): ask once more for an answer that describes its photo (roadmap 2.30)"
+```
+
+---
+
+### Task 3: The prompt and Maré's samples
+
+**Files:**
+- Modify: `lib/posts/reasons-prompt.ts`, `lib/posts/samples.ts`
+- Test: `tests/unit/posts-reasons-prompt.test.ts`, `tests/unit/posts-samples.test.ts`
+
+**Interfaces:**
+- Consumes: `photoWords` (Task 1), for the samples' test.
+- Produces: `REASONS_PROMPT_VERSION = 'posts-27'`; the new `SAMPLES` captions;
+  `SAMPLE_PHRASES` with four more entries.
+
+Exact copy, in `captionRules`:
+
+The answer's line, in place of today's "- The paragraph after the question
+answers it: …":
+
+```
+- The paragraph after the question answers it in two short sentences of at most ${POSTS_LIMITS.sentenceAsked} words each. The first says a therapist comes to the guest's own hotel room, apartment or villa, as the profile writes it; it may say when, and name the post's treatment. The second is a wink: a short, friendly twist on the guest's own day that makes them smile, taken from the question's moment: their laptop, their flight, their climb or surf, the rain, the kids asleep, the two of them. It may give that thing, or the guest's part of the body, a little life of its own, or turn their day around. It smiles with the guest, never at them, in plain words a tourist reads in their second language: no pun on a name, no slang, nothing about the body beyond its part. Each post's wink is its own: never the other post's, never a sample's. Nothing else in the caption is a question.
+```
+
+The setting's line ends, in place of "Never describe what the photo shows: the
+image prompt's light, room and garden are for the image only.":
+
+```
+Never describe what the photo shows: what the therapist does, her hands, the pose, the mattress or massage bed, the towels, the oil, the stones; the image shows them, and the image prompt's light, room and garden are for the image only.
+```
+
+stayIn's line loses "; the answer says they don't have to go anywhere" and
+ends "Its question names that moment."
+
+The samples' captions (questions, story texts, reasons, lights and guests
+unchanged), as the spec's table "Answer now" gives them:
+
+```
+Sore calves after all the stairs at Sintra? 🌸\n\nTonight a therapist comes to your room. This time, someone else climbs the stairs.
+Kids asleep, and neither of you can go out? 🌷\n\nWe send two therapists to your Alfama apartment for a Couple Massage. Date night, and nobody needs a babysitter.
+Massage for two, side by side, in your own room? 🌼\n\nTwo therapists come to your Belém hotel, one for each of you. The only thing left to decide is dinner.
+Stiff back after the long-haul flight into Lisbon? 🪷\n\nWe come to your hotel tonight. The jet lag can stay up late; you won't.
+A week of laptop calls, and now your neck won't turn? 🌺\n\nA therapist comes to your Chiado flat this afternoon. Your neck finally gets an out-of-office.
+```
+
+`SAMPLE_PHRASES` gains `'someone else climbs'`, `'only thing left to decide'`,
+`'jet lag can stay up'`, `'out-of-office'`.
+
+- [ ] **Step 1: Write the failing tests**
+
+In `tests/unit/posts-reasons-prompt.test.ts`:
+- the version test becomes `'is posts-27, and the other businesses keep posts-26'`.
+- `describe('the answer\'s wink (docs/specs/posts/answer-wink)')`, for the
+  plan, rewrite and new-texts prompts: each contains the answer's line above
+  (with `12`) and the photo sentence above; none contains `'A person does the
+  acting'`, `'what changes for the rest of their day or evening'`,
+  `"the answer says they don't have to go anywhere"`, nor any of
+  `'gets the night off'`, `'lands in Da Nang'`, `'so the spa comes to them'`,
+  `'wait their turn'`; each contains
+  `"- stayIn: the guest would rather not go out: it's late, it's raining, or the kids are asleep. Its question names that moment."`.
+- `'- The paragraph after the question answers it:'` in the clear-structure
+  test becomes `'- The paragraph after the question answers it in two short sentences'`.
+
+In `tests/unit/posts-samples.test.ts`:
+- `'every answer ends on a wink and describes no photo'`: for each sample,
+  `photoWords(paragraphsOf(sample.caption)[1])` is `[]`, and its second
+  paragraph's last sentence is not its first's (two sentences).
+- `'the old answers are gone'`: no caption contains `'in bed by ten'`,
+  `'You lie side by side'`, `'both done at the same time'`,
+  `'works the flight out'`, `'works your neck and shoulders loose'`.
+- `SAMPLE_PHRASES` contains the four new phrases.
+
+- [ ] **Step 2: Run them to see them fail**
+
+Run: `pnpm vitest run tests/unit/posts-reasons-prompt.test.ts tests/unit/posts-samples.test.ts`
+Expected: FAIL on the version, the wink line and the samples.
+
+- [ ] **Step 3: Change `reasons-prompt.ts` (version comment too) and
+  `samples.ts`**
+
+- [ ] **Step 4: Run the whole suite**
+
+Run: `pnpm test`
+Expected: PASS.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add lib/posts/reasons-prompt.ts lib/posts/samples.ts tests/unit/posts-reasons-prompt.test.ts tests/unit/posts-samples.test.ts
+git commit -m "feat(posts): the answer ends on a wink, and Maré's samples show it (roadmap 2.30)"
+```
+
+---
+
+### Task 4: The recordings, and the maintainer's read
+
+**Files:**
+- Re-record: `tests/fixtures/sites/{sen,svarga}/{posts,posts-offer,posts-christmas,new-texts}.json`
+- Modify: `tests/unit/posts-fixtures-replay.test.ts`
+- Create: `docs/specs/posts/answer-wink/journal.md` (from `docs/templates/journal.md`)
+
+- [ ] **Step 1: Ask the maintainer** to run the recordings: about 10 to 15
+  Flash-Lite requests, no image, never on a pilot day. The worktree has no
+  `.env.local`: give the one-line copy of the `GOOGLE_GENERATIVE_AI_API_KEY=`
+  line from another worktree for them to run.
+
+- [ ] **Step 2: Record**, in this order (new texts replay the plan):
+
+```bash
+pnpm eval:posts sen svarga --record
+pnpm eval:posts sen svarga --offer --record
+pnpm eval:posts sen svarga --christmas --record
+pnpm eval:posts sen svarga --new-texts --record
+```
+
+A slug Google cuts (see the memory on cut streams) is run again alone.
+
+- [ ] **Step 3: Read the 14 answers** against the spec: count the first
+  answers that described their photo (pass: at most 2 of 14), the ones still
+  doing so (pass: none), and read a wink in each. If it fails, change the
+  prompt's words (Task 3), ask, record once more; after that round, go on.
+
+- [ ] **Step 4: Update the replay tests**: the pinned versions `posts-24` and
+  `posts-25` of the re-recorded files become `posts-27`, comments included;
+  `'recorded parts of the body'` holds what the new recordings hold; a new
+  `describe('recorded answers (docs/specs/posts/answer-wink)')` replays the 6
+  plans and 2 new texts and expects `photoFault(post, treatments)` null for
+  every post whose records hold no `photo: <id>: "` miss.
+
+Run: `pnpm test`
+Expected: PASS.
+
+- [ ] **Step 5: Write the journal**: the calls of Task 1's rules, the RED and
+  GREEN lines as Vitest prints them, the 14 answers as the owner sees them,
+  the counts, the requests spent.
+
+- [ ] **Step 6: Show the maintainer the 14 answers**, Sen first, and write
+  their verdict in the journal.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add tests/fixtures/sites/sen tests/fixtures/sites/svarga tests/unit/posts-fixtures-replay.test.ts docs/specs/posts/answer-wink/journal.md
+git commit -m "test(posts): sen's and svarga's posts recorded with posts-27 (roadmap 2.30)"
+```
+
+(Check `commitlint.config.mjs` takes `test`; else `feat(posts)`.)
+
+---
+
+### Task 5: Done
+
+**Files:**
+- Modify: `docs/roadmap.md` (2.30 `done`)
+
+- [ ] **Step 1: Run every check**
+
+Run: `pnpm check`
+Expected: exits 0.
+
+- [ ] **Step 2: Commit, push, PR text**
+
+```bash
+git add docs/roadmap.md
+git commit -m "docs(posts): answer wink done (roadmap 2.30)"
+git push -u origin claude/sen-spa-posts-copy-0f634d
+```
+
+Write the PR's title and body, paste-ready, to `.superpowers/pr-2.30.md`
+(base `develop`), and give it to the maintainer in full: they open the PR on
+github.com. Nothing is live until it is merged to `develop` and `develop` to
+`main`.

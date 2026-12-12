@@ -20,13 +20,15 @@ export function post(overrides: Partial<Post> = {}): Post {
 const TYPES = ['offer', 'offer', 'moment', 'local', 'ritual', 'tip'];
 const SCENES = ['treatment', 'detail', 'place', 'guest', 'treatment', 'detail'];
 
-// A model post, as the plan's model writes it.
+// A model post, as the plan's model writes it. Its caption holds no word of
+// the photo (docs/specs/posts/answer-wink): "oil" would send every post of a
+// business that comes to its guests a second request.
 export function modelPost(i: number) {
   return {
     type: TYPES[i % 6],
     topic: `Topic ${i + 1}`,
     scene: SCENES[i % 6],
-    caption: `Caption ${i + 1}. Warm oil and slow hands after a day in Canggu.`,
+    caption: `Caption ${i + 1}. Slow hands after a day in Canggu.`,
     hashtags: ['#Canggu', 'balimassage', 'aftersurf'],
     altText: 'Hands pressing warm oil into shoulders on a villa deck at dusk',
     imagePrompt: `Scene ${i + 1} on a villa deck at dusk`,

@@ -19,7 +19,8 @@ import { getUsageStore, type Take, type UsageStore } from './store';
 
 // `partFixes`: a second request for a post whose text names another part of
 // the body than its image (docs/specs/posts/text-fits-image, "What it
-// costs"). It counts in the app's pool only: no owner has a limit of them.
+// costs"), or whose answer describes its photo (docs/specs/posts/answer-wink).
+// It counts in the app's pool only: no owner has a limit of them.
 export type MeteredAction = LimitedAction | 'searches' | 'firstImages' | 'partFixes';
 
 export type Ticket = { ownerKey: string | null; ownerId: string; action: MeteredAction };

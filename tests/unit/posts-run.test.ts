@@ -614,7 +614,7 @@ describe('reasons to book in the runs', () => {
     hours,
   });
 
-  test('a plan with posts-25, its reasons and no facts, and the types code gives', async () => {
+  test('a plan with posts-28, its reasons and no facts, and the types code gives', async () => {
     const { model, seen } = spying(planOf(tipped()));
     const entries: PostsLog[] = [];
     const result = await finalOf(
@@ -626,8 +626,8 @@ describe('reasons to book in the runs', () => {
     expect(seen[0].text).toContain('### Reasons');
     // No fact is dealt (docs/specs/posts/clear-structure).
     expect(seen[0].text).not.toContain('### Facts');
-    expect(result.promptVersion).toBe('posts-25');
-    expect(entries[0].promptVersion).toBe('posts-25');
+    expect(result.promptVersion).toBe('posts-28');
+    expect(entries[0].promptVersion).toBe('posts-28');
     expect(result.posts.map((p) => p.type)).toEqual(['offer', 'moment']);
     for (const p of result.posts) expect(p.setup?.reason).toBeDefined();
   });
@@ -956,6 +956,8 @@ describe('a text that names another part of the body than its image', () => {
     expect(calls[1].text).toContain('"captionNow": "Tired feet after walking around Canggu? 🌸');
     expect(calls[1].text).toContain(`"bodyPart": "${fixed.setup?.bodyPart}"`);
     expect(calls[1].text).toContain('### Other post');
+    // Asked again for another part only: no photo words to leave out.
+    expect(calls[1].text).not.toContain('### Asked again');
     expect(entries).toHaveLength(1);
     expect(entries[0]).toMatchObject({
       kind: 'plan',
@@ -1157,6 +1159,69 @@ describe('a text that names another part of the body than its image', () => {
     expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
     expect(entries).toHaveLength(1);
     expect(entries[0]).toMatchObject({ kind: 'texts', partFixes: 1, partMisses: 0 });
+  });
+
+  // docs/specs/posts/answer-wink: an answer that describes its photo is asked
+  // for once more, as a text that names another part.
+  const FLAT_ANSWER =
+    'A therapist comes to your Canggu villa. She kneels beside your hip on a floor mattress.';
+
+  test('an answer that describes its photo is asked again, and never shown', async () => {
+    const GREY = {
+      caption: `Grey skies over Canggu, and no plans to go out? 🌸\n\n${FLAT_ANSWER}`,
+      storyText: 'Grey skies? We come to you 🌸',
+    };
+    const flatPlan = planOf([{ ...modelPost(0), ...GREY }, modelPost(1)]);
+    const { model, calls } = counting(flatPlan, [second('post-1')]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal()),
+    );
+    expect(lines.map((l) => l.type)).toEqual(['post', 'final']);
+    expect(lines[0]).toMatchObject({ type: 'post', post: { id: 'post-2' } });
+    const result = finalOf(lines);
+    expect(result.posts[0].caption.startsWith('Rain over Canggu and no wish to go out? 🌸')).toBe(
+      true,
+    );
+    expect(result.posts[0].unchecked).toEqual([]);
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
+    expect(result.dropped).toContainEqual({
+      field: 'photo',
+      reason: 'post-1: asked again ("kneels", "mattress")',
+    });
+    // The second request says what to leave out (the first posts-27
+    // recordings: asked again without it, the model kept "warm oil").
+    expect(calls[1].text).toContain(
+      '### Asked again\nIts answer says what the photo shows: "kneels", "mattress". Its new answer names none of it, and its second sentence is a wink.',
+    );
+    expect(entries[0]).toMatchObject({
+      photoFixes: 1,
+      photoMisses: 0,
+      partFixes: 0,
+      partMisses: 0,
+    });
+  });
+
+  test('"Write new texts" asks once more for an answer that describes its photo', async () => {
+    const FLAT = {
+      caption: `Stiff back after a long surf at Echo Beach? 🌸\n\n${FLAT_ANSWER}`,
+      storyText: BACK.storyText,
+    };
+    const { model, calls } = counting(second('a', FLAT), [second('a', BACK)]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamNewTexts(
+        { profile: svargaProfile(), post: backPost('a'), other: backPost('b') },
+        deps(model, { log: (e) => entries.push(e) }),
+        signal(),
+      ),
+    );
+    const [fresh] = finalOf(lines).posts;
+    expect(fresh.caption.startsWith('Sore back after the surf at Echo Beach? 🌸')).toBe(true);
+    expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(calls[0].text).not.toContain('### Asked again');
+    expect(calls[1].text).toContain('Its answer says what the photo shows: "kneels", "mattress".');
+    expect(entries[0]).toMatchObject({ kind: 'texts', photoFixes: 1, photoMisses: 0 });
   });
 
   test('"Write new texts" keeps a text that still names another part, with its note', async () => {
