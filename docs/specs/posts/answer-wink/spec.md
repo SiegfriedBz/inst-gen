@@ -1,0 +1,425 @@
+---
+title: "A wink in the answer"
+description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
+status: approved
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-12T15:31:21Z }
+date: "2026-12-12"
+---
+
+# A wink in the answer
+
+## Goal
+
+On 2026-12-12 the maintainer pasted a Sen post from the app:
+
+```
+🎄 Christmas offer: 10% off our 90-minute Thai Massage 🌸
+🎁 Code XMAS-1214, valid until Monday 14 December
+
+Tired back after days of work on a laptop in An Thuong? 🌷
+
+🛵 A therapist comes to your villa tonight. She kneels beside your hip on a floor mattress, pressing into your back so you rest well 😊
+
+📍 Da Nang & Hoi An. Free travel in core areas of Da Nang
+
+🕑 08h30 - 23h00 every day
+
+👉 Book Your Wellness on WhatsApp today: +84898661224
+
+#danang #thaimassage #mobilemassage #anthuong
+```
+
+In their words: "'She kneels beside your hip on a floor mattress, pressing into
+your back so you rest well 😊' is so boring and will lose reader for sure.
+This part should not be a description of the corresponding image. Find
+something better for all next posts. Use your marketing skills to make these
+parts engaging."
+
+Where it comes from: the plan's `### Image set-ups` tells the model what each
+photo shows, so the text fits it. A Thai massage of the back reads "on a floor
+mattress, in loose cotton clothes, lying face down; the therapist kneeling
+beside the hip, pressing both palms on the back". The model copied it, though
+the prompt says "Never reuse a phrase from the image set-ups". The prompt's
+rule for the answer also leads there: "what changes for the rest of their day
+or evening, the guest's body and plans named in a few words … A person does
+the acting: 'we', the therapist or 'you'". So the recorded answers end the
+same flat way:
+
+| Recording | The answer's second sentence |
+|---|---|
+| Sen, Christmas offer (`posts-25`) | "She stretches your legs so your evening stays relaxed." |
+| Sen, Christmas offer (`posts-25`) | "She eases the strain so you feel ready for the afternoon." |
+| Sen, no offer (`posts-24`) | "Then you rest easily for the rest of the evening.", after "works your back on a firm floor mat" |
+| Svarga, Christmas offer (`posts-25`) | "They work in sync on your shoulders and neck while you rest inside." |
+| Svarga, Christmas offer (`posts-25`) | "Your back relaxes completely while you stay in your room." |
+
+Shown three ways to write that part of their post (the next morning, the bed
+right there, a wink), the maintainer picked the wink:
+
+```
+🛵 A therapist comes to your villa tonight. The laptop gets the night off, and so does your back 😊
+```
+
+Shown the same on three more Sen posts (below), they answered "Yes, as they
+are", then "that sounds very good, we must do the same for svarga".
+
+Success: in the new recordings of Sen and Svarga, no answer says what its
+photo shows, every answer ends on a wink, and the maintainer would post each
+one as it is.
+
+## Behaviour
+
+### Who it is for
+
+The posts of a business that comes to its guests: those with a reason to book
+(`posts/reasons-to-book`), Sen and Svarga. Every other business keeps today's
+posts, its prompt (`posts-26`) and its recordings.
+
+### The answer
+
+The answer is the caption's paragraph after the question, between code's 🛵
+and 😊 (`posts/clear-structure`). It stays two short sentences of at most 12
+words each.
+
+1. **A therapist comes.** The first sentence says a therapist comes to the
+   guest's own hotel room, apartment or villa, as the profile writes it ("two
+   therapists" when the image shows two). It may say when, and name the
+   post's treatment. Its words may vary: "We send two therapists to your
+   Alfama apartment", "Tonight a therapist comes to your room".
+2. **The wink.** The second sentence is a short, friendly twist on the guest's
+   own day that makes them smile, taken from the question's moment: their
+   laptop, their flight, their climb or surf, the rain, the kids asleep, the
+   two of them. It may give that thing, or the guest's part of the body, a
+   little life of its own ("The laptop gets the night off, and so does your
+   back"; "Your back lands in Da Nang at last"), or turn their day around
+   ("Your legs did the Marble Mountains, so the spa comes to them"). It smiles
+   with the guest, never at them.
+
+The whole answer never says what the photo shows: what the therapist does,
+her hands, the pose, the mattress or massage bed, the towels, the oil, the
+stones or the room. The image shows it already.
+
+Every rule of today still holds, the wink included:
+
+- the post's light: a day post never speaks of the night, sleep or bed, and a
+  night post never of the afternoon ("gets the night off" becomes "gets the
+  afternoon off" on a day post);
+- the part of the body: a text that names one names its image's
+  (`posts/text-fits-image`);
+- facts only from the profile: a wink adds no number, time, price or claim;
+- Christmas only in code's offer line (`posts/christmas-code`);
+- the banned words and clichés, no em dash, no "Imagine…", no "not this, it's
+  that" contrast, no question and no call to action.
+
+Plain words, for a tourist who may read English as a second language: no pun
+on a name, no slang, nothing about the body beyond its part. *Claude's call.*
+
+The two posts of an attempt never share a wink, and no wink is a sample's.
+
+### What the maintainer approved
+
+These four Sen posts are the yardstick of the recordings. They never go in
+the prompt: a sentence in the prompt gets copied (`posts/day-and-night-copy`).
+
+| Reason, light | Question | Answer |
+|---|---|---|
+| laptop, night | Tired back after days of work on a laptop in An Thuong? 🌷 | 🛵 A therapist comes to your villa tonight. The laptop gets the night off, and so does your back 😊 |
+| firstNight, night | Stiff back from a long flight into Da Nang? 🌷 | 🛵 A therapist comes to your An Thuong apartment tonight. Your back lands in Da Nang at last 😊 |
+| dayOut | Tired legs after exploring the Marble Mountains today? 🌸 | 🛵 A therapist comes to your My Khe hotel room. Your legs did the Marble Mountains, so the spa comes to them 😊 |
+| twoOfYou, day | Are both of you carrying tight shoulders after climbing the Marble Mountains? 🌸 | 🛵 Two therapists come to your My Khe suite for a Couple Massage. For once, nobody has to wait their turn 😊 |
+
+Svarga's could read, for example (Claude's, first shown in this spec):
+
+| Reason, light | Question | Answer |
+|---|---|---|
+| dayOut, day | Sore back after a long surf at Echo Beach? 🌸 | 🛵 A therapist comes to your Canggu villa. Tomorrow's waves will need that back 😊 |
+| stayIn, day | Stuck inside as the rain hits your Canggu villa? 🌸 | 🛵 A therapist comes to your Canggu villa this afternoon. The rain can do what it likes 😊 |
+
+### What the model is told
+
+The prompt for these businesses, `posts-25` today, becomes `posts-27`: the
+other businesses' prompt already took `posts-26`. A new attempt, "Write new
+texts" and "Update captions" share it.
+
+- **The answer's rule** is the one above, in place of today's: "what the
+  guest gets and how easy it is … what changes for the rest of their day or
+  evening, the guest's body and plans named in a few words. … A person does
+  the acting: 'we', the therapist or 'you'; never the pressure, the strokes,
+  the massage, the oil or the towels."
+- **No sentence quoted.** The rule says what a wink is in words, its two
+  kinds included (a little life of its own; the day turned around), and
+  quotes none: no approved answer, no made-up one. Maré's samples show it, as
+  the prompt has shown its examples since `posts/day-and-night-copy`.
+  *Claude's call.*
+- **stayIn's rule** loses "the answer says they don't have to go anywhere":
+  the first sentence says it, with a therapist coming to the guest, and the
+  second is the wink, as for every reason. Its question still names its
+  moment. *Claude's call.*
+- **Never what the photo shows** names the pose and the things, beside the
+  setting it names today: what the therapist does, her hands, the pose, the
+  mattress or massage bed, the towels, the oil, the stones.
+- **The five sample posts of Maré** (`lib/posts/samples.ts`) get new answers,
+  each with a wink of its own kind. Their questions, story texts, reasons,
+  lights and guests stay.
+
+  | Reason, light, guests | Answer today | Answer now |
+  |---|---|---|
+  | dayOut, night, one | Tonight a therapist comes to your room and works your legs. Then a shower, and you're in bed by ten. | Tonight a therapist comes to your room. This time, someone else climbs the stairs. |
+  | stayIn, night, two | We send two therapists to your Alfama apartment for a Couple Massage. You lie side by side, and nobody needs a babysitter. | We send two therapists to your Alfama apartment for a Couple Massage. Date night, and nobody needs a babysitter. |
+  | twoOfYou, day, two | Two therapists come to your Belém hotel, one for each of you. You're both done at the same time, with the afternoon ahead. | Two therapists come to your Belém hotel, one for each of you. The only thing left to decide is dinner. |
+  | firstNight, night, one | We come to your hotel tonight. Your therapist works the flight out of your back before you sleep. | We come to your hotel tonight. The jet lag can stay up late; you won't. |
+  | laptop, day, one | Take an hour off this afternoon, without leaving your Chiado flat. Your therapist works your neck and shoulders loose before tomorrow's calls. | A therapist comes to your Chiado flat this afternoon. Your neck finally gets an out-of-office. |
+
+  The samples' phrases that code records when a post holds one gain the new
+  answers' own: "someone else climbs", "only thing left to decide", "jet lag
+  can stay up", "out-of-office". The old ones stay.
+- As today, the sample of a post's own reason isn't shown.
+- Nothing else changes: the question, the story text, the hashtags, the alt
+  text, the image rules, the offer and Christmas rules.
+
+### What code reads
+
+Code reads each post's answer: the caption's sentences after its question, as
+`posts/text-fits-image` reads "the rest of its caption". An offer post's first
+paragraph is code's own and isn't read.
+
+In it, code looks for the words of the photo, as the set-ups write them, in
+all their forms (kneels, kneeling, knelt; palms; massage beds):
+
+| What | Words |
+|---|---|
+| What the therapist does | kneel, press, stretch, knead |
+| The therapist's hands | palm, thumb, elbow; hand and finger only after her, their, his, the therapist's, or skilled, expert, warm, strong, gentle, firm |
+| The things | mattress, mat, massage bed, massage table, towel, oil, stone, scrub, pillow, bowl, reclining chair, loose clothes, cotton clothes |
+| The pose | face down, face up |
+
+The business's treatment names are taken out first: "Balinese Lulur Scrub &
+Massage" holds no photo word. The guest's own hands ("your hands") are none.
+The lists may grow. *Claude's call, the words too.*
+
+**An answer describes its photo** when it holds at least one of them.
+
+### The second request
+
+An answer that describes its photo is asked for once more, as
+`posts/text-fits-image` asks for a text that names another part: the same
+request, for that post alone, with the same limits.
+
+- **One second request a post**, whatever asks for it: another part, the
+  photo, or both. Never a third.
+- **The fresh text replaces the first** when it is usable (checked as new
+  texts are), names no other part and describes no photo. A fresh text that
+  names no other part also replaces a first one that did, even if it
+  describes its photo: a wrong part is worse than a flat line. Otherwise the
+  post keeps its first text. *Claude's call.*
+- **No note for the owner.** An answer that describes its photo isn't wrong,
+  only flat, and the owner can tap "Write new texts". 2.28's note on another
+  part stays as it is. *Claude's call.*
+- It runs wherever 2.28's does: each post of a new attempt, "Write new texts"
+  and "Update captions". On a new attempt, the post isn't shown until it is
+  settled. The owner's count of new texts goes up by one, not two.
+- Its time, its failures and the daily pool are 2.28's: 20 seconds a request
+  inside the step's 60 (decision 0005), none with under 5 seconds left, a
+  failure changes nothing, none when the pool is empty.
+
+### What it costs
+
+At most one more text request a post, only for a post whose answer describes
+its photo or whose text names another part: almost nothing on the prepaid
+text key. It comes from the app's daily pool of text requests, never from the
+owner's counts. No image request.
+
+### Code's records
+
+`pnpm eval:posts` prints, with its other records:
+
+- `photo: post-1: asked again ("kneels", "mattress", "pressing")` when a
+  second request replaced a text that described its photo;
+- `photo: post-1: "kneels", "mattress", "pressing"` when the post keeps it.
+
+The words are the text's own, in its order. A post asked again for both
+faults gets 2.28's `part:` record and this one, each by what the fresh text
+did about it. Whatever it was asked again for, a post that keeps an answer
+describing its photo gets `photo: post-1: "…"` and counts as a miss: a first
+answer with no second request (no time, the pool empty), a first answer whose
+second describes its photo too, or a fresh text that fixed a wrong part and
+describes its photo. The server log's line counts them as `photo_fixes` and
+`photo_misses`; it never holds the text. *Claude's call.*
+
+### Testing it
+
+- Free first: unit tests, written before the code, and the recordings
+  replayed.
+- Then, asked before each run and never on a pilot day: the plans of Sen and
+  Svarga are recorded again with `posts-27` (no offer, the offer, the
+  Christmas offer), and their new texts. That is 8 text requests, plus each
+  second request code makes, plus any call Google cuts: about 10 to 15
+  Flash-Lite requests. No image.
+- The journal lists, for the 12 posts and the 2 new texts: each answer as the
+  owner would see it, whether its first text described its photo, and the
+  second requests.
+- The new prompt passes when at most 2 of the 14 first answers describe their
+  photo, none still does after its second request, and Claude reads a wink in
+  every answer. If it doesn't, its words change and the recordings are made
+  once more, asked first. After that second round, the answers go to the
+  maintainer as they are, and the replay test holds each recording's records
+  as they come, a `photo:` miss included: the maintainer decides, not the
+  test. *Claude's call.*
+- The maintainer reads the recorded posts before the item is done.
+
+### Amended after the recordings
+
+Amended 2026-12-12, after the `posts-27` and `posts-28` recordings and the
+final review (the journal), and approved by the maintainer the same day. The
+prompt ships as `posts-28`.
+
+- **No plain result.** The answer's rule adds: a plain result, the body
+  resting or loosening, is no wink, and a wink reads right at a glance. In
+  the first round, "Side by side, your shoulders finally drop" came twice,
+  and "Your paddle board can rest while your back does the work" once.
+- **The second request names the photo's words.** Under `### Asked again`,
+  before the offer's block: `Its answer says what the photo shows: "oil".
+  Its new answer names none of it, and its second sentence is a wink.` In
+  the first round, asked again without them, the model gave "with warm oil"
+  back. A request for another part alone stays as 2.28 made it.
+- **An answer split over two lines stays one answer.** When the model's own
+  😊 ends the line of the answer's first sentence and its wink follows on
+  the next line, code joins them, with a stop before the 😊 when the
+  sentence has none, and records `caption: post-1: answer joined from two
+  lines`. Only that shape: one sentence before the 😊, one after, which asks
+  nothing and holds no hashtag, number, WhatsApp or treatment name alone.
+  Any other line past the answer goes, as `posts/clear-structure` says. In
+  the second round, both of Sen's Christmas winks went as a paragraph too
+  many. *Claude's call.*
+- **The photo's words, as code reads them.** "Stones", the set-ups' plural;
+  a single "stone" only for a business with a stone treatment, and a place's
+  "stone steps" never. Ordinary local phrases are no photo ("coconut palms",
+  "nothing pressing", "your bowl of pho"). Who acts is read back to the
+  sentence's start or a comma, three words at most: after "your", the
+  guest's own ("your scrolling thumbs", "your back finally stretches out");
+  after her, his, their, she, they or a therapist, the therapist's ("your
+  therapist's palms", "she stretches out tired legs"). Her hands are hers
+  whatever treatment name stands by them ("her hands massage"). *Claude's
+  call.*
+
+## Acceptance criteria
+
+```gherkin
+Scenario: The model is told to end on a wink
+  Given Sen, a business that comes to its guests
+  When a plan is requested
+  Then the prompt is "posts-27"
+  And it asks the answer's second sentence for a wink about the guest's own day
+  And it no longer asks that a person does the acting
+
+Scenario: The samples' new answers
+  Given a plan whose posts are a laptop post and a firstNight post
+  When the prompt shows the samples
+  Then it shows the dayOut, stayIn and twoOfYou samples, with their new answers
+  And not the laptop and firstNight ones
+
+Scenario: An answer that describes its photo is asked again
+  Given Sen's laptop post, whose image is a Thai massage of the back
+  And the model writes "A therapist comes to your villa tonight. She kneels beside your hip on a floor mattress, pressing into your back so you rest well."
+  When the second request answers "A therapist comes to your villa tonight. The laptop gets the night off, and so does your back."
+  Then the owner's post holds the second answer
+  And the first was never shown
+  And its image set-up, hashtags and alt text are the first ones
+  And the records hold 'photo: post-1: asked again ("kneels", "mattress", "pressing")'
+
+Scenario: The second answer describes its photo too
+  Given a post whose first and second answers both hold "mattress"
+  When the attempt ends
+  Then the post keeps its first text, with no note
+  And the records hold 'photo: post-1: "mattress"'
+  And no third request was made
+
+Scenario: One second request for both faults
+  Given a post whose question names the legs, on an image of the back
+  And whose answer holds "kneels"
+  When the attempt ends
+  Then one second request was made for that post
+
+Scenario: A wrong part is worse than a flat line
+  Given a post whose first question names the legs, on an image of the back
+  When its second text names the back, and its answer holds "mattress"
+  Then the second text replaces the first
+
+Scenario: Words that are not the photo
+  Given an image of the arms and hands, and the treatment "Balinese Lulur Scrub & Massage"
+  When the answer is "A therapist brings a Balinese Lulur Scrub & Massage to your Seminyak hotel. Your hands get their holiday in Bali too."
+  Then it describes no photo
+
+Scenario: The therapist's hands
+  Given any post of Sen
+  When its answer is "A therapist comes to your villa tonight. Her hands find every knot."
+  Then it describes its photo, with "Her hands"
+
+Scenario: Write new texts
+  Given a post with its image of the back
+  When the owner taps "Write new texts" and the model's answer holds "mattress"
+  Then code asks once more, by itself
+  And the owner's count of new texts goes up by one, not two
+
+Scenario: Other businesses
+  Given a spa its guests come to
+  When it makes posts
+  Then its prompt is "posts-26", as today
+  And no answer is read for photo words
+
+Scenario: The recordings
+  Given the posts-27 recordings of Sen and Svarga, with no offer, the offer and the Christmas offer, and their new texts
+  When they are replayed
+  Then no answer describes its photo, unless its post's records hold a "photo:" miss
+
+Scenario: A stayIn post
+  Given a stayIn post
+  When a plan is requested
+  Then the prompt no longer asks its answer to say they don't have to go anywhere
+  And its answer's second sentence is a wink, as for every reason
+
+Scenario: The second request names the photo's words (amended 2026-12-12)
+  Given a post whose answer holds "kneels" and "mattress"
+  When code asks once more
+  Then the request holds 'Its answer says what the photo shows: "kneels", "mattress".'
+  And a request for another part alone holds no "### Asked again"
+
+Scenario: An answer split over two lines (amended 2026-12-12)
+  Given the model writes "🛵 A therapist comes to your hotel room. 😊" and, on the next line, "Your keyboard hands can finally drop the mouse and rest."
+  When the post is checked
+  Then its answer reads "🛵 A therapist comes to your hotel room. Your keyboard hands can finally drop the mouse and rest 😊"
+  And the records hold "post-1: answer joined from two lines"
+
+Scenario: A stray line after a one-sentence answer (amended 2026-12-12)
+  Given the model writes "A therapist comes to your villa. 😊" and, on the next line, "Message us on WhatsApp to book."
+  When the post is checked
+  Then the line goes, as any paragraph past the answer
+```
+
+## Known limits
+
+- Code reads words, not meaning: "she works every knot out of your back"
+  holds no listed word and goes unseen, and a listed word used another way
+  ("press pause") costs a needless second request. The lists may grow.
+- Whether the second sentence is a wink, and a good one, is read by people:
+  Claude and the maintainer, in the recordings. Code can't tell a wink from a
+  flat line.
+- The model never sees the winks of earlier days, only the recent topics: a
+  wink can come back another day. Code's records already catch the two posts
+  of one attempt ending on the same word.
+- A wink can miss for a guest who reads English as a second language. The
+  owner can edit the caption.
+- The question and the story text aren't read for photo words: this rule is
+  the answer's.
+- Posts already on a phone don't change until they are updated or given new
+  texts.
+
+## Out of scope
+
+- The question, the story text, the 📍, 🕑 and 👉 lines, the hashtags, the alt
+  text and the images.
+- Every other business.
+- The other faults of 2026-11-23's "Fix first": sentences past 12 words,
+  story texts past 10 words, "Ttwo therapists".
+- A note for the owner on a flat answer.
+- Winks in the answers to guests' questions and in the review replies.

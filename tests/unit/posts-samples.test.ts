@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
+import { photoWords } from '@/lib/posts/photo';
 import { SAMPLE_PHRASES, SAMPLE_PLACES, SAMPLES, samplesText } from '@/lib/posts/samples';
 import { REASONS } from '@/lib/posts/setup';
 import { folded, sentenceWords } from '@/lib/posts/variety';
@@ -81,6 +82,44 @@ describe('the samples, amended', () => {
     ).toBe(true);
     expect(SAMPLE_PHRASES).toContain('all the stairs at');
     expect(SAMPLE_PHRASES).not.toContain('calves still burning');
+  });
+
+  // docs/specs/posts/answer-wink: each answer ends on a wink of its own kind,
+  // and never says what the photo shows.
+  it('every answer ends on a wink and describes no photo', () => {
+    for (const sample of SAMPLES) {
+      const answer = paragraphsOf(sample.caption)[1];
+      expect(photoWords(answer)).toEqual([]);
+      expect(sentenceWords(answer)).toHaveLength(2);
+    }
+    expect(SAMPLES.map((s) => paragraphsOf(s.caption)[1])).toEqual([
+      'Tonight a therapist comes to your room. This time, someone else climbs the stairs.',
+      'We send two therapists to your Alfama apartment for a Couple Massage. Date night, and nobody needs a babysitter.',
+      'Two therapists come to your Belém hotel, one for each of you. The only thing left to decide is dinner.',
+      "We come to your hotel tonight. The jet lag can stay up late; you won't.",
+      'A therapist comes to your Chiado flat this afternoon. Your neck finally gets an out-of-office.',
+    ]);
+  });
+
+  it('the old answers are gone, their phrases still caught', () => {
+    for (const gone of [
+      'in bed by ten',
+      'You lie side by side',
+      'both done at the same time',
+      'works the flight out',
+      'works your neck and shoulders loose',
+    ]) {
+      for (const sample of SAMPLES) expect(sample.caption).not.toContain(gone);
+    }
+    for (const phrase of [
+      'someone else climbs',
+      'only thing left to decide',
+      'jet lag can stay up',
+      'out-of-office',
+      'in bed by ten',
+    ]) {
+      expect(SAMPLE_PHRASES).toContain(phrase);
+    }
   });
 
   it("the text shows only the other reasons' samples", () => {

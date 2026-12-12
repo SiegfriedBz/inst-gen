@@ -31,6 +31,11 @@ export type PostsLog = {
   // (docs/specs/posts/text-fits-image): counts only, never the text.
   partFixes: number;
   partMisses: number;
+  // Posts asked for once more because their answer described its photo, and
+  // those left with such an answer (docs/specs/posts/answer-wink): counts
+  // only, never the text.
+  photoFixes: number;
+  photoMisses: number;
   // null when the step ended before the model answered.
   modelMs: number | null;
   totalMs: number;
@@ -57,6 +62,8 @@ export function formatPostsLog(log: PostsLog): string {
     `light_misses=${log.lightMisses}`,
     `part_fixes=${log.partFixes}`,
     `part_misses=${log.partMisses}`,
+    `photo_fixes=${log.photoFixes}`,
+    `photo_misses=${log.photoMisses}`,
     `model_ms=${log.modelMs ?? '-'}`,
     `total_ms=${log.totalMs}`,
     `outcome=${log.outcome}`,

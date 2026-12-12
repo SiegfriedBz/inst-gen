@@ -19,12 +19,14 @@ describe('formatPostsLog', () => {
       lightMisses: 0,
       partFixes: 0,
       partMisses: 0,
+      photoFixes: 0,
+      photoMisses: 0,
       modelMs: 9000,
       totalMs: 9010,
       outcome: 'final',
     });
     expect(line).toBe(
-      'posts host=svargabalimassage.com kind=plan model=gemini-3.5-flash-lite prompt=posts-1 kept=6 flags=1 story_cuts=0 story_ctas=0 emoji_fixes=0 offer_fixes=0 price_fixes=0 repeats=0 light_misses=0 part_fixes=0 part_misses=0 model_ms=9000 total_ms=9010 outcome=final',
+      'posts host=svargabalimassage.com kind=plan model=gemini-3.5-flash-lite prompt=posts-1 kept=6 flags=1 story_cuts=0 story_ctas=0 emoji_fixes=0 offer_fixes=0 price_fixes=0 repeats=0 light_misses=0 part_fixes=0 part_misses=0 photo_fixes=0 photo_misses=0 model_ms=9000 total_ms=9010 outcome=final',
     );
   });
 
@@ -45,6 +47,8 @@ describe('formatPostsLog', () => {
       lightMisses: 0,
       partFixes: 0,
       partMisses: 0,
+      photoFixes: 0,
+      photoMisses: 0,
       modelMs: null,
       totalMs: 5,
       outcome: 'model_busy',
@@ -53,7 +57,7 @@ describe('formatPostsLog', () => {
     expect(line).toContain('error="quota \\"exceeded\\" retry later"');
   });
 
-  test('counts story cuts, emoji and offer fixes, repeats and light misses, never their text', () => {
+  test('counts story cuts, emoji and offer fixes, repeats, light misses and second requests, never their text', () => {
     const line = formatPostsLog({
       host: 'h',
       kind: 'plan',
@@ -70,12 +74,14 @@ describe('formatPostsLog', () => {
       lightMisses: 1,
       partFixes: 2,
       partMisses: 1,
+      photoFixes: 3,
+      photoMisses: 1,
       modelMs: 10,
       totalMs: 12,
       outcome: 'final',
     });
     expect(line).toContain(
-      ' flags=0 story_cuts=1 story_ctas=2 emoji_fixes=7 offer_fixes=3 price_fixes=4 repeats=2 light_misses=1 part_fixes=2 part_misses=1 model_ms=10 ',
+      ' flags=0 story_cuts=1 story_ctas=2 emoji_fixes=7 offer_fixes=3 price_fixes=4 repeats=2 light_misses=1 part_fixes=2 part_misses=1 photo_fixes=3 photo_misses=1 model_ms=10 ',
     );
   });
 });

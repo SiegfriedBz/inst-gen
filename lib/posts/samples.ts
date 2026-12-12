@@ -4,8 +4,9 @@ import type { Light, Reason } from './setup';
 // Maré, a made-up business that sends therapists to hotels and flats in
 // Lisbon, and approved with docs/specs/posts/reasons-to-book ("Five sample
 // posts"; the second amended at the maintainer's word); two paragraphs each
-// since docs/specs/posts/clear-structure, their facts gone. Lisbon shares no
-// place or moment with Sen or Svarga, so a copy shows at once.
+// since docs/specs/posts/clear-structure, their facts gone; each answer ending
+// on a wink of its own kind since docs/specs/posts/answer-wink. Lisbon shares
+// no place or moment with Sen or Svarga, so a copy shows at once.
 
 export type Sample = {
   reason: Reason;
@@ -21,7 +22,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'night',
     guests: 'one',
     caption:
-      "Sore calves after all the stairs at Sintra? 🌸\n\nTonight a therapist comes to your room and works your legs. Then a shower, and you're in bed by ten.",
+      'Sore calves after all the stairs at Sintra? 🌸\n\nTonight a therapist comes to your room. This time, someone else climbs the stairs.',
     story: 'Sintra stairs in your calves? We come to you tonight 🌸',
   },
   {
@@ -29,7 +30,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'night',
     guests: 'two',
     caption:
-      'Kids asleep, and neither of you can go out? 🌷\n\nWe send two therapists to your Alfama apartment for a Couple Massage. You lie side by side, and nobody needs a babysitter.',
+      'Kids asleep, and neither of you can go out? 🌷\n\nWe send two therapists to your Alfama apartment for a Couple Massage. Date night, and nobody needs a babysitter.',
     story: 'Kids asleep? A Couple Massage in your room 🌷',
   },
   {
@@ -37,7 +38,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'day',
     guests: 'two',
     caption:
-      "Massage for two, side by side, in your own room? 🌼\n\nTwo therapists come to your Belém hotel, one for each of you. You're both done at the same time, with the afternoon ahead.",
+      'Massage for two, side by side, in your own room? 🌼\n\nTwo therapists come to your Belém hotel, one for each of you. The only thing left to decide is dinner.',
     story: 'Two of you, two therapists, one room 🌼',
   },
   {
@@ -45,7 +46,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'night',
     guests: 'one',
     caption:
-      'Stiff back after the long-haul flight into Lisbon? 🪷\n\nWe come to your hotel tonight. Your therapist works the flight out of your back before you sleep.',
+      "Stiff back after the long-haul flight into Lisbon? 🪷\n\nWe come to your hotel tonight. The jet lag can stay up late; you won't.",
     story: 'Just landed? We bring the massage to your hotel 🪷',
   },
   {
@@ -53,7 +54,7 @@ export const SAMPLES: readonly Sample[] = [
     light: 'day',
     guests: 'one',
     caption:
-      "A week of laptop calls, and now your neck won't turn? 🌺\n\nTake an hour off this afternoon, without leaving your Chiado flat. Your therapist works your neck and shoulders loose before tomorrow's calls.",
+      "A week of laptop calls, and now your neck won't turn? 🌺\n\nA therapist comes to your Chiado flat this afternoon. Your neck finally gets an out-of-office.",
     story: 'Laptop neck? A therapist at your flat this afternoon 🌺',
   },
 ];
@@ -80,6 +81,11 @@ export const SAMPLE_PHRASES: readonly string[] = [
   "tomorrow's calls",
   'two therapists, one room',
   'bring the massage to your hotel',
+  // The winks of docs/specs/posts/answer-wink.
+  'someone else climbs',
+  'only thing left to decide',
+  'jet lag can stay up',
+  'out-of-office',
 ];
 
 const GUESTS = { one: 'one guest', two: 'two guests on a couple massage' } as const;

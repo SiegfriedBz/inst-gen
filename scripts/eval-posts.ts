@@ -4,8 +4,9 @@
 // from the fixture's recorded brand read and search, so only the plan spends
 // quota: 1 Gemini request per fixture, from the app's daily pool, and 1 more
 // for each post asked again because its text named another part of the body
-// than its image (docs/specs/posts/text-fits-image). A few slugs at a time;
-// never on a pilot day.
+// than its image (docs/specs/posts/text-fits-image), or its answer described
+// its photo (docs/specs/posts/answer-wink). A few slugs at a time; never on a
+// pilot day.
 //
 // --record keeps every posts call of the step, in order: the first is the
 // recording, the rest its second requests, so a replay makes no request. A

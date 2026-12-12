@@ -100,6 +100,23 @@ describe('a second request, in the three posts routes', () => {
     expect(await counts('newTexts')).toEqual({ pool: 2, owner: 1 });
   });
 
+  // docs/specs/posts/answer-wink: an answer that describes its photo is asked
+  // for once more, the same way.
+  test('"Write new texts" for a flat answer: two from the pool, one new text', async () => {
+    const flat = {
+      caption:
+        'Grey skies over Canggu, and no plans to go out? 🌸\n\nA therapist comes to your Canggu villa. She kneels beside your hip on a floor mattress.',
+      storyText: 'Grey skies? We come to you 🌸',
+    };
+    model.posts = answerOf([{ id: 'a', ...flat, hashtags: [], altText: '' }]);
+    model.fixes = [second('a')];
+    const result = await finalOf(
+      await texts.POST(request('texts', { profile: svargaProfile(), post: backPost('a') })),
+    );
+    expect(result.posts[0].caption.startsWith('Rain over Canggu')).toBe(true);
+    expect(await counts('newTexts')).toEqual({ pool: 2, owner: 1 });
+  });
+
   test('"Update captions": two from the pool, one update', async () => {
     model.posts = answerOf([{ id: 'a', ...FEET, hashtags: [], altText: 'x' }]);
     model.fixes = [second('a')];
