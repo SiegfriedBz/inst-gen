@@ -1202,6 +1202,37 @@ describe('a text that names another part of the body than its image', () => {
     });
   });
 
+  // docs/specs/posts/answer-wink, amended for couple posts.
+  test('a plain result is asked again, its line under "### Asked again"', async () => {
+    const GREY = {
+      caption:
+        'Grey skies over Canggu, and no plans to go out? 🌸\n\nA therapist comes to your Canggu villa. Your body finally lets go.',
+      storyText: 'Grey skies? We come to you 🌸',
+    };
+    const { model, calls } = counting(planOf([{ ...modelPost(0), ...GREY }, modelPost(1)]), [
+      second('post-1'),
+    ]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal()),
+    );
+    expect(lines.map((l) => l.type)).toEqual(['post', 'final']);
+    const result = finalOf(lines);
+    expect(result.posts[0].caption.startsWith('Rain over Canggu and no wish to go out? 🌸')).toBe(
+      true,
+    );
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
+    expect(calls[1].text).toContain(
+      '### Asked again\nIts second sentence is a plain result, no wink: "Your body finally lets go". Its new answer ends on a wink.',
+    );
+    expect(calls[1].text).not.toContain('what the photo shows');
+    expect(result.dropped).toContainEqual({
+      field: 'wink',
+      reason: 'post-1: asked again ("Your body finally lets go")',
+    });
+    expect(entries[0]).toMatchObject({ winkFixes: 1, winkMisses: 0, photoFixes: 0 });
+  });
+
   test('"Write new texts" asks once more for an answer that describes its photo', async () => {
     const FLAT = {
       caption: `Stiff back after a long surf at Echo Beach? 🌸\n\n${FLAT_ANSWER}`,

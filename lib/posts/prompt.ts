@@ -312,9 +312,9 @@ export function newTextsUserText(
   post: Post,
   other: Post | undefined,
   offer?: Offer,
-  // The photo's words its answer holds, when code asks again for them
-  // (docs/specs/posts/answer-wink): the model is told what to leave out.
-  photo?: readonly string[],
+  // What code asks again for (docs/specs/posts/answer-wink): the photo's
+  // words its answer holds, and its plain result; the model is told.
+  asked?: { photo?: readonly string[]; plain?: string },
 ): string {
   const { id, type, topic, scene, setup, caption, storyText, imagePrompt } = post;
   const carries = offer !== undefined && post.offer === true;
@@ -343,9 +343,19 @@ export function newTextsUserText(
     const story = other.storyText ? `\nStory text: ${storyShown(other.storyText, offer)}` : '';
     text = `${text}\n\n### Other post\nCaption: ${captionShown(other.caption, offer)}${story}`;
   }
-  if (photo?.length) {
-    text = `${text}\n\n### Asked again\nIts answer says what the photo shows: ${quoted(photo)}. Its new answer names none of it, and its second sentence is a wink.`;
-  }
+  const again = [
+    ...(asked?.photo?.length
+      ? [
+          `Its answer says what the photo shows: ${quoted(asked.photo)}. Its new answer names none of it, and its second sentence is a wink.`,
+        ]
+      : []),
+    ...(asked?.plain
+      ? [
+          `Its second sentence is a plain result, no wink: ${quoted([asked.plain])}. Its new answer ends on a wink.`,
+        ]
+      : []),
+  ];
+  if (again.length > 0) text = `${text}\n\n### Asked again\n${again.join('\n')}`;
   if (!offer) return text;
   const line = carries ? lineOf(offer, setup?.treatment, caption) : null;
   return `${text}\n\n${offerText(offer, line ? [[id, line]] : [])}`;

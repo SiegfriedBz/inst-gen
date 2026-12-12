@@ -93,6 +93,10 @@ const FORMS = new Map<string, Form>(
   ),
 );
 
+// Every word read as a part of the body, singular and plural: a plain result
+// names one (docs/specs/posts/answer-wink, amended for couple posts).
+export const PART_FORMS: ReadonlySet<string> = new Set(FORMS.keys());
+
 const BREAK = '.';
 
 function escapeRegex(text: string): string {

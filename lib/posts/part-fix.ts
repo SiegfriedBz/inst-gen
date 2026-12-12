@@ -1,6 +1,7 @@
 import type { Dropped, Post } from './batch';
 import { partFault, withPartFlags } from './parts';
 import { photoFault, quoted } from './photo';
+import { plainResult } from './plain';
 
 // The second request (docs/specs/posts/text-fits-image): a post whose text
 // names another part of the body than its image shows is asked for once
@@ -67,18 +68,28 @@ async function askOnce(
 }
 
 // A post code asks for once more: its text names another part of the body
-// than its image, or its answer describes its photo. A new attempt holds back
-// the posts this reads, and the second request asks for the same ones.
+// than its image, its answer describes its photo, or its answer ends on a
+// plain result (docs/specs/posts/answer-wink, amended for couple posts). A
+// new attempt holds back the posts this reads, and the second request asks
+// for the same ones.
 export function secondFault(post: Post, treatments: readonly string[]): boolean {
-  return partFault(post, treatments) !== null || photoFault(post, treatments) !== null;
+  return (
+    partFault(post, treatments) !== null ||
+    photoFault(post, treatments) !== null ||
+    plainResult(post) !== null
+  );
 }
+
+// How flat a text is: a photo word counts more than a plain result.
+const flatness = (post: Post, treatments: readonly string[]) =>
+  (photoFault(post, treatments) ? 2 : 0) + (plainResult(post) ? 1 : 0);
 
 // The posts in their order, one second request at a time: a fresh text that
 // fits replaces its post's caption and story text; anything else leaves the
-// post as it was. A fresh text fits when it names no other part and its
-// answer describes no photo, or, for a first text that named another part,
-// when it names none: a wrong part is worse than a flat line. Every post
-// leaves with its note set, or none.
+// post as it was. A fresh text fits when it names no other part and is less
+// flat than the first, or, for a first text that named another part, when it
+// names none: a wrong part is worse than a flat line. Every post leaves with
+// its note set, or none.
 export async function fixParts(
   posts: Post[],
   opts: FixOptions,
@@ -92,6 +103,9 @@ export async function fixParts(
   // one, asked again or not (docs/specs/posts/answer-wink).
   photoFixes: number;
   photoMisses: number;
+  // Those for a plain result, and the posts left with one.
+  winkFixes: number;
+  winkMisses: number;
   // The ids of the posts whose text was replaced: code's other records about
   // their first text no longer hold.
   replaced: string[];
@@ -103,10 +117,13 @@ export async function fixParts(
   let misses = 0;
   let photoFixes = 0;
   let photoMisses = 0;
+  let winkFixes = 0;
+  let winkMisses = 0;
   for (const [i, post] of out.entries()) {
     if (!secondFault(post, opts.treatments)) continue;
     const fault = partFault(post, opts.treatments);
     const photo = photoFault(post, opts.treatments);
+    const plain = plainResult(post);
     // The time first, so nothing is taken from the pool for no request.
     const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
     const taken = worth() && (await (opts.take?.() ?? true));
@@ -121,7 +138,7 @@ export async function fixParts(
     const fits =
       !!fresh &&
       !partFault(fresh, opts.treatments) &&
-      (!!fault || !photoFault(fresh, opts.treatments));
+      (!!fault || flatness(fresh, opts.treatments) < flatness(post, opts.treatments));
     if (fresh && fits) {
       out[i] = fresh;
       replaced.push(post.id);
@@ -147,6 +164,16 @@ export async function fixParts(
       photoMisses += 1;
       dropped.push({ field: 'photo', reason: `${post.id}: ${quoted(left)}` });
     }
+    // And whether it still ends on a plain result.
+    const flat = plainResult(out[i]);
+    if (plain && !flat) {
+      winkFixes += 1;
+      dropped.push({ field: 'wink', reason: `${post.id}: asked again (${quoted([plain])})` });
+    }
+    if (flat) {
+      winkMisses += 1;
+      dropped.push({ field: 'wink', reason: `${post.id}: ${quoted([flat])}` });
+    }
   }
   return {
     posts: out.map((p) => withPartFlags(p, opts.treatments)),
@@ -155,6 +182,8 @@ export async function fixParts(
     misses,
     photoFixes,
     photoMisses,
+    winkFixes,
+    winkMisses,
     replaced,
   };
 }

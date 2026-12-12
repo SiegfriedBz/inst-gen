@@ -29,6 +29,7 @@ import type { Offer } from './offer';
 import { fixParts, type SecondAsk, secondFault } from './part-fix';
 import { treatmentNames } from './parts';
 import { photoFault } from './photo';
+import { plainResult } from './plain';
 import {
   newTextsPrompt,
   newTextsUserText,
@@ -132,13 +133,10 @@ function secondAsk(
         system: reasonsNewTextsPrompt(!!body.offer, spa, reasonsOf(post.setup ? [post.setup] : [])),
         // Asked again for its photo, the model is told the words to leave
         // out: without them, it gave the same answer back.
-        text: newTextsUserText(
-          input,
-          post,
-          other,
-          body.offer,
-          photoFault(post, treatmentNames(body.profile)) ?? undefined,
-        ),
+        text: newTextsUserText(input, post, other, body.offer, {
+          photo: photoFault(post, treatmentNames(body.profile)) ?? undefined,
+          plain: plainResult(post) ?? undefined,
+        }),
       },
       signal,
     );
@@ -220,6 +218,8 @@ async function* run<T>(
     partMisses: 0,
     photoFixes: 0,
     photoMisses: 0,
+    winkFixes: 0,
+    winkMisses: 0,
     modelMs: null,
     totalMs: 0,
     outcome: 'aborted',
@@ -293,6 +293,8 @@ async function* run<T>(
           misses: 0,
           photoFixes: 0,
           photoMisses: 0,
+          winkFixes: 0,
+          winkMisses: 0,
           replaced: [],
         };
     // The owner left during a second request: there is nobody to answer.
@@ -301,6 +303,8 @@ async function* run<T>(
     entry.partMisses = fixed.misses;
     entry.photoFixes = fixed.photoFixes;
     entry.photoMisses = fixed.photoMisses;
+    entry.winkFixes = fixed.winkFixes;
+    entry.winkMisses = fixed.winkMisses;
     const result: PlanResult = {
       posts: fixed.posts,
       dropped: [

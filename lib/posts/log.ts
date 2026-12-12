@@ -36,6 +36,11 @@ export type PostsLog = {
   // only, never the text.
   photoFixes: number;
   photoMisses: number;
+  // Posts asked for once more because their answer ended on a plain result,
+  // and those left with one (docs/specs/posts/answer-wink, amended for couple
+  // posts): counts only.
+  winkFixes: number;
+  winkMisses: number;
   // null when the step ended before the model answered.
   modelMs: number | null;
   totalMs: number;
@@ -64,6 +69,8 @@ export function formatPostsLog(log: PostsLog): string {
     `part_misses=${log.partMisses}`,
     `photo_fixes=${log.photoFixes}`,
     `photo_misses=${log.photoMisses}`,
+    `wink_fixes=${log.winkFixes}`,
+    `wink_misses=${log.winkMisses}`,
     `model_ms=${log.modelMs ?? '-'}`,
     `total_ms=${log.totalMs}`,
     `outcome=${log.outcome}`,

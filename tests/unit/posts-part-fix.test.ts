@@ -53,6 +53,8 @@ describe('fixParts', () => {
       misses: 0,
       photoFixes: 0,
       photoMisses: 0,
+      winkFixes: 0,
+      winkMisses: 0,
       replaced: [],
     });
   });
@@ -400,5 +402,71 @@ describe('fixParts, for an answer that describes its photo', () => {
     const take = vi.fn(async () => true);
     await fixParts([flat()], opts(answers(WINK), { take }));
     expect(take).toHaveBeenCalledTimes(1);
+  });
+});
+
+// docs/specs/posts/answer-wink, amended for couple posts: an answer whose
+// second sentence is a plain result is asked for once more; a photo word
+// counts more than a plain result.
+describe('fixParts, for a plain result', () => {
+  const PLAIN = {
+    caption:
+      'Sore back after the surf at Echo Beach? 🌸\n\n🛵 A therapist comes to your villa. Your back loosens up 😊',
+    storyText: BACK.storyText,
+  };
+  const PHOTO = {
+    caption:
+      'Sore back after the surf at Echo Beach? 🌸\n\n🛵 She kneels beside your hip on a floor mattress 😊',
+    storyText: BACK.storyText,
+  };
+  const WINK = {
+    caption:
+      "Sore back after the surf at Echo Beach? 🌸\n\n🛵 A therapist comes to your villa. Tomorrow's waves will need that back 😊",
+    storyText: BACK.storyText,
+  };
+  const plain = (id = 'post-1') => post({ id, ...PLAIN, setup: back });
+  const WINK_ASKED = { field: 'wink', reason: 'post-1: asked again ("Your back loosens up")' };
+  const WINK_KEPT = { field: 'wink', reason: 'post-1: "Your back loosens up"' };
+  const counts = (out: Awaited<ReturnType<typeof fixParts>>) => ({
+    photoFixes: out.photoFixes,
+    photoMisses: out.photoMisses,
+    winkFixes: out.winkFixes,
+    winkMisses: out.winkMisses,
+  });
+
+  it('asks again for a plain result, and takes a wink', async () => {
+    const ask = vi.fn(answers(WINK));
+    const out = await fixParts([plain()], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(WINK.caption);
+    expect(out.dropped).toEqual([WINK_ASKED]);
+    expect(counts(out)).toEqual({ photoFixes: 0, photoMisses: 0, winkFixes: 1, winkMisses: 0 });
+  });
+
+  it('keeps the first answer, with no note, when the second is plain too', async () => {
+    const ask = vi.fn(answers(PLAIN));
+    const first = plain();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(out.dropped).toEqual([WINK_KEPT]);
+    expect(counts(out)).toEqual({ photoFixes: 0, photoMisses: 0, winkFixes: 0, winkMisses: 1 });
+  });
+
+  it('a photo word is worse than a plain result', async () => {
+    const ask = vi.fn(answers(PLAIN));
+    const out = await fixParts([post({ id: 'post-1', ...PHOTO, setup: back })], opts(ask));
+    expect(out.posts[0].caption).toBe(PLAIN.caption);
+    expect(out.dropped).toEqual([
+      { field: 'photo', reason: 'post-1: asked again ("kneels", "mattress")' },
+      WINK_KEPT,
+    ]);
+  });
+
+  it('a plain result is kept over a photo word', async () => {
+    const ask = vi.fn(answers(PHOTO));
+    const first = plain();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(out.dropped).toEqual([WINK_KEPT]);
   });
 });

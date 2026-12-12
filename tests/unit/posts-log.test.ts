@@ -21,12 +21,14 @@ describe('formatPostsLog', () => {
       partMisses: 0,
       photoFixes: 0,
       photoMisses: 0,
+      winkFixes: 0,
+      winkMisses: 0,
       modelMs: 9000,
       totalMs: 9010,
       outcome: 'final',
     });
     expect(line).toBe(
-      'posts host=svargabalimassage.com kind=plan model=gemini-3.5-flash-lite prompt=posts-1 kept=6 flags=1 story_cuts=0 story_ctas=0 emoji_fixes=0 offer_fixes=0 price_fixes=0 repeats=0 light_misses=0 part_fixes=0 part_misses=0 photo_fixes=0 photo_misses=0 model_ms=9000 total_ms=9010 outcome=final',
+      'posts host=svargabalimassage.com kind=plan model=gemini-3.5-flash-lite prompt=posts-1 kept=6 flags=1 story_cuts=0 story_ctas=0 emoji_fixes=0 offer_fixes=0 price_fixes=0 repeats=0 light_misses=0 part_fixes=0 part_misses=0 photo_fixes=0 photo_misses=0 wink_fixes=0 wink_misses=0 model_ms=9000 total_ms=9010 outcome=final',
     );
   });
 
@@ -49,6 +51,8 @@ describe('formatPostsLog', () => {
       partMisses: 0,
       photoFixes: 0,
       photoMisses: 0,
+      winkFixes: 0,
+      winkMisses: 0,
       modelMs: null,
       totalMs: 5,
       outcome: 'model_busy',
@@ -76,12 +80,14 @@ describe('formatPostsLog', () => {
       partMisses: 1,
       photoFixes: 3,
       photoMisses: 1,
+      winkFixes: 2,
+      winkMisses: 4,
       modelMs: 10,
       totalMs: 12,
       outcome: 'final',
     });
     expect(line).toContain(
-      ' flags=0 story_cuts=1 story_ctas=2 emoji_fixes=7 offer_fixes=3 price_fixes=4 repeats=2 light_misses=1 part_fixes=2 part_misses=1 photo_fixes=3 photo_misses=1 model_ms=10 ',
+      ' flags=0 story_cuts=1 story_ctas=2 emoji_fixes=7 offer_fixes=3 price_fixes=4 repeats=2 light_misses=1 part_fixes=2 part_misses=1 photo_fixes=3 photo_misses=1 wink_fixes=2 wink_misses=4 model_ms=10 ',
     );
   });
 });
