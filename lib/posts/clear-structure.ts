@@ -1,4 +1,4 @@
-import { graphemes, isEmoji, isFlower, tidy } from './emoji';
+import { graphemes, isEmoji, isFlower, stripEmojis, tidy } from './emoji';
 import { hookOnItsLine } from './hook-line';
 import { onlyQuestion, paragraphsOf } from './paragraphs';
 import { wholeSentences } from './story';
@@ -30,33 +30,46 @@ export type Parts = { line?: string; question?: string; answer?: string; rest: s
 
 export function partsOf(caption: string, lined: boolean): Parts {
   const all = paragraphsOf(caption);
-  if (!lined) return { question: all[0], ...whole(all[1], all.slice(2)) };
+  if (!lined) return { question: all[0], answer: all[1], rest: all.slice(2) };
   const [line, ...after] = all;
   return after[0] !== undefined && onlyQuestion(after[0])
-    ? { line, question: after[0], ...whole(after[1], after.slice(2)) }
-    : { line, ...whole(after[0], after.slice(1)) };
+    ? { line, question: after[0], answer: after[1], rest: after.slice(2) }
+    : { line, answer: after[0], rest: after.slice(1) };
 }
 
+const LETTERS = /[\p{L}\p{N}]/u;
 const sentenceCount = (text: string) =>
-  wholeSentences(text).filter((s) => /[\p{L}\p{N}]/u.test(s)).length;
+  wholeSentences(stripEmojis(text, 0).text).filter((s) => LETTERS.test(s)).length;
+const asks = (text: string) => /\?\s*$/.test(stripEmojis(text, 0).text);
+const ENDS_ON_SMILE = new RegExp(`\\s*${SMILE}\\s*$`, 'u');
 
-// The answer and what comes after it. An answer of one sentence followed by a
-// line of one sentence that asks nothing is one answer split over two lines:
-// the model put its 😊 after the first sentence and its wink on a line of its
-// own (docs/specs/posts/answer-wink, the posts-28 recordings).
-function whole(answer: string | undefined, rest: string[]): Pick<Parts, 'answer' | 'rest'> {
-  const [next, ...more] = rest;
-  if (
-    answer === undefined ||
-    next === undefined ||
-    sentenceCount(answer) !== 1 ||
-    sentenceCount(next) !== 1 ||
-    /\?\s*$/.test(answer) ||
-    /\?\s*$/.test(next)
-  ) {
-    return { answer, rest };
+// An answer the model split over two lines, as in the posts-28 recordings of
+// 2026-12-12 (docs/specs/posts/answer-wink, amended 2026-12-12): its own 😊
+// ends the line of the answer's first sentence, and the wink follows on the
+// next line, which code would otherwise drop as a paragraph too many. Only
+// that shape is joined: one sentence before the 😊, one after, which asks
+// nothing and holds no hashtag, number, WhatsApp or treatment name alone; a
+// stop goes before the 😊 when the sentence has none. Read before the emojis
+// go, while the model's 😊 still shows where its answer ended.
+export function joinSplitAnswer(
+  caption: string,
+  treatments: readonly string[],
+): { caption: string; joined: boolean } {
+  const lines = caption.split('\n');
+  const names = new Set(treatments.map((name) => name.trim().toLowerCase()));
+  for (let i = 0; i < lines.length - 1; i += 1) {
+    const [line, next] = [lines[i], lines[i + 1].trim()];
+    if (!ENDS_ON_SMILE.test(line) || !next) continue;
+    if (sentenceCount(line) !== 1 || sentenceCount(next) !== 1) continue;
+    if (asks(line) || asks(next) || /[#\d]|whatsapp/iu.test(next)) continue;
+    if (names.has(next.replace(/[.!]+$/u, '').toLowerCase())) continue;
+    const stopped = /[.!?]$/u.test(line.replace(ENDS_ON_SMILE, ''))
+      ? line
+      : line.replace(ENDS_ON_SMILE, `. ${SMILE}`);
+    lines.splice(i, 2, `${stopped.trimEnd()} ${next}`);
+    return { caption: lines.join('\n'), joined: true };
   }
-  return { answer: `${answer} ${next}`, rest: more };
+  return { caption, joined: false };
 }
 
 // Every flower out of a text, each one listed.

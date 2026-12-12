@@ -92,29 +92,48 @@ describe('the question, 🛵 the answer 😊', () => {
     expect(checked?.caption).toBe(
       'Stiff arms and hands after days of laptop work in Da Nang? 🌸\n\n🛵 A therapist comes to your hotel room. Your keyboard hands can finally drop the mouse and rest 😊',
     );
-    expect(dropped.filter((d) => d.field === 'caption')).toEqual([]);
+    expect(dropped.filter((d) => d.field === 'caption')).toEqual([
+      { field: 'caption', reason: 'post-1: answer joined from two lines' },
+    ]);
   });
 
-  it('an offer post: an answer split over two lines stays one answer', () => {
-    const { post: checked } = offered(
-      '10% off our 90-minute Balinese massage, until Tuesday 27 October. 🌸\n\nSore legs after exploring the Marble Mountains in Da Nang?\n\n🛵 A therapist comes to your hotel room. 😊\nThe stone steps are behind you.',
+  // The final review of 2026-12-12: only the shape the model wrote is joined,
+  // its own 😊 ending the answer's first line, and never without a stop.
+  it('a split answer with no stop gets one', () => {
+    const { post: checked } = check(
+      'Stiff back after days on your laptop?\n\n🛵 A therapist comes to your room 😊\nThe laptop gets the night off.',
     );
     expect(checked?.caption).toBe(
-      '10% off our 90-minute Balinese massage, until Tuesday 27 October 🌸\n\nSore legs after exploring the Marble Mountains in Da Nang? 🌸\n\n🛵 A therapist comes to your hotel room. The stone steps are behind you 😊',
+      'Stiff back after days on your laptop? 🌸\n\n🛵 A therapist comes to your room. The laptop gets the night off 😊',
     );
   });
 
-  it('a line after a whole answer still goes', () => {
+  const ALONE = '🛵 A therapist comes to your villa 😊';
+  it.each([
+    ['no 😊 of its own', 'A therapist comes to your villa.\nYour board can rest tonight.', ALONE],
+    ['a treatment name', 'A therapist comes to your villa. 😊\nBalinese massage', ALONE],
+    [
+      'the booking line',
+      'A therapist comes to your villa. 😊\nMessage us on WhatsApp to book.',
+      ALONE,
+    ],
+    ['hashtags', 'A therapist comes to your villa. 😊\n#canggu #balimassage', ALONE],
+    ['the hours', 'A therapist comes to your villa. 😊\nEvery day, 9am to 10pm.', ALONE],
+    ['a question', 'A therapist comes to your villa. 😊\nWant a massage tonight? 🌸', ALONE],
+    [
+      'a whole answer before it',
+      'A therapist comes to your villa. Your board can rest. 😊\nYour therapist is on her way.',
+      '🛵 A therapist comes to your villa. Your board can rest 😊',
+    ],
+  ])('a line after the answer goes, joined to nothing (%s)', (_, answer, kept) => {
     const { post: checked, dropped } = check(
-      'Stiff back after your flight? 🌸\n\nA therapist comes to your room.\nYou sleep well. Then you wake up in Da Nang.',
+      `Sore back after the surf at Echo Beach? 🌸\n\n${answer}`,
     );
-    expect(checked?.caption).toBe(
-      'Stiff back after your flight? 🌸\n\n🛵 A therapist comes to your room 😊',
-    );
-    expect(dropped).toContainEqual({
-      field: 'caption',
-      reason: 'post-1: paragraph dropped "You sleep well. Then you wake up in Da Nang."',
-    });
+    expect(paragraphsOf(checked?.caption ?? '')).toEqual([
+      'Sore back after the surf at Echo Beach? 🌸',
+      kept,
+    ]);
+    expect(dropped.filter((d) => d.reason.includes('joined'))).toEqual([]);
   });
 
   it("the model's own 🛵 and 😊 are never doubled", () => {

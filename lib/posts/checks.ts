@@ -12,7 +12,13 @@ import {
   SCENES,
   type Scene,
 } from './batch';
-import { emojiFixes, partsOf, placeEmojis, questionAfterLine } from './clear-structure';
+import {
+  emojiFixes,
+  joinSplitAnswer,
+  partsOf,
+  placeEmojis,
+  questionAfterLine,
+} from './clear-structure';
 import { dropStopsBeforeEmoji, isSpa, stripEmojis, twoFlowers } from './emoji';
 import { dropForeignTags } from './foreign-tags';
 import { comesToGuests } from './guests';
@@ -33,6 +39,7 @@ import {
   withoutOccasionEmoji,
 } from './offer-line';
 import { factOnItsLine, joinQuestion, keepParagraphs } from './paragraphs';
+import { treatmentNames } from './parts';
 import { reasonRecords } from './reason-records';
 import type { Setup } from './setup';
 import { cleanStory, sentences } from './story';
@@ -364,11 +371,20 @@ function checkedWords(
   // Never a price: the offer line holds none, so every caption goes the same
   // way (docs/specs/posts/two-suggestions).
   const priced = withoutPrices(offered.caption, id);
+  // An answer the model split over two lines, its own 😊 ending the first,
+  // is one answer again, read while that 😊 still shows
+  // (docs/specs/posts/answer-wink, amended 2026-12-12).
+  const split = guests
+    ? joinSplitAnswer(priced.text, treatmentNames(profile))
+    : { caption: priced.text, joined: false };
+  const joinDropped: Dropped[] = split.joined
+    ? [{ field: 'caption', reason: `${id}: answer joined from two lines` }]
+    : [];
   // Its emojis but the flowers go first, recorded with the emojis put in
   // place; the flowers stay for the offer's story text, as today.
-  const stripped = guests ? stripEmojis(priced.text, Number.POSITIVE_INFINITY) : null;
+  const stripped = guests ? stripEmojis(split.caption, Number.POSITIVE_INFINITY) : null;
   const { caption, dropped } = stripped
-    ? { caption: stripped.text, dropped: [] }
+    ? { caption: stripped.text, dropped: joinDropped }
     : spa
       ? spaCaption(priced.text, id)
       : { caption: priced.text, dropped: [] };
