@@ -16,7 +16,8 @@ export const PHOTO_WORDS = {
     'massage table',
     'towel',
     'oil',
-    'stone',
+    // The set-ups' stones; a place's stone is no photo ("the stone steps").
+    'stones',
     'scrub',
     'pillow',
     'bowl',
@@ -55,12 +56,16 @@ const NOT_PHOTO = new Set([
   'smoothie bowls',
   'midnight oil',
 ]);
-const NO_PLURAL = new Set<string>(['loose clothes', 'cotton clothes']);
+const NO_PLURAL = new Set<string>(['stones', 'loose clothes', 'cotton clothes']);
+// What follows "out" when the therapist does it to the guest: "she stretches
+// out your legs". With none, the guest's body does it: "your back stretches
+// out", a wink.
+const OBJECTS = new Set(['your', 'the', 'his', 'her', 'their', 'both', 'each', 'every']);
 const IRREGULAR: Record<string, readonly string[]> = { kneel: ['knelt'] };
 // The words of a treatment's name that don't make a short name of it.
 const NAME_STOPS = new Set(['and', 'or', 'of', 'the', 'a', 'an']);
 
-type Kind = 'plain' | 'hands' | 'held';
+type Kind = 'does' | 'plain' | 'hands' | 'held';
 type Entry = { words: readonly string[]; kind: Kind };
 
 function plural(word: string): string {
@@ -83,7 +88,7 @@ const entry =
 const ENTRIES: readonly Entry[] = [
   ...PHOTO_WORDS.does
     .flatMap((w) => [w, plural(w), `${w}ed`, `${w}ing`, ...(IRREGULAR[w] ?? [])])
-    .map(entry('plain')),
+    .map(entry('does')),
   ...PHOTO_WORDS.hands.flatMap((w) => [w, plural(w)]).map(entry('hands')),
   ...HELD.flatMap((w) => [w, plural(w)]).map(entry('held')),
   ...PHOTO_WORDS.things.flatMap(nounForms).map(entry('plain')),
@@ -113,6 +118,7 @@ export function photoWords(text: string, treatments: readonly string[] = []): st
     const after = words[i + match.words.length] ?? '';
     if (match.kind === 'held' && !WHOSE.has(before)) continue;
     if (match.kind === 'hands' && before === 'your') continue;
+    if (match.kind === 'does' && after === 'out' && !OBJECTS.has(words[i + 2] ?? '')) continue;
     if (match.words.length === 1) {
       if (NOT_PHOTO.has(`${before} ${word}`) || NOT_PHOTO.has(`${word} ${after}`)) continue;
       if (names.some((name) => name.has(word) && (name.has(before) || name.has(after)))) continue;

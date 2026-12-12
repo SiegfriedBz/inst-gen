@@ -114,6 +114,21 @@ describe('photoWords', () => {
       photoWords('They work in sync on your shoulders and neck while you rest inside.'),
     ).toEqual([]);
   });
+
+  // The first posts-27 recordings (2026-12-12): two winks asked again for
+  // nothing. A place's stone is no photo; the set-ups' are stones.
+  it("leaves a place's stone, and finds the set-up's stones", () => {
+    expect(photoWords('You both trade the stone steps for side-by-side tables.')).toEqual([]);
+    expect(photoWords('Warm stones along your back.')).toEqual(['stones']);
+  });
+
+  // The guest's body stretching out is a wink, not what the therapist does.
+  it('leaves the guest stretching out, and finds her stretching them', () => {
+    expect(photoWords('Your back finally stretches out after hours in a seat.')).toEqual([]);
+    expect(photoWords('Your legs stretch out.')).toEqual([]);
+    expect(photoWords('She stretches out your legs.')).toEqual(['stretches']);
+    expect(photoWords('She stretches your legs.')).toEqual(['stretches']);
+  });
 });
 
 describe('photoFault', () => {
