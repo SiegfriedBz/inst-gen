@@ -57,10 +57,24 @@ const NOT_PHOTO = new Set([
   'midnight oil',
 ]);
 const NO_PLURAL = new Set<string>(['stones', 'loose clothes', 'cotton clothes']);
-// What follows "out" when the therapist does it to the guest: "she stretches
-// out your legs". With none, the guest's body does it: "your back stretches
-// out", a wink.
-const OBJECTS = new Set(['your', 'the', 'his', 'her', 'their', 'both', 'each', 'every']);
+// Who acts, read back from a word to the start of its sentence or a comma, at
+// most three words: the guest after "your" ("your tired palms", "your back
+// finally stretches out"), the therapist after one of these ("your
+// therapist's palms", "she stretches out tired legs"). The final review of
+// 2026-12-12.
+const THERAPIST = new Set([
+  'her',
+  'his',
+  'their',
+  'she',
+  'he',
+  'they',
+  'therapist',
+  'therapists',
+  "therapist's",
+  "therapists'",
+]);
+const BACK = 3;
 const IRREGULAR: Record<string, readonly string[]> = { kneel: ['knelt'] };
 // The words of a treatment's name that don't make a short name of it.
 const NAME_STOPS = new Set(['and', 'or', 'of', 'the', 'a', 'an']);
@@ -104,6 +118,26 @@ function nameWords(treatments: readonly string[]): Set<string>[] {
   );
 }
 
+// True when the word at i is the guest's own, or the guest's body acting.
+function guests(words: readonly string[], i: number): boolean {
+  for (let k = i - 1; k >= Math.max(0, i - BACK); k -= 1) {
+    const word = words[k];
+    if (word === '.' || word === ',' || THERAPIST.has(word)) return false;
+    if (word === 'your') return true;
+  }
+  return false;
+}
+
+// Where the words that make a hand the therapist's start: "her hands", "her
+// own hands", "skilled fingers"; -1 when nothing does ("your hands").
+function heldFrom(words: readonly string[], i: number): number {
+  for (let k = i - 1; k >= Math.max(0, i - 2); k -= 1) {
+    if (WHOSE.has(words[k])) return k;
+    if (words[k] !== 'own') return -1;
+  }
+  return -1;
+}
+
 // The photo's words a text holds, in lower case and in their order, each
 // once, as the text writes them: "kneels", "massage beds", "her hands".
 export function photoWords(text: string, treatments: readonly string[] = []): string[] {
@@ -116,14 +150,16 @@ export function photoWords(text: string, treatments: readonly string[] = []): st
     const word = match.words.join(' ');
     const before = words[i - 1] ?? '';
     const after = words[i + match.words.length] ?? '';
-    if (match.kind === 'held' && !WHOSE.has(before)) continue;
-    if (match.kind === 'hands' && before === 'your') continue;
-    if (match.kind === 'does' && after === 'out' && !OBJECTS.has(words[i + 2] ?? '')) continue;
+    const from = match.kind === 'held' ? heldFrom(words, i) : i;
+    if (from < 0) continue;
+    if ((match.kind === 'hands' || match.kind === 'does') && guests(words, i)) continue;
     if (match.words.length === 1) {
       if (NOT_PHOTO.has(`${before} ${word}`) || NOT_PHOTO.has(`${word} ${after}`)) continue;
-      if (names.some((name) => name.has(word) && (name.has(before) || name.has(after)))) continue;
+      // Her hands are hers whatever name they stand by: "her hands massage".
+      const named = names.some((name) => name.has(word) && (name.has(before) || name.has(after)));
+      if (named && match.kind !== 'held') continue;
     }
-    const shown = match.kind === 'held' ? `${before} ${word}` : word;
+    const shown = words.slice(from, i + match.words.length).join(' ');
     if (!found.includes(shown)) found.push(shown);
     i += match.words.length - 1;
   }

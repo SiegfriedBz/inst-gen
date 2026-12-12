@@ -131,6 +131,44 @@ describe('photoWords', () => {
   });
 });
 
+// The final review of 2026-12-12: whose hands and whose moves they are, read
+// back to the sentence's start.
+describe('photoWords, whose it is', () => {
+  it('leaves the guest\'s own palms and thumbs, a word or two after "your"', () => {
+    for (const wink of [
+      'Your tired palms finally rest.',
+      'Your scrolling thumbs get the night off.',
+      'Your own palms can rest.',
+      'Your wrists and palms get the afternoon off.',
+      'Your palms and thumbs get the evening off.',
+    ]) {
+      expect(photoWords(wink)).toEqual([]);
+    }
+  });
+
+  it('finds the therapist\'s, even after "your"', () => {
+    expect(photoWords("Your therapist's palms on your back.")).toEqual(['palms']);
+    expect(photoWords('Your back, her palms.')).toEqual(['palms']);
+    expect(photoWords('Your therapist stretches out your legs.')).toEqual(['stretches']);
+  });
+
+  it('finds her hands, even beside a treatment name', () => {
+    expect(photoWords('Her hands massage away the flight.', SVARGA)).toEqual(['her hands']);
+    expect(photoWords('Her own hands find every knot.')).toEqual(['her own hands']);
+  });
+
+  it('finds what she does, "out" or not', () => {
+    expect(photoWords('She stretches out tired legs.')).toEqual(['stretches']);
+    expect(photoWords('Her thumbs knead out the tension.')).toEqual(['thumbs', 'knead']);
+  });
+
+  it("leaves the guest's body doing it", () => {
+    expect(photoWords('Your back finally stretches out after hours in a seat.')).toEqual([]);
+    expect(photoWords('Your back stretches out and leaves the journey behind.')).toEqual([]);
+    expect(photoWords('Your legs stretch out.')).toEqual([]);
+  });
+});
+
 describe('photoFault', () => {
   const laptop = setupAt('night', { reason: 'laptop', bodyPart: 'back', look: 'thai' });
 
