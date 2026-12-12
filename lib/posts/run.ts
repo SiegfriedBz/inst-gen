@@ -28,6 +28,7 @@ import type { PostsLog } from './log';
 import type { Offer } from './offer';
 import { fixParts, type SecondAsk } from './part-fix';
 import { partFault, treatmentNames } from './parts';
+import { photoFault } from './photo';
 import {
   newTextsPrompt,
   newTextsUserText,
@@ -52,8 +53,9 @@ import { repeatsQuestion } from './variety';
 // post checked as soon as it is complete, the batch checked at the end
 // (docs/specs/posts/generate-copy). No retry: a retry spends free quota. One
 // exception, for a business that comes to its guests: a post whose text
-// names another part of the body than its image is asked for once more
-// (docs/specs/posts/text-fits-image, "The second request").
+// names another part of the body than its image, or whose answer describes
+// its photo, is asked for once more (docs/specs/posts/text-fits-image, "The
+// second request"; docs/specs/posts/answer-wink).
 
 export type PostsDeps = {
   model: TextModel;
@@ -208,6 +210,8 @@ async function* run<T>(
     lightMisses: 0,
     partFixes: 0,
     partMisses: 0,
+    photoFixes: 0,
+    photoMisses: 0,
     modelMs: null,
     totalMs: 0,
     outcome: 'aborted',
@@ -237,9 +241,14 @@ async function* run<T>(
       if (!checked.post) continue;
       dropped.push(...setupFlags(checked.post));
       streamed.push(checked.post);
-      // A post whose text names another part than its image isn't shown until
-      // that is settled: the owner never sees a text about to be replaced.
-      if (step.second && partFault(checked.post, treatments)) continue;
+      // A post whose text names another part than its image, or whose answer
+      // describes its photo, isn't shown until that is settled: the owner
+      // never sees a text about to be replaced.
+      if (
+        step.second &&
+        (partFault(checked.post, treatments) || photoFault(checked.post, treatments))
+      )
+        continue;
       yield { type: 'post', index: streamed.length - 1, post: checked.post };
     }
   }
@@ -273,11 +282,21 @@ async function* run<T>(
           take: deps.takeFix,
           signal,
         })
-      : { posts: checked.posts, dropped: [], fixes: 0, misses: 0, replaced: [] };
+      : {
+          posts: checked.posts,
+          dropped: [],
+          fixes: 0,
+          misses: 0,
+          photoFixes: 0,
+          photoMisses: 0,
+          replaced: [],
+        };
     // The owner left during a second request: there is nobody to answer.
     if (signal.aborted) return;
     entry.partFixes = fixed.fixes;
     entry.partMisses = fixed.misses;
+    entry.photoFixes = fixed.photoFixes;
+    entry.photoMisses = fixed.photoMisses;
     const result: PlanResult = {
       posts: fixed.posts,
       dropped: [

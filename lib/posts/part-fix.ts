@@ -1,9 +1,12 @@
 import type { Dropped, Post } from './batch';
 import { partFault, withPartFlags } from './parts';
+import { photoFault } from './photo';
 
 // The second request (docs/specs/posts/text-fits-image): a post whose text
 // names another part of the body than its image shows is asked for once
 // more, and keeps its first text, with a note, when that doesn't settle it.
+// Since docs/specs/posts/answer-wink, a post whose answer describes its photo
+// is asked for the same way, once a post whatever asks, and keeps no note.
 // The image and its set-up never change.
 
 // A second request's own time, and the least worth starting one for: it
@@ -63,17 +66,27 @@ async function askOnce(
   }
 }
 
+const quoted = (words: readonly string[]) => words.map((w) => `"${w}"`).join(', ');
+
 // The posts in their order, one second request at a time: a fresh text that
 // fits replaces its post's caption and story text; anything else leaves the
-// post as it was. Every post leaves with its note set, or none.
+// post as it was. A fresh text fits when it names no other part and its
+// answer describes no photo, or, for a first text that named another part,
+// when it names none: a wrong part is worse than a flat line. Every post
+// leaves with its note set, or none.
 export async function fixParts(
   posts: Post[],
   opts: FixOptions,
 ): Promise<{
   posts: Post[];
   dropped: Dropped[];
+  // The second requests for another part, and the posts left with the note.
   fixes: number;
   misses: number;
+  // Those for an answer that describes its photo, and the posts left with
+  // one, asked again or not (docs/specs/posts/answer-wink).
+  photoFixes: number;
+  photoMisses: number;
   // The ids of the posts whose text was replaced: code's other records about
   // their first text no longer hold.
   replaced: string[];
@@ -83,11 +96,12 @@ export async function fixParts(
   const replaced: string[] = [];
   let fixes = 0;
   let misses = 0;
+  let photoFixes = 0;
+  let photoMisses = 0;
   for (const [i, post] of out.entries()) {
     const fault = partFault(post, opts.treatments);
-    if (!fault) continue;
-    const words = [...new Set([fault.caption, fault.story].flatMap((w) => w?.split(', ') ?? []))];
-    const what = `"${words.join(', ')}" on an image of the ${post.setup?.bodyPart}`;
+    const photo = photoFault(post, opts.treatments);
+    if (!fault && !photo) continue;
     // The time first, so nothing is taken from the pool for no request.
     const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
     const taken = worth() && (await (opts.take?.() ?? true));
@@ -99,14 +113,34 @@ export async function fixParts(
       taken && ms > 0 && !opts.signal.aborted
         ? await askOnce(opts.ask, post, other, ms, opts.signal)
         : null;
-    if (fresh && !partFault(fresh, opts.treatments)) {
+    const fits =
+      !!fresh &&
+      !partFault(fresh, opts.treatments) &&
+      (!!fault || !photoFault(fresh, opts.treatments));
+    if (fresh && fits) {
       out[i] = fresh;
-      fixes += 1;
       replaced.push(post.id);
-      dropped.push({ field: 'part', reason: `${post.id}: asked again (${what})` });
-    } else {
-      misses += 1;
-      dropped.push({ field: 'part', reason: `${post.id}: ${what}` });
+    }
+    if (fault) {
+      const words = [...new Set([fault.caption, fault.story].flatMap((w) => w?.split(', ') ?? []))];
+      const what = `"${words.join(', ')}" on an image of the ${post.setup?.bodyPart}`;
+      if (fits) {
+        fixes += 1;
+        dropped.push({ field: 'part', reason: `${post.id}: asked again (${what})` });
+      } else {
+        misses += 1;
+        dropped.push({ field: 'part', reason: `${post.id}: ${what}` });
+      }
+    }
+    // The text the post keeps: what its answer still says of the photo.
+    const left = photoFault(out[i], opts.treatments);
+    if (photo && !left) {
+      photoFixes += 1;
+      dropped.push({ field: 'photo', reason: `${post.id}: asked again (${quoted(photo)})` });
+    }
+    if (left) {
+      photoMisses += 1;
+      dropped.push({ field: 'photo', reason: `${post.id}: ${quoted(left)}` });
     }
   }
   return {
@@ -114,6 +148,8 @@ export async function fixParts(
     dropped,
     fixes,
     misses,
+    photoFixes,
+    photoMisses,
     replaced,
   };
 }
