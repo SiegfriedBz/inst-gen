@@ -34,9 +34,9 @@ describe('reasonsPlanPrompt', () => {
   // posts-24: docs/specs/posts/text-fits-image. The other businesses' prompt
   // took posts-23 with the Christmas offer, and keeps it.
   // posts-25 and posts-26: docs/specs/posts/christmas-code, whose Christmas
-  // rules both prompts' requests carry.
-  it('is posts-25, and the other businesses take posts-26', () => {
-    expect(REASONS_PROMPT_VERSION).toBe('posts-25');
+  // rules both prompts' requests carry. posts-27: docs/specs/posts/answer-wink.
+  it('is posts-27, and the other businesses keep posts-26', () => {
+    expect(REASONS_PROMPT_VERSION).toBe('posts-27');
     expect(POSTS_PROMPT_VERSION).toBe('posts-26');
   });
 
@@ -83,7 +83,7 @@ describe('reasonsPlanPrompt', () => {
     for (const sentence of [
       '- Two paragraphs, with a blank line between them: never more. A post that carries the special offer has three: its offer line, its question, its answer. The app puts 🛵 before the answer and 😊 after it, and adds its 📍, 🕑 and WhatsApp lines after the caption: write none of them.',
       'A post that carries the special offer opens on its offer line instead, alone on its first line; its question follows, alone on its line.',
-      '- The paragraph after the question answers it:',
+      '- The paragraph after the question answers it in two short sentences',
       'Emoji: one flower, from 🌸 🌺 🌼 🌷 🪷, right after the question (on a post that carries the special offer, one right after its offer line too), and exactly 1 in the story text, at its end. No other emoji.',
       "before the app's lines.",
       '- Facts only from the profile:',
@@ -347,4 +347,44 @@ describe("the second amendment's rules", () => {
     );
     expect(prompt).not.toContain('For dayOut and twoOfYou, the part of the body stays');
   });
+});
+
+// docs/specs/posts/answer-wink, "What the model is told": the answer's
+// second sentence is a wink, said in words, with no sentence quoted; never
+// what the photo shows.
+describe("the answer's wink", () => {
+  const ANSWER =
+    "- The paragraph after the question answers it in two short sentences of at most 12 words each. The first says a therapist comes to the guest's own hotel room, apartment or villa, as the profile writes it; it may say when, and name the post's treatment. The second is a wink: a short, friendly twist on the guest's own day that makes them smile, taken from the question's moment: their laptop, their flight, their climb or surf, the rain, the kids asleep, the two of them. It may give that thing, or the guest's part of the body, a little life of its own, or turn their day around. It smiles with the guest, never at them, in plain words a tourist reads in their second language: no pun on a name, no slang, nothing about the body beyond its part. Each post's wink is its own: never the other post's, never a sample's. Nothing else in the caption is a question.";
+  const PHOTO =
+    "Never describe what the photo shows: what the therapist does, her hands, the pose, the mattress or massage bed, the towels, the oil, the stones; the image shows them, and the image prompt's light, room and garden are for the image only.";
+  const STAY_IN =
+    "- stayIn: the guest would rather not go out: it's late, it's raining, or the kids are asleep. Its question names that moment.\n";
+  const prompts = [
+    ['plan', reasonsPlanPrompt(false, true)],
+    ['plan with an offer', reasonsPlanPrompt(true, true)],
+    ['rewrite', reasonsRewritePrompt(false, true)],
+    ['new texts', reasonsNewTextsPrompt(false, true)],
+  ] as const;
+
+  for (const [name, prompt] of prompts) {
+    it(`the ${name} prompt asks for a wink, and never for the photo`, () => {
+      expect(prompt).toContain(ANSWER);
+      expect(prompt).toContain(PHOTO);
+      expect(prompt).toContain(STAY_IN);
+    });
+
+    it(`the ${name} prompt drops the old answer and quotes no wink`, () => {
+      for (const gone of [
+        'A person does the acting',
+        'what changes for the rest of their day or evening',
+        "the answer says they don't have to go anywhere",
+        'gets the night off',
+        'lands in Da Nang',
+        'so the spa comes to them',
+        'wait their turn',
+      ]) {
+        expect(prompt).not.toContain(gone);
+      }
+    });
+  }
 });
