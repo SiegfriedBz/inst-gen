@@ -169,4 +169,5 @@ air"; "Your back forgives the waves"; "The storm stays outside"; new texts
 
 ## The maintainer's verdict
 
-Pending: the 14 answers above, Sen's first.
+2026-12-12, shown the 14 answers above, Sen's first, with "Your shoulders
+finally drop" marked as no wink: "Yes, as they are".
