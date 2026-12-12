@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-12T15:31:21Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-12T16:01:48Z }
 date: "2026-12-12"
 ---
 
@@ -302,6 +302,45 @@ prompt ships as `posts-28`.
   whatever treatment name stands by them ("her hands massage"). *Claude's
   call.*
 
+### Amended for couple posts and long first sentences
+
+Amended 2026-12-12, after the item's first PR (#74) was merged. Reading it,
+the maintainer asked why Sen's couple post still ended on "Your shoulders
+finally drop", and why first sentences still ran past 12 words: "DIDN T WE
+FIX THIS IN THIS PR ???". The first was missed (3 of the 4 recorded couple
+answers end on a plain result), the second was left out of scope. Asked to
+approve this addition, they answered "please do these fixes in a new PR".
+
+- **A couple post's wink is about the two of them.** The `twoOfYou` rule
+  adds: its wink is about the two of them together, never one part of the
+  body.
+- **A plain result is asked again.** Code reads the answer's second
+  sentence. When it only says that a part of the guest's body rests, drops,
+  loosens, relaxes or eases, with nothing else ("Your shoulders finally
+  drop", "Your back loosens up"), the post is asked for once more, within
+  its one second request, which says so: `Its second sentence is a plain
+  result, no wink: "Your shoulders finally drop". Its new answer ends on a
+  wink.` A fresh text replaces the first when it names no other part and
+  has fewer of the other faults, a photo word counting more than a plain
+  result. No note for the owner. Code records `wink: post-1: asked again
+  ("Your shoulders finally drop")` or `wink: post-1: "…"`, and the log counts
+  `wink_fixes` and `wink_misses`. *Claude's call.*
+- **First sentences of 12 words at most.** When the answer's first sentence
+  has more than 12 words, code takes out "for a", "for an", "for the" or
+  "for your" and the treatment's name after it: "Two therapists come to your
+  Da Nang hotel room for a Couple Massage this afternoon." (14 words) becomes
+  "Two therapists come to your Da Nang hotel room this afternoon." (11). The
+  offer line, the image and the hashtags still name the treatment. Code
+  records `words: post-1: treatment taken out of a first sentence of 14
+  words`; a sentence still past 12 words stays as it is. The prompt adds:
+  the first sentence names the treatment only when it stays within 12 words.
+  *Claude's call.*
+- **Testing.** Sen's and Svarga's plans and new texts are recorded once
+  more, asked first: about 8 to 12 Flash-Lite requests, no image. No answer
+  ends on a plain result unless its records hold a `wink:` miss, and no
+  first sentence passes 12 words unless code recorded it. The maintainer
+  reads them before the PR is merged.
+
 ## Acceptance criteria
 
 ```gherkin
@@ -419,7 +458,8 @@ Scenario: A stray line after a one-sentence answer (amended 2026-12-12)
 - The question, the story text, the 📍, 🕑 and 👉 lines, the hashtags, the alt
   text and the images.
 - Every other business.
-- The other faults of 2026-11-23's "Fix first": sentences past 12 words,
-  story texts past 10 words, "Ttwo therapists".
+- The other faults of 2026-11-23's "Fix first": story texts past 10 words,
+  "Ttwo therapists". (Sentences past 12 words came in with the amendment for
+  long first sentences.)
 - A note for the owner on a flat answer.
 - Winks in the answers to guests' questions and in the review replies.

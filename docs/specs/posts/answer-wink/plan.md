@@ -467,3 +467,63 @@ Write the PR's title and body, paste-ready, to `.superpowers/pr-2.30.md`
 (base `develop`), and give it to the maintainer in full: they open the PR on
 github.com. Nothing is live until it is merged to `develop` and `develop` to
 `main`.
+
+---
+
+## Amendment for couple posts and long first sentences (2026-12-12)
+
+The spec's "Amended for couple posts and long first sentences", approved
+2026-12-12. Branch `claude/couple-wink-first-sentence`, from `develop` after
+#74, for a PR of its own. Prompt `posts-29`. Same constraints as above.
+
+### Task 6: The first sentence within 12 words
+
+- `lib/posts/clear-structure.ts`: `shortFirstSentence(answer: string,
+  treatments: readonly string[]): { answer: string; words: number | null }`,
+  `words` being the first sentence's count when a treatment was taken out.
+  `lib/posts/checks.ts`: `clearCaption` gets the treatments and records
+  `{ field: 'words', reason: 'post-1: treatment taken out of a first sentence
+  of 14 words' }`.
+- Tests (`tests/unit/posts-clear-structure.test.ts`): Sen's couple answer
+  loses "for a Couple Massage" and reads "🛵 Two therapists come to your Da
+  Nang hotel room this afternoon. …", with the record; a first sentence of
+  12 words keeps its treatment; "for your Traditional Balinese Massage" goes
+  too; a long first sentence with no "for a <treatment>" stays.
+
+### Task 7: A plain result
+
+- `lib/posts/plain.ts`: `plainResult(post: Post): string | null`, the
+  answer's second sentence as written when it only says a part of the body
+  rests, drops, loosens, relaxes or eases.
+- `lib/posts/part-fix.ts`: `secondFault` reads it too; `fixParts` asks once
+  for any fault, replaces when the fresh text names no other part and (the
+  first named one, or a photo word counting 2 and a plain result 1, the
+  fresh text scores less), records `wink:` like `photo:`, and returns
+  `winkFixes`, `winkMisses`. `lib/posts/prompt.ts`: `newTextsUserText`'s last
+  parameter becomes `asked?: { photo?: readonly string[]; plain?: string }`,
+  the plain line under `### Asked again`: `Its second sentence is a plain
+  result, no wink: "Your shoulders finally drop". Its new answer ends on a
+  wink.` `lib/posts/log.ts`: `wink_fixes`, `wink_misses` after
+  `photo_misses`.
+- Tests: `tests/unit/posts-plain.test.ts` (plain: "Your shoulders finally
+  drop", "Your back loosens up", "Side by side, your shoulders finally drop";
+  not plain: the 13 winks the maintainer read on 2026-12-12), and the
+  part-fix, run, log and route tests as for the photo.
+
+### Task 8: The prompt, `posts-29`
+
+- `lib/posts/reasons-prompt.ts`: `twoOfYou` ends "Its wink is about the two
+  of them together, never one part of the body."; the answer's first
+  sentence "may say when, and name the post's treatment when it stays within
+  12 words".
+- Tests: `tests/unit/posts-reasons-prompt.test.ts`, the run test's version.
+
+### Task 9: The recordings, the review and the PR
+
+- Ask the maintainer first: Sen and Svarga, plan, offer, Christmas and new
+  texts, about 8 to 12 Flash-Lite requests.
+- Replay tests: versions `posts-29`; no answer ends on a plain result unless
+  its records hold a `wink:` miss; no first sentence past 12 words unless
+  code recorded it.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.
