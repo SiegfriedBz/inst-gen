@@ -483,7 +483,7 @@ The spec's "Amended for couple posts and long first sentences", approved
   `words` being the first sentence's count when a treatment was taken out.
   `lib/posts/checks.ts`: `clearCaption` gets the treatments and records
   `{ field: 'words', reason: 'post-1: treatment taken out of a first sentence
-  of 14 words' }`.
+  of 15 words' }`.
 - Tests (`tests/unit/posts-clear-structure.test.ts`): Sen's couple answer
   loses "for a Couple Massage" and reads "🛵 Two therapists come to your Da
   Nang hotel room this afternoon. …", with the record; a first sentence of

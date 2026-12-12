@@ -18,6 +18,7 @@ import {
   partsOf,
   placeEmojis,
   questionAfterLine,
+  shortFirstSentence,
 } from './clear-structure';
 import { dropStopsBeforeEmoji, isSpa, stripEmojis, twoFlowers } from './emoji';
 import { dropForeignTags } from './foreign-tags';
@@ -270,6 +271,7 @@ function clearCaption(
   id: string,
   lined: boolean,
   stripped: readonly string[],
+  treatments: readonly string[],
 ): { caption: string; dropped: Dropped[] } {
   // The offer line alone first, when the model wrote its question after it in
   // the same paragraph (the final review of 2026-12-01), then the question.
@@ -279,7 +281,16 @@ function clearCaption(
     field: 'caption',
     reason: `${id}: paragraph dropped "${paragraph.replace(/\n/g, ' ')}"`,
   }));
-  const cut = cutCaption([kept.line, kept.question, kept.answer].filter(Boolean).join('\n\n'));
+  // The answer's first sentence within 12 words (docs/specs/posts/answer-wink,
+  // amended for long first sentences).
+  const short = kept.answer ? shortFirstSentence(kept.answer, treatments) : null;
+  if (short?.words)
+    dropped.push({
+      field: 'words',
+      reason: `${id}: treatment taken out of a first sentence of ${short.words} words`,
+    });
+  const answer = short?.answer ?? kept.answer;
+  const cut = cutCaption([kept.line, kept.question, answer].filter(Boolean).join('\n\n'));
   const placed = placeEmojis(partsOf(cut, lined));
   const fixes = emojiFixes([...stripped, ...placed.removed], placed.added);
   if (fixes.length > 0)
@@ -421,7 +432,7 @@ function checkedWords(
   // every step that finds sentences by their stop is done. The flags quote the
   // text the owner sees.
   const short = stripped
-    ? clearCaption(caption, id, offered.line !== null, stripped.removed)
+    ? clearCaption(caption, id, offered.line !== null, stripped.removed, treatmentNames(profile))
     : shortCaption(caption, id, spa, offered.line !== null);
   const stopped = dropStopsBeforeEmoji(short.caption);
   const line = offered.line;

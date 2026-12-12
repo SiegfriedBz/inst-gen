@@ -328,10 +328,10 @@ approve this addition, they answered "please do these fixes in a new PR".
 - **First sentences of 12 words at most.** When the answer's first sentence
   has more than 12 words, code takes out "for a", "for an", "for the" or
   "for your" and the treatment's name after it: "Two therapists come to your
-  Da Nang hotel room for a Couple Massage this afternoon." (14 words) becomes
+  Da Nang hotel room for a Couple Massage this afternoon." (15 words) becomes
   "Two therapists come to your Da Nang hotel room this afternoon." (11). The
   offer line, the image and the hashtags still name the treatment. Code
-  records `words: post-1: treatment taken out of a first sentence of 14
+  records `words: post-1: treatment taken out of a first sentence of 15
   words`; a sentence still past 12 words stays as it is. The prompt adds:
   the first sentence names the treatment only when it stays within 12 words.
   *Claude's call.*

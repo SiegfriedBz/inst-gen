@@ -1,3 +1,4 @@
+import { POSTS_LIMITS } from './batch';
 import { graphemes, isEmoji, isFlower, stripEmojis, tidy } from './emoji';
 import { hookOnItsLine } from './hook-line';
 import { onlyQuestion, paragraphsOf } from './paragraphs';
@@ -70,6 +71,33 @@ export function joinSplitAnswer(
     return { caption: lines.join('\n'), joined: true };
   }
   return { caption, joined: false };
+}
+
+const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// The answer's first sentence within 12 words (docs/specs/posts/answer-wink,
+// amended for long first sentences): past them, "for a", "for an", "for the"
+// or "for your" and the treatment's name after it go; the offer line, the
+// image and the hashtags still name it. `words` is the sentence's count when
+// a name went; a long sentence with no such name stays as it is.
+export function shortFirstSentence(
+  answer: string,
+  treatments: readonly string[],
+): { answer: string; words: number | null } {
+  const [first] = wholeSentences(answer);
+  const words = first?.match(WORD)?.length ?? 0;
+  if (!first || words <= POSTS_LIMITS.sentenceAsked) return { answer, words: null };
+  const names = [...treatments].filter((name) => name.trim()).sort((a, b) => b.length - a.length);
+  for (const name of names) {
+    const named = new RegExp(
+      `\\s+for\\s+(?:a|an|the|your)\\s+${escapeRegex(name.trim())}(?=[\\s.,!?;:]|$)`,
+      'iu',
+    );
+    if (named.test(first))
+      return { answer: answer.replace(first, first.replace(named, '')), words };
+  }
+  return { answer, words: null };
 }
 
 // Every flower out of a text, each one listed.
