@@ -614,7 +614,7 @@ describe('reasons to book in the runs', () => {
     hours,
   });
 
-  test('a plan with posts-28, its reasons and no facts, and the types code gives', async () => {
+  test('a plan with posts-29, its reasons and no facts, and the types code gives', async () => {
     const { model, seen } = spying(planOf(tipped()));
     const entries: PostsLog[] = [];
     const result = await finalOf(
@@ -626,8 +626,8 @@ describe('reasons to book in the runs', () => {
     expect(seen[0].text).toContain('### Reasons');
     // No fact is dealt (docs/specs/posts/clear-structure).
     expect(seen[0].text).not.toContain('### Facts');
-    expect(result.promptVersion).toBe('posts-28');
-    expect(entries[0].promptVersion).toBe('posts-28');
+    expect(result.promptVersion).toBe('posts-29');
+    expect(entries[0].promptVersion).toBe('posts-29');
     expect(result.posts.map((p) => p.type)).toEqual(['offer', 'moment']);
     for (const p of result.posts) expect(p.setup?.reason).toBeDefined();
   });
