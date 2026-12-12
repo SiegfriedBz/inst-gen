@@ -19,11 +19,12 @@ import { dropForeignTags } from '@/lib/posts/foreign-tags';
 import { CODE_EMOJI, OCCASION_INFO } from '@/lib/posts/occasions';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
-import { PART_WORDS, partFault, treatmentNames } from '@/lib/posts/parts';
+import { captionTexts, PART_WORDS, partFault, treatmentNames } from '@/lib/posts/parts';
+import { photoFault } from '@/lib/posts/photo';
 import { comesToGuests } from '@/lib/posts/reasons';
 import { streamNewTexts, streamPlan } from '@/lib/posts/run';
 import { seededRandom } from '@/lib/posts/setup';
-import { repeatRecords } from '@/lib/posts/variety';
+import { repeatRecords, sentenceWords } from '@/lib/posts/variety';
 
 // The post plans recorded by `pnpm eval:posts --record`, replayed through the
 // real checks: no network, no quota.
@@ -115,9 +116,9 @@ describe('recorded offer plans', () => {
 
 // The Christmas plans recorded by `pnpm eval:posts sen svarga --christmas
 // --record` (docs/specs/posts/christmas-offer, "Testing it"), recorded again
-// with posts-24 (docs/specs/posts/text-fits-image) and then with posts-25
+// with posts-24 (docs/specs/posts/text-fits-image), with posts-25
 // (docs/specs/posts/christmas-code, where only the offer line names
-// Christmas): both
+// Christmas) and then with posts-28 (docs/specs/posts/answer-wink): both
 // posts open on code's 🎄 line, once; no "Offer ends"; the two wider scenes,
 // each set-up with its occasion; and no Christmas thing from the plan's own
 // image prompt (the final review of 2026-12-09). With the offer's last day
@@ -132,7 +133,7 @@ describe('recorded Christmas plans', () => {
       const dir = join(FIXTURES_DIR, slug);
       const fixture = loadFixture(dir);
       if (!fixture.postsChristmas) throw new Error(`no posts-christmas.json for ${slug}`);
-      expect(fixture.postsChristmas.promptVersion).toBe('posts-25');
+      expect(fixture.postsChristmas.promptVersion).toBe('posts-28');
       const profile = await fixtureProfile(dir);
       const offer = fixtureChristmasOffer(profile);
       const model = replayTextModel(noBrandRead, replayOf(fixture.postsChristmas));
@@ -300,12 +301,12 @@ describe('recorded story texts and flowers', () => {
   });
 });
 
-// The posts-24 recordings of Sen and Svarga, with and without an offer
-// (docs/specs/posts/reasons-to-book, "Tests and evaluation"): every set-up
-// has a reason, and no post speaks in the first person, holds a highlight
-// that turns a request away, speaks to two guests or names two therapists on
-// an image of one, or holds the raw hours line (amended 2026-11-23). The copy
-// record is left out: the couple massage still says "you lie side by side".
+// The recordings of Sen and Svarga, with and without an offer
+// (docs/specs/posts/reasons-to-book, "Tests and evaluation"), made again with
+// posts-28 (docs/specs/posts/answer-wink): every set-up has a reason, and no
+// post speaks in the first person, holds a highlight that turns a request
+// away, speaks to two guests or names two therapists on an image of one, or
+// holds the raw hours line (amended 2026-11-23).
 describe('recorded reasons to book', () => {
   test.each([
     ['sen', false],
@@ -317,7 +318,7 @@ describe('recorded reasons to book', () => {
     const fixture = loadFixture(dir);
     const recording = withOffer ? fixture.postsOffer : fixture.posts;
     if (!recording) throw new Error(`no recording for ${slug}`);
-    expect(recording.promptVersion).toBe('posts-24');
+    expect(recording.promptVersion).toBe('posts-28');
     const profile = await fixtureProfile(dir);
     const offer = withOffer ? fixtureOffer(profile) : undefined;
     let result: PlanResult | null = null;
@@ -511,53 +512,76 @@ describe('a fixture with its second requests', () => {
 });
 
 // Every recorded post of Sen and Svarga, replayed with its second requests
-// (docs/specs/posts/text-fits-image, "The recordings"). The maintainer read
-// these 12 posts and 2 new texts on 2026-12-09 ("Yes, they're right"): none
-// names another part of the body than its image shows, none carries the
-// note, and none was asked again. So they also hold the reader: a word list
-// that grows must still read them clean (the final review, 2026-12-09).
+// (docs/specs/posts/text-fits-image, "The recordings"; recorded again with
+// posts-28 for docs/specs/posts/answer-wink).
+async function replayed(
+  slug: string,
+  variant: 'plan' | 'offer' | 'christmas',
+): Promise<{ result: PlanResult; treatments: string[] }> {
+  const dir = join(FIXTURES_DIR, slug);
+  const fixture = loadFixture(dir);
+  const recorded =
+    variant === 'offer'
+      ? fixture.postsOffer
+      : variant === 'christmas'
+        ? fixture.postsChristmas
+        : fixture.posts;
+  if (!recorded) throw new Error(`no ${variant} recording for ${slug}`);
+  const profile = await fixtureProfile(dir);
+  const offer =
+    variant === 'offer'
+      ? fixtureOffer(profile)
+      : variant === 'christmas'
+        ? fixtureChristmasOffer(profile)
+        : undefined;
+  for await (const line of streamPlan(
+    { profile, recent: fixtureRecent(slug, variant !== 'plan'), ...(offer ? { offer } : {}) },
+    {
+      model: replayTextModel(noBrandRead, replayOf(recorded)),
+      random: seededRandom(variant === 'plan' ? slug : `${slug}:${variant}`),
+    },
+    new AbortController().signal,
+  )) {
+    if (line.type === 'error') throw new Error(line.code);
+    if (line.type === 'final') return { result: line.result, treatments: treatmentNames(profile) };
+  }
+  throw new Error('no final line');
+}
+
+const plans = ['sen', 'svarga'].flatMap((slug) =>
+  (['plan', 'offer', 'christmas'] as const).map((variant) => [slug, variant] as const),
+);
+
+// The first post of a plan, given new texts as recorded.
+async function replayedTexts(slug: string): Promise<{ result: PlanResult; treatments: string[] }> {
+  const dir = join(FIXTURES_DIR, slug);
+  const fixture = loadFixture(dir);
+  if (!fixture.newTexts) throw new Error(`no new-texts.json for ${slug}`);
+  const profile = await fixtureProfile(dir);
+  const { result: plan, treatments } = await replayed(slug, 'plan');
+  const [post, other] = plan.posts;
+  for await (const line of streamNewTexts(
+    { profile, post, other },
+    {
+      model: replayTextModel(noBrandRead, replayOf(fixture.newTexts)),
+      random: seededRandom(`${slug}:texts`),
+    },
+    new AbortController().signal,
+  )) {
+    if (line.type === 'error') throw new Error(line.code);
+    if (line.type === 'final') return { result: line.result, treatments };
+  }
+  throw new Error('no final line');
+}
+
+// The 12 posts and 2 new texts name no other part of the body than their
+// image shows, carry no note, and were never asked again, as the posts-24 and
+// posts-25 ones the maintainer read on 2026-12-09 ("Yes, they're right"). So
+// they also hold the reader: a word list that grows must still read them
+// clean (the final review, 2026-12-09).
 describe('recorded parts of the body', () => {
   const noted = (post: PlanResult['posts'][number]) =>
     [...post.unchecked, ...(post.storyUnchecked ?? [])].some((flag) => flag.kind === 'part');
-
-  async function replayed(
-    slug: string,
-    variant: 'plan' | 'offer' | 'christmas',
-  ): Promise<{ result: PlanResult; treatments: string[] }> {
-    const dir = join(FIXTURES_DIR, slug);
-    const fixture = loadFixture(dir);
-    const recorded =
-      variant === 'offer'
-        ? fixture.postsOffer
-        : variant === 'christmas'
-          ? fixture.postsChristmas
-          : fixture.posts;
-    if (!recorded) throw new Error(`no ${variant} recording for ${slug}`);
-    const profile = await fixtureProfile(dir);
-    const offer =
-      variant === 'offer'
-        ? fixtureOffer(profile)
-        : variant === 'christmas'
-          ? fixtureChristmasOffer(profile)
-          : undefined;
-    for await (const line of streamPlan(
-      { profile, recent: fixtureRecent(slug, variant !== 'plan'), ...(offer ? { offer } : {}) },
-      {
-        model: replayTextModel(noBrandRead, replayOf(recorded)),
-        random: seededRandom(variant === 'plan' ? slug : `${slug}:${variant}`),
-      },
-      new AbortController().signal,
-    )) {
-      if (line.type === 'error') throw new Error(line.code);
-      if (line.type === 'final')
-        return { result: line.result, treatments: treatmentNames(profile) };
-    }
-    throw new Error('no final line');
-  }
-
-  const plans = ['sen', 'svarga'].flatMap((slug) =>
-    (['plan', 'offer', 'christmas'] as const).map((variant) => [slug, variant] as const),
-  );
 
   test.each(plans)('%s, %s', { timeout: 20_000 }, async (slug, variant) => {
     const { result, treatments } = await replayed(slug, variant);
@@ -570,28 +594,39 @@ describe('recorded parts of the body', () => {
   });
 
   test.each(['sen', 'svarga'])('%s, new texts', { timeout: 20_000 }, async (slug) => {
-    const dir = join(FIXTURES_DIR, slug);
-    const fixture = loadFixture(dir);
-    if (!fixture.newTexts) throw new Error(`no new-texts.json for ${slug}`);
-    const profile = await fixtureProfile(dir);
-    const { result: plan, treatments } = await replayed(slug, 'plan');
-    const [post, other] = plan.posts;
-    let final: PlanResult | null = null;
-    for await (const line of streamNewTexts(
-      { profile, post, other },
-      {
-        model: replayTextModel(noBrandRead, replayOf(fixture.newTexts)),
-        random: seededRandom(`${slug}:texts`),
-      },
-      new AbortController().signal,
-    )) {
-      if (line.type === 'error') throw new Error(line.code);
-      if (line.type === 'final') final = line.result;
-    }
-    if (!final) throw new Error('no final line');
-    const [fresh] = final.posts;
+    const { result, treatments } = await replayedTexts(slug);
+    const [fresh] = result.posts;
     expect(partFault(fresh, treatments)).toBeNull();
     expect(noted(fresh)).toBe(false);
-    expect(final.dropped.filter((d) => d.field === 'part')).toEqual([]);
+    expect(result.dropped.filter((d) => d.field === 'part')).toEqual([]);
+  });
+});
+
+// docs/specs/posts/answer-wink, "The recordings": no recorded answer
+// describes its photo, unless its post's records hold a "photo:" miss, and
+// every answer keeps its two sentences, the wink included (in the posts-28
+// recordings, a wink on a line of its own had gone). These recordings hold no
+// miss: a word list that grows must still read them clean.
+describe('recorded answers', () => {
+  const missed = (result: PlanResult, id: string) =>
+    result.dropped.some((d) => d.field === 'photo' && d.reason.startsWith(`${id}: "`));
+  const sentencesOf = (post: PlanResult['posts'][number]) =>
+    sentenceWords(captionTexts(post).rest).length;
+
+  test.each(plans)('%s, %s', { timeout: 20_000 }, async (slug, variant) => {
+    const { result, treatments } = await replayed(slug, variant);
+    for (const post of result.posts) {
+      if (!missed(result, post.id)) expect(photoFault(post, treatments)).toBeNull();
+      expect(sentencesOf(post)).toBe(2);
+    }
+    expect(result.dropped.filter((d) => d.field === 'photo')).toEqual([]);
+  });
+
+  test.each(['sen', 'svarga'])('%s, new texts', { timeout: 20_000 }, async (slug) => {
+    const { result, treatments } = await replayedTexts(slug);
+    const [fresh] = result.posts;
+    expect(photoFault(fresh, treatments)).toBeNull();
+    expect(sentencesOf(fresh)).toBe(2);
+    expect(result.dropped.filter((d) => d.field === 'photo')).toEqual([]);
   });
 });
