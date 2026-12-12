@@ -311,6 +311,9 @@ export function newTextsUserText(
   post: Post,
   other: Post | undefined,
   offer?: Offer,
+  // The photo's words its answer holds, when code asks again for them
+  // (docs/specs/posts/answer-wink): the model is told what to leave out.
+  photo?: readonly string[],
 ): string {
   const { id, type, topic, scene, setup, caption, storyText, imagePrompt } = post;
   const carries = offer !== undefined && post.offer === true;
@@ -338,6 +341,10 @@ export function newTextsUserText(
   if (other) {
     const story = other.storyText ? `\nStory text: ${storyShown(other.storyText, offer)}` : '';
     text = `${text}\n\n### Other post\nCaption: ${captionShown(other.caption, offer)}${story}`;
+  }
+  if (photo?.length) {
+    const words = photo.map((w) => `"${w}"`).join(', ');
+    text = `${text}\n\n### Asked again\nIts answer says what the photo shows: ${words}. Its new answer names none of it, and its second sentence is a wink.`;
   }
   if (!offer) return text;
   const line = carries ? lineOf(offer, setup?.treatment, caption) : null;

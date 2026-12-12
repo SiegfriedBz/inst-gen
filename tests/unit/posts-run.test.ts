@@ -614,7 +614,7 @@ describe('reasons to book in the runs', () => {
     hours,
   });
 
-  test('a plan with posts-27, its reasons and no facts, and the types code gives', async () => {
+  test('a plan with posts-28, its reasons and no facts, and the types code gives', async () => {
     const { model, seen } = spying(planOf(tipped()));
     const entries: PostsLog[] = [];
     const result = await finalOf(
@@ -626,8 +626,8 @@ describe('reasons to book in the runs', () => {
     expect(seen[0].text).toContain('### Reasons');
     // No fact is dealt (docs/specs/posts/clear-structure).
     expect(seen[0].text).not.toContain('### Facts');
-    expect(result.promptVersion).toBe('posts-27');
-    expect(entries[0].promptVersion).toBe('posts-27');
+    expect(result.promptVersion).toBe('posts-28');
+    expect(entries[0].promptVersion).toBe('posts-28');
     expect(result.posts.map((p) => p.type)).toEqual(['offer', 'moment']);
     for (const p of result.posts) expect(p.setup?.reason).toBeDefined();
   });
@@ -956,6 +956,8 @@ describe('a text that names another part of the body than its image', () => {
     expect(calls[1].text).toContain('"captionNow": "Tired feet after walking around Canggu? 🌸');
     expect(calls[1].text).toContain(`"bodyPart": "${fixed.setup?.bodyPart}"`);
     expect(calls[1].text).toContain('### Other post');
+    // Asked again for another part only: no photo words to leave out.
+    expect(calls[1].text).not.toContain('### Asked again');
     expect(entries).toHaveLength(1);
     expect(entries[0]).toMatchObject({
       kind: 'plan',
@@ -1187,6 +1189,11 @@ describe('a text that names another part of the body than its image', () => {
       field: 'photo',
       reason: 'post-1: asked again ("kneels", "mattress")',
     });
+    // The second request says what to leave out (the first posts-27
+    // recordings: asked again without it, the model kept "warm oil").
+    expect(calls[1].text).toContain(
+      '### Asked again\nIts answer says what the photo shows: "kneels", "mattress". Its new answer names none of it, and its second sentence is a wink.',
+    );
     expect(entries[0]).toMatchObject({
       photoFixes: 1,
       photoMisses: 0,
@@ -1212,6 +1219,8 @@ describe('a text that names another part of the body than its image', () => {
     const [fresh] = finalOf(lines).posts;
     expect(fresh.caption.startsWith('Sore back after the surf at Echo Beach? 🌸')).toBe(true);
     expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(calls[0].text).not.toContain('### Asked again');
+    expect(calls[1].text).toContain('Its answer says what the photo shows: "kneels", "mattress".');
     expect(entries[0]).toMatchObject({ kind: 'texts', photoFixes: 1, photoMisses: 0 });
   });
 

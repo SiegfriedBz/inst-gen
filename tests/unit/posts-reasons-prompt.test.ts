@@ -34,9 +34,10 @@ describe('reasonsPlanPrompt', () => {
   // posts-24: docs/specs/posts/text-fits-image. The other businesses' prompt
   // took posts-23 with the Christmas offer, and keeps it.
   // posts-25 and posts-26: docs/specs/posts/christmas-code, whose Christmas
-  // rules both prompts' requests carry. posts-27: docs/specs/posts/answer-wink.
-  it('is posts-27, and the other businesses keep posts-26', () => {
-    expect(REASONS_PROMPT_VERSION).toBe('posts-27');
+  // rules both prompts' requests carry. posts-27: docs/specs/posts/answer-wink;
+  // posts-28: its first recordings' verdict (no plain result, read at a glance).
+  it('is posts-28, and the other businesses keep posts-26', () => {
+    expect(REASONS_PROMPT_VERSION).toBe('posts-28');
     expect(POSTS_PROMPT_VERSION).toBe('posts-26');
   });
 
@@ -354,7 +355,7 @@ describe("the second amendment's rules", () => {
 // what the photo shows.
 describe("the answer's wink", () => {
   const ANSWER =
-    "- The paragraph after the question answers it in two short sentences of at most 12 words each. The first says a therapist comes to the guest's own hotel room, apartment or villa, as the profile writes it; it may say when, and name the post's treatment. The second is a wink: a short, friendly twist on the guest's own day that makes them smile, taken from the question's moment: their laptop, their flight, their climb or surf, the rain, the kids asleep, the two of them. It may give that thing, or the guest's part of the body, a little life of its own, or turn their day around. It smiles with the guest, never at them, in plain words a tourist reads in their second language: no pun on a name, no slang, nothing about the body beyond its part. Each post's wink is its own: never the other post's, never a sample's. Nothing else in the caption is a question.";
+    "- The paragraph after the question answers it in two short sentences of at most 12 words each. The first says a therapist comes to the guest's own hotel room, apartment or villa, as the profile writes it; it may say when, and name the post's treatment. The second is a wink: a short, friendly twist on the guest's own day that makes them smile, taken from the question's moment: their laptop, their flight, their climb or surf, the rain, the kids asleep, the two of them. It may give that thing, or the guest's part of the body, a little life of its own, or turn their day around. A plain result, the body resting or loosening, is no wink. It reads right at a glance, and smiles with the guest, never at them, in plain words a tourist reads in their second language: no pun on a name, no slang, nothing about the body beyond its part. Each post's wink is its own: never the other post's, never a sample's. Nothing else in the caption is a question.";
   const PHOTO =
     "Never describe what the photo shows: what the therapist does, her hands, the pose, the mattress or massage bed, the towels, the oil, the stones; the image shows them, and the image prompt's light, room and garden are for the image only.";
   const STAY_IN =

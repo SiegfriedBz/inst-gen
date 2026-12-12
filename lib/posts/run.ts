@@ -130,7 +130,15 @@ function secondAsk(
     const stream = deps.model.streamPostRewrite(
       {
         system: reasonsNewTextsPrompt(!!body.offer, spa, reasonsOf(post.setup ? [post.setup] : [])),
-        text: newTextsUserText(input, post, other, body.offer),
+        // Asked again for its photo, the model is told the words to leave
+        // out: without them, it gave the same answer back.
+        text: newTextsUserText(
+          input,
+          post,
+          other,
+          body.offer,
+          photoFault(post, treatmentNames(body.profile)) ?? undefined,
+        ),
       },
       signal,
     );
