@@ -147,9 +147,19 @@ a photo word, and none was asked again.
 | Svarga, Christmas, staying in | Tired of going out in the rain in Seminyak tonight? 🌷 | 🛵 Two therapists come to your room this evening. The wet streets can wait while your shoulders finally rest 😊 | yes |
 | Svarga, new texts, day out | Tight back after catching waves at Echo Beach today? 🌸 | 🛵 A therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your board can rest while your back does the same 😊 | yes |
 
-Against the spec's pass rule: 0 of 14 first answers described their photo
-(at most 2), none still does, and Claude reads a wink in 13 of 14. After this
-second round the answers go to the maintainer as they are.
+Against the spec's pass rule, this second round fails too: 0 of 14 first
+answers described their photo (at most 2) and none still does, but Claude
+reads a wink in 13 of 14, not in every answer ("Your shoulders finally
+drop"). Three more winks end on the plain-result clause `posts-28` asks to
+leave out: "while your forearms finally loosen up", "while your back loosens
+up", "while your shoulders finally rest". As the spec says, after this
+second round the answers went to the maintainer as they are.
+
+Lines code dropped past a two-sentence answer, in both rounds: the image
+set-up's props ("Two surf boards lean quietly by the far balcony door.", "A
+small suitcase sits closed by the hallway door.", Sen's `posts-28` plan),
+"Your therapist is on her way." and "Two therapists are on their way.", and
+the treatment's name alone (twice).
 
 Seen on the way, out of scope: first sentences of 13 to 15 words (the rule
 asks 12 at most), and a model typo in the first round ("An Thuung"), gone
@@ -166,6 +176,33 @@ back does the work"; "Your keyboard will forgive you by morning"; "Your arms
 and hands finally put down the keys"; "Your legs forget the hours in the
 air"; "Your back forgives the waves"; "The storm stays outside"; new texts
 "Your surfboard gets a break while your spine stops keeping score".
+
+## The final review
+
+2026-12-12, a fresh reviewer on the whole branch: no critical finding, two
+important ones, both fixed with a failing test first (`pnpm test`: 144 files,
+2723 tests):
+
+- The join of a split answer took any one-sentence line after a
+  one-sentence answer (a treatment name, the booking line, hashtags, the
+  hours), against 2.26's "any paragraph past them goes", and ran a line with
+  no stop into the next. It now joins only the shape the model wrote, read
+  before the emojis go, adds the stop, and records the join (the spec's
+  amendment).
+- The guest's own palms and thumbs read as the photo when a word stood after
+  "your" ("your scrolling thumbs"). Who acts is now read back to the
+  sentence's start; with it, "her hands massage" (beside "Four-Hands
+  Massage") and "she stretches out tired legs" are found, a minor finding
+  graded up: they are the very lines this item removes.
+
+Left for later, minor: the offer-paragraph test of `photoFault` holds no
+photo word since "stone" went; some plausible winks still cost a needless
+second request ("nothing pressing", "the home stretch", coconut "palms", a
+"bowl of pho", a "pillow", a "pool towel", "temple stones"); a singular
+"stone" goes unseen; the faults' check lives in both the hold-back and the
+ask, and the words' quoting in both `part-fix.ts` and `prompt.ts`. How the
+real model answers `### Asked again` is untested: no recorded answer holds a
+photo word.
 
 ## The maintainer's verdict
 

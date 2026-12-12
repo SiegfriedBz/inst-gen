@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-12T14:39:12Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-12T15:31:21Z }
 date: "2026-12-12"
 ---
 
@@ -267,6 +267,39 @@ describes its photo. The server log's line counts them as `photo_fixes` and
   test. *Claude's call.*
 - The maintainer reads the recorded posts before the item is done.
 
+### Amended after the recordings
+
+Amended 2026-12-12, after the `posts-27` and `posts-28` recordings and the
+final review (the journal), and approved by the maintainer the same day. The
+prompt ships as `posts-28`.
+
+- **No plain result.** The answer's rule adds: a plain result, the body
+  resting or loosening, is no wink, and a wink reads right at a glance. In
+  the first round, "Side by side, your shoulders finally drop" came twice,
+  and "Your paddle board can rest while your back does the work" once.
+- **The second request names the photo's words.** Under `### Asked again`,
+  before the offer's block: `Its answer says what the photo shows: "oil".
+  Its new answer names none of it, and its second sentence is a wink.` In
+  the first round, asked again without them, the model gave "with warm oil"
+  back. A request for another part alone stays as 2.28 made it.
+- **An answer split over two lines stays one answer.** When the model's own
+  😊 ends the line of the answer's first sentence and its wink follows on
+  the next line, code joins them, with a stop before the 😊 when the
+  sentence has none, and records `caption: post-1: answer joined from two
+  lines`. Only that shape: one sentence before the 😊, one after, which asks
+  nothing and holds no hashtag, number, WhatsApp or treatment name alone.
+  Any other line past the answer goes, as `posts/clear-structure` says. In
+  the second round, both of Sen's Christmas winks went as a paragraph too
+  many. *Claude's call.*
+- **The photo's words, as code reads them.** "Stones", the set-ups' plural:
+  a place's "stone steps" is no photo. Who acts is read back to the
+  sentence's start or a comma, three words at most: after "your", the
+  guest's own ("your scrolling thumbs", "your back finally stretches out");
+  after her, his, their, she, they or a therapist, the therapist's ("your
+  therapist's palms", "she stretches out tired legs"). Her hands are hers
+  whatever treatment name stands by them ("her hands massage"). *Claude's
+  call.*
+
 ## Acceptance criteria
 
 ```gherkin
@@ -342,6 +375,23 @@ Scenario: A stayIn post
   When a plan is requested
   Then the prompt no longer asks its answer to say they don't have to go anywhere
   And its answer's second sentence is a wink, as for every reason
+
+Scenario: The second request names the photo's words (amended 2026-12-12)
+  Given a post whose answer holds "kneels" and "mattress"
+  When code asks once more
+  Then the request holds 'Its answer says what the photo shows: "kneels", "mattress".'
+  And a request for another part alone holds no "### Asked again"
+
+Scenario: An answer split over two lines (amended 2026-12-12)
+  Given the model writes "🛵 A therapist comes to your hotel room. 😊" and, on the next line, "Your keyboard hands can finally drop the mouse and rest."
+  When the post is checked
+  Then its answer reads "🛵 A therapist comes to your hotel room. Your keyboard hands can finally drop the mouse and rest 😊"
+  And the records hold "post-1: answer joined from two lines"
+
+Scenario: A stray line after a one-sentence answer (amended 2026-12-12)
+  Given the model writes "A therapist comes to your villa. 😊" and, on the next line, "Message us on WhatsApp to book."
+  When the post is checked
+  Then the line goes, as any paragraph past the answer
 ```
 
 ## Known limits
