@@ -23,6 +23,9 @@ describe('plainResult', () => {
     // The posts-29 recordings (amended after them).
     'Your shoulders finally drop away from your ears.',
     'Your hiking legs can finally stretch out.',
+    // The first of the four requests of 2026-12-13: asked for shorter
+    // sentences, the model gave a couple post this for a wink.
+    'Your shoulders and neck finally let go together.',
   ])('"%s" is a plain result', (wink) => {
     expect(plainResult(answering(wink))).toBe(wink.replace(/\.$/, ''));
   });

@@ -7,7 +7,8 @@ import { captionTexts, PART_FORMS } from './parts';
 // amended for couple posts). Code reads words, not meaning: a sentence with
 // any other word is left to the reader, and the lists may grow. Read wider
 // after the posts-29 recordings: "Your shoulders finally drop away from your
-// ears", "Your hiking legs can finally stretch out".
+// ears", "Your hiking legs can finally stretch out". And after the second: a
+// part that lets go "together" is still a plain result.
 
 const BODY = new Set([...PART_FORMS, 'body', 'muscle', 'muscles', 'spine', 'ear', 'ears']);
 const RELIEF = new Set([
@@ -53,6 +54,8 @@ const RELIEF = new Set([
 const FILLER = new Set([
   'your',
   'both',
+  // "Your shoulders and neck finally let go together" (2026-12-13).
+  'together',
   'their',
   'whole',
   'and',
