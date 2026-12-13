@@ -182,17 +182,28 @@ function recorder(profile: Awaited<ReturnType<typeof fixtureProfile>>, first?: R
       calls.push(r);
     },
   );
+  // Why a call was cut: a second request that fails never fails its step,
+  // so the run doesn't say.
+  const watched = <S extends { final: Promise<unknown> }>(stream: S): S => {
+    stream.final.catch((error: unknown) => {
+      const cause = error instanceof Error && error.cause instanceof Error ? error.cause : null;
+      console.log(
+        `  ⚠ posts call cut: ${error instanceof Error ? error.message : String(error)}${cause ? ` (${cause.message})` : ''}`,
+      );
+    });
+    return stream;
+  };
   const model: TextModel = {
     ...inner,
     streamPostPlan(input, signal) {
       started += 1;
       requests += 1;
-      return inner.streamPostPlan(input, signal);
+      return watched(inner.streamPostPlan(input, signal));
     },
     streamPostRewrite(input, signal) {
       started += 1;
       requests += 1;
-      return inner.streamPostRewrite(input, signal);
+      return watched(inner.streamPostRewrite(input, signal));
     },
   };
   // The fixture to save: none when a call was cut.
