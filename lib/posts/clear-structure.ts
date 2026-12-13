@@ -2,6 +2,7 @@ import { POSTS_LIMITS } from './batch';
 import { graphemes, isEmoji, isFlower, stripEmojis, tidy } from './emoji';
 import { hookOnItsLine } from './hook-line';
 import { onlyQuestion, paragraphsOf } from './paragraphs';
+import { photoWords } from './photo';
 import { wholeSentences } from './story';
 
 // The caption of a business that comes to its guests, as the maintainer's own
@@ -77,10 +78,11 @@ const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // The answer's first sentence within 12 words (docs/specs/posts/answer-wink,
-// amended for long first sentences): past them, "for a", "for an", "for the"
-// or "for your" and the treatment's name after it go; the offer line, the
-// image and the hashtags still name it. `words` is the sentence's count when
-// a name went; a long sentence with no such name stays as it is.
+// amended for long first sentences): past them, "for" or "with" (since the
+// posts-29 recordings), then "a", "an", "the" or "your", and the treatment's
+// name after it go; the offer line, the image and the hashtags still name it.
+// `words` is the sentence's count when a name went; a long sentence with no
+// such name stays as it is.
 export function shortFirstSentence(
   answer: string,
   treatments: readonly string[],
@@ -91,13 +93,37 @@ export function shortFirstSentence(
   const names = [...treatments].filter((name) => name.trim()).sort((a, b) => b.length - a.length);
   for (const name of names) {
     const named = new RegExp(
-      `\\s+for\\s+(?:a|an|the|your)\\s+${escapeRegex(name.trim())}(?=[\\s.,!?;:]|$)`,
+      `\\s+(?:for|with)\\s+(?:a|an|the|your)\\s+${escapeRegex(name.trim())}(?=[\\s.,!?;:]|$)`,
       'iu',
     );
     if (named.test(first))
       return { answer: answer.replace(first, first.replace(named, '')), words };
   }
   return { answer, words: null };
+}
+
+// The photo out of the answer's first sentence (docs/specs/posts/answer-wink,
+// amended after the posts-29 recordings): after the guest's place, its first
+// "your", the first "with" or "to" whose words to the sentence's end hold the
+// photo's words goes with them, the stop kept: "…hotel room with warm oil."
+// becomes "…hotel room.". `taken` is what went, as the text wrote it.
+export function photoOutOfFirstSentence(
+  answer: string,
+  treatments: readonly string[],
+): { answer: string; taken: string | null } {
+  const [first] = wholeSentences(answer);
+  const place = first?.search(/\byour\b/iu) ?? -1;
+  if (!first || place < 0) return { answer, taken: null };
+  const stop = /[.!?]+\s*$/u.exec(first)?.[0] ?? '';
+  const body = first.slice(0, first.length - stop.length);
+  const joins = /\s+(?:with|to)\s/giu;
+  joins.lastIndex = place;
+  for (let join = joins.exec(body); join; join = joins.exec(body)) {
+    const taken = body.slice(join.index).trim();
+    if (photoWords(taken, treatments).length === 0) continue;
+    return { answer: answer.replace(first, `${body.slice(0, join.index)}${stop}`), taken };
+  }
+  return { answer, taken: null };
 }
 
 // Every flower out of a text, each one listed.

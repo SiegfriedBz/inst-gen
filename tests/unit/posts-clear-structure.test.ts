@@ -389,7 +389,11 @@ describe('a Christmas offer post', () => {
 describe("the answer's first sentence within 12 words", () => {
   const profile = {
     ...svargaProfile(),
-    offerings: ['Couple Massage', 'Traditional Balinese Massage'].map((name) => ({
+    offerings: [
+      'Couple Massage',
+      'Traditional Balinese Massage',
+      'Balinese Lulur Scrub & Massage',
+    ].map((name) => ({
       name,
       lengths: [],
       source: SITE,
@@ -430,6 +434,18 @@ describe("the answer's first sentence within 12 words", () => {
     );
   });
 
+  // Amended after the posts-29 recordings.
+  it('takes out "with a <treatment>" too', () => {
+    const { answer, dropped } = answerOf(
+      'Tired arms and hands after days on your laptop in Seminyak? 🪷\n\nA therapist comes to your hotel tonight with a Balinese Lulur Scrub & Massage. The keyboard gets a break.',
+    );
+    expect(answer).toBe('🛵 A therapist comes to your hotel tonight. The keyboard gets a break 😊');
+    expect(dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: treatment taken out of a first sentence of 13 words',
+    });
+  });
+
   it('leaves a long first sentence with no treatment as it is', () => {
     const { answer, dropped } = answerOf(
       'Rain over Canggu tonight? 🌸\n\nA therapist comes all the way to your Canggu villa on the hill tonight. The storm stays outside.',
@@ -438,5 +454,70 @@ describe("the answer's first sentence within 12 words", () => {
       '🛵 A therapist comes all the way to your Canggu villa on the hill tonight. The storm stays outside 😊',
     );
     expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+});
+
+// docs/specs/posts/answer-wink, amended after the posts-29 recordings: after
+// the guest's place, the first sentence's closing "with" or "to" that holds
+// the photo's words goes, whatever the sentence's length.
+describe("the photo out of the answer's first sentence", () => {
+  const profile = {
+    ...svargaProfile(),
+    offerings: ['Balinese Lulur Scrub & Massage'].map((name) => ({
+      name,
+      lengths: [],
+      source: SITE,
+    })),
+  };
+  const answerOf = (caption: string) => {
+    const { post: checked, dropped } = checkPost(raw(caption), profile, 'post-1');
+    return { answer: paragraphsOf(checked?.caption ?? '')[1], dropped };
+  };
+  const takenOut = (dropped: readonly Dropped[]) =>
+    dropped.filter((d) => d.field === 'photo' && d.reason.includes('taken out'));
+
+  it('takes out "with warm oil", recorded', () => {
+    const { answer, dropped } = answerOf(
+      'Stiff arms and hands after days on your laptop in Seminyak? 🌸\n\nA therapist comes to your Seminyak villa with warm oil. Your fingers can finally stop typing.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes to your Seminyak villa. Your fingers can finally stop typing 😊',
+    );
+    expect(takenOut(dropped)).toEqual([
+      { field: 'photo', reason: 'post-1: "with warm oil" taken out' },
+    ]);
+  });
+
+  it('takes out "to stretch your muscles" and "with a mat"', () => {
+    expect(
+      answerOf(
+        'Tired legs after the rice terraces? 🌸\n\nA therapist comes to your Canggu apartment to stretch your muscles. Your legs can finally forget the steps.',
+      ).answer,
+    ).toBe(
+      '🛵 A therapist comes to your Canggu apartment. Your legs can finally forget the steps 😊',
+    );
+    const { answer, dropped } = answerOf(
+      'Heavy legs after the rice terraces? 🌸\n\nA therapist visits your Canggu apartment with a mat. Your knees can finally stop counting steps.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist visits your Canggu apartment. Your knees can finally stop counting steps 😊',
+    );
+    expect(takenOut(dropped)).toEqual([
+      { field: 'photo', reason: 'post-1: "with a mat" taken out' },
+    ]);
+  });
+
+  it("leaves the place, a photo before it, and a treatment's name", () => {
+    for (const first of [
+      'A therapist comes to your Canggu villa tonight.',
+      'A therapist comes with warm oil to your villa.',
+      'A therapist comes to your villa with a Balinese Lulur Scrub & Massage.',
+    ]) {
+      const { answer, dropped } = answerOf(
+        `Rain over Canggu tonight? 🌸\n\n${first} The storm stays outside.`,
+      );
+      expect(answer).toBe(`🛵 ${first} The storm stays outside 😊`);
+      expect(takenOut(dropped)).toEqual([]);
+    }
   });
 });

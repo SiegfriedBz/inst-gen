@@ -16,6 +16,7 @@ import {
   emojiFixes,
   joinSplitAnswer,
   partsOf,
+  photoOutOfFirstSentence,
   placeEmojis,
   questionAfterLine,
   shortFirstSentence,
@@ -41,6 +42,7 @@ import {
 } from './offer-line';
 import { factOnItsLine, joinQuestion, keepParagraphs } from './paragraphs';
 import { treatmentNames } from './parts';
+import { quoted } from './photo';
 import { reasonRecords } from './reason-records';
 import type { Setup } from './setup';
 import { cleanStory, sentences } from './story';
@@ -281,15 +283,19 @@ function clearCaption(
     field: 'caption',
     reason: `${id}: paragraph dropped "${paragraph.replace(/\n/g, ' ')}"`,
   }));
-  // The answer's first sentence within 12 words (docs/specs/posts/answer-wink,
-  // amended for long first sentences).
-  const short = kept.answer ? shortFirstSentence(kept.answer, treatments) : null;
+  // The photo out of the answer's first sentence (docs/specs/posts/
+  // answer-wink, amended after the posts-29 recordings), then that sentence
+  // within 12 words (amended for long first sentences).
+  const shown = kept.answer ? photoOutOfFirstSentence(kept.answer, treatments) : null;
+  if (shown?.taken)
+    dropped.push({ field: 'photo', reason: `${id}: ${quoted([shown.taken])} taken out` });
+  const short = shown ? shortFirstSentence(shown.answer, treatments) : null;
   if (short?.words)
     dropped.push({
       field: 'words',
       reason: `${id}: treatment taken out of a first sentence of ${short.words} words`,
     });
-  const answer = short?.answer ?? kept.answer;
+  const answer = short?.answer ?? shown?.answer ?? kept.answer;
   const cut = cutCaption([kept.line, kept.question, answer].filter(Boolean).join('\n\n'));
   const placed = placeEmojis(partsOf(cut, lined));
   const fixes = emojiFixes([...stripped, ...placed.removed], placed.added);

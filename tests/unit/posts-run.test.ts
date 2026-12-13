@@ -1202,6 +1202,25 @@ describe('a text that names another part of the body than its image', () => {
     });
   });
 
+  // docs/specs/posts/answer-wink, amended after the posts-29 recordings.
+  test("a photo at the end of the answer's first sentence goes, with no second request", async () => {
+    const GREY = {
+      caption:
+        'Grey skies over Canggu, and no plans to go out? 🌸\n\nA therapist comes to your Canggu villa with warm oil. The storm stays outside.',
+      storyText: 'Grey skies? We come to you 🌸',
+    };
+    const { model, calls } = counting(planOf([{ ...modelPost(0), ...GREY }, modelPost(1)]));
+    const result = finalOf(await drain(streamPlan(body(), deps(model), signal())));
+    expect(calls.map((c) => c.kind)).toEqual(['plan']);
+    expect(result.posts[0].caption).toContain(
+      '🛵 A therapist comes to your Canggu villa. The storm stays outside 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'photo',
+      reason: 'post-1: "with warm oil" taken out',
+    });
+  });
+
   // docs/specs/posts/answer-wink, amended for couple posts.
   test('a plain result is asked again, its line under "### Asked again"', async () => {
     const GREY = {
