@@ -25,6 +25,7 @@ import { isSpa } from './emoji';
 import { postsPromptInput } from './facts';
 import { postsModelInput, profileHash } from './input';
 import type { PostsLog } from './log';
+import { longSentence } from './long-sentence';
 import type { Offer } from './offer';
 import { fixParts, type SecondAsk, secondFault } from './part-fix';
 import { treatmentNames } from './parts';
@@ -137,6 +138,7 @@ function secondAsk(
           photo: photoFault(post, treatmentNames(body.profile)) ?? undefined,
           plain: plainResult(post) ?? undefined,
           onePart: onePart(post) ?? undefined,
+          long: longSentence(post) ?? undefined,
         }),
       },
       signal,
@@ -221,6 +223,8 @@ async function* run<T>(
     photoMisses: 0,
     winkFixes: 0,
     winkMisses: 0,
+    wordsFixes: 0,
+    wordsMisses: 0,
     modelMs: null,
     totalMs: 0,
     outcome: 'aborted',
@@ -296,6 +300,8 @@ async function* run<T>(
           photoMisses: 0,
           winkFixes: 0,
           winkMisses: 0,
+          wordsFixes: 0,
+          wordsMisses: 0,
           replaced: [],
         };
     // The owner left during a second request: there is nobody to answer.
@@ -306,6 +312,8 @@ async function* run<T>(
     entry.photoMisses = fixed.photoMisses;
     entry.winkFixes = fixed.winkFixes;
     entry.winkMisses = fixed.winkMisses;
+    entry.wordsFixes = fixed.wordsFixes;
+    entry.wordsMisses = fixed.wordsMisses;
     const result: PlanResult = {
       posts: fixed.posts,
       dropped: [

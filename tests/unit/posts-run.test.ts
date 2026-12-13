@@ -1315,6 +1315,41 @@ describe('a text that names another part of the body than its image', () => {
     expect(entries[0]).toMatchObject({ kind: 'texts', winkFixes: 1, winkMisses: 0 });
   });
 
+  // docs/specs/posts/answer-wink, amended after the second posts-29 recordings.
+  test('"Write new texts" asks again for an answer with a sentence past 12 words', async () => {
+    const LONG = {
+      caption:
+        'Stiff back after a long surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa. Your board takes a well-earned break on the rack while your muscles do the same.',
+      storyText: BACK.storyText,
+    };
+    const SHORT = {
+      caption:
+        'Sore back after the surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa. Your board gets the afternoon off too.',
+      storyText: BACK.storyText,
+    };
+    const { model, calls } = counting(second('a', LONG), [second('a', SHORT)]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamNewTexts(
+        { profile: svargaProfile(), post: backPost('a'), other: backPost('b') },
+        deps(model, { log: (e) => entries.push(e) }),
+        signal(),
+      ),
+    );
+    const result = finalOf(lines);
+    expect(result.posts[0].caption).toContain('Your board gets the afternoon off too');
+    expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(calls[0].text).not.toContain('### Asked again');
+    expect(calls[1].text).toContain(
+      '### Asked again\nIts answer has a sentence of 15 words: "Your board takes a well-earned break on the rack while your muscles do the same". Each sentence of its new answer has at most 12 words.',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'a: asked again (a sentence of 15 words)',
+    });
+    expect(entries[0]).toMatchObject({ kind: 'texts', wordsFixes: 1, wordsMisses: 0 });
+  });
+
   test('"Write new texts" keeps a text that still names another part, with its note', async () => {
     const { model, calls } = counting(second('a', LEGS), [second('a', LEGS)]);
     const [fresh] = finalOf(

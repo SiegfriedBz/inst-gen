@@ -313,8 +313,14 @@ export function newTextsUserText(
   other: Post | undefined,
   offer?: Offer,
   // What code asks again for (docs/specs/posts/answer-wink): the photo's
-  // words its answer holds, and its plain result; the model is told.
-  asked?: { photo?: readonly string[]; plain?: string; onePart?: string },
+  // words its answer holds, its plain result, and its sentence past 12
+  // words; the model is told.
+  asked?: {
+    photo?: readonly string[];
+    plain?: string;
+    onePart?: string;
+    long?: { words: number; sentence: string };
+  },
 ): string {
   const { id, type, topic, scene, setup, caption, storyText, imagePrompt } = post;
   const carries = offer !== undefined && post.offer === true;
@@ -361,6 +367,13 @@ export function newTextsUserText(
             `Its second sentence is a plain result, no wink: ${quoted([asked.plain])}. Its new answer ends on a wink.`,
           ]
         : []),
+    // A sentence past the 12 words asked for (amended after the second
+    // posts-29 recordings).
+    ...(asked?.long
+      ? [
+          `Its answer has a sentence of ${asked.long.words} words: ${quoted([asked.long.sentence])}. Each sentence of its new answer has at most ${POSTS_LIMITS.sentenceAsked} words.`,
+        ]
+      : []),
   ];
   if (again.length > 0) text = `${text}\n\n### Asked again\n${again.join('\n')}`;
   if (!offer) return text;

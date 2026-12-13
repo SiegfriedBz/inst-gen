@@ -294,6 +294,32 @@ describe('newTextsPrompt', () => {
     expect(text).not.toContain('a plain result, no wink');
   });
 
+  // docs/specs/posts/answer-wink, amended after the second posts-29 recordings.
+  it('asks again for an answer with a sentence past 12 words, after the other lines', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      plain: 'Your shoulders finally drop',
+      long: {
+        words: 15,
+        sentence: 'Your board takes a well-earned break on the rack while your muscles do the same',
+      },
+    });
+    expect(text).toContain(
+      '### Asked again\nIts second sentence is a plain result, no wink: "Your shoulders finally drop". Its new answer ends on a wink.\nIts answer has a sentence of 15 words: "Your board takes a well-earned break on the rack while your muscles do the same". Each sentence of its new answer has at most 12 words.',
+    );
+  });
+
+  it('asks again for a long sentence alone', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      long: {
+        words: 13,
+        sentence: 'A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight',
+      },
+    });
+    expect(text).toContain(
+      '### Asked again\nIts answer has a sentence of 13 words: "A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight". Each sentence of its new answer has at most 12 words.',
+    );
+  });
+
   it("gives an offer post's line", () => {
     const text = newTextsUserText(
       input,

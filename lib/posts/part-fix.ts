@@ -1,4 +1,5 @@
 import type { Dropped, Post } from './batch';
+import { longSentence } from './long-sentence';
 import { partFault, withPartFlags } from './parts';
 import { photoFault, quoted } from './photo';
 import { onePart, plainResult } from './plain';
@@ -73,21 +74,24 @@ async function askOnce(
 const noWink = (post: Post): string | null => onePart(post) ?? plainResult(post);
 
 // A post code asks for once more: its text names another part of the body
-// than its image, its answer describes its photo, or its answer ends on no
-// wink. A new attempt holds back the posts this reads, and the second
-// request asks for the same ones.
+// than its image, its answer describes its photo, its answer ends on no
+// wink, or a sentence of its answer passes 12 words. A new attempt holds
+// back the posts this reads, and the second request asks for the same ones.
 export function secondFault(post: Post, treatments: readonly string[]): boolean {
   return (
     partFault(post, treatments) !== null ||
     photoFault(post, treatments) !== null ||
-    noWink(post) !== null
+    noWink(post) !== null ||
+    longSentence(post) !== null
   );
 }
 
 // How flat a text is: a photo word counts more than no wink, which counts
-// once whatever its kind.
+// once whatever its kind; a sentence past 12 words counts as no wink does,
+// once, whatever else is wrong (amended after the second posts-29
+// recordings).
 const flatness = (post: Post, treatments: readonly string[]) =>
-  (photoFault(post, treatments) ? 2 : 0) + (noWink(post) ? 1 : 0);
+  (photoFault(post, treatments) ? 2 : 0) + (noWink(post) ? 1 : 0) + (longSentence(post) ? 1 : 0);
 
 // The posts in their order, one second request at a time: a fresh text that
 // fits replaces its post's caption and story text; anything else leaves the
@@ -112,6 +116,10 @@ export async function fixParts(
   // post's sentence about one part of the body), and the posts left with one.
   winkFixes: number;
   winkMisses: number;
+  // Those for an answer with a sentence past 12 words, and the posts left
+  // with one (amended after the second posts-29 recordings).
+  wordsFixes: number;
+  wordsMisses: number;
   // The ids of the posts whose text was replaced: code's other records about
   // their first text no longer hold.
   replaced: string[];
@@ -125,11 +133,14 @@ export async function fixParts(
   let photoMisses = 0;
   let winkFixes = 0;
   let winkMisses = 0;
+  let wordsFixes = 0;
+  let wordsMisses = 0;
   for (const [i, post] of out.entries()) {
     if (!secondFault(post, opts.treatments)) continue;
     const fault = partFault(post, opts.treatments);
     const photo = photoFault(post, opts.treatments);
     const plain = noWink(post);
+    const long = longSentence(post);
     // The time first, so nothing is taken from the pool for no request.
     const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
     const taken = worth() && (await (opts.take?.() ?? true));
@@ -180,6 +191,19 @@ export async function fixParts(
       winkMisses += 1;
       dropped.push({ field: 'wink', reason: `${post.id}: ${quoted([flat])}` });
     }
+    // And whether a sentence of its answer still passes 12 words.
+    const still = longSentence(out[i]);
+    if (long && !still) {
+      wordsFixes += 1;
+      dropped.push({
+        field: 'words',
+        reason: `${post.id}: asked again (a sentence of ${long.words} words)`,
+      });
+    }
+    if (still) {
+      wordsMisses += 1;
+      dropped.push({ field: 'words', reason: `${post.id}: a sentence of ${still.words} words` });
+    }
   }
   return {
     posts: out.map((p) => withPartFlags(p, opts.treatments)),
@@ -190,6 +214,8 @@ export async function fixParts(
     photoMisses,
     winkFixes,
     winkMisses,
+    wordsFixes,
+    wordsMisses,
     replaced,
   };
 }

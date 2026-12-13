@@ -55,6 +55,8 @@ describe('fixParts', () => {
       photoMisses: 0,
       winkFixes: 0,
       winkMisses: 0,
+      wordsFixes: 0,
+      wordsMisses: 0,
       replaced: [],
     });
   });
@@ -531,5 +533,111 @@ describe('fixParts, for a couple wink about one part of the body', () => {
     const solo = setupAt('day', { reason: 'dayOut', bodyPart: 'shoulders and neck' });
     await fixParts([post({ id: 'post-1', ...ANOTHER, setup: solo })], opts(ask));
     expect(ask).not.toHaveBeenCalled();
+  });
+});
+
+// docs/specs/posts/answer-wink, amended after the second posts-29 recordings:
+// an answer with a sentence past 12 words is asked for once more.
+describe('fixParts, for a sentence past 12 words', () => {
+  const couple = setupAt('day', {
+    reason: 'twoOfYou',
+    bodyPart: 'shoulders and neck',
+    guests: 'couple',
+    therapists: 2,
+  });
+  const QUESTION = 'Did both of you climb the Marble Mountains this afternoon? 🌺';
+  const FIRST = 'Two therapists arrive at your Da Nang hotel room right now.';
+  const STORY = 'Marble Mountains today? Two therapists come to you 🌺';
+  const answer = (wink: string) => ({
+    caption: `${QUESTION}\n\n🛵 ${FIRST} ${wink} 😊`,
+    storyText: STORY,
+  });
+  // 15 words.
+  const LONG = answer(
+    'You and your partner can see who holds more tension in the shoulders and neck',
+  );
+  // 9 words.
+  const SHORT = answer('You two can compare notes on who needed it most');
+  // 15 words again.
+  const STILL_LONG = answer(
+    'You and your partner can finally find out who holds more tension after the climb',
+  );
+  // No wink: as flat as a long sentence.
+  const ONE_PART = answer('Your shoulders finally drop');
+  const long = () => post({ id: 'post-1', ...LONG, setup: couple });
+  const counts = (out: Awaited<ReturnType<typeof fixParts>>) => ({
+    wordsFixes: out.wordsFixes,
+    wordsMisses: out.wordsMisses,
+  });
+
+  it('asks again, and takes an answer whose sentences hold 12 words at most', async () => {
+    const ask = vi.fn(answers(SHORT));
+    const out = await fixParts([long()], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(SHORT.caption);
+    expect(out.replaced).toEqual(['post-1']);
+    expect(out.dropped).toEqual([
+      { field: 'words', reason: 'post-1: asked again (a sentence of 15 words)' },
+    ]);
+    expect(counts(out)).toEqual({ wordsFixes: 1, wordsMisses: 0 });
+  });
+
+  it('keeps the first text, with no note, when the second holds a long sentence too', async () => {
+    const ask = vi.fn(answers(STILL_LONG));
+    const first = long();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(out.dropped).toEqual([{ field: 'words', reason: 'post-1: a sentence of 15 words' }]);
+    expect(counts(out)).toEqual({ wordsFixes: 0, wordsMisses: 1 });
+  });
+
+  it('keeps the first text when the second is as flat: it ends on no wink', async () => {
+    const ask = vi.fn(answers(ONE_PART));
+    const first = long();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(out.dropped).toEqual([{ field: 'words', reason: 'post-1: a sentence of 15 words' }]);
+    expect(out.winkMisses).toBe(0);
+    expect(counts(out)).toEqual({ wordsFixes: 0, wordsMisses: 1 });
+  });
+
+  it('keeps the first text when the request fails', async () => {
+    const ask = vi.fn(async () => {
+      throw new Error('cut');
+    });
+    const first = long();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(counts(out)).toEqual({ wordsFixes: 0, wordsMisses: 1 });
+  });
+
+  it('records the long sentence a fresh text brings in', async () => {
+    const laptop = setupAt('night', { reason: 'laptop', bodyPart: 'back', look: 'thai' });
+    const ASKING = 'Tired back after days of work on a laptop in An Thuong? 🌷';
+    const first = post({
+      id: 'post-1',
+      setup: laptop,
+      caption: `${ASKING}\n\n🛵 A therapist comes to your villa tonight. She kneels beside your hip on a floor mattress 😊`,
+      storyText: 'Laptop in your back? We come to you 🌷',
+    });
+    // No word of the photo, and a sentence of 16 words: less flat.
+    const fresh = {
+      caption: `${ASKING}\n\n🛵 A therapist comes to your villa tonight. The laptop finally gets the whole night off, and so does your tired back after it 😊`,
+      storyText: first.storyText,
+    };
+    const out = await fixParts([first], opts(vi.fn(answers(fresh))));
+    expect(out.posts[0].caption).toBe(fresh.caption);
+    expect(out.dropped).toEqual([
+      { field: 'photo', reason: 'post-1: asked again ("kneels", "mattress")' },
+      { field: 'words', reason: 'post-1: a sentence of 16 words' },
+    ]);
+    expect(counts(out)).toEqual({ wordsFixes: 0, wordsMisses: 1 });
+  });
+
+  it('never asks for an answer whose sentences hold 12 words at most', async () => {
+    const ask = vi.fn(answers(SHORT));
+    const out = await fixParts([post({ id: 'post-1', ...SHORT, setup: couple })], opts(ask));
+    expect(ask).not.toHaveBeenCalled();
+    expect(out.dropped).toEqual([]);
   });
 });
