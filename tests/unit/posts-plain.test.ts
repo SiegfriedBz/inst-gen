@@ -20,8 +20,24 @@ describe('plainResult', () => {
     'Side by side, your shoulders finally drop.',
     'Your legs feel light again.',
     'Your body finally lets go.',
+    // The posts-29 recordings (amended after them).
+    'Your shoulders finally drop away from your ears.',
+    'Your hiking legs can finally stretch out.',
   ])('"%s" is a plain result', (wink) => {
     expect(plainResult(answering(wink))).toBe(wink.replace(/\.$/, ''));
+  });
+
+  // The posts-29 recordings' winks.
+  it.each([
+    'Your back forgets the middle seat.',
+    'Your back can finally forgive the board.',
+    'Your legs can finally forget the stone steps.',
+    'Your shoulders drop the heavy weather.',
+    'Your fingers can finally drop the keyboard and stretch out.',
+    'Your typing fingers get a break.',
+    'Your back leaves the trail behind.',
+  ])('"%s" is a wink too', (wink) => {
+    expect(plainResult(answering(wink))).toBeNull();
   });
 
   // The 13 winks the maintainer read on 2026-12-12 ("Yes, as they are").

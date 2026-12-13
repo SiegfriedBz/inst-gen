@@ -5,9 +5,11 @@ import { captionTexts, PART_FORMS } from './parts';
 // rests, drops, loosens, relaxes or eases ends on no wink: "Your shoulders
 // finally drop", "Your back loosens up" (docs/specs/posts/answer-wink,
 // amended for couple posts). Code reads words, not meaning: a sentence with
-// any other word is left to the reader, and the lists may grow.
+// any other word is left to the reader, and the lists may grow. Read wider
+// after the posts-29 recordings: "Your shoulders finally drop away from your
+// ears", "Your hiking legs can finally stretch out".
 
-const BODY = new Set([...PART_FORMS, 'body', 'muscle', 'muscles', 'spine']);
+const BODY = new Set([...PART_FORMS, 'body', 'muscle', 'muscles', 'spine', 'ear', 'ears']);
 const RELIEF = new Set([
   'drop',
   'drops',
@@ -33,6 +35,8 @@ const RELIEF = new Set([
   'recovers',
   'unknot',
   'unknots',
+  'stretch',
+  'stretches',
   'let',
   'lets',
   'go',
@@ -80,6 +84,7 @@ const FILLER = new Set([
   'off',
   'away',
   'down',
+  'from',
 ]);
 const MAX_WORDS = 10;
 
@@ -93,8 +98,11 @@ export function plainResult(post: Post): string | null {
   const last = sentences[sentences.length - 1].trim();
   const words = last.toLowerCase().match(/[\p{L}']+/gu) ?? [];
   if (words.length === 0 || words.length > MAX_WORDS) return null;
+  // One word of the guest's own may stand between "your" and the part:
+  // "your hiking legs".
+  const own = (j: number) => words[j - 1] === 'your' && BODY.has(words[j + 1] ?? '');
   const plain =
-    words.every((w) => BODY.has(w) || RELIEF.has(w) || FILLER.has(w)) &&
+    words.every((w, j) => BODY.has(w) || RELIEF.has(w) || FILLER.has(w) || own(j)) &&
     words.some((w) => BODY.has(w)) &&
     words.some((w) => RELIEF.has(w));
   return plain ? last.replace(/[.!?]+$/u, '').trim() : null;
