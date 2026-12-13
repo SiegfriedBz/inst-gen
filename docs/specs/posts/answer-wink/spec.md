@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-13T12:22:49Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-13T15:52:30Z }
 date: "2026-12-12"
 ---
 
@@ -404,6 +404,45 @@ What changes, the prompt staying `posts-29`:
   records hold a miss; no first sentence passes 12 words unless code
   recorded it. The maintainer reads them before the PR is merged.
 
+### Amended after the second posts-29 recordings
+
+Amended 2026-12-13. Recorded again with the fixes above (plan, offer,
+Christmas offer and new texts: 14 answers, 9 requests), Sen's couple post
+ends on "You and your friend can compare notes on who needed it most", and
+code took "with warm natural oil" out of a first sentence. Three answers
+still hold a sentence past 12 words that code can't shorten:
+
+- Svarga's laptop answer opens on "A therapist brings a Balinese Lulur Scrub
+  & Massage to your hotel room tonight." (13 words).
+- Sen's couple new texts end on "You and your partner can see who holds more
+  tension in the shoulders and neck" (15).
+- Svarga's surf new texts end on "Your board takes a well-earned break on the
+  rack while your muscles do the same" (15).
+
+Asked to approve this addition, the maintainer answered "Ok for 4 more calls
+but not more".
+
+What changes, the prompt staying `posts-29`:
+
+- **An answer's sentences of 12 words at most.** After code's own trims, an
+  answer with a sentence past 12 words is asked for once more, within its
+  one second request, which says: `Its answer has a sentence of 15 words:
+  "You and your partner can see who holds more tension in the shoulders and
+  neck". Each sentence of its new answer has at most 12 words.` It counts as
+  no wink does: once, whatever else is wrong, when a fresh text is weighed
+  against the first. No note for the owner. Code records `words: post-1:
+  asked again (a sentence of 15 words)` or `words: post-1: a sentence of 15
+  words`, and the log counts `words_fixes` and `words_misses`. The question
+  keeps its own rule. *Claude's call.*
+- **Testing, within the maintainer's 4 requests.** A whole new recording
+  could cost 7. So the three recorded first answers stay, and only their
+  second requests are asked: `pnpm eval:posts <slug> --second --record`
+  replays a recording's first call, and asks the real model for its second
+  requests alone. Svarga's plan and both new texts: 3 Flash-Lite requests,
+  the fourth kept for a request Google cuts, no image. No answer holds a
+  sentence past 12 words unless its records hold a `words:` miss. *Claude's
+  call.*
+
 ## Acceptance criteria
 
 ```gherkin
@@ -519,6 +558,13 @@ Scenario: A treatment after "with" (amended 2026-12-13)
   When the post is checked
   Then it reads "A therapist comes to your hotel tonight."
   And the records hold "words: post-1: treatment taken out of a first sentence of 13 words"
+
+Scenario: A sentence past 12 words is asked again (amended 2026-12-13)
+  Given an answer whose second sentence is "You and your partner can see who holds more tension in the shoulders and neck" (15 words)
+  When code asks once more
+  Then the request holds 'Its answer has a sentence of 15 words: "You and your partner can see who holds more tension in the shoulders and neck". Each sentence of its new answer has at most 12 words.'
+  And a fresh answer whose sentences hold at most 12 words replaces it
+  And the records hold "words: post-1: asked again (a sentence of 15 words)"
 ```
 
 ## Known limits

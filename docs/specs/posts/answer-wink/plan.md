@@ -601,3 +601,67 @@ branch, `claude/couple-wink-first-sentence`, same PR. The prompt stays
   recorded it.
 - The journal, a fresh review of the branch, `pnpm check`, push, and the PR
   text to `.superpowers/pr-couple-wink.md`, given in full.
+
+## Amendment after the second posts-29 recordings (2026-12-13)
+
+The spec's "Amended after the second posts-29 recordings", approved
+2026-12-13 with a cap: 4 Flash-Lite requests at most. Same branch,
+`claude/couple-wink-first-sentence`, same PR. The prompt stays `posts-29`.
+Same constraints as above.
+
+### Task 15: A sentence past 12 words is asked again
+
+**Files:** `lib/posts/long-sentence.ts` (new), `lib/posts/part-fix.ts`,
+`lib/posts/prompt.ts`, `lib/posts/run.ts`, `lib/posts/log.ts`; tests
+`tests/unit/posts-long-sentence.test.ts` (new), `posts-part-fix`,
+`posts-prompt`, `posts-run`, `posts-log`.
+
+**Interfaces:**
+
+- Produces `longSentence(post: Post): { words: number; sentence: string } |
+  null`: the longest sentence of a reason post's answer when it passes
+  `POSTS_LIMITS.sentenceAsked`, as written but for its stop; the first of two
+  as long. Null for a post with no reason, and for the question.
+- `secondFault` reads it; `flatness` adds 1 for it.
+- `fixParts` returns `wordsFixes` and `wordsMisses`, and records `words:
+  post-1: asked again (a sentence of 15 words)` or `words: post-1: a sentence
+  of 15 words`.
+- `newTextsUserText`'s `asked` gains `long?: { words: number; sentence:
+  string }`, its line the last under "### Asked again": `Its answer has a
+  sentence of 15 words: "…". Each sentence of its new answer has at most 12
+  words.`
+- `PostsLog` gains `wordsFixes` and `wordsMisses`, printed `words_fixes=`
+  and `words_misses=` after `wink_misses=`.
+
+Tests first, each seen failing: the three recorded sentences are long (13,
+15, 15); a sentence of 12 words, a long question, a post with no reason are
+not; a long sentence alone is asked again and replaced by a fresh text
+within 12 words, kept when the fresh one is as flat; the request holds the
+line; the run's log counts both.
+
+### Task 16: Only the second requests, `--second`
+
+**Files:** `lib/ai/replay.ts`, `scripts/eval-posts.ts`, `AGENTS.md`; test
+`tests/unit/replay-first-posts.test.ts` (new).
+
+**Interfaces:**
+
+- Produces `replayFirstPosts(first: Recording, real: TextModel): TextModel`:
+  the first posts call, a plan or a rewrite, replays `first`; every posts
+  call after it goes to `real`.
+- `pnpm eval:posts <slug> --second [--record]`: the fixture's recording
+  answers the first call, the real model its second requests; `--record`
+  saves the recording with the new second requests after it. Refused with
+  `--replay`, and for a recording of another prompt version.
+
+### Task 17: The recordings, the review and the PR
+
+- 3 requests, 4 at most: `pnpm eval:posts svarga --second --record`, then
+  `--new-texts` for `sen` and for `svarga`, one at a time, the count read
+  after each.
+- Replay tests: versions `posts-29`; no couple wink opens on a part of the
+  body, no answer ends on a plain result, no answer describes its photo, no
+  answer holds a sentence past 12 words, unless its records hold a miss.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.
+
