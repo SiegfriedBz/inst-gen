@@ -1,5 +1,5 @@
 import type { Post } from './batch';
-import { captionTexts, readWords } from './parts';
+import { captionTexts, PART_FORMS, readWords } from './parts';
 
 // The words of what a post's photo shows, which its answer never says
 // (docs/specs/posts/answer-wink, "What code reads"): the set-ups' own words,
@@ -82,11 +82,13 @@ const STONE = 'stone';
 const hasStoneTreatment = (treatments: readonly string[]) =>
   treatments.some((name) => /\bstones?\b/iu.test(name));
 const NO_PLURAL = new Set<string>(['stones', 'loose clothes', 'cotton clothes']);
-// Who acts, read back from a word to the start of its sentence or a comma, at
-// most three words: the guest after "your" ("your tired palms", "your back
-// finally stretches out"), the therapist after one of these ("your
+// Who acts, read back from a word to the start of its sentence or a comma:
+// the guest after "your", at most three words back ("your tired palms", "your
+// back finally stretches out"), or after a part of the guest's own body
+// however far back ("your fingers can finally drop the keyboard and stretch
+// out"); the therapist after one of these, whichever comes first ("your
 // therapist's palms", "she stretches out tired legs"). The final review of
-// 2026-12-12.
+// 2026-12-12, and the posts-29 recordings.
 const THERAPIST = new Set([
   'her',
   'his',
@@ -100,6 +102,7 @@ const THERAPIST = new Set([
   "therapists'",
 ]);
 const BACK = 3;
+const BODY = new Set([...PART_FORMS, 'body', 'muscle', 'muscles']);
 const IRREGULAR: Record<string, readonly string[]> = { kneel: ['knelt'] };
 // The words of a treatment's name that don't make a short name of it.
 const NAME_STOPS = new Set(['and', 'or', 'of', 'the', 'a', 'an']);
@@ -146,10 +149,12 @@ function nameWords(treatments: readonly string[]): Set<string>[] {
 
 // True when the word at i is the guest's own, or the guest's body acting.
 function guests(words: readonly string[], i: number): boolean {
-  for (let k = i - 1; k >= Math.max(0, i - BACK); k -= 1) {
+  for (let k = i - 1; k >= 0; k -= 1) {
     const word = words[k];
     if (word === '.' || word === ',' || THERAPIST.has(word)) return false;
-    if (word === 'your') return true;
+    if (word === 'your' && k >= i - BACK) return true;
+    // "your back", "your hiking legs": the part is the guest's.
+    if (BODY.has(word) && (words[k - 1] === 'your' || words[k - 2] === 'your')) return true;
   }
   return false;
 }

@@ -196,6 +196,21 @@ describe('photoWords, whose it is', () => {
     expect(photoWords('Your back stretches out and leaves the journey behind.')).toEqual([]);
     expect(photoWords('Your legs stretch out.')).toEqual([]);
   });
+
+  // The posts-29 recordings (docs/specs/posts/answer-wink, amended after
+  // them): the guest's own part of the body, however far back it stands.
+  it("leaves the guest's own part of the body acting, back to the sentence's start", () => {
+    expect(photoWords('Your fingers can finally drop the keyboard and stretch out.')).toEqual([]);
+    expect(photoWords('Your hiking legs can finally stretch out.')).toEqual([]);
+  });
+
+  it('still finds the therapist acting on the guest', () => {
+    expect(
+      photoWords('A therapist comes to your My Khe apartment to stretch your muscles.'),
+    ).toEqual(['stretch']);
+    expect(photoWords('Your back can rest while she stretches your legs.')).toEqual(['stretches']);
+    expect(photoWords('Her hands press into your back.')).toEqual(['her hands', 'press']);
+  });
 });
 
 describe('photoFault', () => {
