@@ -5,8 +5,9 @@
 // quota: 1 Gemini request per fixture, from the app's daily pool, and 1 more
 // for each post asked again because its text named another part of the body
 // than its image (docs/specs/posts/text-fits-image), or its answer described
-// its photo (docs/specs/posts/answer-wink). A few slugs at a time; never on a
-// pilot day.
+// its photo, ended on no wink or held a sentence past 12 words
+// (docs/specs/posts/answer-wink). A few slugs at a time; never on a pilot
+// day.
 //
 // --record keeps every posts call of the step, in order: the first is the
 // recording, the rest its second requests, so a replay makes no request. A
@@ -36,10 +37,23 @@
 // with the seed "<slug>:christmas", and --record saves it as
 // posts-christmas.json (docs/specs/posts/christmas-offer, "Testing it").
 //
-// Usage: pnpm eval:posts [slug…] [--record | --replay] [--offer | --christmas | --new-texts] [--model=<id>]
+// With --second, the fixture's recorded first call (its plan, or its new
+// texts with --new-texts) is replayed, and the real Gemini is asked for its
+// second requests alone: 1 request for each post asked again, none for the
+// plan (docs/specs/posts/answer-wink, amended after the second posts-29
+// recordings). --record saves the recording with the new second requests
+// after it. Refused with --replay, and for a recording of another prompt
+// version or model.
+//
+// Usage: pnpm eval:posts [slug…] [--record | --replay] [--second] [--offer | --christmas | --new-texts] [--model=<id>]
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Recording, recordingTextModel, replayTextModel } from '@/lib/ai/replay';
+import {
+  type Recording,
+  recordingTextModel,
+  replayFirstPosts,
+  replayTextModel,
+} from '@/lib/ai/replay';
 import { geminiTextModel, TEXT_MODELS, type TextModel } from '@/lib/ai/text-model';
 import {
   FIXTURES_DIR,
@@ -48,6 +62,7 @@ import {
   fixtureProfile,
   fixtureRecent,
   loadFixture,
+  type PostsFixture,
   postsFixture,
   replayOf,
 } from '@/lib/brand/fixtures';
@@ -66,6 +81,7 @@ const withOffer = args.includes('--offer');
 const replay = args.includes('--replay');
 const newTexts = args.includes('--new-texts');
 const christmas = args.includes('--christmas');
+const second = args.includes('--second');
 if (christmas && (withOffer || newTexts)) {
   console.error('--christmas is a plan of its own: not with --offer or --new-texts.');
   process.exit(1);
@@ -75,6 +91,10 @@ const variant = withOffer ? 'offer' : christmas ? 'christmas' : null;
 const FILE = variant ? `posts-${variant}.json` : 'posts.json';
 if (replay && record) {
   console.error('--replay makes no request: there is nothing to record.');
+  process.exit(1);
+}
+if (replay && second) {
+  console.error('--replay makes no request: --second asks the second requests.');
   process.exit(1);
 }
 if (newTexts && withOffer) {
@@ -130,9 +150,27 @@ function print(result: PlanResult): void {
 // The requests made to the real model, second requests and cut calls included.
 let requests = 0;
 
+// With --second, the recorded first call to replay: one of today's prompt
+// and model, or its second requests would follow another first answer.
+function firstCall(
+  recorded: PostsFixture | null | undefined,
+  file: string,
+  profile: Awaited<ReturnType<typeof fixtureProfile>>,
+): Recording | undefined {
+  if (!second) return undefined;
+  if (!recorded) throw new Error(`no ${file} to start from`);
+  if (recorded.promptVersion !== promptVersionFor(profile) || recorded.modelId !== modelId) {
+    throw new Error(
+      `${file} was recorded with ${recorded.promptVersion} by ${recorded.modelId}: record it whole`,
+    );
+  }
+  return recorded.recording;
+}
+
 // The real model, every posts call kept in order and every one started
-// counted: a call that was cut is started and never kept.
-function recorder(profile: Awaited<ReturnType<typeof fixtureProfile>>) {
+// counted: a call that was cut is started and never kept. With `first`, that
+// recording answers the first posts call, with no request, and is kept first.
+function recorder(profile: Awaited<ReturnType<typeof fixtureProfile>>, first?: Recording) {
   const calls: Recording[] = [];
   let started = 0;
   const inner = recordingTextModel(
@@ -162,9 +200,9 @@ function recorder(profile: Awaited<ReturnType<typeof fixtureProfile>>) {
     if (started !== calls.length) {
       throw new Error(`${started - calls.length} posts call(s) cut: not saved, run it again`);
     }
-    return postsFixture(modelId, promptVersionFor(profile), calls);
+    return postsFixture(modelId, promptVersionFor(profile), first ? [first, ...calls] : calls);
   };
-  return { model, fixture };
+  return { model: first ? replayFirstPosts(first, model) : model, fixture };
 }
 
 // The recorded plan's posts, as an attempt keeps them, with no request.
@@ -199,9 +237,10 @@ async function writeNewTexts(slug: string, dir: string): Promise<void> {
   versions.add(promptVersionFor(profile));
   const plan = await replayedPlan(dir, slug, profile);
   const [post, other] = plan.posts;
-  const replayed = replay ? loadFixture(dir).newTexts : null;
+  const recorded = replay || second ? loadFixture(dir).newTexts : null;
+  const replayed = replay ? recorded : null;
   if (replay && !replayed) throw new Error('no new-texts.json to replay');
-  const real = replayed ? null : recorder(profile);
+  const real = replayed ? null : recorder(profile, firstCall(recorded, 'new-texts.json', profile));
   const model = replayed ? replayTextModel(NO_BRAND_READ, replayOf(replayed)) : real?.model;
   if (!model) throw new Error('no model');
   let result: PlanResult | null = null;
@@ -248,14 +287,15 @@ for (const slug of slugs) {
     }
     const profile = await fixtureProfile(dir);
     versions.add(promptVersionFor(profile));
-    const fixture = replay ? loadFixture(dir) : null;
-    const replayed = withOffer
+    const fixture = replay || second ? loadFixture(dir) : null;
+    const recorded = withOffer
       ? fixture?.postsOffer
       : christmas
         ? fixture?.postsChristmas
         : fixture?.posts;
+    const replayed = replay ? recorded : null;
     if (replay && !replayed) throw new Error(`no ${FILE} to replay`);
-    const real = replayed ? null : recorder(profile);
+    const real = replayed ? null : recorder(profile, firstCall(recorded, FILE, profile));
     const model = replayed ? replayTextModel(NO_BRAND_READ, replayOf(replayed)) : real?.model;
     if (!model) throw new Error('no model');
     let result: PlanResult | null = null;
