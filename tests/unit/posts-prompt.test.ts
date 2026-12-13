@@ -282,6 +282,18 @@ describe('newTextsPrompt', () => {
     expect(newTextsUserText(input, post({ id: 'post-1' }), undefined)).not.toContain('Other post');
   });
 
+  // docs/specs/posts/answer-wink, amended after the posts-29 recordings.
+  it('asks a couple post again for a wink about the two of them', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      plain: 'Your shoulders finally drop',
+      onePart: 'Your shoulders finally drop',
+    });
+    expect(text).toContain(
+      '### Asked again\nIts second sentence is about one part of the body: "Your shoulders finally drop". Its new answer ends on a wink about the two of them together.',
+    );
+    expect(text).not.toContain('a plain result, no wink');
+  });
+
   it("gives an offer post's line", () => {
     const text = newTextsUserText(
       input,

@@ -29,7 +29,7 @@ import type { Offer } from './offer';
 import { fixParts, type SecondAsk, secondFault } from './part-fix';
 import { treatmentNames } from './parts';
 import { photoFault } from './photo';
-import { plainResult } from './plain';
+import { onePart, plainResult } from './plain';
 import {
   newTextsPrompt,
   newTextsUserText,
@@ -136,6 +136,7 @@ function secondAsk(
         text: newTextsUserText(input, post, other, body.offer, {
           photo: photoFault(post, treatmentNames(body.profile)) ?? undefined,
           plain: plainResult(post) ?? undefined,
+          onePart: onePart(post) ?? undefined,
         }),
       },
       signal,

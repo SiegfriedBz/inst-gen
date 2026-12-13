@@ -1,7 +1,7 @@
 import type { Dropped, Post } from './batch';
 import { partFault, withPartFlags } from './parts';
 import { photoFault, quoted } from './photo';
-import { plainResult } from './plain';
+import { onePart, plainResult } from './plain';
 
 // The second request (docs/specs/posts/text-fits-image): a post whose text
 // names another part of the body than its image shows is asked for once
@@ -67,22 +67,27 @@ async function askOnce(
   }
 }
 
+// What a post's answer ends on when it is no wink: a couple post's sentence
+// about one part of the body, or a plain result (docs/specs/posts/
+// answer-wink, amended for couple posts and after the posts-29 recordings).
+const noWink = (post: Post): string | null => onePart(post) ?? plainResult(post);
+
 // A post code asks for once more: its text names another part of the body
-// than its image, its answer describes its photo, or its answer ends on a
-// plain result (docs/specs/posts/answer-wink, amended for couple posts). A
-// new attempt holds back the posts this reads, and the second request asks
-// for the same ones.
+// than its image, its answer describes its photo, or its answer ends on no
+// wink. A new attempt holds back the posts this reads, and the second
+// request asks for the same ones.
 export function secondFault(post: Post, treatments: readonly string[]): boolean {
   return (
     partFault(post, treatments) !== null ||
     photoFault(post, treatments) !== null ||
-    plainResult(post) !== null
+    noWink(post) !== null
   );
 }
 
-// How flat a text is: a photo word counts more than a plain result.
+// How flat a text is: a photo word counts more than no wink, which counts
+// once whatever its kind.
 const flatness = (post: Post, treatments: readonly string[]) =>
-  (photoFault(post, treatments) ? 2 : 0) + (plainResult(post) ? 1 : 0);
+  (photoFault(post, treatments) ? 2 : 0) + (noWink(post) ? 1 : 0);
 
 // The posts in their order, one second request at a time: a fresh text that
 // fits replaces its post's caption and story text; anything else leaves the
@@ -103,7 +108,8 @@ export async function fixParts(
   // one, asked again or not (docs/specs/posts/answer-wink).
   photoFixes: number;
   photoMisses: number;
-  // Those for a plain result, and the posts left with one.
+  // Those for an answer that ends on no wink (a plain result, or a couple
+  // post's sentence about one part of the body), and the posts left with one.
   winkFixes: number;
   winkMisses: number;
   // The ids of the posts whose text was replaced: code's other records about
@@ -123,7 +129,7 @@ export async function fixParts(
     if (!secondFault(post, opts.treatments)) continue;
     const fault = partFault(post, opts.treatments);
     const photo = photoFault(post, opts.treatments);
-    const plain = plainResult(post);
+    const plain = noWink(post);
     // The time first, so nothing is taken from the pool for no request.
     const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
     const taken = worth() && (await (opts.take?.() ?? true));
@@ -164,8 +170,8 @@ export async function fixParts(
       photoMisses += 1;
       dropped.push({ field: 'photo', reason: `${post.id}: ${quoted(left)}` });
     }
-    // And whether it still ends on a plain result.
-    const flat = plainResult(out[i]);
+    // And whether it still ends on no wink.
+    const flat = noWink(out[i]);
     if (plain && !flat) {
       winkFixes += 1;
       dropped.push({ field: 'wink', reason: `${post.id}: asked again (${quoted([plain])})` });

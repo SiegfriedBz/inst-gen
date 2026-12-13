@@ -1255,6 +1255,47 @@ describe('a text that names another part of the body than its image', () => {
     expect(entries[0]).toMatchObject({ kind: 'texts', photoFixes: 1, photoMisses: 0 });
   });
 
+  // docs/specs/posts/answer-wink, amended after the posts-29 recordings.
+  test('"Write new texts" asks a couple post again for a wink about the two of them', async () => {
+    const couplePost = post({
+      id: 'a',
+      caption: 'Old words about your backs.',
+      setup: setupAt('day', {
+        reason: 'twoOfYou',
+        bodyPart: 'back',
+        locals: 'Balinese',
+        guests: 'couple',
+        therapists: 2,
+      }),
+    });
+    const QUESTION = 'Sore backs after the surf at Echo Beach, the two of you? 🌸';
+    const ONE_PART = {
+      caption: `${QUESTION}\n\nTwo therapists come to your Canggu villa. Your backs forget the waves.`,
+      storyText: 'Surf in your backs? We come to you 🌸',
+    };
+    // A new question too: the second text never repeats the first one's.
+    const TOGETHER = {
+      caption: `Surf in both your backs after Echo Beach? 🌸\n\nTwo therapists come to your Canggu villa. Tomorrow's waves can wait for both of you.`,
+      storyText: ONE_PART.storyText,
+    };
+    const { model, calls } = counting(second('a', ONE_PART), [second('a', TOGETHER)]);
+    const entries: PostsLog[] = [];
+    const lines = await drain(
+      streamNewTexts(
+        { profile: svargaProfile(), post: couplePost },
+        deps(model, { log: (e) => entries.push(e) }),
+        signal(),
+      ),
+    );
+    const [fresh] = finalOf(lines).posts;
+    expect(fresh.caption).toContain('both of you');
+    expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(calls[1].text).toContain(
+      'Its second sentence is about one part of the body: "Your backs forget the waves". Its new answer ends on a wink about the two of them together.',
+    );
+    expect(entries[0]).toMatchObject({ kind: 'texts', winkFixes: 1, winkMisses: 0 });
+  });
+
   test('"Write new texts" keeps a text that still names another part, with its note', async () => {
     const { model, calls } = counting(second('a', LEGS), [second('a', LEGS)]);
     const [fresh] = finalOf(

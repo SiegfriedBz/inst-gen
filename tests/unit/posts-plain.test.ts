@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { plainResult } from '@/lib/posts/plain';
+import { onePart, plainResult } from '@/lib/posts/plain';
 import { post, setupAt } from './helpers/posts';
 
 // docs/specs/posts/answer-wink, amended for couple posts: an answer whose
@@ -73,6 +73,47 @@ describe('plainResult', () => {
         post({
           caption:
             'Tight shoulders? 🌸\n\n🛵 Two therapists come to you. Your shoulders finally drop 😊',
+        }),
+      ),
+    ).toBeNull();
+  });
+});
+
+// docs/specs/posts/answer-wink, amended after the posts-29 recordings: a
+// couple post's wink is about the two of them, never one part of the body.
+describe('onePart', () => {
+  it.each([
+    'Your shoulders finally drop away from your ears.',
+    'Your shoulders forget the climb.',
+    'Your tired backs forget the climb.',
+    'The shoulders finally drop.',
+    'Shoulders down, holiday on.',
+  ])('"%s" is about one part of the body', (wink) => {
+    expect(onePart(answering(wink))).toBe(wink.replace(/\.$/, ''));
+  });
+
+  it.each([
+    'Both of you leave the mountain tracks behind on the tables.',
+    'Date night, and nobody needs a babysitter.',
+    'Your shoulders forget the climb together.',
+    'Your two backs finally get the evening off.',
+    'Each of your backs gets its own therapist.',
+  ])('"%s" is about the two of them', (wink) => {
+    expect(onePart(answering(wink))).toBeNull();
+  });
+
+  it('reads a couple post only, and an answer of two sentences', () => {
+    const solo = post({
+      setup: setupAt('day', { reason: 'dayOut', bodyPart: 'shoulders and neck' }),
+      caption:
+        'Tight shoulders after the Marble Mountains? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room. Your shoulders forget the climb 😊',
+    });
+    expect(onePart(solo)).toBeNull();
+    expect(
+      onePart(
+        post({
+          setup: couple,
+          caption: 'Tight shoulders, the two of you? 🌸\n\n🛵 Your shoulders forget the climb 😊',
         }),
       ),
     ).toBeNull();

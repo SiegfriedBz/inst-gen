@@ -314,7 +314,7 @@ export function newTextsUserText(
   offer?: Offer,
   // What code asks again for (docs/specs/posts/answer-wink): the photo's
   // words its answer holds, and its plain result; the model is told.
-  asked?: { photo?: readonly string[]; plain?: string },
+  asked?: { photo?: readonly string[]; plain?: string; onePart?: string },
 ): string {
   const { id, type, topic, scene, setup, caption, storyText, imagePrompt } = post;
   const carries = offer !== undefined && post.offer === true;
@@ -349,11 +349,18 @@ export function newTextsUserText(
           `Its answer says what the photo shows: ${quoted(asked.photo)}. Its new answer names none of it, and its second sentence is a wink.`,
         ]
       : []),
-    ...(asked?.plain
+    // A couple post's sentence about one part of the body says so, plain or
+    // not (docs/specs/posts/answer-wink, amended after the posts-29
+    // recordings).
+    ...(asked?.onePart
       ? [
-          `Its second sentence is a plain result, no wink: ${quoted([asked.plain])}. Its new answer ends on a wink.`,
+          `Its second sentence is about one part of the body: ${quoted([asked.onePart])}. Its new answer ends on a wink about the two of them together.`,
         ]
-      : []),
+      : asked?.plain
+        ? [
+            `Its second sentence is a plain result, no wink: ${quoted([asked.plain])}. Its new answer ends on a wink.`,
+          ]
+        : []),
   ];
   if (again.length > 0) text = `${text}\n\n### Asked again\n${again.join('\n')}`;
   if (!offer) return text;

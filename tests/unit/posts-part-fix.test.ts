@@ -470,3 +470,66 @@ describe('fixParts, for a plain result', () => {
     expect(out.dropped).toEqual([WINK_KEPT]);
   });
 });
+
+// docs/specs/posts/answer-wink, amended after the posts-29 recordings: a
+// couple post whose wink is about one part of the body is asked for once
+// more, as a plain result is.
+describe('fixParts, for a couple wink about one part of the body', () => {
+  const couple = setupAt('day', {
+    reason: 'twoOfYou',
+    bodyPart: 'shoulders and neck',
+    guests: 'couple',
+    therapists: 2,
+  });
+  const QUESTION = 'Tight shoulders after the Marble Mountains, the two of you? 🌸';
+  const STORY = 'Marble Mountains in your shoulders? We come to you 🌸';
+  const ONE_PART = {
+    caption: `${QUESTION}\n\n🛵 Two therapists come to your Da Nang hotel room. Your shoulders finally drop away from your ears 😊`,
+    storyText: STORY,
+  };
+  const ANOTHER = {
+    caption: `${QUESTION}\n\n🛵 Two therapists come to your Da Nang hotel room. Your shoulders forget the climb 😊`,
+    storyText: STORY,
+  };
+  const TOGETHER = {
+    caption: `${QUESTION}\n\n🛵 Two therapists come to your Da Nang hotel room. Date night, and nobody climbs another step 😊`,
+    storyText: STORY,
+  };
+  const onePart = () => post({ id: 'post-1', ...ONE_PART, setup: couple });
+  const counts = (out: Awaited<ReturnType<typeof fixParts>>) => ({
+    winkFixes: out.winkFixes,
+    winkMisses: out.winkMisses,
+  });
+
+  it('asks again, and takes a wink about the two of them', async () => {
+    const ask = vi.fn(answers(TOGETHER));
+    const out = await fixParts([onePart()], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(TOGETHER.caption);
+    expect(out.dropped).toEqual([
+      {
+        field: 'wink',
+        reason: 'post-1: asked again ("Your shoulders finally drop away from your ears")',
+      },
+    ]);
+    expect(counts(out)).toEqual({ winkFixes: 1, winkMisses: 0 });
+  });
+
+  it('keeps the first text, with no note, when the second is about one part too', async () => {
+    const ask = vi.fn(answers(ANOTHER));
+    const first = onePart();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(out.dropped).toEqual([
+      { field: 'wink', reason: 'post-1: "Your shoulders finally drop away from your ears"' },
+    ]);
+    expect(counts(out)).toEqual({ winkFixes: 0, winkMisses: 1 });
+  });
+
+  it("never asks again for a part's wink in a post for one guest", async () => {
+    const ask = vi.fn(answers(TOGETHER));
+    const solo = setupAt('day', { reason: 'dayOut', bodyPart: 'shoulders and neck' });
+    await fixParts([post({ id: 'post-1', ...ANOTHER, setup: solo })], opts(ask));
+    expect(ask).not.toHaveBeenCalled();
+  });
+});

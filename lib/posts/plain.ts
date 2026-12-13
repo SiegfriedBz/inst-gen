@@ -88,15 +88,24 @@ const FILLER = new Set([
 ]);
 const MAX_WORDS = 10;
 
+// The answer's second sentence, as written; null for an answer of one
+// sentence.
+function secondSentence(post: Post): string | null {
+  const sentences = captionTexts(post).rest.split('\n').filter(Boolean);
+  return sentences.length < 2 ? null : sentences[sentences.length - 1].trim();
+}
+
+const wordsOf = (sentence: string) => sentence.toLowerCase().match(/[\p{L}']+/gu) ?? [];
+const withoutStop = (sentence: string) => sentence.replace(/[.!?]+$/u, '').trim();
+
 // The answer's second sentence, as written but for its stop, when it is a
 // plain result; null for a wink, an answer of one sentence, or a post with
 // no reason to book.
 export function plainResult(post: Post): string | null {
   if (!post.setup?.reason) return null;
-  const sentences = captionTexts(post).rest.split('\n').filter(Boolean);
-  if (sentences.length < 2) return null;
-  const last = sentences[sentences.length - 1].trim();
-  const words = last.toLowerCase().match(/[\p{L}']+/gu) ?? [];
+  const last = secondSentence(post);
+  if (!last) return null;
+  const words = wordsOf(last);
   if (words.length === 0 || words.length > MAX_WORDS) return null;
   // One word of the guest's own may stand between "your" and the part:
   // "your hiking legs".
@@ -105,5 +114,25 @@ export function plainResult(post: Post): string | null {
     words.every((w, j) => BODY.has(w) || RELIEF.has(w) || FILLER.has(w) || own(j)) &&
     words.some((w) => BODY.has(w)) &&
     words.some((w) => RELIEF.has(w));
-  return plain ? last.replace(/[.!?]+$/u, '').trim() : null;
+  return plain ? withoutStop(last) : null;
+}
+
+// A couple post's wink is about the two of them together, never one part of
+// the body (docs/specs/posts/answer-wink, amended after the posts-29
+// recordings): "Your shoulders finally drop away from your ears" is about
+// the shoulders. What opens on a part, or on "your" or "the" and at most one
+// word before it, and names neither of them together.
+const OPENERS = new Set(['your', 'the']);
+const TOGETHER = new Set(['both', 'two', 'together', 'each']);
+
+// A twoOfYou post's second sentence, as written but for its stop, when it is
+// about one part of the body; null otherwise.
+export function onePart(post: Post): string | null {
+  if (post.setup?.reason !== 'twoOfYou') return null;
+  const last = secondSentence(post);
+  if (!last) return null;
+  const [first = '', second = '', third = ''] = wordsOf(last);
+  const opens = BODY.has(first) || (OPENERS.has(first) && (BODY.has(second) || BODY.has(third)));
+  if (!opens || wordsOf(last).some((w) => TOGETHER.has(w))) return null;
+  return withoutStop(last);
 }
