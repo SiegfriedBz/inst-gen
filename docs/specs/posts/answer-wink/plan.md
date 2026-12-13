@@ -527,3 +527,77 @@ The spec's "Amended for couple posts and long first sentences", approved
   code recorded it.
 - The journal, a fresh review of the branch, `pnpm check`, push, and the PR
   text to `.superpowers/pr-couple-wink.md`, given in full.
+
+---
+
+## Amendment after the posts-29 recordings (2026-12-13)
+
+The spec's "Amended after the posts-29 recordings", approved 2026-12-13. Same
+branch, `claude/couple-wink-first-sentence`, same PR. The prompt stays
+`posts-29`. Same constraints as above.
+
+### Task 10: The guest's own body is no photo
+
+- `lib/posts/photo.ts`: `guests(words, i)` reads back to the start of its
+  sentence or a comma: "your" within three words, or a part of the guest's
+  body (`PART_FORMS`, "body", "muscle", "muscles") at any distance, makes the
+  word the guest's; a therapist's word (`THERAPIST`) stops it first.
+- Tests (`tests/unit/posts-photo.test.ts`): no photo word in "Your fingers
+  can finally drop the keyboard and stretch out" nor in "Your hiking legs can
+  finally stretch out"; "stretch" in "A therapist comes to your My Khe
+  apartment to stretch your muscles"; "stretches" in "Your back can rest
+  while she stretches your legs".
+
+### Task 11: A plain result, read wider
+
+- `lib/posts/plain.ts`: "from" among the fillers, "ear" and "ears" among the
+  body words, "stretch" and "stretches" among the relief words; one word may
+  stand between "your" and a body word ("your hiking legs").
+- Tests (`tests/unit/posts-plain.test.ts`): plain "Your shoulders finally
+  drop away from your ears", "Your hiking legs can finally stretch out"; not
+  plain the 13 winks, and the posts-29 winks "Your back forgets the middle
+  seat", "Your shoulders drop the heavy weather", "Your fingers can finally
+  drop the keyboard and stretch out", "Your typing fingers get a break".
+
+### Task 12: A couple wink about one part of the body
+
+- `lib/posts/plain.ts`: `onePart(post: Post): string | null`, a `twoOfYou`
+  post's second sentence as written but for its stop, when it opens on a part
+  of the body (the part, or "your" or "the" and at most one word before it)
+  and holds none of "both", "two", "together", "each".
+- `lib/posts/part-fix.ts`: `secondFault` reads it; it weighs 1, as a plain
+  result does, and once for both; its records are `wink:` ones.
+  `lib/posts/prompt.ts`: `asked` gets `onePart?: string`, its line under
+  `### Asked again` (in place of the plain one): `Its second sentence is about
+  one part of the body: "…". Its new answer ends on a wink about the two of
+  them together.` `lib/posts/run.ts`: the second ask passes it.
+- Tests: `onePart` in `tests/unit/posts-plain.test.ts` ("Your shoulders
+  finally drop away from your ears", "Shoulders…", "Your tired backs…"; not
+  "Both of you leave the mountain tracks behind on the tables.", not a
+  dayOut post); the part-fix test (asked again, replaced, the record) and
+  the prompt line.
+
+### Task 13: The first sentence: "with a" and the photo
+
+- `lib/posts/clear-structure.ts`: `shortFirstSentence` takes out "for" or
+  "with", then "a", "an", "the" or "your", and the treatment's name;
+  `photoOutOfFirstSentence(answer: string, treatments: readonly string[]):
+  { answer: string; taken: string | null }`: after the first sentence's first
+  "your", the first "with" or "to" whose words to the sentence's end hold
+  the photo's words (`photoWords`) goes with them, the stop kept.
+- `lib/posts/checks.ts`: `clearCaption` takes the photo out before the name,
+  and records `{ field: 'photo', reason: 'post-1: "with warm oil" taken out' }`.
+- Tests (`tests/unit/posts-clear-structure.test.ts`, the checks test): the
+  spec's examples; "A therapist comes with warm oil to your villa." stays;
+  "to your villa" never goes; a treatment's name is no photo.
+
+### Task 14: The recordings, the review and the PR
+
+- Asked with the addition: about 10 to 14 Flash-Lite requests.
+- Record Sen and Svarga: plan, offer, Christmas, then new texts.
+- Replay tests: versions `posts-29`; no couple wink opens on a part of the
+  body, no answer ends on a plain result, no answer describes its photo,
+  unless its records hold a miss; no first sentence past 12 words unless code
+  recorded it.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.

@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-12T16:01:48Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-13T12:22:49Z }
 date: "2026-12-12"
 ---
 
@@ -341,6 +341,69 @@ approve this addition, they answered "please do these fixes in a new PR".
   first sentence passes 12 words unless code recorded it. The maintainer
   reads them before the PR is merged.
 
+### Amended after the posts-29 recordings
+
+Amended 2026-12-13. The `posts-29` recordings of Sen and Svarga (plan, offer
+and Christmas offer: 12 posts, 9 requests) still showed both faults, and the
+photo was back in two answers:
+
+- Sen's couple post ended on "Your shoulders finally drop away from your
+  ears": the model left the `twoOfYou` rule aside, and code read "from" and
+  "ears" as other words.
+- Svarga's laptop answer opened on "A therapist comes to your hotel tonight
+  with a Balinese Lulur Scrub & Massage." (13 words): code takes the name
+  out only after "for".
+- Two of Sen's offer answers kept the photo: "…hotel room with warm oil." and
+  "…apartment to stretch your muscles.". The first one's second text was
+  better ("Your fingers can finally drop the keyboard and stretch out"), but
+  code read the guest's own fingers stretching as the therapist's; the
+  second one's said "with a mat".
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **A couple wink about one part of the body is asked again.** In a
+  `twoOfYou` post, an answer whose second sentence opens on a part of the
+  guest's body ("Shoulders…", "Your shoulders…", "Your tired backs…": the
+  part, or "Your" or "The" and at most one word before it), and holds none
+  of "both", "two", "together" and "each", is asked for once more, within its
+  one second request, which says: `Its second sentence is about one part of
+  the body: "Your shoulders finally drop away from your ears". Its new answer
+  ends on a wink about the two of them together.` It counts as a plain
+  result does: the same `wink:` records, the same log counts, the same
+  weight when a fresh text is weighed against the first. *Claude's call.*
+- **A plain result, read wider.** One word may stand between "your" and the
+  part ("your hiking legs"), "stretch out" is a plain result, and "away from
+  your ears" belongs to the drop: "Your shoulders finally drop away from your
+  ears" and "Your hiking legs can finally stretch out" are asked again. The
+  13 winks the maintainer read on 2026-12-12 still aren't. *Claude's call.*
+- **"With a" too.** In a first sentence past 12 words, code takes out "with
+  a", "with an", "with the" or "with your" and the treatment's name after it,
+  as it does after "for": "A therapist comes to your hotel tonight with a
+  Balinese Lulur Scrub & Massage." (13 words) becomes "A therapist comes to
+  your hotel tonight." (7). *Claude's call.*
+- **Code takes the photo out of the first sentence.** After the guest's
+  place ("your An Thuong hotel room"), a closing phrase of the first sentence
+  that starts with "with" or "to" and holds the photo's words goes, to the
+  sentence's end, whatever the sentence's length: "A therapist comes to your
+  An Thuong hotel room with warm oil." becomes "A therapist comes to your An
+  Thuong hotel room.", and "…to your My Khe apartment to stretch your
+  muscles." becomes "…to your My Khe apartment.". Code records `photo:
+  post-1: "with warm oil" taken out`. What the answer still holds of the
+  photo is asked for again, as before. *Claude's call.*
+- **The guest's own body is no photo.** Read back to the start of its
+  sentence, a part of the guest's body before "stretch", "press", "knead" or
+  "kneel" makes the word the guest's: "Your fingers can finally drop the
+  keyboard and stretch out" describes no photo; "A therapist comes to your
+  apartment to stretch your muscles" still does. *Claude's call.*
+- **Testing.** Sen's and Svarga's plans, offers, Christmas offers and new
+  texts are recorded once more, asked first: about 10 to 14 Flash-Lite
+  requests, no image. No couple wink opens on a part of the body, no answer
+  ends on a plain result and no answer describes its photo, unless its
+  records hold a miss; no first sentence passes 12 words unless code
+  recorded it. The maintainer reads them before the PR is merged.
+
 ## Acceptance criteria
 
 ```gherkin
@@ -433,6 +496,29 @@ Scenario: A stray line after a one-sentence answer (amended 2026-12-12)
   Given the model writes "A therapist comes to your villa. 😊" and, on the next line, "Message us on WhatsApp to book."
   When the post is checked
   Then the line goes, as any paragraph past the answer
+
+Scenario: A couple wink about one part of the body (amended 2026-12-13)
+  Given Sen's twoOfYou post, whose answer ends "Your shoulders finally drop away from your ears."
+  When code asks once more
+  Then the request holds 'Its second sentence is about one part of the body: "Your shoulders finally drop away from your ears". Its new answer ends on a wink about the two of them together.'
+  And an answer ending "Both of you leave the mountain tracks behind on the tables." is never asked again
+
+Scenario: The photo out of the first sentence (amended 2026-12-13)
+  Given the answer "A therapist comes to your An Thuong hotel room with warm oil. Your fingers can finally stop typing."
+  When the post is checked
+  Then its answer reads "A therapist comes to your An Thuong hotel room. Your fingers can finally stop typing."
+  And the records hold 'photo: post-1: "with warm oil" taken out'
+  And no second request is made for it
+
+Scenario: The guest's own fingers (amended 2026-12-13)
+  When an answer is "A therapist comes to your An Thuong room tonight. Your fingers can finally drop the keyboard and stretch out."
+  Then it describes no photo
+
+Scenario: A treatment after "with" (amended 2026-12-13)
+  Given the first sentence "A therapist comes to your hotel tonight with a Balinese Lulur Scrub & Massage." (13 words)
+  When the post is checked
+  Then it reads "A therapist comes to your hotel tonight."
+  And the records hold "words: post-1: treatment taken out of a first sentence of 13 words"
 ```
 
 ## Known limits
