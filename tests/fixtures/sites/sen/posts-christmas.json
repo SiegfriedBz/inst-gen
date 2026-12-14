@@ -578,5 +578,116 @@
         }
       ]
     }
-  }
+  },
+  "fixes": [
+    {
+      "modelId": "gemini-3.5-flash-lite",
+      "promptVersion": "posts-29",
+      "partials": [
+        {
+          "posts": []
+        },
+        {
+          "posts": [
+            {
+              "id": "post-1",
+              "caption": "Christmas offer: 10% off our "
+            }
+          ]
+        },
+        {
+          "posts": [
+            {
+              "id": "post-1",
+              "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸\n\nTired hands and stiff arms after days on your laptop?"
+            }
+          ]
+        },
+        {
+          "posts": [
+            {
+              "id": "post-1",
+              "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸\n\nTired hands and stiff arms after days on your laptop? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles"
+            }
+          ]
+        },
+        {
+          "posts": [
+            {
+              "id": "post-1",
+              "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸\n\nTired hands and stiff arms after days on your laptop? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊",
+              "hashtags": [
+                "danang",
+                "massage",
+                "viet"
+              ]
+            }
+          ]
+        },
+        {
+          "posts": [
+            {
+              "id": "post-1",
+              "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸\n\nTired hands and stiff arms after days on your laptop? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊",
+              "hashtags": [
+                "danang",
+                "massage",
+                "vietnamesemassage",
+                "wellness"
+              ],
+              "altText": "A man lies face down on a massage bed"
+            }
+          ]
+        },
+        {
+          "posts": [
+            {
+              "id": "post-1",
+              "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸\n\nTired hands and stiff arms after days on your laptop? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊",
+              "hashtags": [
+                "danang",
+                "massage",
+                "vietnamesemassage",
+                "wellness"
+              ],
+              "altText": "A man lies face down on a massage bed in a bright hotel room while a therapist works on his arms with oil.",
+              "storyText": "Christmas offer: "
+            }
+          ]
+        },
+        {
+          "posts": [
+            {
+              "id": "post-1",
+              "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸\n\nTired hands and stiff arms after days on your laptop? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊",
+              "hashtags": [
+                "danang",
+                "massage",
+                "vietnamesemassage",
+                "wellness"
+              ],
+              "altText": "A man lies face down on a massage bed in a bright hotel room while a therapist works on his arms with oil.",
+              "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "posts": [
+          {
+            "id": "post-1",
+            "caption": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸\n\nTired hands and stiff arms after days on your laptop? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊",
+            "hashtags": [
+              "danang",
+              "massage",
+              "vietnamesemassage",
+              "wellness"
+            ],
+            "altText": "A man lies face down on a massage bed in a bright hotel room while a therapist works on his arms with oil.",
+            "storyText": "Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage 🌸"
+          }
+        ]
+      }
+    }
+  ]
 }

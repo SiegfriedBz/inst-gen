@@ -700,3 +700,33 @@ describe('the four requests, replayed', () => {
     });
   });
 });
+
+// docs/specs/posts/answer-wink, amended for questions past 12 words and after
+// the question requests: Sen's offer question loses "of work", with no second
+// request; its Christmas question, still long after it, takes the model's.
+describe('the question requests, replayed', () => {
+  test('sen, offer: "of work" out of the question, with no second request', {
+    timeout: 20_000,
+  }, async () => {
+    const { result } = await replayed('sen', 'offer');
+    expect(result.posts[0].caption).toContain(
+      'Stiff arms and hands after days on your laptop in Da Nang? 🌸\n\n🛵 A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: "of work" taken out of a question of 14 words',
+    });
+    expect(result.dropped.filter((d) => d.reason.includes('a question of'))).toHaveLength(1);
+  });
+
+  test("sen, christmas: the model's question", { timeout: 20_000 }, async () => {
+    const { result } = await replayed('sen', 'christmas');
+    expect(result.posts[0].caption).toContain(
+      'Tired hands and stiff arms after days on your laptop? 🌸\n\n🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: asked again (a question of 13 words)',
+    });
+  });
+});
