@@ -295,6 +295,8 @@ describe('newTextsPrompt', () => {
   });
 
   // docs/specs/posts/answer-wink, amended after the second posts-29 recordings.
+  // After a line that asks for a new wink, the words line keeps its first
+  // form: there is no wink to keep, and nothing to say again.
   it('asks again for an answer with a sentence past 12 words, after the other lines', () => {
     const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
       plain: 'Your shoulders finally drop',
@@ -308,7 +310,9 @@ describe('newTextsPrompt', () => {
     );
   });
 
-  it('asks again for a long sentence alone', () => {
+  // Amended after the first of the four requests: asked for shorter
+  // sentences only, the model dropped the wink.
+  it('asks again for a long sentence alone, and for its wink to stay', () => {
     const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
       long: {
         words: 13,
@@ -316,7 +320,7 @@ describe('newTextsPrompt', () => {
       },
     });
     expect(text).toContain(
-      '### Asked again\nIts answer has a sentence of 13 words: "A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight". Each sentence of its new answer has at most 12 words.',
+      '### Asked again\nIts answer has a sentence of 13 words: "A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.',
     );
   });
 

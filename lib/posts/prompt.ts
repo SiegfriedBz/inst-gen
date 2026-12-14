@@ -349,7 +349,7 @@ export function newTextsUserText(
     const story = other.storyText ? `\nStory text: ${storyShown(other.storyText, offer)}` : '';
     text = `${text}\n\n### Other post\nCaption: ${captionShown(other.caption, offer)}${story}`;
   }
-  const again = [
+  const wink = [
     ...(asked?.photo?.length
       ? [
           `Its answer says what the photo shows: ${quoted(asked.photo)}. Its new answer names none of it, and its second sentence is a wink.`,
@@ -367,11 +367,21 @@ export function newTextsUserText(
             `Its second sentence is a plain result, no wink: ${quoted([asked.plain])}. Its new answer ends on a wink.`,
           ]
         : []),
-    // A sentence past the 12 words asked for (amended after the second
-    // posts-29 recordings).
+  ];
+  // A sentence past the 12 words asked for (amended after the second
+  // posts-29 recordings). Asked for shorter sentences only, the model dropped
+  // the wink (the first of the four requests, 2026-12-13): alone, the line
+  // asks for it to stay; after a line that asks for a new wink, there is none
+  // to keep, and nothing to say again.
+  const shorter =
+    wink.length > 0
+      ? `Each sentence of its new answer has at most ${POSTS_LIMITS.sentenceAsked} words.`
+      : `Its new answer says the same in sentences of at most ${POSTS_LIMITS.sentenceAsked} words, and still ends on a wink.`;
+  const again = [
+    ...wink,
     ...(asked?.long
       ? [
-          `Its answer has a sentence of ${asked.long.words} words: ${quoted([asked.long.sentence])}. Each sentence of its new answer has at most ${POSTS_LIMITS.sentenceAsked} words.`,
+          `Its answer has a sentence of ${asked.long.words} words: ${quoted([asked.long.sentence])}. ${shorter}`,
         ]
       : []),
   ];

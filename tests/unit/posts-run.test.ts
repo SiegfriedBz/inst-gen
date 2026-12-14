@@ -1341,7 +1341,7 @@ describe('a text that names another part of the body than its image', () => {
     expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
     expect(calls[0].text).not.toContain('### Asked again');
     expect(calls[1].text).toContain(
-      '### Asked again\nIts answer has a sentence of 15 words: "Your board takes a well-earned break on the rack while your muscles do the same". Each sentence of its new answer has at most 12 words.',
+      '### Asked again\nIts answer has a sentence of 15 words: "Your board takes a well-earned break on the rack while your muscles do the same". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.',
     );
     expect(result.dropped).toContainEqual({
       field: 'words',
