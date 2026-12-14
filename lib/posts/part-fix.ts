@@ -36,6 +36,10 @@ export type FixOptions = {
   take?: () => Promise<boolean>;
   // The owner's request: no second request once it is gone.
   signal: AbortSignal;
+  // The fresh question with the first answer and story text, checked as
+  // second answers are; null when there is none (docs/specs/posts/
+  // answer-wink, amended after the second final review).
+  withQuestionOf?: (first: Post, fresh: Post, other: Post | undefined) => Post | null;
 };
 
 // One ask, ended when its time is up or the owner is gone. Null for an ask
@@ -166,8 +170,20 @@ export async function fixParts(
       !!fresh &&
       !partFault(fresh, opts.treatments) &&
       (!!fault || flatness(fresh, opts.treatments) < flatness(post, opts.treatments));
-    if (fresh && fits) {
-      out[i] = fresh;
+    // Asked again for its question alone, a post whose fresh text doesn't
+    // fit tries the fresh question with its first answer (amended after the
+    // second final review): the model rewrites the answer it was asked to
+    // keep.
+    const alone = !!question && !fault && !photo && !plain && !long;
+    const spliced =
+      fresh && !fits && alone ? (opts.withQuestionOf?.(post, fresh, other) ?? null) : null;
+    const splicedFits =
+      !!spliced &&
+      !partFault(spliced, opts.treatments) &&
+      flatness(spliced, opts.treatments) < flatness(post, opts.treatments);
+    const kept = fits ? fresh : splicedFits ? spliced : null;
+    if (kept) {
+      out[i] = kept;
       replaced.push(post.id);
     }
     if (fault) {

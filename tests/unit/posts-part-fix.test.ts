@@ -695,6 +695,61 @@ describe('fixParts, for a question past 12 words', () => {
     });
   });
 
+  // Amended after the second final review: asked again for its question
+  // alone, a post whose fresh answer doesn't fit keeps its first answer under
+  // the fresh question.
+  const PHOTO_ANSWER =
+    '🛵 A therapist comes to your hotel room. She kneels beside you on a floor mattress 😊';
+  const firstQuestionOf = (fresh: Post) => fresh.caption.split('\n\n')[0];
+  const splicing = () =>
+    vi.fn((first: Post, fresh: Post) => ({
+      ...first,
+      caption: `${firstQuestionOf(fresh)}\n\n${ANSWER}`,
+    }));
+
+  it('takes the fresh question with the first answer when the fresh answer names the photo', async () => {
+    const ask = vi.fn(
+      answers({
+        caption: `Tired arms and hands after laptop days in Da Nang? 🌸\n\n${PHOTO_ANSWER}`,
+        storyText: STORY,
+      }),
+    );
+    const withQuestionOf = splicing();
+    const out = await fixParts([long()], opts(ask, { withQuestionOf }));
+    expect(withQuestionOf).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(
+      `Tired arms and hands after laptop days in Da Nang? 🌸\n\n${ANSWER}`,
+    );
+    expect(out.replaced).toEqual(['post-1']);
+    expect(out.dropped).toEqual([
+      { field: 'words', reason: 'post-1: asked again (a question of 14 words)' },
+    ]);
+    expect(out.photoMisses).toBe(0);
+  });
+
+  it('keeps a fresh text that fits whole, and splices nothing', async () => {
+    const withQuestionOf = splicing();
+    const out = await fixParts([long()], opts(vi.fn(answers(SHORT)), { withQuestionOf }));
+    expect(withQuestionOf).not.toHaveBeenCalled();
+    expect(out.posts[0].caption).toBe(SHORT.caption);
+  });
+
+  it('never splices a post asked again for more than its question', async () => {
+    const first = post({
+      id: 'post-1',
+      caption: `Stiff arms and hands after days of work on your laptop in Da Nang? 🌸\n\n${PHOTO_ANSWER}`,
+      storyText: STORY,
+      setup: laptop,
+    });
+    const withQuestionOf = splicing();
+    const out = await fixParts(
+      [first],
+      opts(vi.fn(answers({ caption: first.caption, storyText: STORY })), { withQuestionOf }),
+    );
+    expect(withQuestionOf).not.toHaveBeenCalled();
+    expect(out.posts[0]).toEqual(first);
+  });
+
   it('keeps the first text when the second question is as long', async () => {
     const ask = vi.fn(
       answers(

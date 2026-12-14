@@ -28,7 +28,8 @@ import { postsModelInput, profileHash } from './input';
 import type { PostsLog } from './log';
 import { longQuestion, longSentence } from './long-sentence';
 import type { Offer } from './offer';
-import { fixParts, type SecondAsk, secondFault } from './part-fix';
+import { paragraphsOf } from './paragraphs';
+import { type FixOptions, fixParts, type SecondAsk, secondFault } from './part-fix';
 import { treatmentNames } from './parts';
 import { photoFault } from './photo';
 import { onePart, plainResult } from './plain';
@@ -113,7 +114,11 @@ type Step<T> = {
   beside?: Post;
 };
 
-type Second = { ask: SecondAsk; records: Map<string, Dropped[]> };
+type Second = {
+  ask: SecondAsk;
+  records: Map<string, Dropped[]>;
+  withQuestionOf?: FixOptions['withQuestionOf'];
+};
 
 const keyOf = (d: Dropped) => `${d.field}\u0000${d.reason}`;
 
@@ -159,7 +164,38 @@ function secondAsk(
     );
     return fresh;
   };
-  return { ask, records };
+  // The fresh question with the first answer and story text, checked as a
+  // second answer is, its records the post's (docs/specs/posts/answer-wink,
+  // amended after the second final review).
+  const withQuestionOf = (first: Post, fresh: Post, other: Post | undefined): Post | null => {
+    const at = first.offer ? 1 : 0;
+    const question = paragraphsOf(fresh.caption)[at];
+    const parts = paragraphsOf(first.caption);
+    if (!question || parts.length < at + 2) return null;
+    const caption = [...parts.slice(0, at), question, ...parts.slice(at + 1)].join('\n\n');
+    const answer = {
+      id: first.id,
+      caption,
+      hashtags: first.hashtags,
+      altText: first.altText,
+      storyText: first.storyText ?? '',
+    };
+    try {
+      const checked = checkSecondTexts({ posts: [answer] }, first, other, body.profile, body.offer);
+      const [spliced] = checked.posts;
+      const together = new Set(
+        batchRecords(other ? [spliced, other] : [spliced], body.profile).map(keyOf),
+      );
+      records.set(
+        first.id,
+        checked.dropped.filter((d) => !together.has(keyOf(d))),
+      );
+      return spliced;
+    } catch {
+      return null;
+    }
+  };
+  return { ask, records, withQuestionOf };
 }
 
 // Code's records once a second request replaced a text
@@ -289,6 +325,7 @@ async function* run<T>(
       ? await fixParts(checked.posts, {
           treatments,
           ask: step.second.ask,
+          withQuestionOf: step.second.withQuestionOf,
           msLeft: () => deadline - Date.now(),
           take: deps.takeFix,
           signal,
@@ -491,6 +528,7 @@ export function streamNewTexts(
         ? {
             second: {
               records: second.records,
+              withQuestionOf: second.withQuestionOf,
               ask: async (fresh: Post, _alone: Post | undefined, s: AbortSignal) => {
                 const again = await second.ask(fresh, body.other, s);
                 const old =

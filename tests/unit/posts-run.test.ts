@@ -1478,6 +1478,32 @@ describe('a text that names another part of the body than its image', () => {
     });
   });
 
+  // Amended after the second final review.
+  test('a fresh answer naming the photo leaves the fresh question over the first answer', async () => {
+    const ANSWER = 'A therapist comes to your Canggu villa. The storm stays outside.';
+    const LONG = {
+      caption: `Grey skies over Canggu tonight, and no plans at all to go out in the rain? 🌸\n\n${ANSWER}`,
+      storyText: 'Grey skies? We come to you 🌸',
+    };
+    const PHOTO = {
+      caption:
+        'Grey skies over Canggu, and no plans to go out? 🌸\n\nA therapist comes to your Canggu villa. She kneels beside you on a floor mattress.',
+      storyText: LONG.storyText,
+    };
+    const { model } = counting(planOf([{ ...modelPost(0), ...LONG }, modelPost(1)]), [
+      second('post-1', PHOTO),
+    ]);
+    const result = finalOf(await drain(streamPlan(body(), deps(model), signal())));
+    expect(result.posts[0].caption).toBe(
+      'Grey skies over Canggu, and no plans to go out? 🌸\n\n🛵 A therapist comes to your Canggu villa. The storm stays outside 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: asked again (a question of 16 words)',
+    });
+    expect(result.dropped.filter((d) => d.field === 'photo')).toEqual([]);
+  });
+
   test('"Write new texts" keeps a text that still names another part, with its note', async () => {
     const { model, calls } = counting(second('a', LEGS), [second('a', LEGS)]);
     const [fresh] = finalOf(
