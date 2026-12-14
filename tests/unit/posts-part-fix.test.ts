@@ -671,6 +671,30 @@ describe('fixParts, for a question past 12 words', () => {
     expect(counts(out)).toEqual({ wordsFixes: 1, wordsMisses: 0 });
   });
 
+  it('fixes a long question and a photo word in one request, each recorded', async () => {
+    const PHOTO_ANSWER =
+      '🛵 A therapist comes to your hotel room. She kneels beside you on a floor mattress 😊';
+    const first = post({
+      id: 'post-1',
+      caption: `Stiff arms and hands after days of work on your laptop in Da Nang? 🌸\n\n${PHOTO_ANSWER}`,
+      storyText: STORY,
+      setup: laptop,
+    });
+    const ask = vi.fn(answers(SHORT));
+    const out = await fixParts([first], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(SHORT.caption);
+    expect(out.dropped).toEqual([
+      { field: 'photo', reason: 'post-1: asked again ("kneels", "mattress")' },
+      { field: 'words', reason: 'post-1: asked again (a question of 14 words)' },
+    ]);
+    expect({ photoFixes: out.photoFixes, ...counts(out) }).toEqual({
+      photoFixes: 1,
+      wordsFixes: 1,
+      wordsMisses: 0,
+    });
+  });
+
   it('keeps the first text when the second question is as long', async () => {
     const ask = vi.fn(
       answers(

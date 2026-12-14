@@ -372,6 +372,26 @@ describe('newTextsPrompt', () => {
     );
   });
 
+  it('asks for a long sentence, then a long question, its answer not kept', () => {
+    // Svarga's recorded surf answer: two sentences, the second of 15 words.
+    const WINK = 'Your board takes a well-earned break on the rack while your muscles do the same';
+    const caption = `Tight back from surfing the waves off Pererenan today? 🌸\n\n🛵 A therapist comes directly to your Canggu villa. ${WINK} 😊`;
+    const text = newTextsUserText(
+      input,
+      post({ id: 'post-1', setup, caption }),
+      undefined,
+      undefined,
+      {
+        long: { words: 15, sentence: WINK },
+        question: { words: 14, question: LONG_QUESTION },
+      },
+    );
+    expect(text).toContain(
+      `### Asked again\nIts answer has a sentence of 15 words: "${WINK}". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.\nIts question has 14 words: "${LONG_QUESTION}". Its new question asks the same in at most 12 words.`,
+    );
+    expect(text).not.toContain('its answer stays as it is');
+  });
+
   it("gives an offer post's line", () => {
     const text = newTextsUserText(
       input,

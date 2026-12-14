@@ -1445,6 +1445,39 @@ describe('a text that names another part of the body than its image', () => {
     expect(entries[0]).toMatchObject({ wordsFixes: 1, wordsMisses: 0 });
   });
 
+  test('"Write new texts" asks again for a question past 12 words', async () => {
+    const BOARD = 'A therapist comes to your Canggu villa. Your board gets the afternoon off too.';
+    const LONG = {
+      caption: `Stiff back after a long day of surfing the big waves at Echo Beach in Canggu? 🌸\n\n${BOARD}`,
+      storyText: BACK.storyText,
+    };
+    const SHORT = {
+      caption: `Sore back after the surf at Echo Beach? 🌸\n\n${BOARD}`,
+      storyText: BACK.storyText,
+    };
+    const { model, calls } = counting(second('a', LONG), [second('a', SHORT)]);
+    const result = finalOf(
+      await drain(
+        streamNewTexts(
+          { profile: svargaProfile(), post: backPost('a'), other: backPost('b') },
+          deps(model),
+          signal(),
+        ),
+      ),
+    );
+    expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(calls[1].text).toContain(
+      'Its question has 16 words: "Stiff back after a long day of surfing the big waves at Echo Beach in Canggu?". Its new question asks the same in at most 12 words, and its answer stays as it is.',
+    );
+    expect(result.posts[0].caption.startsWith('Sore back after the surf at Echo Beach? 🌸')).toBe(
+      true,
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'a: asked again (a question of 16 words)',
+    });
+  });
+
   test('"Write new texts" keeps a text that still names another part, with its note', async () => {
     const { model, calls } = counting(second('a', LEGS), [second('a', LEGS)]);
     const [fresh] = finalOf(
