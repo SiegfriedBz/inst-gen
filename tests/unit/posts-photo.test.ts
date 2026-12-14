@@ -218,14 +218,21 @@ describe('photoWords, whose it is', () => {
     expect(photoWords('Your shoulders melt as warm thumbs press in.')).toEqual(['thumbs']);
   });
 
-  // The final review of 2026-12-14: right after "to", a photo verb is the
-  // therapist's, unless the guest's part of the body comes before it.
-  it('finds a photo verb after "to", whatever "your" stands before it', () => {
+  // The final review of 2026-12-14, amended after the second: when the
+  // therapist opens its sentence, a photo verb is hers, whatever "your"
+  // stands before it, unless the guest's part of the body does.
+  it('finds a photo verb when the therapist opens its sentence', () => {
     expect(photoWords('She comes to your villa to knead your shoulders.')).toEqual(['knead']);
+    expect(photoWords('She comes to your villa and kneads your shoulders.')).toEqual(['kneads']);
     expect(photoWords('A therapist comes to your apartment to stretch your muscles.')).toEqual([
       'stretch',
     ]);
+  });
+
+  it("leaves the guest's own turn to stretch, with no therapist in the sentence", () => {
     expect(photoWords('Your legs get to stretch out.')).toEqual([]);
+    expect(photoWords('Your turn to stretch out.')).toEqual([]);
+    expect(photoWords('Your chance to press snooze.')).toEqual([]);
   });
 
   it('still finds the therapist acting on the guest', () => {
