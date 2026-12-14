@@ -98,6 +98,16 @@
   sentence of 15 words.
 - Spent on this branch: 22 Flash-Lite requests, no image. 2026-12-13: 9, 9,
   then 2 (one cut); 2026-12-14: 2. The maintainer's 4 are used up.
+- 2026-12-14: after the final review, the maintainer asked for the review's
+  minor findings and for questions within 12 words, here. Claude's call: both
+  on this branch, in this PR, as two additions to this spec ("Amended after
+  the final review", "Amended for questions past 12 words"), approved
+  together ("Yes, approve both") with 2 requests to test, 1 more only for a
+  cut one.
+- 2026-12-14, Claude's call: the prompt test "asks again for a long sentence
+  alone, and for its wink to stay" now gives its post Svarga's recorded
+  two-sentence caption; the helper's default caption had no answer, so the
+  one-sentence wording applied.
 
 ## RED
 
@@ -225,6 +235,28 @@ Task 19, "brings a":
       Tests  2 failed | 42 passed (44)
 ```
 
+Task 21, a second answer may keep its question:
+
+```
+ Test Files  2 failed (2)
+      Tests  4 failed | 194 passed (198)
+```
+
+Task 22, the final review's minor findings:
+
+```
+ Test Files  4 failed (4)
+      Tests  7 failed | 198 passed (205)
+```
+
+Task 23, a question past 12 words (`longQuestion is not a function`, and no
+request line or record yet):
+
+```
+ Test Files  4 failed (4)
+      Tests  9 failed | 209 passed (218)
+```
+
 ## GREEN
 
 Task 1:
@@ -344,6 +376,32 @@ With the `posts-29` recordings and their tests:
 ```
  Test Files  147 passed (147)
       Tests  2815 passed (2815)
+```
+
+Task 21:
+
+```
+ Test Files  147 passed (147)
+      Tests  2822 passed (2822)
+```
+
+Task 22:
+
+```
+ Test Files  147 passed (147)
+      Tests  2831 passed (2831)
+```
+
+Task 23:
+
+```
+ Test Files  4 passed (4)
+      Tests  218 passed (218)
+```
+
+```
+ Test Files  147 passed (147)
+      Tests  2840 passed (2840)
 ```
 
 ## The recordings
