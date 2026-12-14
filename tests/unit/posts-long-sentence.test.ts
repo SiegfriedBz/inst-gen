@@ -126,6 +126,21 @@ describe('longQuestion', () => {
     ).toBeNull();
   });
 
+  // The final review of the question rule (2026-12-14): an offer post with
+  // no question has its answer right after its line.
+  it('reads no question in an offer post that has none', () => {
+    expect(
+      longQuestion(
+        post({
+          setup: laptop,
+          offer: true,
+          caption:
+            '10% off our 90-minute Thai Massage, until Monday 14 December 🌸\n\n🛵 A therapist comes to your hotel room after all those very long days of work on it. Your laptop can wait 😊',
+        }),
+      ),
+    ).toBeNull();
+  });
+
   it("reads an offer post's question after its lines, never the lines", () => {
     const lines =
       '🎄 Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage, from 1 to 14 December 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December';

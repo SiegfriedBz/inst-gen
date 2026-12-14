@@ -28,10 +28,13 @@ export function longSentence(post: Post): { words: number; sentence: string } | 
 // A reason post's question when it passes 12 words, as written but for its
 // emoji, with its count (docs/specs/posts/answer-wink, amended for questions
 // past 12 words): an offer post's after its lines. Null for a post with no
-// reason, and for a question of 12 words or fewer.
+// reason, for a question of 12 words or fewer, and for a sentence that asks
+// nothing: an offer post with no question has its answer there (the final
+// review of 2026-12-14).
 export function longQuestion(post: Post): { words: number; question: string } | null {
   if (!post.setup?.reason) return null;
   const question = captionTexts(post).question.trim();
+  if (!question.endsWith('?')) return null;
   const words = question.match(WORD)?.length ?? 0;
   return words > POSTS_LIMITS.sentenceAsked ? { words, question } : null;
 }

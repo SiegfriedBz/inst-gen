@@ -76,8 +76,9 @@ const noWink = (post: Post): string | null => onePart(post) ?? plainResult(post)
 
 // A post code asks for once more: its text names another part of the body
 // than its image, its answer describes its photo, its answer ends on no
-// wink, or a sentence of its answer passes 12 words. A new attempt holds
-// back the posts this reads, and the second request asks for the same ones.
+// wink, a sentence of its answer passes 12 words, or its question does. A new
+// attempt holds back the posts this reads, and the second request asks for
+// the same ones.
 export function secondFault(post: Post, treatments: readonly string[]): boolean {
   return (
     partFault(post, treatments) !== null ||
@@ -123,7 +124,9 @@ export async function fixParts(
   winkFixes: number;
   winkMisses: number;
   // Those for an answer with a sentence past 12 words, and the posts left
-  // with one (amended after the second posts-29 recordings).
+  // with one (amended after the second posts-29 recordings); a question past
+  // 12 words counts here too (amended for questions past 12 words), so a post
+  // with both counts twice for its one request.
   wordsFixes: number;
   wordsMisses: number;
   // The ids of the posts whose text was replaced: code's other records about
