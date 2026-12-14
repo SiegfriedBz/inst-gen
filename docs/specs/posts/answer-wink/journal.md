@@ -123,6 +123,14 @@
   offer question became "Stiff arms and hands after days on your laptop in
   Da Nang?" (12 words) from the recording, with no request.
 - Spent since: 3 Flash-Lite requests, no image; 25 on this branch.
+- 2026-12-14: a second fresh review, of the minor fixes and the question
+  rules, found one important fault: the question line ("its answer stays as
+  it is") contradicts the second request's system prompt ("reuse no
+  sentence"), which explains request 2. The spec was amended ("Amended after
+  the second final review"), approved ("Yes, approve it"): a post asked again
+  for its question alone keeps its first answer under the fresh question when
+  the fresh text doesn't fit, and a photo verb is the therapist's when the
+  therapist opens its sentence.
 
 ## RED
 
@@ -277,6 +285,20 @@ Task 25, "of work" out of a long question:
 ```
  Test Files  1 failed (1)
       Tests  2 failed | 49 passed (51)
+```
+
+The second review's offer post with no question:
+
+```
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+```
+
+Task 26, the first answer kept and the therapist opening the sentence:
+
+```
+ Test Files  3 failed (3)
+      Tests  4 failed | 151 passed (155)
 ```
 
 ## GREEN
@@ -440,6 +462,18 @@ With the question requests' recordings and their tests:
       Tests  2845 passed (2845)
 ```
 
+Task 26:
+
+```
+ Test Files  3 passed (3)
+      Tests  155 passed (155)
+```
+
+```
+ Test Files  147 passed (147)
+      Tests  2854 passed (2854)
+```
+
 ## The recordings
 
 `posts-28`, the 🛵 line as the owner sees it, under its question. None holds
@@ -595,6 +629,31 @@ knead your shoulders" missed in a second sentence (as on `develop`); the words
 line telling a one-sentence answer to "still" end on a wink; two sentence
 splitters; and `--second --record` with no second request dropping older
 ones.
+
+### The minor fixes and the question rules
+
+2026-12-14, a second fresh reviewer, on the commits after the first review:
+no critical finding, one important, ten minor ones, "Ready to merge? With
+fixes."
+
+- The important one, fixed after the spec was amended: the question line
+  asks the model to keep the answer, while the second request's system prompt
+  tells it to reuse no sentence; on Sen's offer post it rewrote the answer.
+  A post asked again for its question alone now keeps its first answer under
+  the fresh question when the fresh text doesn't fit.
+- Fixed with the same amendment: "Your turn to stretch out" and "Your chance
+  to press snooze" read as the photo (a verb after "to"), and "She comes to
+  your villa and kneads your shoulders" went unseen. A photo verb is now the
+  therapist's when the therapist opens its sentence.
+- Fixed with no change to the spec: an offer post with no question read its
+  answer as the question; Sen's offer recording kept a second request code no
+  longer makes (removed by hand, the recording otherwise the same); four
+  tests; stale comments; a scenario whose example code now shortens first.
+- Left as they are: an abbreviation ("Mt. Batur", "8 p.m.") splits a
+  question and hides its length, which is lenient only; "of work" is the
+  only phrase code cuts from a question; "8 p.m.!" keeps its "!".
+
+The eight recordings replay the same.
 
 ## The maintainer's verdict
 
