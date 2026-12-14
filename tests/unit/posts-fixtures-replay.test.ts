@@ -651,3 +651,47 @@ describe('recorded answers', () => {
     expect(photoMisses(result)).toEqual([]);
   });
 });
+
+// docs/specs/posts/answer-wink, amended after the first of the four requests
+// and after the last two: what the last requests left, replayed. Svarga's
+// laptop answer is shortened by code with no request; Sen's couple post
+// keeps its second answer, which kept its question; Svarga's surf post keeps
+// its first text, its sentence of 15 words recorded.
+describe('the four requests, replayed', () => {
+  test('svarga, plan: "brings a" treatment "to" becomes "comes to"', {
+    timeout: 20_000,
+  }, async () => {
+    const { result } = await replayed('svarga', 'plan');
+    expect(result.posts[1].caption).toContain(
+      '🛵 A therapist comes to your hotel room tonight. The screen stays closed as your arms and hands finally slow down 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-2: treatment taken out of a first sentence of 13 words',
+    });
+  });
+
+  test('sen, new texts: the second answer, its question kept', { timeout: 20_000 }, async () => {
+    const { result } = await replayedTexts('sen');
+    expect(result.posts[0].caption).toBe(
+      'Did both of you climb the Marble Mountains this afternoon? 🌺\n\n🛵 Two therapists arrive at your An Thuong hotel room. Both of you finally put the mountains down 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: asked again (a sentence of 15 words)',
+    });
+  });
+
+  test('svarga, new texts: the first text, its long sentence recorded', {
+    timeout: 20_000,
+  }, async () => {
+    const { result } = await replayedTexts('svarga');
+    expect(result.posts[0].caption).toContain(
+      'Your board takes a well-earned break on the rack while your muscles do the same 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: a sentence of 15 words',
+    });
+  });
+});
