@@ -547,6 +547,25 @@ describe("the photo out of the answer's first sentence", () => {
     ]);
   });
 
+  // The final review of 2026-12-14: a sentence that opened on "Your
+  // therapist" lost its place.
+  it('keeps the place after "Your therapist", and takes out the photo after it', () => {
+    const { answer, dropped } = answerOf(
+      'Tired legs after the rice terraces? 🌸\n\nYour therapist comes to your Canggu villa with warm oil. Your legs can finally forget the steps.',
+    );
+    expect(answer).toBe(
+      '🛵 Your therapist comes to your Canggu villa. Your legs can finally forget the steps 😊',
+    );
+    expect(takenOut(dropped)).toEqual([
+      { field: 'photo', reason: 'post-1: "with warm oil" taken out' },
+    ]);
+    expect(
+      answerOf(
+        'Tired legs after the rice terraces? 🌸\n\nYour therapist comes to you tonight to stretch your legs. The steps are behind you now.',
+      ).answer,
+    ).toBe('🛵 Your therapist comes to you tonight. The steps are behind you now 😊');
+  });
+
   it("leaves the place, a photo before it, and a treatment's name", () => {
     for (const first of [
       'A therapist comes to your Canggu villa tonight.',

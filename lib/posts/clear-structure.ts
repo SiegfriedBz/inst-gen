@@ -111,7 +111,9 @@ export function shortFirstSentence(
 // amended after the posts-29 recordings): after the guest's place, its first
 // "your", the first "with" or "to" whose words to the sentence's end hold the
 // photo's words goes with them, the stop kept: "…hotel room with warm oil."
-// becomes "…hotel room.". `taken` is what went, as the text wrote it.
+// becomes "…hotel room.". A "to" before "you" or "your" is the guest's place
+// itself, as in "Your therapist comes to your villa" (the final review,
+// 2026-12-14). `taken` is what went, as the text wrote it.
 export function photoOutOfFirstSentence(
   answer: string,
   treatments: readonly string[],
@@ -125,6 +127,7 @@ export function photoOutOfFirstSentence(
   joins.lastIndex = place;
   for (let join = joins.exec(body); join; join = joins.exec(body)) {
     const taken = body.slice(join.index).trim();
+    if (/^to\s+(?:you|your)\b/iu.test(taken)) continue;
     if (photoWords(taken, treatments).length === 0) continue;
     return { answer: answer.replace(first, `${body.slice(0, join.index)}${stop}`), taken };
   }
