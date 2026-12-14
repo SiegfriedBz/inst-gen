@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T09:52:43Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T10:08:08Z }
 date: "2026-12-12"
 ---
 
@@ -609,6 +609,46 @@ What changes, the prompt staying `posts-29`:
   words, with no second request; its Christmas post to the question the
   model gave.
 
+### Amended after the second final review
+
+Amended 2026-12-14. A second fresh review, of the minor fixes and the
+question rules, found no critical fault, one important and ten minor ones.
+Four minor ones were fixed with no change to this spec: an offer post with
+no question, a recorded request code no longer makes, four tests, and stale
+comments. Three things need this spec to change.
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **The first answer stays when only the question was asked.** The second
+  request's system prompt tells the model to reuse no sentence of the
+  caption, while the question line asks it to keep the answer: on Sen's
+  offer post it rewrote the answer, and its new wink named the photo. So for
+  a post asked again for its question alone whose fresh text doesn't fit,
+  code tries the fresh question with the first answer and story text, and
+  keeps that when it fits: its question within 12 words, naming no other
+  part. Code records it as asked again. A fresh text that fits whole is still
+  kept whole: Sen's Christmas question moved the place into its new answer.
+  *Claude's call.*
+- **A photo verb is the therapist's when the therapist opens its
+  sentence.** Since the final review, a photo verb right after "to" was the
+  therapist's: "Your turn to stretch out" and "Your chance to press snooze"
+  would be asked again for nothing, while "She comes to your villa and kneads
+  your shoulders" went unseen. Instead, when "she", "he", "therapist" or
+  "therapists" comes before a photo verb in its sentence, the verb is the
+  therapist's whatever "your" stands before it, unless a part of the guest's
+  body comes before it in its sentence. "A therapist comes to your apartment
+  to stretch your muscles" and "She comes to your villa and kneads your
+  shoulders" describe the photo; "Your turn to stretch out" and "Your legs
+  get to stretch out" don't. *Claude's call.*
+- **The scenario "A question past 12 words is asked again"** takes a
+  question code doesn't shorten: "Grey skies over Canggu tonight, and no plans
+  at all to go out in the rain?" (16 words). Sen's offer question now loses
+  "of work" first.
+- **Testing, no request.** Each change has a failing test first, and the
+  recordings replay as before.
+
 ## Acceptance criteria
 
 ```gherkin
@@ -751,11 +791,11 @@ Scenario: "Write new texts" still refuses the owner's question (amended 2026-12-
   Then the post keeps the first answer
 
 Scenario: A question past 12 words is asked again (amended 2026-12-14)
-  Given an offer post whose question is "Stiff arms and hands after days of work on your laptop in Da Nang?" (14 words)
+  Given a post whose question is "Grey skies over Canggu tonight, and no plans at all to go out in the rain?" (16 words)
   When code asks once more
-  Then the request holds 'Its question has 14 words: "Stiff arms and hands after days of work on your laptop in Da Nang?". Its new question asks the same in at most 12 words, and its answer stays as it is.'
+  Then the request holds 'Its question has 16 words: "Grey skies over Canggu tonight, and no plans at all to go out in the rain?". Its new question asks the same in at most 12 words, and its answer stays as it is.'
   And a fresh text whose question holds at most 12 words replaces it
-  And the records hold "words: post-1: asked again (a question of 14 words)"
+  And the records hold "words: post-1: asked again (a question of 16 words)"
 
 Scenario: "Brings a" stays when the guest doesn't follow (amended 2026-12-14)
   Given an answer that opens on "A therapist brings a Four-Hands Massage to life in your very own hotel room tonight."
@@ -772,6 +812,19 @@ Scenario: Code takes "of work" out of a long question (amended 2026-12-14)
   When code checks it
   Then its question is "Stiff arms and hands after days on your laptop in Da Nang?"
   And no second request is made for it
+
+Scenario: The first answer stays when only the question was asked (amended 2026-12-14)
+  Given a post asked again for its question alone, its answer "A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard."
+  And a fresh text whose question holds 10 words and whose answer names the photo: "Your keyboard fingers trade typing for warm oil"
+  When code weighs it
+  Then the post takes the fresh question with its first answer
+  And the records hold "words: post-1: asked again (a question of 14 words)"
+
+Scenario: A photo verb when the therapist opens the sentence (amended 2026-12-14)
+  Given an answer whose second sentence is "She comes to your villa and kneads your shoulders."
+  When code reads it
+  Then it describes its photo: "kneads"
+  And "Your turn to stretch out." describes none
 ```
 
 ## Known limits

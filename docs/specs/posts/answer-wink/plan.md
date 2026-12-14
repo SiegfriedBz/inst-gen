@@ -843,3 +843,34 @@ recorded; a question of 12 words keeps "of work"; "hours of work on a
 laptop" goes too. Replay pins: Sen's offer post opens on that question with
 no second request; its Christmas post on the model's.
 
+## Amendment after the second final review (2026-12-14)
+
+The spec's "Amended after the second final review", approved 2026-12-14. No
+request. Same branch, same PR.
+
+### Task 26: The first answer stays; the therapist opens the sentence
+
+**Files:** `lib/posts/part-fix.ts`, `lib/posts/run.ts`, `lib/posts/photo.ts`;
+tests `posts-part-fix`, `posts-run`, `posts-photo`.
+
+**Interfaces:**
+
+- `FixOptions` gains `withQuestionOf?: (first: Post, fresh: Post, other: Post
+  | undefined) => Post | null`: the fresh question with the first answer and
+  story text, checked as second answers are, its records the post's; null
+  when there is none. `fixParts` calls it only for a post asked again for its
+  question alone whose fresh text doesn't fit, and keeps what it gives when
+  that fits: no other part, less flat than the first.
+- `secondAsk` (run.ts) produces it; the run passes it with `ask`.
+- `guests` (photo.ts): for a photo verb, "your" no longer makes it the
+  guest's when "she", "he", "therapist" or "therapists" comes before it in
+  its sentence; the guest's part of the body still does. The rule for a verb
+  right after "to" goes.
+
+Tests first, each seen failing: "She comes to your villa and kneads your
+shoulders" finds "kneads"; "Your turn to stretch out" and "Your chance to
+press snooze" find nothing; a fresh answer naming the photo leaves the
+fresh question over the first answer, in `fixParts` and in a run; a fresh
+text that fits whole is never spliced; a post asked again for more than its
+question is never spliced.
+
