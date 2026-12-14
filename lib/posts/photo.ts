@@ -69,6 +69,11 @@ const NOT_PHOTO = new Set([
   'pressing matter',
   'pressing matters',
   'home stretch',
+  // The final review of 2026-12-14.
+  'press pause',
+  'presses pause',
+  'pressing pause',
+  'pressed pause',
   'your pillow',
   'temple stones',
   'stepping stones',
@@ -153,10 +158,14 @@ function nameWords(treatments: readonly string[]): Set<string>[] {
 // palms and thumbs: "your back gets two warm palms" (the final review,
 // 2026-12-14).
 function guests(words: readonly string[], i: number, far: boolean): boolean {
+  // Right after "to", a photo verb is the therapist's, whatever "your" stands
+  // before it: "comes to your villa to knead your shoulders" (the final
+  // review, 2026-12-14). Only the guest's part of the body makes it theirs.
+  const purpose = far && words[i - 1] === 'to';
   for (let k = i - 1; k >= (far ? 0 : Math.max(0, i - BACK)); k -= 1) {
     const word = words[k];
     if (word === '.' || word === ',' || THERAPIST.has(word)) return false;
-    if (word === 'your' && k >= i - BACK) return true;
+    if (word === 'your' && k >= i - BACK && !purpose) return true;
     // "your back", "your hiking legs": the part is the guest's.
     if (far && BODY.has(word) && (words[k - 1] === 'your' || words[k - 2] === 'your')) return true;
   }
