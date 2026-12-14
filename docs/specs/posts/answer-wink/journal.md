@@ -397,6 +397,33 @@ and hands finally put down the keys"; "Your legs forget the hours in the
 air"; "Your back forgives the waves"; "The storm stays outside"; new texts
 "Your surfboard gets a break while your spine stops keeping score".
 
+### `posts-29`, as code keeps them (2026-12-14)
+
+The follow-up's recordings, replayed through the branch's code: the 🛵 line
+as the owner sees it, under its question. No couple wink is about one part
+of the body, no answer ends on a plain result or describes its photo, and
+one sentence passes 12 words, recorded.
+
+| Post | Question | Answer | Code's records |
+|---|---|---|---|
+| Sen, plan, two of you | Did the two of you hike up the Marble Mountains today? 🌸 | 🛵 Two therapists come to your Da Nang hotel room this afternoon. You and your friend can compare notes on who needed it most 😊 | the treatment taken out of a first sentence of 15 words; a plain result asked again |
+| Sen, plan, first night | Stiff back after that long flight to Da Nang? 🌺 | 🛵 A therapist comes to your Son Tra apartment tonight. Your back lets go of the journey 😊 | |
+| Sen, offer, laptop | Stiff arms and hands after days of work on your laptop in Da Nang? 🌸 | 🛵 A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard 😊 | |
+| Sen, offer, day out | Tired legs after exploring the Marble Mountains in Da Nang? 🌺 | 🛵 A therapist comes to your apartment. Your legs get a good stretch after the stone steps 😊 | |
+| Sen, Christmas, laptop | Stiff arms and tired hands after days of work on your laptop in Da Nang? 🌸 | 🛵 A therapist comes to your hotel room. Your keyboard stays quiet while your muscles finally rest 😊 | "with warm natural oil" taken out |
+| Sen, Christmas, day out | Sore legs after climbing the Marble Mountains today? 🌸 | 🛵 A therapist comes to your Da Nang villa tonight. Your hiking boots stay by the door while your muscles stretch out 😊 | |
+| Sen, new texts, two of you | Did both of you climb the Marble Mountains this afternoon? 🌺 | 🛵 Two therapists arrive at your An Thuong hotel room. Both of you finally put the mountains down 😊 | a sentence of 15 words asked again |
+| Svarga, plan, day out | Stiff back after catching waves along Echo Beach? 🌸 | 🛵 A therapist comes to your Canggu villa. The board rests outside while your muscles forget the paddle out 😊 | the treatment taken out of a first sentence of 13 words |
+| Svarga, plan, laptop | Long hours on the laptop in Seminyak typing away? 🌺 | 🛵 A therapist comes to your hotel room tonight. The screen stays closed as your arms and hands finally slow down 😊 | "brings a" treatment "to" became "comes to" (13 words) |
+| Svarga, offer, staying in | Rain outside your Canggu villa tonight, and you would rather stay in? 🌼 | 🛵 A therapist comes to your Canggu villa room this evening. Your hands and arms get to rest while the rain falls outside 😊 | |
+| Svarga, offer, first night | Heavy legs after your long flight to Bali? 🌷 | 🛵 Two therapists come to your Seminyak hotel room tonight. Your legs finally forget the long hours in the air 😊 | |
+| Svarga, Christmas, day out | Stiff back after the surf at Echo Beach? 🌺 | 🛵 A therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit 😊 | |
+| Svarga, Christmas, staying in | Tired shoulders because it's raining outside and you stayed in? 🌺 | 🛵 Two therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break 😊 | |
+| Svarga, new texts, day out | Tight back from surfing the waves off Pererenan today? 🌸 | 🛵 A therapist comes directly to your Canggu villa. Your board takes a well-earned break on the rack while your muscles do the same 😊 | the treatment taken out of a first sentence of 14 words; a sentence of 15 words, kept: the last request named the shoulders on an image of the back |
+
+Seen on the way, out of scope: questions of 14 and 15 words (Sen's offer and
+Christmas laptop posts), the question keeping its own rule.
+
 ## The final review
 
 2026-12-12, a fresh reviewer on the whole branch: no critical finding, two
