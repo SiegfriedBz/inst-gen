@@ -1,5 +1,5 @@
 import type { Dropped, Post } from './batch';
-import { longSentence } from './long-sentence';
+import { longQuestion, longSentence } from './long-sentence';
 import { partFault, withPartFlags } from './parts';
 import { photoFault, quoted } from './photo';
 import { onePart, plainResult } from './plain';
@@ -83,16 +83,21 @@ export function secondFault(post: Post, treatments: readonly string[]): boolean 
     partFault(post, treatments) !== null ||
     photoFault(post, treatments) !== null ||
     noWink(post) !== null ||
-    longSentence(post) !== null
+    longSentence(post) !== null ||
+    longQuestion(post) !== null
   );
 }
 
 // How flat a text is: a photo word counts more than no wink, which counts
 // once whatever its kind; a sentence past 12 words counts as no wink does,
 // once, whatever else is wrong (amended after the second posts-29
-// recordings).
+// recordings), and so does a question past 12 words (amended for questions
+// past 12 words).
 const flatness = (post: Post, treatments: readonly string[]) =>
-  (photoFault(post, treatments) ? 2 : 0) + (noWink(post) ? 1 : 0) + (longSentence(post) ? 1 : 0);
+  (photoFault(post, treatments) ? 2 : 0) +
+  (noWink(post) ? 1 : 0) +
+  (longSentence(post) ? 1 : 0) +
+  (longQuestion(post) ? 1 : 0);
 
 // The posts in their order, one second request at a time: a fresh text that
 // fits replaces its post's caption and story text; anything else leaves the
@@ -142,6 +147,7 @@ export async function fixParts(
     const photo = photoFault(post, opts.treatments);
     const plain = noWink(post);
     const long = longSentence(post);
+    const question = longQuestion(post);
     // The time first, so nothing is taken from the pool for no request.
     const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
     const taken = worth() && (await (opts.take?.() ?? true));
@@ -204,6 +210,23 @@ export async function fixParts(
     if (still) {
       wordsMisses += 1;
       dropped.push({ field: 'words', reason: `${post.id}: a sentence of ${still.words} words` });
+    }
+    // And whether its question still passes 12 words (amended for questions
+    // past 12 words).
+    const stillQuestion = longQuestion(out[i]);
+    if (question && !stillQuestion) {
+      wordsFixes += 1;
+      dropped.push({
+        field: 'words',
+        reason: `${post.id}: asked again (a question of ${question.words} words)`,
+      });
+    }
+    if (stillQuestion) {
+      wordsMisses += 1;
+      dropped.push({
+        field: 'words',
+        reason: `${post.id}: a question of ${stillQuestion.words} words`,
+      });
     }
   }
   return {

@@ -321,6 +321,7 @@ export function newTextsUserText(
     plain?: string;
     onePart?: string;
     long?: { words: number; sentence: string };
+    question?: { words: number; question: string };
   },
 ): string {
   const { id, type, topic, scene, setup, caption, storyText, imagePrompt } = post;
@@ -381,11 +382,19 @@ export function newTextsUserText(
     wink.length > 0
       ? `Each sentence of its new answer has at most ${POSTS_LIMITS.sentenceAsked} words.`
       : `Its new answer says the same in sentences of at most ${POSTS_LIMITS.sentenceAsked} words, and ${oneSentence ? 'ends' : 'still ends'} on a wink.`;
+  // A question past the 12 words asked for (amended for questions past 12
+  // words): its answer stays as it is, unless a line above asks for a new one.
+  const keeps = wink.length === 0 && !asked?.long ? ', and its answer stays as it is' : '';
   const again = [
     ...wink,
     ...(asked?.long
       ? [
           `Its answer has a sentence of ${asked.long.words} words: ${quoted([asked.long.sentence])}. ${shorter}`,
+        ]
+      : []),
+    ...(asked?.question
+      ? [
+          `Its question has ${asked.question.words} words: ${quoted([asked.question.question])}. Its new question asks the same in at most ${POSTS_LIMITS.sentenceAsked} words${keeps}.`,
         ]
       : []),
   ];

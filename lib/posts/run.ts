@@ -26,7 +26,7 @@ import { isSpa } from './emoji';
 import { postsPromptInput } from './facts';
 import { postsModelInput, profileHash } from './input';
 import type { PostsLog } from './log';
-import { longSentence } from './long-sentence';
+import { longQuestion, longSentence } from './long-sentence';
 import type { Offer } from './offer';
 import { fixParts, type SecondAsk, secondFault } from './part-fix';
 import { treatmentNames } from './parts';
@@ -140,6 +140,7 @@ function secondAsk(
           plain: plainResult(post) ?? undefined,
           onePart: onePart(post) ?? undefined,
           long: longSentence(post) ?? undefined,
+          question: longQuestion(post) ?? undefined,
         }),
       },
       signal,

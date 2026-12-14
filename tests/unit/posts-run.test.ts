@@ -1411,6 +1411,40 @@ describe('a text that names another part of the body than its image', () => {
     });
   });
 
+  // docs/specs/posts/answer-wink, amended for questions past 12 words.
+  test('a question past 12 words is asked again, its answer kept', async () => {
+    const LONG_QUESTION =
+      'Grey skies over Canggu tonight, and no plans at all to go out in the rain?';
+    const ANSWER = 'A therapist comes to your Canggu villa. The storm stays outside.';
+    const LONG = {
+      caption: `${LONG_QUESTION} 🌸\n\n${ANSWER}`,
+      storyText: 'Grey skies? We come to you 🌸',
+    };
+    const SHORT = {
+      caption: `Grey skies over Canggu, and no plans to go out? 🌸\n\n${ANSWER}`,
+      storyText: LONG.storyText,
+    };
+    const { model, calls } = counting(planOf([{ ...modelPost(0), ...LONG }, modelPost(1)]), [
+      second('post-1', SHORT),
+    ]);
+    const entries: PostsLog[] = [];
+    const result = finalOf(
+      await drain(streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal())),
+    );
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
+    expect(calls[1].text).toContain(
+      `### Asked again\nIts question has 16 words: "${LONG_QUESTION}". Its new question asks the same in at most 12 words, and its answer stays as it is.`,
+    );
+    expect(
+      result.posts[0].caption.startsWith('Grey skies over Canggu, and no plans to go out? 🌸'),
+    ).toBe(true);
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: asked again (a question of 16 words)',
+    });
+    expect(entries[0]).toMatchObject({ wordsFixes: 1, wordsMisses: 0 });
+  });
+
   test('"Write new texts" keeps a text that still names another part, with its note', async () => {
     const { model, calls } = counting(second('a', LEGS), [second('a', LEGS)]);
     const [fresh] = finalOf(

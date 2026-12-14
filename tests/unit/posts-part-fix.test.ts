@@ -641,3 +641,46 @@ describe('fixParts, for a sentence past 12 words', () => {
     expect(out.dropped).toEqual([]);
   });
 });
+
+// docs/specs/posts/answer-wink, amended for questions past 12 words.
+describe('fixParts, for a question past 12 words', () => {
+  const laptop = setupAt('day', { reason: 'laptop', bodyPart: 'arms and hands' });
+  const ANSWER =
+    '🛵 A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard 😊';
+  const STORY = 'Laptop days in Da Nang? We come to you 🌸';
+  const asking = (question: string) => ({ caption: `${question}\n\n${ANSWER}`, storyText: STORY });
+  // 14 words, as Sen's recorded offer post.
+  const LONG = asking('Stiff arms and hands after days of work on your laptop in Da Nang? 🌸');
+  // 10 words.
+  const SHORT = asking('Stiff arms and hands after laptop days in Da Nang? 🌸');
+  const long = () => post({ id: 'post-1', ...LONG, setup: laptop });
+  const counts = (out: Awaited<ReturnType<typeof fixParts>>) => ({
+    wordsFixes: out.wordsFixes,
+    wordsMisses: out.wordsMisses,
+  });
+
+  it('asks again, and takes a question of 12 words at most', async () => {
+    const ask = vi.fn(answers(SHORT));
+    const out = await fixParts([long()], opts(ask));
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out.posts[0].caption).toBe(SHORT.caption);
+    expect(out.replaced).toEqual(['post-1']);
+    expect(out.dropped).toEqual([
+      { field: 'words', reason: 'post-1: asked again (a question of 14 words)' },
+    ]);
+    expect(counts(out)).toEqual({ wordsFixes: 1, wordsMisses: 0 });
+  });
+
+  it('keeps the first text when the second question is as long', async () => {
+    const ask = vi.fn(
+      answers(
+        asking('Stiff arms and tired hands after long days of work on a laptop in Da Nang? 🌸'),
+      ),
+    );
+    const first = long();
+    const out = await fixParts([first], opts(ask));
+    expect(out.posts[0]).toEqual(first);
+    expect(out.dropped).toEqual([{ field: 'words', reason: 'post-1: a question of 14 words' }]);
+    expect(counts(out)).toEqual({ wordsFixes: 0, wordsMisses: 1 });
+  });
+});

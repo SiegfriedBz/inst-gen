@@ -16,7 +16,7 @@ import {
 import type { PlanResult } from '@/lib/posts/batch';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { dropForeignTags } from '@/lib/posts/foreign-tags';
-import { longSentence } from '@/lib/posts/long-sentence';
+import { longQuestion, longSentence } from '@/lib/posts/long-sentence';
 import { CODE_EMOJI, OCCASION_INFO } from '@/lib/posts/occasions';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
@@ -612,8 +612,9 @@ describe('recorded parts of the body', () => {
 // Since the posts-29 recordings, no couple wink is about one part of the body
 // and no answer ends on a plain result, unless its records hold a "wink:"
 // miss; no answer holds a sentence past 12 words, unless they hold a "words:"
-// miss (amended after the second posts-29 recordings). A word list that grows
-// must still read them so.
+// miss (amended after the second posts-29 recordings), and no question passes
+// 12 words unless they hold one for it (amended for questions past 12 words).
+// A word list that grows must still read them so.
 describe('recorded answers', () => {
   type Shown = PlanResult['posts'][number];
   const missed = (result: PlanResult, field: string, id: string) =>
@@ -625,6 +626,9 @@ describe('recorded answers', () => {
         !d.reason.endsWith(' taken out') &&
         !d.reason.includes('taken out of a first sentence'),
     );
+  // A "words:" miss for a sentence, or for the question.
+  const missedWords = (result: PlanResult, id: string, kind: 'sentence' | 'question') =>
+    result.dropped.some((d) => d.field === 'words' && d.reason.startsWith(`${id}: a ${kind} of `));
   const sentencesOf = (post: Shown) => sentenceWords(captionTexts(post).rest).length;
   const read = (result: PlanResult, post: Shown, treatments: string[]) => {
     if (!missed(result, 'photo', post.id)) expect(photoFault(post, treatments)).toBeNull();
@@ -632,7 +636,8 @@ describe('recorded answers', () => {
       expect(onePart(post)).toBeNull();
       expect(plainResult(post)).toBeNull();
     }
-    if (!missed(result, 'words', post.id)) expect(longSentence(post)).toBeNull();
+    if (!missedWords(result, post.id, 'sentence')) expect(longSentence(post)).toBeNull();
+    if (!missedWords(result, post.id, 'question')) expect(longQuestion(post)).toBeNull();
     expect(sentencesOf(post)).toBe(2);
   };
   const photoMisses = (result: PlanResult) =>

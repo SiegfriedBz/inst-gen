@@ -351,6 +351,27 @@ describe('newTextsPrompt', () => {
     );
   });
 
+  // docs/specs/posts/answer-wink, amended for questions past 12 words.
+  const LONG_QUESTION = 'Stiff arms and hands after days of work on your laptop in Da Nang?';
+  it('asks again for a question past 12 words, its answer kept', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      question: { words: 14, question: LONG_QUESTION },
+    });
+    expect(text).toContain(
+      `### Asked again\nIts question has 14 words: "${LONG_QUESTION}". Its new question asks the same in at most 12 words, and its answer stays as it is.`,
+    );
+  });
+
+  it('asks for a long question last, after a line that asks for a new answer', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      plain: 'Your shoulders finally drop',
+      question: { words: 14, question: LONG_QUESTION },
+    });
+    expect(text).toContain(
+      `Its new answer ends on a wink.\nIts question has 14 words: "${LONG_QUESTION}". Its new question asks the same in at most 12 words.`,
+    );
+  });
+
   it("gives an offer post's line", () => {
     const text = newTextsUserText(
       input,

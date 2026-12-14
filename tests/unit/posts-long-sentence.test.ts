@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { longSentence } from '@/lib/posts/long-sentence';
+import { longQuestion, longSentence } from '@/lib/posts/long-sentence';
 import { post, setupAt } from './helpers/posts';
 
 // docs/specs/posts/answer-wink, amended after the second posts-29
@@ -92,5 +92,53 @@ describe('longSentence', () => {
         }),
       ),
     ).toBeNull();
+  });
+});
+
+// docs/specs/posts/answer-wink, amended for questions past 12 words.
+describe('longQuestion', () => {
+  const ANSWER =
+    'A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard';
+
+  // Sen's two recorded laptop questions.
+  it.each([
+    ['Stiff arms and hands after days of work on your laptop in Da Nang?', 14],
+    ['Stiff arms and tired hands after days of work on your laptop in Da Nang?', 15],
+  ])('finds "%s" past 12 words', (question, words) => {
+    expect(longQuestion(answering(ANSWER, `${question} 🌸`))).toEqual({ words, question });
+  });
+
+  it('leaves a question of 12 words, and a post with no reason', () => {
+    expect(
+      longQuestion(
+        answering(
+          ANSWER,
+          'Rain outside your Canggu villa tonight, and you would rather stay in? 🌼',
+        ),
+      ),
+    ).toBeNull();
+    expect(
+      longQuestion(
+        post({
+          caption: `Stiff arms and hands after days of work on your laptop in Da Nang? 🌸\n\n🛵 ${ANSWER} 😊`,
+        }),
+      ),
+    ).toBeNull();
+  });
+
+  it("reads an offer post's question after its lines, never the lines", () => {
+    const lines =
+      '🎄 Christmas offer: 10% off our 90-minute Vietnamese Traditional Massage, from 1 to 14 December 🌸\n🎁 Code XMAS-1214, valid until Monday 14 December';
+    const offered = (question: string) =>
+      post({ setup: laptop, offer: true, caption: `${lines}\n\n${question}\n\n🛵 ${ANSWER} 😊` });
+    expect(longQuestion(offered('Stiff arms after days on your laptop? 🌸'))).toBeNull();
+    expect(
+      longQuestion(
+        offered('Stiff arms and tired hands after days of work on your laptop in Da Nang? 🌸'),
+      ),
+    ).toEqual({
+      words: 15,
+      question: 'Stiff arms and tired hands after days of work on your laptop in Da Nang?',
+    });
   });
 });

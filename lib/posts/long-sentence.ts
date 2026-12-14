@@ -24,3 +24,14 @@ export function longSentence(post: Post): { words: number; sentence: string } | 
   }
   return longest;
 }
+
+// A reason post's question when it passes 12 words, as written but for its
+// emoji, with its count (docs/specs/posts/answer-wink, amended for questions
+// past 12 words): an offer post's after its lines. Null for a post with no
+// reason, and for a question of 12 words or fewer.
+export function longQuestion(post: Post): { words: number; question: string } | null {
+  if (!post.setup?.reason) return null;
+  const question = captionTexts(post).question.trim();
+  const words = question.match(WORD)?.length ?? 0;
+  return words > POSTS_LIMITS.sentenceAsked ? { words, question } : null;
+}
