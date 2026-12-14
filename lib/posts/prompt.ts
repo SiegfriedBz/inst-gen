@@ -5,6 +5,7 @@ import type { PostsModelInput } from './input';
 import { OCCASION_INFO } from './occasions';
 import { OFFER_LIMITS, type Offer } from './offer';
 import { offerLine, offerTreatment, withoutCodeLine, withoutStoryCode } from './offer-line';
+import { captionTexts } from './parts';
 import { quoted } from './photo';
 import { peopleOf, QUESTIONS, type Question, type Setup, setupLine } from './setup';
 
@@ -312,9 +313,16 @@ export function newTextsUserText(
   post: Post,
   other: Post | undefined,
   offer?: Offer,
-  // The photo's words its answer holds, when code asks again for them
-  // (docs/specs/posts/answer-wink): the model is told what to leave out.
-  photo?: readonly string[],
+  // What code asks again for (docs/specs/posts/answer-wink): the photo's
+  // words its answer holds, its plain result, and its sentence past 12
+  // words; the model is told.
+  asked?: {
+    photo?: readonly string[];
+    plain?: string;
+    onePart?: string;
+    long?: { words: number; sentence: string };
+    question?: { words: number; question: string };
+  },
 ): string {
   const { id, type, topic, scene, setup, caption, storyText, imagePrompt } = post;
   const carries = offer !== undefined && post.offer === true;
@@ -343,9 +351,54 @@ export function newTextsUserText(
     const story = other.storyText ? `\nStory text: ${storyShown(other.storyText, offer)}` : '';
     text = `${text}\n\n### Other post\nCaption: ${captionShown(other.caption, offer)}${story}`;
   }
-  if (photo?.length) {
-    text = `${text}\n\n### Asked again\nIts answer says what the photo shows: ${quoted(photo)}. Its new answer names none of it, and its second sentence is a wink.`;
-  }
+  const wink = [
+    ...(asked?.photo?.length
+      ? [
+          `Its answer says what the photo shows: ${quoted(asked.photo)}. Its new answer names none of it, and its second sentence is a wink.`,
+        ]
+      : []),
+    // A couple post's sentence about one part of the body says so, plain or
+    // not (docs/specs/posts/answer-wink, amended after the posts-29
+    // recordings).
+    ...(asked?.onePart
+      ? [
+          `Its second sentence is about one part of the body: ${quoted([asked.onePart])}. Its new answer ends on a wink about the two of them together.`,
+        ]
+      : asked?.plain
+        ? [
+            `Its second sentence is a plain result, no wink: ${quoted([asked.plain])}. Its new answer ends on a wink.`,
+          ]
+        : []),
+  ];
+  // A sentence past the 12 words asked for (amended after the second
+  // posts-29 recordings). Asked for shorter sentences only, the model dropped
+  // the wink (the first of the four requests, 2026-12-13): alone, the line
+  // asks for it to stay; after a line that asks for a new wink, there is none
+  // to keep, and nothing to say again.
+  // An answer of one sentence has no wink to keep (the final review,
+  // 2026-12-14).
+  const oneSentence = captionTexts(post).rest.split('\n').filter(Boolean).length < 2;
+  const shorter =
+    wink.length > 0
+      ? `Each sentence of its new answer has at most ${POSTS_LIMITS.sentenceAsked} words.`
+      : `Its new answer says the same in sentences of at most ${POSTS_LIMITS.sentenceAsked} words, and ${oneSentence ? 'ends' : 'still ends'} on a wink.`;
+  // A question past the 12 words asked for (amended for questions past 12
+  // words): its answer stays as it is, unless a line above asks for a new one.
+  const keeps = wink.length === 0 && !asked?.long ? ', and its answer stays as it is' : '';
+  const again = [
+    ...wink,
+    ...(asked?.long
+      ? [
+          `Its answer has a sentence of ${asked.long.words} words: ${quoted([asked.long.sentence])}. ${shorter}`,
+        ]
+      : []),
+    ...(asked?.question
+      ? [
+          `Its question has ${asked.question.words} words: ${quoted([asked.question.question])}. Its new question asks the same in at most ${POSTS_LIMITS.sentenceAsked} words${keeps}.`,
+        ]
+      : []),
+  ];
+  if (again.length > 0) text = `${text}\n\n### Asked again\n${again.join('\n')}`;
   if (!offer) return text;
   const line = carries ? lineOf(offer, setup?.treatment, caption) : null;
   return `${text}\n\n${offerText(offer, line ? [[id, line]] : [])}`;

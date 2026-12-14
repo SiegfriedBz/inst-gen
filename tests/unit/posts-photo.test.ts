@@ -114,6 +114,11 @@ describe('photoWords', () => {
     }
   });
 
+  // The final review of 2026-12-14.
+  it('leaves "press pause"', () => {
+    expect(photoWords('Time to press pause on your day.')).toEqual([]);
+  });
+
   it("still finds the set-ups' own pillows and scrub", () => {
     expect(photoWords('Propped on pillows, a bowl of scrub nearby.')).toEqual(['pillows', 'scrub']);
   });
@@ -195,6 +200,47 @@ describe('photoWords, whose it is', () => {
     expect(photoWords('Your back finally stretches out after hours in a seat.')).toEqual([]);
     expect(photoWords('Your back stretches out and leaves the journey behind.')).toEqual([]);
     expect(photoWords('Your legs stretch out.')).toEqual([]);
+  });
+
+  // The posts-29 recordings (docs/specs/posts/answer-wink, amended after
+  // them): the guest's own part of the body, however far back it stands.
+  it("leaves the guest's own part of the body acting, back to the sentence's start", () => {
+    expect(photoWords('Your fingers can finally drop the keyboard and stretch out.')).toEqual([]);
+    expect(photoWords('Your hiking legs can finally stretch out.')).toEqual([]);
+  });
+
+  // The final review of 2026-12-14: reading back to the sentence's start is
+  // for what the guest's body does; the therapist's palms and thumbs keep the
+  // rule of three words.
+  it("finds the therapist's palms and thumbs after the guest's part of the body", () => {
+    expect(photoWords('Your back gets two warm palms.')).toEqual(['palms']);
+    expect(photoWords('Your shoulders finally meet two strong thumbs.')).toEqual(['thumbs']);
+    expect(photoWords('Your shoulders melt as warm thumbs press in.')).toEqual(['thumbs']);
+  });
+
+  // The final review of 2026-12-14, amended after the second: when the
+  // therapist opens its sentence, a photo verb is hers, whatever "your"
+  // stands before it, unless the guest's part of the body does.
+  it('finds a photo verb when the therapist opens its sentence', () => {
+    expect(photoWords('She comes to your villa to knead your shoulders.')).toEqual(['knead']);
+    expect(photoWords('She comes to your villa and kneads your shoulders.')).toEqual(['kneads']);
+    expect(photoWords('A therapist comes to your apartment to stretch your muscles.')).toEqual([
+      'stretch',
+    ]);
+  });
+
+  it("leaves the guest's own turn to stretch, with no therapist in the sentence", () => {
+    expect(photoWords('Your legs get to stretch out.')).toEqual([]);
+    expect(photoWords('Your turn to stretch out.')).toEqual([]);
+    expect(photoWords('Your chance to press snooze.')).toEqual([]);
+  });
+
+  it('still finds the therapist acting on the guest', () => {
+    expect(
+      photoWords('A therapist comes to your My Khe apartment to stretch your muscles.'),
+    ).toEqual(['stretch']);
+    expect(photoWords('Your back can rest while she stretches your legs.')).toEqual(['stretches']);
+    expect(photoWords('Her hands press into your back.')).toEqual(['her hands', 'press']);
   });
 });
 

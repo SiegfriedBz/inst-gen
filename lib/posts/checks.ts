@@ -16,8 +16,11 @@ import {
   emojiFixes,
   joinSplitAnswer,
   partsOf,
+  photoOutOfFirstSentence,
   placeEmojis,
   questionAfterLine,
+  shortFirstSentence,
+  shortQuestion,
 } from './clear-structure';
 import { dropStopsBeforeEmoji, isSpa, stripEmojis, twoFlowers } from './emoji';
 import { dropForeignTags } from './foreign-tags';
@@ -40,6 +43,7 @@ import {
 } from './offer-line';
 import { factOnItsLine, joinQuestion, keepParagraphs } from './paragraphs';
 import { treatmentNames } from './parts';
+import { quoted } from './photo';
 import { reasonRecords } from './reason-records';
 import type { Setup } from './setup';
 import { cleanStory, sentences } from './story';
@@ -270,6 +274,7 @@ function clearCaption(
   id: string,
   lined: boolean,
   stripped: readonly string[],
+  treatments: readonly string[],
 ): { caption: string; dropped: Dropped[] } {
   // The offer line alone first, when the model wrote its question after it in
   // the same paragraph (the final review of 2026-12-01), then the question.
@@ -279,7 +284,28 @@ function clearCaption(
     field: 'caption',
     reason: `${id}: paragraph dropped "${paragraph.replace(/\n/g, ' ')}"`,
   }));
-  const cut = cutCaption([kept.line, kept.question, kept.answer].filter(Boolean).join('\n\n'));
+  // The photo out of the answer's first sentence (docs/specs/posts/
+  // answer-wink, amended after the posts-29 recordings), then that sentence
+  // within 12 words (amended for long first sentences).
+  const shown = kept.answer ? photoOutOfFirstSentence(kept.answer, treatments) : null;
+  if (shown?.taken)
+    dropped.push({ field: 'photo', reason: `${id}: ${quoted([shown.taken])} taken out` });
+  const short = shown ? shortFirstSentence(shown.answer, treatments) : null;
+  if (short?.words)
+    dropped.push({
+      field: 'words',
+      reason: `${id}: treatment taken out of a first sentence of ${short.words} words`,
+    });
+  const answer = short?.answer ?? shown?.answer ?? kept.answer;
+  // The question within 12 words (amended after the question requests).
+  const asked = kept.question ? shortQuestion(kept.question) : null;
+  if (asked?.words)
+    dropped.push({
+      field: 'words',
+      reason: `${id}: "of work" taken out of a question of ${asked.words} words`,
+    });
+  const question = asked?.question ?? kept.question;
+  const cut = cutCaption([kept.line, question, answer].filter(Boolean).join('\n\n'));
   const placed = placeEmojis(partsOf(cut, lined));
   const fixes = emojiFixes([...stripped, ...placed.removed], placed.added);
   if (fixes.length > 0)
@@ -421,7 +447,7 @@ function checkedWords(
   // every step that finds sentences by their stop is done. The flags quote the
   // text the owner sees.
   const short = stripped
-    ? clearCaption(caption, id, offered.line !== null, stripped.removed)
+    ? clearCaption(caption, id, offered.line !== null, stripped.removed, treatmentNames(profile))
     : shortCaption(caption, id, spa, offered.line !== null);
   const stopped = dropStopsBeforeEmoji(short.caption);
   const line = offered.line;
@@ -654,6 +680,39 @@ export function checkNewTexts(
   profile: Profile,
   offer?: Offer,
 ): { posts: Post[]; dropped: Dropped[] } {
+  const checked = newWords(raw, post, other, profile, offer);
+  const [fresh] = checked.posts;
+  // The same question, or the same caption, isn't new: the run fails and the
+  // owner's count comes back (amended 2026-11-13, after Sen's first real
+  // answer repeated its post word for word).
+  if (fresh.caption === post.caption || repeatsQuestion(fresh, post)) {
+    throw new Error('no new texts');
+  }
+  return checked;
+}
+
+// A second request's answer (docs/specs/posts/text-fits-image, "The second
+// request"): checked as new texts are, but free to keep the question of the
+// text it replaces, which was asked again for its answer
+// (docs/specs/posts/answer-wink, amended after the last two requests). With
+// no usable caption, there is none: the post keeps its first text.
+export function checkSecondTexts(
+  raw: ModelRewrite,
+  post: Post,
+  other: Post | undefined,
+  profile: Profile,
+  offer?: Offer,
+): { posts: Post[]; dropped: Dropped[] } {
+  return newWords(raw, post, other, profile, offer);
+}
+
+function newWords(
+  raw: ModelRewrite,
+  post: Post,
+  other: Post | undefined,
+  profile: Profile,
+  offer?: Offer,
+): { posts: Post[]; dropped: Dropped[] } {
   const answer = raw.posts.find((p) => p.id === post.id) ?? raw.posts[0];
   if (!answer?.caption.trim()) throw new Error('no new texts');
   const context = offer ? { offer, carries: post.offer === true } : undefined;
@@ -672,12 +731,6 @@ export function checkNewTexts(
   if (!hasWords(checked.words.caption)) throw new Error('no new texts');
   const { storyText: _story, storyUnchecked: _flags, ...rest } = post;
   const fresh: Post = { ...rest, ...checked.words };
-  // The same question, or the same caption, isn't new: the run fails and the
-  // owner's count comes back (amended 2026-11-13, after Sen's first real
-  // answer repeated its post word for word).
-  if (fresh.caption === post.caption || repeatsQuestion(fresh, post)) {
-    throw new Error('no new texts');
-  }
   const pair = other ? [fresh, other] : [fresh];
   return {
     posts: [fresh],

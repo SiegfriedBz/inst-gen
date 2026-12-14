@@ -1,9 +1,9 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-28",
+  "promptVersion": "posts-29",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-28",
+    "promptVersion": "posts-29",
     "partials": [
       {
         "posts": []
@@ -12,9 +12,7 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸"
+            "topic": "Surf and sport recovery massage for tired back"
           }
         ]
       },
@@ -22,9 +20,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop"
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching"
           }
         ]
       },
@@ -32,9 +30,19 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
             "hashtags": [
               "canggu",
               "massage"
@@ -46,218 +54,14 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
             "hashtags": [
               "canggu",
               "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {}
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Sem"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese L"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n"
-          }
-        ]
-      },
-      {
-        "posts": [
-          {
-            "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
-            "hashtags": [
-              "canggu",
-              "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
-            ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n",
-            "hashtags": [
-              "bali",
-              "massagecanggu",
-              "spabali",
-              "bal"
+              "balinesemassagecanggu",
+              "sportrecovery"
             ]
           }
         ]
@@ -266,31 +70,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
             "hashtags": [
               "canggu",
               "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
+              "balinesemassagecanggu",
+              "sportrecovery"
             ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n",
-            "hashtags": [
-              "bali",
-              "massagecanggu",
-              "spabali",
-              "balinesemassage"
-            ],
-            "altText": "Close view of a therapist's hands spreading"
+            "altText": "A woman lying face down during a back massage in a bright villa room."
           }
         ]
       },
@@ -298,32 +87,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
             "hashtags": [
               "canggu",
               "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
+              "balinesemassagecanggu",
+              "sportrecovery"
             ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n",
-            "hashtags": [
-              "bali",
-              "massagecanggu",
-              "spabali",
-              "balinesemassage"
-            ],
-            "altText": "Close view of a therapist's hands spreading scrub on a man's arm on a massage bed at night.",
-            "imagePrompt": "A tall "
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in"
           }
         ]
       },
@@ -331,32 +105,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
             "hashtags": [
               "canggu",
               "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
+              "balinesemassagecanggu",
+              "sportrecovery"
             ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n",
-            "hashtags": [
-              "bali",
-              "massagecanggu",
-              "spabali",
-              "balinesemassage"
-            ],
-            "altText": "Close view of a therapist's hands spreading scrub on a man's arm on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 close-up photo of a female therapist's hands spreading a traditional lulur scrub on a man's arm and"
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green"
           }
         ]
       },
@@ -364,32 +123,17 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
             "hashtags": [
               "canggu",
               "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
+              "balinesemassagecanggu",
+              "sportrecovery"
             ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
-          },
-          {
-            "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n",
-            "hashtags": [
-              "bali",
-              "massagecanggu",
-              "spabali",
-              "balinesemassage"
-            ],
-            "altText": "Close view of a therapist's hands spreading scrub on a man's arm on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 close-up photo of a female therapist's hands spreading a traditional lulur scrub on a man's arm and hand on a massage bed. Warm golden evening light from indoor lamps, a small bowl of scrub nearby. Clean setup, rich"
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail,"
           }
         ]
       },
@@ -397,33 +141,341 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "Surf recovery back massage in your Canggu villa",
-            "scene": "guest",
-            "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
             "hashtags": [
               "canggu",
               "massagecanggu",
-              "balinesemassage",
-              "surfrecovery"
+              "balinesemassagecanggu",
+              "sportrecovery"
             ],
-            "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-            "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-            "storyText": "Sore back after surfing? Massage in your villa 🌸"
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
           },
           {
             "type": "moment",
-            "topic": "Laptop arms and hands relief in Seminyak",
-            "scene": "detail",
-            "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Sem"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
+            "hashtags": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
             "hashtags": [
               "bali",
               "massagecanggu",
-              "spabali",
-              "balinesemassage"
+              "balinesemassage",
+              "dayspa"
             ],
-            "altText": "Close view of a therapist's hands spreading scrub on a man's arm on a massage bed at night.",
-            "imagePrompt": "A tall 9:16 close-up photo of a female therapist's hands spreading a traditional lulur scrub on a man's arm and hand on a massage bed. Warm golden evening light from indoor lamps, a small bowl of scrub nearby. Clean setup, rich textures, no text, no faces.",
-            "storyText": "Laptop hands? Massage in your hotel room 🌺"
+            "altText": "Close view of hands spreading lulur scrub on arms in a warm glowing room."
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
+            "hashtags": [
+              "bali",
+              "massagecanggu",
+              "balinesemassage",
+              "dayspa"
+            ],
+            "altText": "Close view of hands spreading lulur scrub on arms in a warm glowing room.",
+            "imagePrompt": "A tall 9:16 close view of hands on a man's arm. A man lies face down on"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
+            "hashtags": [
+              "bali",
+              "massagecanggu",
+              "balinesemassage",
+              "dayspa"
+            ],
+            "altText": "Close view of hands spreading lulur scrub on arms in a warm glowing room.",
+            "imagePrompt": "A tall 9:16 close view of hands on a man's arm. A man lies face down on a massage bed in a warm room with golden glow from lamps and candles, a bowl of turmeric scrub nearby. A therapist's hands spread"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
+            "hashtags": [
+              "bali",
+              "massagecanggu",
+              "balinesemassage",
+              "dayspa"
+            ],
+            "altText": "Close view of hands spreading lulur scrub on arms in a warm glowing room.",
+            "imagePrompt": "A tall 9:16 close view of hands on a man's arm. A man lies face down on a massage bed in a warm room with golden glow from lamps and candles, a bowl of turmeric scrub nearby. A therapist's hands spread the scrub on his arms and hands. The garden outside is lit by lanterns under a deep blue sky. A closed laptop rests"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
+            "hashtags": [
+              "bali",
+              "massagecanggu",
+              "balinesemassage",
+              "dayspa"
+            ],
+            "altText": "Close view of hands spreading lulur scrub on arms in a warm glowing room.",
+            "imagePrompt": "A tall 9:16 close view of hands on a man's arm. A man lies face down on a massage bed in a warm room with golden glow from lamps and candles, a bowl of turmeric scrub nearby. A therapist's hands spread the scrub on his arms and hands. The garden outside is lit by lanterns under a deep blue sky. A closed laptop rests far in the background out of focus. Clean linens, no text.",
+            "storyText": "Laptop days done"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+            "scene": "guest, from above",
+            "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
+            "hashtags": [
+              "canggu",
+              "massagecanggu",
+              "balinesemassagecanggu",
+              "sportrecovery"
+            ],
+            "altText": "A woman lying face down during a back massage in a bright villa room.",
+            "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+            "storyText": "Sore back after surfing? We come to your room 🌸"
+          },
+          {
+            "type": "moment",
+            "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+            "scene": "detail, a close view of the hands on the body",
+            "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
+            "hashtags": [
+              "bali",
+              "massagecanggu",
+              "balinesemassage",
+              "dayspa"
+            ],
+            "altText": "Close view of hands spreading lulur scrub on arms in a warm glowing room.",
+            "imagePrompt": "A tall 9:16 close view of hands on a man's arm. A man lies face down on a massage bed in a warm room with golden glow from lamps and candles, a bowl of turmeric scrub nearby. A therapist's hands spread the scrub on his arms and hands. The garden outside is lit by lanterns under a deep blue sky. A closed laptop rests far in the background out of focus. Clean linens, no text.",
+            "storyText": "Laptop days done? We bring the scrub to you 🌺"
           }
         ]
       }
@@ -432,33 +484,33 @@
       "posts": [
         {
           "type": "offer",
-          "topic": "Surf recovery back massage in your Canggu villa",
-          "scene": "guest",
-          "caption": "Sore back after a big surf at Echo Beach? 🌸\n\nA therapist comes to your Canggu villa this afternoon for a Surf & Sport Recovery Massage. Your back can finally stop holding onto the waves.\n\n",
+          "topic": "Surf and sport recovery massage for tired back muscles after a surf",
+          "scene": "guest, from above",
+          "caption": "Stiff back after catching waves along Echo Beach? 🌸\n\nA therapist comes to your Canggu villa for a Surf & Sport Recovery Massage. The board rests outside while your muscles forget the paddle out.",
           "hashtags": [
             "canggu",
             "massagecanggu",
-            "balinesemassage",
-            "surfrecovery"
+            "balinesemassagecanggu",
+            "sportrecovery"
           ],
-          "altText": "A woman lying face down on a massage bed while a therapist works on her back in a bright villa room.",
-          "imagePrompt": "A tall 9:16 photo from above of a woman lying face down on a massage bed in a villa room, looking relaxed. A female therapist's hands are working warm golden oil into her back. Late afternoon light filters through wide windows onto green tropical plants outside. Clean white linens, warm tones, no text, no faces.",
-          "storyText": "Sore back after surfing? Massage in your villa 🌸"
+          "altText": "A woman lying face down during a back massage in a bright villa room.",
+          "imagePrompt": "A tall 9:16 photo from above. A woman lies face down on a massage bed in a bright villa room, a therapist's hands working on her back with warm golden oil. Open double doors show a green garden in soft shade, no sunlight. Warm and calm. A surfboard stands far in the background against the balcony rail, out of focus. Clean linens, no text or logos.",
+          "storyText": "Sore back after surfing? We come to your room 🌸"
         },
         {
           "type": "moment",
-          "topic": "Laptop arms and hands relief in Seminyak",
-          "scene": "detail",
-          "caption": "Stiff arms and hands after days of laptop work in Seminyak? 🌺\n\nA therapist comes to your Seminyak hotel room tonight for a Balinese Lulur Scrub & Massage. Your keyboard fingers can finally take the evening off.\n\n",
+          "topic": "Balinese lulur scrub and massage for tight hands and arms after laptop work",
+          "scene": "detail, a close view of the hands on the body",
+          "caption": "Long hours on the laptop in Seminyak typing away? 🌺\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down.",
           "hashtags": [
             "bali",
             "massagecanggu",
-            "spabali",
-            "balinesemassage"
+            "balinesemassage",
+            "dayspa"
           ],
-          "altText": "Close view of a therapist's hands spreading scrub on a man's arm on a massage bed at night.",
-          "imagePrompt": "A tall 9:16 close-up photo of a female therapist's hands spreading a traditional lulur scrub on a man's arm and hand on a massage bed. Warm golden evening light from indoor lamps, a small bowl of scrub nearby. Clean setup, rich textures, no text, no faces.",
-          "storyText": "Laptop hands? Massage in your hotel room 🌺"
+          "altText": "Close view of hands spreading lulur scrub on arms in a warm glowing room.",
+          "imagePrompt": "A tall 9:16 close view of hands on a man's arm. A man lies face down on a massage bed in a warm room with golden glow from lamps and candles, a bowl of turmeric scrub nearby. A therapist's hands spread the scrub on his arms and hands. The garden outside is lit by lanterns under a deep blue sky. A closed laptop rests far in the background out of focus. Clean linens, no text.",
+          "storyText": "Laptop days done? We bring the scrub to you 🌺"
         }
       ]
     }

@@ -5,7 +5,7 @@ import { emojiFixes } from '@/lib/posts/clear-structure';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import type { Offer } from '@/lib/posts/offer';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
-import { spaProfile, svargaProfile } from './helpers/brand';
+import { SITE, spaProfile, svargaProfile } from './helpers/brand';
 import { post, setupAt } from './helpers/posts';
 
 // Code's fixes to the caption of a business that comes to its guests
@@ -381,5 +381,284 @@ describe('a Christmas offer post', () => {
     expect(checked?.storyText).toBe(
       '🎄 Christmas offer: 10% off our 90-minute Balinese massage 🌸',
     );
+  });
+});
+
+// docs/specs/posts/answer-wink, amended for long first sentences: past 12
+// words, the answer's first sentence loses "for a" and the treatment's name.
+describe("the answer's first sentence within 12 words", () => {
+  const profile = {
+    ...svargaProfile(),
+    offerings: [
+      'Couple Massage',
+      'Traditional Balinese Massage',
+      'Balinese Lulur Scrub & Massage',
+    ].map((name) => ({
+      name,
+      lengths: [],
+      source: SITE,
+    })),
+  };
+  const answerOf = (caption: string) => {
+    const { post: checked, dropped } = checkPost(raw(caption), profile, 'post-1');
+    return { answer: paragraphsOf(checked?.caption ?? '')[1], dropped };
+  };
+
+  it('takes the treatment out of a first sentence past 12 words, recorded', () => {
+    const { answer, dropped } = answerOf(
+      'Tight shoulders after the Marble Mountains together? 🌸\n\nTwo therapists come to your Da Nang hotel room for a Couple Massage this afternoon. For once, nobody has to wait their turn.',
+    );
+    expect(answer).toBe(
+      '🛵 Two therapists come to your Da Nang hotel room this afternoon. For once, nobody has to wait their turn 😊',
+    );
+    expect(dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: treatment taken out of a first sentence of 15 words',
+    });
+  });
+
+  it('keeps the treatment in a first sentence of 12 words or fewer', () => {
+    const { answer, dropped } = answerOf(
+      'Stiff back after the surf? 🌸\n\nA therapist comes to your villa tonight for a Couple Massage. Your board can rest.',
+    );
+    expect(answer).toContain('for a Couple Massage');
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+
+  it('takes out "for your <treatment>" too', () => {
+    const { answer } = answerOf(
+      'Rain over Canggu tonight? 🌸\n\nA therapist comes to your Canggu villa room tonight for your Traditional Balinese Massage. The storm stays outside.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes to your Canggu villa room tonight. The storm stays outside 😊',
+    );
+  });
+
+  // Amended after the posts-29 recordings.
+  it('takes out "with a <treatment>" too', () => {
+    const { answer, dropped } = answerOf(
+      'Tired arms and hands after days on your laptop in Seminyak? 🪷\n\nA therapist comes to your hotel tonight with a Balinese Lulur Scrub & Massage. The keyboard gets a break.',
+    );
+    expect(answer).toBe('🛵 A therapist comes to your hotel tonight. The keyboard gets a break 😊');
+    expect(dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: treatment taken out of a first sentence of 13 words',
+    });
+  });
+
+  // Amended after the first of the four requests: Svarga's recorded
+  // sentence, which no "for" or "with" could shorten.
+  it('turns "brings a <treatment> to" into "comes to", recorded', () => {
+    const { answer, dropped } = answerOf(
+      'Tired arms and hands after days on your laptop in Seminyak? 🪷\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The keyboard gets a break.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes to your hotel room tonight. The keyboard gets a break 😊',
+    );
+    expect(dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: treatment taken out of a first sentence of 13 words',
+    });
+  });
+
+  it('turns "bring your <treatment> to" into "come to"', () => {
+    const { answer } = answerOf(
+      'Tight shoulders after the Marble Mountains together? 🌸\n\nTwo therapists bring your Couple Massage to your Da Nang hotel room this afternoon. For once, nobody has to wait their turn.',
+    );
+    expect(answer).toBe(
+      '🛵 Two therapists come to your Da Nang hotel room this afternoon. For once, nobody has to wait their turn 😊',
+    );
+  });
+
+  it('keeps "brings a <treatment> to" in a first sentence of 12 words or fewer', () => {
+    const { answer, dropped } = answerOf(
+      'Stiff back after the surf? 🌸\n\nA therapist brings a Couple Massage to your villa tonight. Your board can rest.',
+    );
+    expect(answer).toContain('brings a Couple Massage to your villa');
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+
+  it('leaves "brings a <treatment>" with no "to" after it', () => {
+    const { answer, dropped } = answerOf(
+      'Rain over Canggu tonight? 🌸\n\nA therapist brings a Traditional Balinese Massage right up the hill and into your Canggu villa tonight. The storm stays outside.',
+    );
+    expect(answer).toContain('brings a Traditional Balinese Massage right up the hill');
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+
+  // The final review of 2026-12-14.
+  it('leaves "brings a <treatment> to" when the guest doesn\'t follow "to"', () => {
+    const { answer, dropped } = answerOf(
+      'Rain over Canggu tonight? 🌸\n\nA therapist brings a Traditional Balinese Massage to life in your very own Canggu villa tonight. The storm stays outside.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist brings a Traditional Balinese Massage to life in your very own Canggu villa tonight. The storm stays outside 😊',
+    );
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+
+  it('takes a name out only when it ends its phrase', () => {
+    const { answer, dropped } = answerOf(
+      'Tight shoulders after the Marble Mountains together? 🌸\n\nTwo therapists come to your Canggu villa room for the Couple Massage you both earned. For once, nobody has to wait their turn.',
+    );
+    expect(answer).toBe(
+      '🛵 Two therapists come to your Canggu villa room for the Couple Massage you both earned. For once, nobody has to wait their turn 😊',
+    );
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+    // A comma after the name: it goes.
+    expect(
+      answerOf(
+        'Tight shoulders after the Marble Mountains together? 🌸\n\nTwo therapists come to your Da Nang hotel room for a Couple Massage, side by side. For once, nobody has to wait their turn.',
+      ).answer,
+    ).toBe(
+      '🛵 Two therapists come to your Da Nang hotel room, side by side. For once, nobody has to wait their turn 😊',
+    );
+  });
+
+  it('leaves a long first sentence with no treatment as it is', () => {
+    const { answer, dropped } = answerOf(
+      'Rain over Canggu tonight? 🌸\n\nA therapist comes all the way to your Canggu villa on the hill tonight. The storm stays outside.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes all the way to your Canggu villa on the hill tonight. The storm stays outside 😊',
+    );
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+});
+
+// docs/specs/posts/answer-wink, amended after the question requests: a long
+// laptop question loses "of work".
+describe('"of work" out of a long question', () => {
+  const ANSWER =
+    'A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard.';
+  const questionOf = (question: string) => {
+    const { post: checked, dropped } = checkPost(
+      raw(`${question}\n\n${ANSWER}`),
+      svargaProfile(),
+      'post-1',
+    );
+    return { question: paragraphsOf(checked?.caption ?? '')[0], dropped };
+  };
+  const ofWork = (dropped: readonly Dropped[]) =>
+    dropped.filter((d) => d.reason.includes('"of work"'));
+
+  it('takes "of work" out of a question past 12 words, recorded', () => {
+    const { question, dropped } = questionOf(
+      'Stiff arms and hands after days of work on your laptop in Da Nang? 🌸',
+    );
+    expect(question).toBe('Stiff arms and hands after days on your laptop in Da Nang? 🌸');
+    expect(ofWork(dropped)).toEqual([
+      { field: 'words', reason: 'post-1: "of work" taken out of a question of 14 words' },
+    ]);
+  });
+
+  it('keeps "of work" in a question of 12 words or fewer', () => {
+    const { question, dropped } = questionOf(
+      'Tired back after days of work on a laptop in An Thuong? 🌸',
+    );
+    expect(question).toBe('Tired back after days of work on a laptop in An Thuong? 🌸');
+    expect(ofWork(dropped)).toEqual([]);
+  });
+
+  it('takes it out after "hours" and before "a laptop" too', () => {
+    expect(
+      questionOf(
+        'Sore neck and stiff shoulders after long hours of work on a laptop in Seminyak? 🌸',
+      ).question,
+    ).toBe('Sore neck and stiff shoulders after long hours on a laptop in Seminyak? 🌸');
+  });
+});
+
+// docs/specs/posts/answer-wink, amended after the posts-29 recordings: after
+// the guest's place, the first sentence's closing "with" or "to" that holds
+// the photo's words goes, whatever the sentence's length.
+describe("the photo out of the answer's first sentence", () => {
+  const profile = {
+    ...svargaProfile(),
+    offerings: ['Balinese Lulur Scrub & Massage'].map((name) => ({
+      name,
+      lengths: [],
+      source: SITE,
+    })),
+  };
+  const answerOf = (caption: string) => {
+    const { post: checked, dropped } = checkPost(raw(caption), profile, 'post-1');
+    return { answer: paragraphsOf(checked?.caption ?? '')[1], dropped };
+  };
+  const takenOut = (dropped: readonly Dropped[]) =>
+    dropped.filter((d) => d.field === 'photo' && d.reason.includes('taken out'));
+
+  it('takes out "with warm oil", recorded', () => {
+    const { answer, dropped } = answerOf(
+      'Stiff arms and hands after days on your laptop in Seminyak? 🌸\n\nA therapist comes to your Seminyak villa with warm oil. Your fingers can finally stop typing.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes to your Seminyak villa. Your fingers can finally stop typing 😊',
+    );
+    expect(takenOut(dropped)).toEqual([
+      { field: 'photo', reason: 'post-1: "with warm oil" taken out' },
+    ]);
+  });
+
+  it('takes out "to stretch your muscles" and "with a mat"', () => {
+    expect(
+      answerOf(
+        'Tired legs after the rice terraces? 🌸\n\nA therapist comes to your Canggu apartment to stretch your muscles. Your legs can finally forget the steps.',
+      ).answer,
+    ).toBe(
+      '🛵 A therapist comes to your Canggu apartment. Your legs can finally forget the steps 😊',
+    );
+    const { answer, dropped } = answerOf(
+      'Heavy legs after the rice terraces? 🌸\n\nA therapist visits your Canggu apartment with a mat. Your knees can finally stop counting steps.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist visits your Canggu apartment. Your knees can finally stop counting steps 😊',
+    );
+    expect(takenOut(dropped)).toEqual([
+      { field: 'photo', reason: 'post-1: "with a mat" taken out' },
+    ]);
+  });
+
+  // The final review of 2026-12-14: a sentence that opened on "Your
+  // therapist" lost its place.
+  it('keeps the place after "Your therapist", and takes out the photo after it', () => {
+    const { answer, dropped } = answerOf(
+      'Tired legs after the rice terraces? 🌸\n\nYour therapist comes to your Canggu villa with warm oil. Your legs can finally forget the steps.',
+    );
+    expect(answer).toBe(
+      '🛵 Your therapist comes to your Canggu villa. Your legs can finally forget the steps 😊',
+    );
+    expect(takenOut(dropped)).toEqual([
+      { field: 'photo', reason: 'post-1: "with warm oil" taken out' },
+    ]);
+    expect(
+      answerOf(
+        'Tired legs after the rice terraces? 🌸\n\nYour therapist comes to you tonight to stretch your legs. The steps are behind you now.',
+      ).answer,
+    ).toBe('🛵 Your therapist comes to you tonight. The steps are behind you now 😊');
+  });
+
+  // The final review of 2026-12-14.
+  it('adds no second stop after "p.m."', () => {
+    const { answer } = answerOf(
+      'Stiff arms and hands after days on your laptop in Seminyak? 🌸\n\nA therapist comes to your Seminyak villa at 8 p.m. with warm oil. Your fingers can finally stop typing.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes to your Seminyak villa at 8 p.m. Your fingers can finally stop typing 😊',
+    );
+  });
+
+  it("leaves the place, a photo before it, and a treatment's name", () => {
+    for (const first of [
+      'A therapist comes to your Canggu villa tonight.',
+      'A therapist comes with warm oil to your villa.',
+      'A therapist comes to your villa with a Balinese Lulur Scrub & Massage.',
+    ]) {
+      const { answer, dropped } = answerOf(
+        `Rain over Canggu tonight? 🌸\n\n${first} The storm stays outside.`,
+      );
+      expect(answer).toBe(`🛵 ${first} The storm stays outside 😊`);
+      expect(takenOut(dropped)).toEqual([]);
+    }
   });
 });

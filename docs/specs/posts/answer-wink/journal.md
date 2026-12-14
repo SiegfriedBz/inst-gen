@@ -51,6 +51,87 @@
   Second round 10: the plan 2, the offer 2, Christmas 2, Sen's Christmas again
   2 (one 503 "high demand"), new texts 2.
 
+### The follow-up branch, `claude/couple-wink-first-sentence`
+
+- 2026-12-12: after #74 was merged into `develop`, the maintainer asked why
+  Sen's couple post still ended on "Your shoulders finally drop" and why
+  first sentences still ran past 12 words, and asked for the fixes "in a new
+  PR". Tasks 6 to 8: the first sentence loses "for a" and the treatment's
+  name, a plain result is asked again, a couple wink is about the two of
+  them, prompt `posts-29`.
+- 2026-12-13: the first `posts-29` recordings (plan, offer, Christmas: 9
+  requests) still held both faults, and the photo in two answers: the spec
+  was amended ("Amended after the posts-29 recordings"), Tasks 10 to 13.
+- 2026-12-13, Task 12, Claude's call: the run test's second text got its own
+  question, because new texts that repeat the first text's question are
+  refused. On 2026-12-14 that same rule threw away a real second answer
+  (below).
+- 2026-12-13: the second `posts-29` recordings (plan 3, offer 2, Christmas 2,
+  new texts 2: 9 requests) left three sentences of 13 to 15 words that code
+  couldn't shorten. The spec was amended ("Amended after the second posts-29
+  recordings"), and the maintainer capped the test: "Ok for 4 more calls but
+  not more". Claude's call: the recorded first answers stay, and only their
+  second requests are asked again (`--second`), where a whole new recording
+  could cost 7.
+- 2026-12-13, request 1 of 4 (Svarga's plan): cut by Google after 1.2
+  seconds, nothing saved. The eval now prints why a call was cut.
+- 2026-12-13, request 2 of 4 (Sen's couple new texts): "Your shoulders and
+  neck finally let go together", 8 words and no wink, which code took for a
+  wink. "together" joined the plain result's filler words (the spec: the
+  lists may grow). The request had asked for shorter sentences and said
+  nothing of the wink: the spec was amended ("Amended after the first of the
+  four requests"), approved on 2026-12-14 ("Yes, approve it").
+- 2026-12-14, Claude's call: the new request line ("says the same in
+  sentences of at most 12 words, and still ends on a wink") is used when it
+  stands alone under "### Asked again". After a line that asks for a new
+  wink, the first form stays: there is no wink to keep.
+- 2026-12-14: code's "brings a" trim shortened Svarga's laptop answer with no
+  request: "A therapist comes to your hotel room tonight."
+- 2026-12-14, request 3 of 4 (Sen's couple new texts): "Two therapists
+  arrive at your An Thuong hotel room. Both of you finally put the mountains
+  down." Code threw it away, because it kept its question. The spec was
+  amended ("Amended after the last two requests"), approved the same day
+  ("Yes, approve it"): code now keeps that answer, with no new request.
+- 2026-12-14, request 4 of 4 (Svarga's surf new texts): "Your surfed-out
+  shoulders get a rest before sunset.": the shoulders on an image of the
+  back, and a plain result. Code kept the first text and recorded its
+  sentence of 15 words.
+- Spent on this branch: 22 Flash-Lite requests, no image. 2026-12-13: 9, 9,
+  then 2 (one cut); 2026-12-14: 2. The maintainer's 4 are used up.
+- 2026-12-14: after the final review, the maintainer asked for the review's
+  minor findings and for questions within 12 words, here. Claude's call: both
+  on this branch, in this PR, as two additions to this spec ("Amended after
+  the final review", "Amended for questions past 12 words"), approved
+  together ("Yes, approve both") with 2 requests to test, 1 more only for a
+  cut one.
+- 2026-12-14, Claude's call: the prompt test "asks again for a long sentence
+  alone, and for its wink to stay" now gives its post Svarga's recorded
+  two-sentence caption; the helper's default caption had no answer, so the
+  one-sentence wording applied.
+- 2026-12-14, the question requests (3 allowed: 2, and 1 more for a cut
+  one). Request 1, Sen's offer: cut by Google ("This model is currently
+  experiencing high demand"), nothing saved. Request 2, the same, three
+  minutes later: a good question, "Tired arms and hands after laptop days in
+  Da Nang?", but the answer rewritten though asked to keep it, its wink
+  naming the photo ("Your keyboard fingers trade typing for warm oil"); code
+  kept the first text. Request 3, Sen's Christmas: "Tired hands and stiff
+  arms after days on your laptop?", the place moved into the answer ("your
+  Da Nang hotel room"); code kept it.
+- 2026-12-14: both long questions wrote "days of work on your laptop". The
+  spec was amended ("Amended after the question requests"), approved ("Yes,
+  approve it"): code takes "of work" out of a question past 12 words. Sen's
+  offer question became "Stiff arms and hands after days on your laptop in
+  Da Nang?" (12 words) from the recording, with no request.
+- Spent since: 3 Flash-Lite requests, no image; 25 on this branch.
+- 2026-12-14: a second fresh review, of the minor fixes and the question
+  rules, found one important fault: the question line ("its answer stays as
+  it is") contradicts the second request's system prompt ("reuse no
+  sentence"), which explains request 2. The spec was amended ("Amended after
+  the second final review"), approved ("Yes, approve it"): a post asked again
+  for its question alone keeps its first answer under the fresh question when
+  the fresh text doesn't fit, and a photo verb is the therapist's when the
+  therapist opens its sentence.
+
 ## RED
 
 Task 1, the photo's words:
@@ -95,6 +176,131 @@ An answer split over two lines:
       Tests  2 failed | 24 passed (26)
 ```
 
+Task 6, the first sentence within 12 words:
+
+```
+ Test Files  1 failed (1)
+      Tests  2 failed | 34 passed (36)
+```
+
+Task 7, a plain result:
+
+```
+ Test Files  4 failed (4)
+      Tests  8 failed | 96 passed (104)
+```
+
+Task 8, `posts-29`:
+
+```
+ Test Files  2 failed (2)
+      Tests  10 failed | 100 passed (110)
+```
+
+Task 10, the guest's own body:
+
+```
+      Tests  1 failed | 26 passed (27)
+```
+
+Task 11, a plain result read wider:
+
+```
+      Tests  2 failed | 26 passed (28)
+```
+
+Task 12, a couple wink about one part of the body:
+
+```
+ Test Files  4 failed (4)
+      Tests  14 failed | 213 passed (227)
+```
+
+Task 13, "with a" and the photo:
+
+```
+ Test Files  2 failed (2)
+      Tests  4 failed | 108 passed (112)
+```
+
+Task 15, a sentence past 12 words:
+
+```
+ Test Files  5 failed (5)
+      Tests  11 failed | 190 passed (201)
+```
+
+Task 16, `--second`:
+
+```
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+```
+
+"together" is a plain result:
+
+```
+ Test Files  1 failed (1)
+      Tests  1 failed | 39 passed (40)
+```
+
+Task 18, the request keeps the wink:
+
+```
+ Test Files  2 failed (2)
+      Tests  2 failed | 156 passed (158)
+```
+
+Task 19, "brings a":
+
+```
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+```
+
+Task 21, a second answer may keep its question:
+
+```
+ Test Files  2 failed (2)
+      Tests  4 failed | 194 passed (198)
+```
+
+Task 22, the final review's minor findings:
+
+```
+ Test Files  4 failed (4)
+      Tests  7 failed | 198 passed (205)
+```
+
+Task 23, a question past 12 words (`longQuestion is not a function`, and no
+request line or record yet):
+
+```
+ Test Files  4 failed (4)
+      Tests  9 failed | 209 passed (218)
+```
+
+Task 25, "of work" out of a long question:
+
+```
+ Test Files  1 failed (1)
+      Tests  2 failed | 49 passed (51)
+```
+
+The second review's offer post with no question:
+
+```
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+```
+
+Task 26, the first answer kept and the therapist opening the sentence:
+
+```
+ Test Files  3 failed (3)
+      Tests  4 failed | 151 passed (155)
+```
+
 ## GREEN
 
 Task 1:
@@ -123,6 +329,149 @@ With the `posts-28` recordings:
 ```
  Test Files  144 passed (144)
       Tests  2712 passed (2712)
+```
+
+Task 6:
+
+```
+ Test Files  144 passed (144)
+      Tests  2730 passed (2730)
+```
+
+Task 7:
+
+```
+ Test Files  145 passed (145)
+      Tests  2754 passed (2754)
+```
+
+Task 8:
+
+```
+ Test Files  145 passed (145)
+      Tests  2758 passed (2758)
+```
+
+Task 10:
+
+```
+ Test Files  145 passed (145)
+      Tests  2760 passed (2760)
+```
+
+Task 11:
+
+```
+ Test Files  145 passed (145)
+      Tests  2769 passed (2769)
+```
+
+Task 12:
+
+```
+ Test Files  145 passed (145)
+      Tests  2785 passed (2785)
+```
+
+Task 13:
+
+```
+ Test Files  145 passed (145)
+      Tests  2790 passed (2790)
+```
+
+Task 15, on the recordings then committed:
+
+```
+ Test Files  146 passed (146)
+      Tests  2807 passed (2807)
+```
+
+Task 16:
+
+```
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+```
+
+"together" is a plain result:
+
+```
+ Test Files  3 passed (3)
+      Tests  153 passed (153)
+```
+
+Task 18:
+
+```
+ Test Files  2 passed (2)
+      Tests  158 passed (158)
+```
+
+Task 19:
+
+```
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+```
+
+With the `posts-29` recordings and their tests:
+
+```
+ Test Files  147 passed (147)
+      Tests  2815 passed (2815)
+```
+
+Task 21:
+
+```
+ Test Files  147 passed (147)
+      Tests  2822 passed (2822)
+```
+
+Task 22:
+
+```
+ Test Files  147 passed (147)
+      Tests  2831 passed (2831)
+```
+
+Task 23:
+
+```
+ Test Files  4 passed (4)
+      Tests  218 passed (218)
+```
+
+```
+ Test Files  147 passed (147)
+      Tests  2840 passed (2840)
+```
+
+Task 25:
+
+```
+ Test Files  1 passed (1)
+      Tests  51 passed (51)
+```
+
+With the question requests' recordings and their tests:
+
+```
+ Test Files  147 passed (147)
+      Tests  2845 passed (2845)
+```
+
+Task 26:
+
+```
+ Test Files  3 passed (3)
+      Tests  155 passed (155)
+```
+
+```
+ Test Files  147 passed (147)
+      Tests  2854 passed (2854)
 ```
 
 ## The recordings
@@ -177,6 +526,34 @@ and hands finally put down the keys"; "Your legs forget the hours in the
 air"; "Your back forgives the waves"; "The storm stays outside"; new texts
 "Your surfboard gets a break while your spine stops keeping score".
 
+### `posts-29`, as code keeps them (2026-12-14)
+
+The follow-up's recordings, replayed through the branch's code: the 🛵 line
+as the owner sees it, under its question. No couple wink is about one part
+of the body, no answer ends on a plain result or describes its photo, no
+question passes 12 words, and one sentence passes 12 words, recorded.
+
+| Post | Question | Answer | Code's records |
+|---|---|---|---|
+| Sen, plan, two of you | Did the two of you hike up the Marble Mountains today? 🌸 | 🛵 Two therapists come to your Da Nang hotel room this afternoon. You and your friend can compare notes on who needed it most 😊 | the treatment taken out of a first sentence of 15 words; a plain result asked again |
+| Sen, plan, first night | Stiff back after that long flight to Da Nang? 🌺 | 🛵 A therapist comes to your Son Tra apartment tonight. Your back lets go of the journey 😊 | |
+| Sen, offer, laptop | Stiff arms and hands after days on your laptop in Da Nang? 🌸 | 🛵 A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard 😊 | "of work" taken out of a question of 14 words |
+| Sen, offer, day out | Tired legs after exploring the Marble Mountains in Da Nang? 🌺 | 🛵 A therapist comes to your apartment. Your legs get a good stretch after the stone steps 😊 | |
+| Sen, Christmas, laptop | Tired hands and stiff arms after days on your laptop? 🌸 | 🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊 | a question of 13 words asked again, after "of work" went from 15 |
+| Sen, Christmas, day out | Sore legs after climbing the Marble Mountains today? 🌸 | 🛵 A therapist comes to your Da Nang villa tonight. Your hiking boots stay by the door while your muscles stretch out 😊 | |
+| Sen, new texts, two of you | Did both of you climb the Marble Mountains this afternoon? 🌺 | 🛵 Two therapists arrive at your An Thuong hotel room. Both of you finally put the mountains down 😊 | a sentence of 15 words asked again |
+| Svarga, plan, day out | Stiff back after catching waves along Echo Beach? 🌸 | 🛵 A therapist comes to your Canggu villa. The board rests outside while your muscles forget the paddle out 😊 | the treatment taken out of a first sentence of 13 words |
+| Svarga, plan, laptop | Long hours on the laptop in Seminyak typing away? 🌺 | 🛵 A therapist comes to your hotel room tonight. The screen stays closed as your arms and hands finally slow down 😊 | "brings a" treatment "to" became "comes to" (13 words) |
+| Svarga, offer, staying in | Rain outside your Canggu villa tonight, and you would rather stay in? 🌼 | 🛵 A therapist comes to your Canggu villa room this evening. Your hands and arms get to rest while the rain falls outside 😊 | |
+| Svarga, offer, first night | Heavy legs after your long flight to Bali? 🌷 | 🛵 Two therapists come to your Seminyak hotel room tonight. Your legs finally forget the long hours in the air 😊 | |
+| Svarga, Christmas, day out | Stiff back after the surf at Echo Beach? 🌺 | 🛵 A therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit 😊 | |
+| Svarga, Christmas, staying in | Tired shoulders because it's raining outside and you stayed in? 🌺 | 🛵 Two therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break 😊 | |
+| Svarga, new texts, day out | Tight back from surfing the waves off Pererenan today? 🌸 | 🛵 A therapist comes directly to your Canggu villa. Your board takes a well-earned break on the rack while your muscles do the same 😊 | the treatment taken out of a first sentence of 14 words; a sentence of 15 words, kept: the last request named the shoulders on an image of the back |
+
+The two laptop questions of 14 and 15 words seen here were fixed after (the
+amendments for questions past 12 words and after the question requests); the
+table shows them as code keeps them now.
+
 ## The final review
 
 2026-12-12, a fresh reviewer on the whole branch: no critical finding, two
@@ -214,7 +591,77 @@ files, 2726 tests):
 Still untested: how the real model answers `### Asked again`, no recorded
 answer holding a photo word.
 
+### The follow-up branch
+
+2026-12-14, a fresh reviewer on the whole follow-up branch, on the most
+capable model: no critical finding, two important ones, eleven minor ones,
+"Ready to merge? With fixes."
+
+Its two important findings, fixed the same day with a failing test first for
+each (`pnpm test`: 147 files, 2824 tests):
+
+- An answer that opened on "Your therapist" lost its place: code took "Your"
+  for the guest's place, and "Your therapist comes to your An Thuong hotel
+  room with warm oil." became "Your therapist comes.". A "to" before "you"
+  or "your" is now the place itself.
+- Reading back to the sentence's start, meant for what the guest's body does,
+  also hid the therapist's palms and thumbs: "Your back gets two warm palms."
+  read as the guest's. Palms, thumbs and elbows keep the rule of three words.
+
+```
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 146 passed (148)
+```
+
+```
+ Test Files  3 passed (3)
+      Tests  148 passed (148)
+```
+
+The eight recordings replay the same. A test title the second-answer rule
+made false was renamed. Ten minor findings are left as they are: "brings a
+Four-Hands Massage to life" would become "comes to life"; a name followed by
+more words ("for the Couple Massage you both earned") leaves a broken
+sentence; a double stop after "p.m."; "to press pause" read as the photo;
+"go", "free" and "feel" making a plain result ("Your feet can go out again
+tonight"); "two" anywhere in a couple wink escaping the one-part rule; "to
+knead your shoulders" missed in a second sentence (as on `develop`); the words
+line telling a one-sentence answer to "still" end on a wink; two sentence
+splitters; and `--second --record` with no second request dropping older
+ones.
+
+### The minor fixes and the question rules
+
+2026-12-14, a second fresh reviewer, on the commits after the first review:
+no critical finding, one important, ten minor ones, "Ready to merge? With
+fixes."
+
+- The important one, fixed after the spec was amended: the question line
+  asks the model to keep the answer, while the second request's system prompt
+  tells it to reuse no sentence; on Sen's offer post it rewrote the answer.
+  A post asked again for its question alone now keeps its first answer under
+  the fresh question when the fresh text doesn't fit.
+- Fixed with the same amendment: "Your turn to stretch out" and "Your chance
+  to press snooze" read as the photo (a verb after "to"), and "She comes to
+  your villa and kneads your shoulders" went unseen. A photo verb is now the
+  therapist's when the therapist opens its sentence.
+- Fixed with no change to the spec: an offer post with no question read its
+  answer as the question; Sen's offer recording kept a second request code no
+  longer makes (removed by hand, the recording otherwise the same); four
+  tests; stale comments; a scenario whose example code now shortens first.
+- Left as they are: an abbreviation ("Mt. Batur", "8 p.m.") splits a
+  question and hides its length, which is lenient only; "of work" is the
+  only phrase code cuts from a question; "8 p.m.!" keeps its "!".
+
+The eight recordings replay the same.
+
 ## The maintainer's verdict
 
 2026-12-12, shown the 14 answers above, Sen's first, with "Your shoulders
 finally drop" marked as no wink: "Yes, as they are".
+
+2026-12-14, the follow-up branch: shown the 14 `posts-29` answers as code
+keeps them, then the two laptop posts that changed after (Sen's offer, its
+question cut to "Stiff arms and hands after days on your laptop in Da
+Nang?", and Sen's Christmas, its question and answer from the model's second
+answer): "Yes, as they are".

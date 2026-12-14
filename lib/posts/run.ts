@@ -18,6 +18,7 @@ import {
   checkPlan,
   checkPost,
   checkRewrite,
+  checkSecondTexts,
   MORE_POSTS,
   setupFlags,
 } from './checks';
@@ -25,10 +26,13 @@ import { isSpa } from './emoji';
 import { postsPromptInput } from './facts';
 import { postsModelInput, profileHash } from './input';
 import type { PostsLog } from './log';
+import { longQuestion, longSentence } from './long-sentence';
 import type { Offer } from './offer';
-import { fixParts, type SecondAsk, secondFault } from './part-fix';
+import { paragraphsOf } from './paragraphs';
+import { type FixOptions, fixParts, type SecondAsk, secondFault } from './part-fix';
 import { treatmentNames } from './parts';
 import { photoFault } from './photo';
+import { onePart, plainResult } from './plain';
 import {
   newTextsPrompt,
   newTextsUserText,
@@ -110,7 +114,11 @@ type Step<T> = {
   beside?: Post;
 };
 
-type Second = { ask: SecondAsk; records: Map<string, Dropped[]> };
+type Second = {
+  ask: SecondAsk;
+  records: Map<string, Dropped[]>;
+  withQuestionOf?: FixOptions['withQuestionOf'];
+};
 
 const keyOf = (d: Dropped) => `${d.field}\u0000${d.reason}`;
 
@@ -132,20 +140,20 @@ function secondAsk(
         system: reasonsNewTextsPrompt(!!body.offer, spa, reasonsOf(post.setup ? [post.setup] : [])),
         // Asked again for its photo, the model is told the words to leave
         // out: without them, it gave the same answer back.
-        text: newTextsUserText(
-          input,
-          post,
-          other,
-          body.offer,
-          photoFault(post, treatmentNames(body.profile)) ?? undefined,
-        ),
+        text: newTextsUserText(input, post, other, body.offer, {
+          photo: photoFault(post, treatmentNames(body.profile)) ?? undefined,
+          plain: plainResult(post) ?? undefined,
+          onePart: onePart(post) ?? undefined,
+          long: longSentence(post) ?? undefined,
+          question: longQuestion(post) ?? undefined,
+        }),
       },
       signal,
     );
     for await (const _partial of stream) {
       // Read to its end: the final answer comes with the last partial.
     }
-    const checked = checkNewTexts(await stream.final, post, other, body.profile, body.offer);
+    const checked = checkSecondTexts(await stream.final, post, other, body.profile, body.offer);
     const [fresh] = checked.posts;
     const together = new Set(
       batchRecords(other ? [fresh, other] : [fresh], body.profile).map(keyOf),
@@ -156,7 +164,38 @@ function secondAsk(
     );
     return fresh;
   };
-  return { ask, records };
+  // The fresh question with the first answer and story text, checked as a
+  // second answer is, its records the post's (docs/specs/posts/answer-wink,
+  // amended after the second final review).
+  const withQuestionOf = (first: Post, fresh: Post, other: Post | undefined): Post | null => {
+    const at = first.offer ? 1 : 0;
+    const question = paragraphsOf(fresh.caption)[at];
+    const parts = paragraphsOf(first.caption);
+    if (!question || parts.length < at + 2) return null;
+    const caption = [...parts.slice(0, at), question, ...parts.slice(at + 1)].join('\n\n');
+    const answer = {
+      id: first.id,
+      caption,
+      hashtags: first.hashtags,
+      altText: first.altText,
+      storyText: first.storyText ?? '',
+    };
+    try {
+      const checked = checkSecondTexts({ posts: [answer] }, first, other, body.profile, body.offer);
+      const [spliced] = checked.posts;
+      const together = new Set(
+        batchRecords(other ? [spliced, other] : [spliced], body.profile).map(keyOf),
+      );
+      records.set(
+        first.id,
+        checked.dropped.filter((d) => !together.has(keyOf(d))),
+      );
+      return spliced;
+    } catch {
+      return null;
+    }
+  };
+  return { ask, records, withQuestionOf };
 }
 
 // Code's records once a second request replaced a text
@@ -220,6 +259,10 @@ async function* run<T>(
     partMisses: 0,
     photoFixes: 0,
     photoMisses: 0,
+    winkFixes: 0,
+    winkMisses: 0,
+    wordsFixes: 0,
+    wordsMisses: 0,
     modelMs: null,
     totalMs: 0,
     outcome: 'aborted',
@@ -282,6 +325,7 @@ async function* run<T>(
       ? await fixParts(checked.posts, {
           treatments,
           ask: step.second.ask,
+          withQuestionOf: step.second.withQuestionOf,
           msLeft: () => deadline - Date.now(),
           take: deps.takeFix,
           signal,
@@ -293,6 +337,10 @@ async function* run<T>(
           misses: 0,
           photoFixes: 0,
           photoMisses: 0,
+          winkFixes: 0,
+          winkMisses: 0,
+          wordsFixes: 0,
+          wordsMisses: 0,
           replaced: [],
         };
     // The owner left during a second request: there is nobody to answer.
@@ -301,6 +349,10 @@ async function* run<T>(
     entry.partMisses = fixed.misses;
     entry.photoFixes = fixed.photoFixes;
     entry.photoMisses = fixed.photoMisses;
+    entry.winkFixes = fixed.winkFixes;
+    entry.winkMisses = fixed.winkMisses;
+    entry.wordsFixes = fixed.wordsFixes;
+    entry.wordsMisses = fixed.wordsMisses;
     const result: PlanResult = {
       posts: fixed.posts,
       dropped: [
@@ -467,13 +519,16 @@ export function streamNewTexts(
       complete: () => null,
       finish: (final) => checkNewTexts(final, post, body.other, body.profile, body.offer),
       // One post is asked for: the attempt's other post goes beside it again.
-      // The second answer is new against the words the owner asked to
-      // replace too, not only against the first answer: one that gives them
-      // back, or their question, is no answer (the final review, 2026-12-09).
+      // The second answer may keep the first answer's question: it was asked
+      // again for its answer (docs/specs/posts/answer-wink, amended after the
+      // last two requests). It is new against the words the owner asked to
+      // replace: one that gives them back, or their question, is no answer
+      // (the final review, 2026-12-09).
       ...(second
         ? {
             second: {
               records: second.records,
+              withQuestionOf: second.withQuestionOf,
               ask: async (fresh: Post, _alone: Post | undefined, s: AbortSignal) => {
                 const again = await second.ask(fresh, body.other, s);
                 const old =
