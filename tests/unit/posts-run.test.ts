@@ -1005,7 +1005,10 @@ describe('a text that names another part of the body than its image', () => {
     expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
   });
 
-  test('a second answer that repeats the question is not taken', async () => {
+  // Its question still names the feet: a wrong part is worse than a flat line.
+  // A question kept is no reason by itself (docs/specs/posts/answer-wink,
+  // amended after the last two requests).
+  test('a second answer whose question still names another part is not taken', async () => {
     const same = {
       caption: FEET.caption.replace('You rest your feet', 'You rest'),
       storyText: 'x 🌸',
