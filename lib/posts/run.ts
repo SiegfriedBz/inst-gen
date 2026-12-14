@@ -18,6 +18,7 @@ import {
   checkPlan,
   checkPost,
   checkRewrite,
+  checkSecondTexts,
   MORE_POSTS,
   setupFlags,
 } from './checks';
@@ -146,7 +147,7 @@ function secondAsk(
     for await (const _partial of stream) {
       // Read to its end: the final answer comes with the last partial.
     }
-    const checked = checkNewTexts(await stream.final, post, other, body.profile, body.offer);
+    const checked = checkSecondTexts(await stream.final, post, other, body.profile, body.offer);
     const [fresh] = checked.posts;
     const together = new Set(
       batchRecords(other ? [fresh, other] : [fresh], body.profile).map(keyOf),
@@ -480,9 +481,11 @@ export function streamNewTexts(
       complete: () => null,
       finish: (final) => checkNewTexts(final, post, body.other, body.profile, body.offer),
       // One post is asked for: the attempt's other post goes beside it again.
-      // The second answer is new against the words the owner asked to
-      // replace too, not only against the first answer: one that gives them
-      // back, or their question, is no answer (the final review, 2026-12-09).
+      // The second answer may keep the first answer's question: it was asked
+      // again for its answer (docs/specs/posts/answer-wink, amended after the
+      // last two requests). It is new against the words the owner asked to
+      // replace: one that gives them back, or their question, is no answer
+      // (the final review, 2026-12-09).
       ...(second
         ? {
             second: {

@@ -1292,7 +1292,7 @@ describe('a text that names another part of the body than its image', () => {
       caption: `${QUESTION}\n\nTwo therapists come to your Canggu villa. Your backs forget the waves.`,
       storyText: 'Surf in your backs? We come to you 🌸',
     };
-    // A new question too: the second text never repeats the first one's.
+    // A new question too, as the model may write one.
     const TOGETHER = {
       caption: `Surf in both your backs after Echo Beach? 🌸\n\nTwo therapists come to your Canggu villa. Tomorrow's waves can wait for both of you.`,
       storyText: ONE_PART.storyText,
@@ -1348,6 +1348,64 @@ describe('a text that names another part of the body than its image', () => {
       reason: 'a: asked again (a sentence of 15 words)',
     });
     expect(entries[0]).toMatchObject({ kind: 'texts', wordsFixes: 1, wordsMisses: 0 });
+  });
+
+  // docs/specs/posts/answer-wink, amended after the last two requests: a
+  // second request asks again for the answer, not the question.
+  const STIFF = 'Stiff back after a long surf at Echo Beach? 🌸';
+  const LONG_WINK =
+    'A therapist comes to your Canggu villa. Your board takes a well-earned break on the rack while your muscles do the same.';
+
+  test('a post asked again for a sentence past 12 words may keep its question', async () => {
+    // A question that names no part: a plan deals its own part of the body.
+    const GREY = 'Grey skies over Canggu, and no plans to go out? 🌸';
+    const LONG = { caption: `${GREY}\n\n${LONG_WINK}`, storyText: 'Grey skies? We come to you 🌸' };
+    const SAME_QUESTION = {
+      caption: `${GREY}\n\nA therapist comes to your Canggu villa. The storm stays outside.`,
+      storyText: LONG.storyText,
+    };
+    const { model, calls } = counting(planOf([{ ...modelPost(0), ...LONG }, modelPost(1)]), [
+      second('post-1', SAME_QUESTION),
+    ]);
+    const entries: PostsLog[] = [];
+    const result = finalOf(
+      await drain(streamPlan(body(), deps(model, { log: (e) => entries.push(e) }), signal())),
+    );
+    expect(calls.map((c) => c.kind)).toEqual(['plan', 'rewrite']);
+    expect(result.posts[0].caption.startsWith(GREY)).toBe(true);
+    expect(result.posts[0].caption).toContain(
+      '🛵 A therapist comes to your Canggu villa. The storm stays outside 😊',
+    );
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: asked again (a sentence of 15 words)',
+    });
+    expect(entries[0]).toMatchObject({ wordsFixes: 1, wordsMisses: 0 });
+  });
+
+  test(`"Write new texts": the second answer may keep the first answer's question`, async () => {
+    const LONG = { caption: `${STIFF}\n\n${LONG_WINK}`, storyText: BACK.storyText };
+    const SAME_QUESTION = {
+      caption: `${STIFF}\n\nA therapist comes to your Canggu villa. Your board gets the afternoon off too.`,
+      storyText: BACK.storyText,
+    };
+    const { model, calls } = counting(second('a', LONG), [second('a', SAME_QUESTION)]);
+    const result = finalOf(
+      await drain(
+        streamNewTexts(
+          { profile: svargaProfile(), post: backPost('a'), other: backPost('b') },
+          deps(model),
+          signal(),
+        ),
+      ),
+    );
+    expect(calls.map((c) => c.kind)).toEqual(['rewrite', 'rewrite']);
+    expect(result.posts[0].caption.startsWith(STIFF)).toBe(true);
+    expect(result.posts[0].caption).toContain('Your board gets the afternoon off too');
+    expect(result.dropped).toContainEqual({
+      field: 'words',
+      reason: 'a: asked again (a sentence of 15 words)',
+    });
   });
 
   test('"Write new texts" keeps a text that still names another part, with its note', async () => {

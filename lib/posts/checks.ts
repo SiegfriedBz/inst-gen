@@ -671,6 +671,39 @@ export function checkNewTexts(
   profile: Profile,
   offer?: Offer,
 ): { posts: Post[]; dropped: Dropped[] } {
+  const checked = newWords(raw, post, other, profile, offer);
+  const [fresh] = checked.posts;
+  // The same question, or the same caption, isn't new: the run fails and the
+  // owner's count comes back (amended 2026-11-13, after Sen's first real
+  // answer repeated its post word for word).
+  if (fresh.caption === post.caption || repeatsQuestion(fresh, post)) {
+    throw new Error('no new texts');
+  }
+  return checked;
+}
+
+// A second request's answer (docs/specs/posts/text-fits-image, "The second
+// request"): checked as new texts are, but free to keep the question of the
+// text it replaces, which was asked again for its answer
+// (docs/specs/posts/answer-wink, amended after the last two requests). With
+// no usable caption, there is none: the post keeps its first text.
+export function checkSecondTexts(
+  raw: ModelRewrite,
+  post: Post,
+  other: Post | undefined,
+  profile: Profile,
+  offer?: Offer,
+): { posts: Post[]; dropped: Dropped[] } {
+  return newWords(raw, post, other, profile, offer);
+}
+
+function newWords(
+  raw: ModelRewrite,
+  post: Post,
+  other: Post | undefined,
+  profile: Profile,
+  offer?: Offer,
+): { posts: Post[]; dropped: Dropped[] } {
   const answer = raw.posts.find((p) => p.id === post.id) ?? raw.posts[0];
   if (!answer?.caption.trim()) throw new Error('no new texts');
   const context = offer ? { offer, carries: post.offer === true } : undefined;
@@ -689,12 +722,6 @@ export function checkNewTexts(
   if (!hasWords(checked.words.caption)) throw new Error('no new texts');
   const { storyText: _story, storyUnchecked: _flags, ...rest } = post;
   const fresh: Post = { ...rest, ...checked.words };
-  // The same question, or the same caption, isn't new: the run fails and the
-  // owner's count comes back (amended 2026-11-13, after Sen's first real
-  // answer repeated its post word for word).
-  if (fresh.caption === post.caption || repeatsQuestion(fresh, post)) {
-    throw new Error('no new texts');
-  }
   const pair = other ? [fresh, other] : [fresh];
   return {
     posts: [fresh],

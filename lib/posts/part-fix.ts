@@ -18,7 +18,8 @@ export const FIX_MIN_MS = 5_000;
 
 // Asks the model once more for one post's caption and story text, the
 // attempt's other post beside it. The post with its new texts, checked as
-// new texts are, or null when there is none to use.
+// new texts are but free to keep its question (docs/specs/posts/answer-wink,
+// amended after the last two requests), or null when there is none to use.
 export type SecondAsk = (
   post: Post,
   other: Post | undefined,
