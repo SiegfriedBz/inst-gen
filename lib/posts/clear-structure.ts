@@ -114,6 +114,21 @@ export function shortFirstSentence(
   return { answer, words: null };
 }
 
+// A question within 12 words (docs/specs/posts/answer-wink, amended after
+// the question requests): past them, "of work" goes from "days of work on
+// your laptop", as after "hours" or "weeks" and before "a laptop" or "the
+// laptop". `words` is the question's count when it went; any other long
+// question stays as it is, and is asked again.
+const OF_WORK = /\b(days|hours|weeks)\s+of\s+work\s+(on\s+(?:your|a|the)\s+laptop)\b/iu;
+
+export function shortQuestion(question: string): { question: string; words: number | null } {
+  const words = question.match(WORD)?.length ?? 0;
+  if (words <= POSTS_LIMITS.sentenceAsked || !OF_WORK.test(question)) {
+    return { question, words: null };
+  }
+  return { question: question.replace(OF_WORK, '$1 $2'), words };
+}
+
 // The photo out of the answer's first sentence (docs/specs/posts/answer-wink,
 // amended after the posts-29 recordings): after the guest's place, its first
 // "your", the first "with" or "to" whose words to the sentence's end hold the

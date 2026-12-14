@@ -20,6 +20,7 @@ import {
   placeEmojis,
   questionAfterLine,
   shortFirstSentence,
+  shortQuestion,
 } from './clear-structure';
 import { dropStopsBeforeEmoji, isSpa, stripEmojis, twoFlowers } from './emoji';
 import { dropForeignTags } from './foreign-tags';
@@ -296,7 +297,15 @@ function clearCaption(
       reason: `${id}: treatment taken out of a first sentence of ${short.words} words`,
     });
   const answer = short?.answer ?? shown?.answer ?? kept.answer;
-  const cut = cutCaption([kept.line, kept.question, answer].filter(Boolean).join('\n\n'));
+  // The question within 12 words (amended after the question requests).
+  const asked = kept.question ? shortQuestion(kept.question) : null;
+  if (asked?.words)
+    dropped.push({
+      field: 'words',
+      reason: `${id}: "of work" taken out of a question of ${asked.words} words`,
+    });
+  const question = asked?.question ?? kept.question;
+  const cut = cutCaption([kept.line, question, answer].filter(Boolean).join('\n\n'));
   const placed = placeEmojis(partsOf(cut, lined));
   const fixes = emojiFixes([...stripped, ...placed.removed], placed.added);
   if (fixes.length > 0)

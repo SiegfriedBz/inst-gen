@@ -526,6 +526,49 @@ describe("the answer's first sentence within 12 words", () => {
   });
 });
 
+// docs/specs/posts/answer-wink, amended after the question requests: a long
+// laptop question loses "of work".
+describe('"of work" out of a long question', () => {
+  const ANSWER =
+    'A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard.';
+  const questionOf = (question: string) => {
+    const { post: checked, dropped } = checkPost(
+      raw(`${question}\n\n${ANSWER}`),
+      svargaProfile(),
+      'post-1',
+    );
+    return { question: paragraphsOf(checked?.caption ?? '')[0], dropped };
+  };
+  const ofWork = (dropped: readonly Dropped[]) =>
+    dropped.filter((d) => d.reason.includes('"of work"'));
+
+  it('takes "of work" out of a question past 12 words, recorded', () => {
+    const { question, dropped } = questionOf(
+      'Stiff arms and hands after days of work on your laptop in Da Nang? 🌸',
+    );
+    expect(question).toBe('Stiff arms and hands after days on your laptop in Da Nang? 🌸');
+    expect(ofWork(dropped)).toEqual([
+      { field: 'words', reason: 'post-1: "of work" taken out of a question of 14 words' },
+    ]);
+  });
+
+  it('keeps "of work" in a question of 12 words or fewer', () => {
+    const { question, dropped } = questionOf(
+      'Tired back after days of work on a laptop in An Thuong? 🌸',
+    );
+    expect(question).toBe('Tired back after days of work on a laptop in An Thuong? 🌸');
+    expect(ofWork(dropped)).toEqual([]);
+  });
+
+  it('takes it out after "hours" and before "a laptop" too', () => {
+    expect(
+      questionOf(
+        'Sore neck and stiff shoulders after long hours of work on a laptop in Seminyak? 🌸',
+      ).question,
+    ).toBe('Sore neck and stiff shoulders after long hours on a laptop in Seminyak? 🌸');
+  });
+});
+
 // docs/specs/posts/answer-wink, amended after the posts-29 recordings: after
 // the guest's place, the first sentence's closing "with" or "to" that holds
 // the photo's words goes, whatever the sentence's length.
