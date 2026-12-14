@@ -16,11 +16,13 @@ import {
 import type { PlanResult } from '@/lib/posts/batch';
 import { emojisIn, FLOWERS } from '@/lib/posts/emoji';
 import { dropForeignTags } from '@/lib/posts/foreign-tags';
+import { longSentence } from '@/lib/posts/long-sentence';
 import { CODE_EMOJI, OCCASION_INFO } from '@/lib/posts/occasions';
 import { offerLine, offerTreatment } from '@/lib/posts/offer-line';
 import { paragraphsOf } from '@/lib/posts/paragraphs';
 import { captionTexts, PART_WORDS, partFault, treatmentNames } from '@/lib/posts/parts';
 import { photoFault } from '@/lib/posts/photo';
+import { onePart, plainResult } from '@/lib/posts/plain';
 import { comesToGuests } from '@/lib/posts/reasons';
 import { streamNewTexts, streamPlan } from '@/lib/posts/run';
 import { seededRandom } from '@/lib/posts/setup';
@@ -118,7 +120,7 @@ describe('recorded offer plans', () => {
 // --record` (docs/specs/posts/christmas-offer, "Testing it"), recorded again
 // with posts-24 (docs/specs/posts/text-fits-image), with posts-25
 // (docs/specs/posts/christmas-code, where only the offer line names
-// Christmas) and then with posts-28 (docs/specs/posts/answer-wink): both
+// Christmas) and then with posts-28 and posts-29 (docs/specs/posts/answer-wink): both
 // posts open on code's 🎄 line, once; no "Offer ends"; the two wider scenes,
 // each set-up with its occasion; and no Christmas thing from the plan's own
 // image prompt (the final review of 2026-12-09). With the offer's last day
@@ -133,7 +135,7 @@ describe('recorded Christmas plans', () => {
       const dir = join(FIXTURES_DIR, slug);
       const fixture = loadFixture(dir);
       if (!fixture.postsChristmas) throw new Error(`no posts-christmas.json for ${slug}`);
-      expect(fixture.postsChristmas.promptVersion).toBe('posts-28');
+      expect(fixture.postsChristmas.promptVersion).toBe('posts-29');
       const profile = await fixtureProfile(dir);
       const offer = fixtureChristmasOffer(profile);
       const model = replayTextModel(noBrandRead, replayOf(fixture.postsChristmas));
@@ -303,7 +305,7 @@ describe('recorded story texts and flowers', () => {
 
 // The recordings of Sen and Svarga, with and without an offer
 // (docs/specs/posts/reasons-to-book, "Tests and evaluation"), made again with
-// posts-28 (docs/specs/posts/answer-wink): every set-up has a reason, and no
+// posts-29 (docs/specs/posts/answer-wink): every set-up has a reason, and no
 // post speaks in the first person, holds a highlight that turns a request
 // away, speaks to two guests or names two therapists on an image of one, or
 // holds the raw hours line (amended 2026-11-23).
@@ -318,7 +320,7 @@ describe('recorded reasons to book', () => {
     const fixture = loadFixture(dir);
     const recording = withOffer ? fixture.postsOffer : fixture.posts;
     if (!recording) throw new Error(`no recording for ${slug}`);
-    expect(recording.promptVersion).toBe('posts-28');
+    expect(recording.promptVersion).toBe('posts-29');
     const profile = await fixtureProfile(dir);
     const offer = withOffer ? fixtureOffer(profile) : undefined;
     let result: PlanResult | null = null;
@@ -513,7 +515,7 @@ describe('a fixture with its second requests', () => {
 
 // Every recorded post of Sen and Svarga, replayed with its second requests
 // (docs/specs/posts/text-fits-image, "The recordings"; recorded again with
-// posts-28 for docs/specs/posts/answer-wink).
+// posts-28 and posts-29 for docs/specs/posts/answer-wink).
 async function replayed(
   slug: string,
   variant: 'plan' | 'offer' | 'christmas',
@@ -605,28 +607,47 @@ describe('recorded parts of the body', () => {
 // docs/specs/posts/answer-wink, "The recordings": no recorded answer
 // describes its photo, unless its post's records hold a "photo:" miss, and
 // every answer keeps its two sentences, the wink included (in the posts-28
-// recordings, a wink on a line of its own had gone). These recordings hold no
-// miss: a word list that grows must still read them clean.
+// recordings, a wink on a line of its own had gone). A photo phrase code took
+// out of a first sentence is no miss (amended after the posts-29 recordings).
+// Since the posts-29 recordings, no couple wink is about one part of the body
+// and no answer ends on a plain result, unless its records hold a "wink:"
+// miss; no answer holds a sentence past 12 words, unless they hold a "words:"
+// miss (amended after the second posts-29 recordings). A word list that grows
+// must still read them so.
 describe('recorded answers', () => {
-  const missed = (result: PlanResult, id: string) =>
-    result.dropped.some((d) => d.field === 'photo' && d.reason.startsWith(`${id}: "`));
-  const sentencesOf = (post: PlanResult['posts'][number]) =>
-    sentenceWords(captionTexts(post).rest).length;
+  type Shown = PlanResult['posts'][number];
+  const missed = (result: PlanResult, field: string, id: string) =>
+    result.dropped.some(
+      (d) =>
+        d.field === field &&
+        d.reason.startsWith(`${id}: `) &&
+        !d.reason.startsWith(`${id}: asked again`) &&
+        !d.reason.endsWith(' taken out') &&
+        !d.reason.includes('taken out of a first sentence'),
+    );
+  const sentencesOf = (post: Shown) => sentenceWords(captionTexts(post).rest).length;
+  const read = (result: PlanResult, post: Shown, treatments: string[]) => {
+    if (!missed(result, 'photo', post.id)) expect(photoFault(post, treatments)).toBeNull();
+    if (!missed(result, 'wink', post.id)) {
+      expect(onePart(post)).toBeNull();
+      expect(plainResult(post)).toBeNull();
+    }
+    if (!missed(result, 'words', post.id)) expect(longSentence(post)).toBeNull();
+    expect(sentencesOf(post)).toBe(2);
+  };
+  const photoMisses = (result: PlanResult) =>
+    result.dropped.filter((d) => d.field === 'photo' && !d.reason.endsWith(' taken out'));
 
   test.each(plans)('%s, %s', { timeout: 20_000 }, async (slug, variant) => {
     const { result, treatments } = await replayed(slug, variant);
-    for (const post of result.posts) {
-      if (!missed(result, post.id)) expect(photoFault(post, treatments)).toBeNull();
-      expect(sentencesOf(post)).toBe(2);
-    }
-    expect(result.dropped.filter((d) => d.field === 'photo')).toEqual([]);
+    for (const post of result.posts) read(result, post, treatments);
+    expect(photoMisses(result)).toEqual([]);
   });
 
   test.each(['sen', 'svarga'])('%s, new texts', { timeout: 20_000 }, async (slug) => {
     const { result, treatments } = await replayedTexts(slug);
     const [fresh] = result.posts;
-    expect(photoFault(fresh, treatments)).toBeNull();
-    expect(sentencesOf(fresh)).toBe(2);
-    expect(result.dropped.filter((d) => d.field === 'photo')).toEqual([]);
+    read(result, fresh, treatments);
+    expect(photoMisses(result)).toEqual([]);
   });
 });

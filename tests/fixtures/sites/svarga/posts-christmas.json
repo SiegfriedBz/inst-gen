@@ -1,15 +1,16 @@
 {
   "modelId": "gemini-3.5-flash-lite",
-  "promptVersion": "posts-28",
+  "promptVersion": "posts-29",
   "recording": {
     "modelId": "gemini-3.5-flash-lite",
-    "promptVersion": "posts-28",
+    "promptVersion": "posts-29",
     "partials": [
+      {},
       {
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage"
+            "topic": "Back massage after a surf"
           }
         ]
       },
@@ -17,9 +18,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10"
+            "caption": "Christmas offer: 10% off our 90"
           }
         ]
       },
@@ -27,9 +28,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a"
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺"
           }
         ]
       },
@@ -37,9 +38,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack"
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit"
           }
         ]
       },
@@ -47,9 +48,9 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "bal"
@@ -61,16 +62,15 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil."
+            "altText": "A woman"
           }
         ]
       },
@@ -78,17 +78,15 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at"
           }
         ]
       },
@@ -96,17 +94,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a"
           }
         ]
       },
@@ -114,17 +111,16 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean"
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm,"
           }
         ]
       },
@@ -132,17 +128,33 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Fr"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Back massage after a surf",
+            "scene": "the room with the treatment in it",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
+            "hashtags": [
+              "canggu",
+              "balinesemassage",
+              "massagewithoutleavingyourroom"
+            ],
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional"
           }
         ]
@@ -151,21 +163,21 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
-            "type": "offer"
+            "type": "offer",
+            "topic": "Should"
           }
         ]
       },
@@ -173,23 +185,22 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side"
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side"
           }
         ]
       },
@@ -197,24 +208,23 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸"
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n"
           }
         ]
       },
@@ -222,24 +232,23 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your"
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to"
           }
         ]
       },
@@ -247,26 +256,51 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊"
+          }
+        ]
+      },
+      {
+        "posts": [
+          {
+            "type": "offer",
+            "topic": "Back massage after a surf",
+            "scene": "the room with the treatment in it",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
-              ""
+              "canggu",
+              "balinesemassage",
+              "massagewithoutleavingyourroom"
+            ],
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
+            "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
+          },
+          {
+            "type": "offer",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
+            "hashtags": [
+              "seminyak",
+              "fourhands",
+              "spainvilla"
             ]
           }
         ]
@@ -275,31 +309,29 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
             "hashtags": [
               "seminyak",
               "fourhands",
-              "balimassage",
-              "spabali"
+              "spainvilla"
             ],
-            "altText": "A man receiving a four-hands massage from two female therapists in a room during the day."
+            "altText": "A man lying face down on a massage bed with two female therapists working in step on his shoulders and neck from the"
           }
         ]
       },
@@ -307,32 +339,30 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
             "hashtags": [
               "seminyak",
               "fourhands",
-              "balimassage",
-              "spabali"
+              "spainvilla"
             ],
-            "altText": "A man receiving a four-hands massage from two female therapists in a room during the day.",
-            "imagePrompt": "A tall 9:16 photo of a man face down on a massage bed in a bright"
+            "altText": "A man lying face down on a massage bed with two female therapists working in step on his shoulders and neck from the side.",
+            "imagePrompt": "Vertical 9:16 photo of a man face down on a massage bed,"
           }
         ]
       },
@@ -340,32 +370,30 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
             "hashtags": [
               "seminyak",
               "fourhands",
-              "balimassage",
-              "spabali"
+              "spainvilla"
             ],
-            "altText": "A man receiving a four-hands massage from two female therapists in a room during the day.",
-            "imagePrompt": "A tall 9:16 photo of a man face down on a massage bed in a bright villa room during the late afternoon. Two female therapists work in step, one standing on each side of the bed, massaging his"
+            "altText": "A man lying face down on a massage bed with two female therapists working in step on his shoulders and neck from the side.",
+            "imagePrompt": "Vertical 9:16 photo of a man face down on a massage bed, receiving a four-hands massage on his shoulders and neck from two female therapists working in step, one on each side. Warm"
           }
         ]
       },
@@ -373,32 +401,30 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
             "hashtags": [
               "seminyak",
               "fourhands",
-              "balimassage",
-              "spabali"
+              "spainvilla"
             ],
-            "altText": "A man receiving a four-hands massage from two female therapists in a room during the day.",
-            "imagePrompt": "A tall 9:16 photo of a man face down on a massage bed in a bright villa room during the late afternoon. Two female therapists work in step, one standing on each side of the bed, massaging his shoulders and neck. Soft interior lamps lit, garden outside in soft shade through open doors. Clean linens, still air."
+            "altText": "A man lying face down on a massage bed with two female therapists working in step on his shoulders and neck from the side.",
+            "imagePrompt": "Vertical 9:16 photo of a man face down on a massage bed, receiving a four-hands massage on his shoulders and neck from two female therapists working in step, one on each side. Warm golden oil. Inside a cozy Seminyak villa bedroom in the late afternoon, soft warm lamps lit, green tropical plants visible through"
           }
         ]
       },
@@ -406,33 +432,31 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
             "hashtags": [
               "seminyak",
               "fourhands",
-              "balimassage",
-              "spabali"
+              "spainvilla"
             ],
-            "altText": "A man receiving a four-hands massage from two female therapists in a room during the day.",
-            "imagePrompt": "A tall 9:16 photo of a man face down on a massage bed in a bright villa room during the late afternoon. Two female therapists work in step, one standing on each side of the bed, massaging his shoulders and neck. Soft interior lamps lit, garden outside in soft shade through open doors. Clean linens, still air.",
-            "storyText": "Christmas offer: 10% off our 90-minute Four-Hands Massage. "
+            "altText": "A man lying face down on a massage bed with two female therapists working in step on his shoulders and neck from the side.",
+            "imagePrompt": "Vertical 9:16 photo of a man face down on a massage bed, receiving a four-hands massage on his shoulders and neck from two female therapists working in step, one on each side. Warm golden oil. Inside a cozy Seminyak villa bedroom in the late afternoon, soft warm lamps lit, green tropical plants visible through open glass doors.",
+            "storyText": "Christmas offer: 10% off our 90-minute Four"
           }
         ]
       },
@@ -440,32 +464,30 @@
         "posts": [
           {
             "type": "offer",
-            "topic": "10% off Traditional Balinese Massage",
+            "topic": "Back massage after a surf",
             "scene": "the room with the treatment in it",
-            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+            "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
             "hashtags": [
               "canggu",
               "balinesemassage",
-              "massagemobile",
-              "canggubali"
+              "massagewithoutleavingyourroom"
             ],
-            "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-            "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+            "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+            "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
             "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
           },
           {
             "type": "offer",
-            "topic": "10% off Four-Hands Massage",
-            "scene": "treatment, from the side",
-            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+            "topic": "Shoulders and neck massage on a rainy evening",
+            "scene": "from the side",
+            "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
             "hashtags": [
               "seminyak",
               "fourhands",
-              "balimassage",
-              "spabali"
+              "spainvilla"
             ],
-            "altText": "A man receiving a four-hands massage from two female therapists in a room during the day.",
-            "imagePrompt": "A tall 9:16 photo of a man face down on a massage bed in a bright villa room during the late afternoon. Two female therapists work in step, one standing on each side of the bed, massaging his shoulders and neck. Soft interior lamps lit, garden outside in soft shade through open doors. Clean linens, still air.",
+            "altText": "A man lying face down on a massage bed with two female therapists working in step on his shoulders and neck from the side.",
+            "imagePrompt": "Vertical 9:16 photo of a man face down on a massage bed, receiving a four-hands massage on his shoulders and neck from two female therapists working in step, one on each side. Warm golden oil. Inside a cozy Seminyak villa bedroom in the late afternoon, soft warm lamps lit, green tropical plants visible through open glass doors.",
             "storyText": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸"
           }
         ]
@@ -475,32 +497,30 @@
       "posts": [
         {
           "type": "offer",
-          "topic": "10% off Traditional Balinese Massage",
+          "topic": "Back massage after a surf",
           "scene": "the room with the treatment in it",
-          "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nSore back after a long surf session in Canggu? 🌺\n\nA therapist comes to your villa tonight. Your board stays on the rack while your back loosens up.",
+          "caption": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸\n\nStiff back after the surf at Echo Beach? 🌺\n\nA therapist comes to your Canggu hotel room this evening. Your surfboard gets a rest while your back follows suit.\n\n🛵 😊",
           "hashtags": [
             "canggu",
             "balinesemassage",
-            "massagemobile",
-            "canggubali"
+            "massagewithoutleavingyourroom"
           ],
-          "altText": "A woman receiving a traditional Balinese massage in a hotel room at night with warm golden oil.",
-          "imagePrompt": "A tall 9:16 photo of a woman face down on a massage bed in a warm villa room at night. A female therapist's hands are working on her back, using warm golden oil. Evening light from lamps gives a golden glow, with a lantern-lit garden visible through a wide window under a deep blue sky. Clean linens, still air.",
+          "altText": "A woman lying face down on a massage bed while a therapist works on her back with warm golden oil in a Canggu hotel room at night.",
+          "imagePrompt": "Vertical 9:16 photo of a woman face down on a massage bed, receiving a traditional Balinese massage on her back from a female therapist. Warm golden oil in a clear glass bottle. Inside a warm, homely Canggu hotel room at night with lamps glowing and dark blue sky outside the open window. Clean white linens, Frangipani flowers nearby.",
           "storyText": "Christmas offer: 10% off our 90-minute Traditional Balinese Massage. 🌸"
         },
         {
           "type": "offer",
-          "topic": "10% off Four-Hands Massage",
-          "scene": "treatment, from the side",
-          "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired of going out in the rain in Seminyak tonight? 🌷\n\nTwo therapists come to your room this evening. The wet streets can wait while your shoulders finally rest.",
+          "topic": "Shoulders and neck massage on a rainy evening",
+          "scene": "from the side",
+          "caption": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸\n\nTired shoulders because it's raining outside and you stayed in? 🌺\n\nTwo therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break.\n\n🛵 😊",
           "hashtags": [
             "seminyak",
             "fourhands",
-            "balimassage",
-            "spabali"
+            "spainvilla"
           ],
-          "altText": "A man receiving a four-hands massage from two female therapists in a room during the day.",
-          "imagePrompt": "A tall 9:16 photo of a man face down on a massage bed in a bright villa room during the late afternoon. Two female therapists work in step, one standing on each side of the bed, massaging his shoulders and neck. Soft interior lamps lit, garden outside in soft shade through open doors. Clean linens, still air.",
+          "altText": "A man lying face down on a massage bed with two female therapists working in step on his shoulders and neck from the side.",
+          "imagePrompt": "Vertical 9:16 photo of a man face down on a massage bed, receiving a four-hands massage on his shoulders and neck from two female therapists working in step, one on each side. Warm golden oil. Inside a cozy Seminyak villa bedroom in the late afternoon, soft warm lamps lit, green tropical plants visible through open glass doors.",
           "storyText": "Christmas offer: 10% off our 90-minute Four-Hands Massage. 🌸"
         }
       ]
