@@ -720,3 +720,33 @@ after it stays.
   answer holds a sentence past 12 words, unless its records hold a miss.
 - The journal, a fresh review of the branch, `pnpm check`, push, and the PR
   text to `.superpowers/pr-couple-wink.md`, given in full.
+
+## Amendment after the last two requests (2026-12-14)
+
+The spec's "Amended after the last two requests", approved 2026-12-14. No
+request is left, and none is needed: the recordings are replayed. Task 20's
+review and PR follow this task.
+
+### Task 21: A second answer may keep its question
+
+**Files:** `lib/posts/checks.ts`, `lib/posts/run.ts`; tests `posts-checks`
+(or wherever `checkNewTexts` is tested), `posts-run`,
+`posts-fixtures-replay`.
+
+**Interfaces:**
+
+- Produces `checkSecondTexts(raw: ModelRewrite, post: Post, other: Post |
+  undefined, profile: Profile, offer?: Offer): { posts: Post[]; dropped:
+  Dropped[] }`: `checkNewTexts`'s checks, without refusing a fresh text for
+  the caption or question of `post`. `checkNewTexts` keeps both refusals.
+- `secondAsk` (run.ts) checks its answer with `checkSecondTexts`. The
+  new-texts run's guard against the owner's own caption or question stays.
+
+Tests first, each seen failing: `checkSecondTexts` keeps a fresh text that
+opens on `post`'s question, where `checkNewTexts` throws; a post of a plan
+asked again for a sentence of 15 words takes a fresh text that keeps its
+question; on "Write new texts", the second answer may keep the first answer's
+question, and is still refused when it opens on the owner's. The replay test
+holds Sen's new texts' record `words: post-1: asked again (a sentence of 15
+words)`.
+

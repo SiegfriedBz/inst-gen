@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T08:43:26Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T09:03:02Z }
 date: "2026-12-12"
 ---
 
@@ -472,6 +472,38 @@ What changes, the prompt staying `posts-29`:
   again with the new line, `--second --record`: one request each. Svarga's
   plan needs none.
 
+### Amended after the last two requests
+
+Amended 2026-12-14. The four requests are spent. Code's new trim shortened
+Svarga's laptop answer with no request: "A therapist comes to your hotel room
+tonight." The last two requests asked again for the two new texts:
+
+- Sen's couple post: the model answered "Two therapists arrive at your An
+  Thuong hotel room. Both of you finally put the mountains down." Short
+  sentences, and a wink about the two of them. Code threw it away: it kept
+  its question, "Did both of you climb the Marble Mountains this afternoon?",
+  and a second answer is checked as new texts are, which refuse the question
+  of the text they replace.
+- Svarga's surf post: the model answered "Your surfed-out shoulders get a
+  rest before sunset.": the shoulders on an image of the back, and a plain
+  result. Code kept the first text, as it should, and recorded its sentence
+  of 15 words.
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **A second answer may keep its question.** A second request asks again
+  for a post's answer, not its question. So the fresh text is no longer
+  refused for opening on the question of the text it replaces. Its other
+  checks stay, and "Write new texts" still refuses a second answer that gives
+  back the owner's own words or question (the final review, 2026-12-09). The
+  same goes for 2.28's second request: one rule for all. *Claude's call.*
+- **Testing, no request.** The recorded answers are replayed through the new
+  rule: Sen's couple post ends on "Both of you finally put the mountains
+  down"; Svarga's surf post keeps its sentence of 15 words, with its
+  `words:` miss.
+
 ## Acceptance criteria
 
 ```gherkin
@@ -600,6 +632,18 @@ Scenario: Code takes the treatment out after "brings a" (amended 2026-12-13)
   When code checks it
   Then it opens on "A therapist comes to your hotel room tonight."
   And no second request is made for it
+
+Scenario: A second answer keeps its question (amended 2026-12-14)
+  Given an answer asked again for a sentence of 15 words
+  And a fresh text that opens on the same question, its answer "Two therapists arrive at your An Thuong hotel room. Both of you finally put the mountains down."
+  When code weighs it
+  Then the fresh text replaces the first
+  And the records hold "words: post-1: asked again (a sentence of 15 words)"
+
+Scenario: "Write new texts" still refuses the owner's question (amended 2026-12-14)
+  Given the owner tapped "Write new texts" and its first answer is asked again
+  When the second answer opens on the question the owner asked to replace
+  Then the post keeps the first answer
 ```
 
 ## Known limits
