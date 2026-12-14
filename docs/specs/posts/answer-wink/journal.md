@@ -659,3 +659,9 @@ The eight recordings replay the same.
 
 2026-12-12, shown the 14 answers above, Sen's first, with "Your shoulders
 finally drop" marked as no wink: "Yes, as they are".
+
+2026-12-14, the follow-up branch: shown the 14 `posts-29` answers as code
+keeps them, then the two laptop posts that changed after (Sen's offer, its
+question cut to "Stiff arms and hands after days on your laptop in Da
+Nang?", and Sen's Christmas, its question and answer from the model's second
+answer): "Yes, as they are".
