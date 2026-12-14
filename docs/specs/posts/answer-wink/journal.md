@@ -51,6 +51,53 @@
   Second round 10: the plan 2, the offer 2, Christmas 2, Sen's Christmas again
   2 (one 503 "high demand"), new texts 2.
 
+### The follow-up branch, `claude/couple-wink-first-sentence`
+
+- 2026-12-12: after #74 was merged into `develop`, the maintainer asked why
+  Sen's couple post still ended on "Your shoulders finally drop" and why
+  first sentences still ran past 12 words, and asked for the fixes "in a new
+  PR". Tasks 6 to 8: the first sentence loses "for a" and the treatment's
+  name, a plain result is asked again, a couple wink is about the two of
+  them, prompt `posts-29`.
+- 2026-12-13: the first `posts-29` recordings (plan, offer, Christmas: 9
+  requests) still held both faults, and the photo in two answers: the spec
+  was amended ("Amended after the posts-29 recordings"), Tasks 10 to 13.
+- 2026-12-13, Task 12, Claude's call: the run test's second text got its own
+  question, because new texts that repeat the first text's question are
+  refused. On 2026-12-14 that same rule threw away a real second answer
+  (below).
+- 2026-12-13: the second `posts-29` recordings (plan 3, offer 2, Christmas 2,
+  new texts 2: 9 requests) left three sentences of 13 to 15 words that code
+  couldn't shorten. The spec was amended ("Amended after the second posts-29
+  recordings"), and the maintainer capped the test: "Ok for 4 more calls but
+  not more". Claude's call: the recorded first answers stay, and only their
+  second requests are asked again (`--second`), where a whole new recording
+  could cost 7.
+- 2026-12-13, request 1 of 4 (Svarga's plan): cut by Google after 1.2
+  seconds, nothing saved. The eval now prints why a call was cut.
+- 2026-12-13, request 2 of 4 (Sen's couple new texts): "Your shoulders and
+  neck finally let go together", 8 words and no wink, which code took for a
+  wink. "together" joined the plain result's filler words (the spec: the
+  lists may grow). The request had asked for shorter sentences and said
+  nothing of the wink: the spec was amended ("Amended after the first of the
+  four requests"), approved on 2026-12-14 ("Yes, approve it").
+- 2026-12-14, Claude's call: the new request line ("says the same in
+  sentences of at most 12 words, and still ends on a wink") is used when it
+  stands alone under "### Asked again". After a line that asks for a new
+  wink, the first form stays: there is no wink to keep.
+- 2026-12-14: code's "brings a" trim shortened Svarga's laptop answer with no
+  request: "A therapist comes to your hotel room tonight."
+- 2026-12-14, request 3 of 4 (Sen's couple new texts): "Two therapists
+  arrive at your An Thuong hotel room. Both of you finally put the mountains
+  down." Code threw it away, because it kept its question. The spec was
+  amended ("Amended after the last two requests"), not yet approved.
+- 2026-12-14, request 4 of 4 (Svarga's surf new texts): "Your surfed-out
+  shoulders get a rest before sunset.": the shoulders on an image of the
+  back, and a plain result. Code kept the first text and recorded its
+  sentence of 15 words.
+- Spent on this branch: 22 Flash-Lite requests, no image. 2026-12-13: 9, 9,
+  then 2 (one cut); 2026-12-14: 2. The maintainer's 4 are used up.
+
 ## RED
 
 Task 1, the photo's words:
@@ -95,6 +142,88 @@ An answer split over two lines:
       Tests  2 failed | 24 passed (26)
 ```
 
+Task 6, the first sentence within 12 words:
+
+```
+ Test Files  1 failed (1)
+      Tests  2 failed | 34 passed (36)
+```
+
+Task 7, a plain result:
+
+```
+ Test Files  4 failed (4)
+      Tests  8 failed | 96 passed (104)
+```
+
+Task 8, `posts-29`:
+
+```
+ Test Files  2 failed (2)
+      Tests  10 failed | 100 passed (110)
+```
+
+Task 10, the guest's own body:
+
+```
+      Tests  1 failed | 26 passed (27)
+```
+
+Task 11, a plain result read wider:
+
+```
+      Tests  2 failed | 26 passed (28)
+```
+
+Task 12, a couple wink about one part of the body:
+
+```
+ Test Files  4 failed (4)
+      Tests  14 failed | 213 passed (227)
+```
+
+Task 13, "with a" and the photo:
+
+```
+ Test Files  2 failed (2)
+      Tests  4 failed | 108 passed (112)
+```
+
+Task 15, a sentence past 12 words:
+
+```
+ Test Files  5 failed (5)
+      Tests  11 failed | 190 passed (201)
+```
+
+Task 16, `--second`:
+
+```
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+```
+
+"together" is a plain result:
+
+```
+ Test Files  1 failed (1)
+      Tests  1 failed | 39 passed (40)
+```
+
+Task 18, the request keeps the wink:
+
+```
+ Test Files  2 failed (2)
+      Tests  2 failed | 156 passed (158)
+```
+
+Task 19, "brings a":
+
+```
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 passed (44)
+```
+
 ## GREEN
 
 Task 1:
@@ -123,6 +252,97 @@ With the `posts-28` recordings:
 ```
  Test Files  144 passed (144)
       Tests  2712 passed (2712)
+```
+
+Task 6:
+
+```
+ Test Files  144 passed (144)
+      Tests  2730 passed (2730)
+```
+
+Task 7:
+
+```
+ Test Files  145 passed (145)
+      Tests  2754 passed (2754)
+```
+
+Task 8:
+
+```
+ Test Files  145 passed (145)
+      Tests  2758 passed (2758)
+```
+
+Task 10:
+
+```
+ Test Files  145 passed (145)
+      Tests  2760 passed (2760)
+```
+
+Task 11:
+
+```
+ Test Files  145 passed (145)
+      Tests  2769 passed (2769)
+```
+
+Task 12:
+
+```
+ Test Files  145 passed (145)
+      Tests  2785 passed (2785)
+```
+
+Task 13:
+
+```
+ Test Files  145 passed (145)
+      Tests  2790 passed (2790)
+```
+
+Task 15, on the recordings then committed:
+
+```
+ Test Files  146 passed (146)
+      Tests  2807 passed (2807)
+```
+
+Task 16:
+
+```
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+```
+
+"together" is a plain result:
+
+```
+ Test Files  3 passed (3)
+      Tests  153 passed (153)
+```
+
+Task 18:
+
+```
+ Test Files  2 passed (2)
+      Tests  158 passed (158)
+```
+
+Task 19:
+
+```
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+```
+
+With the `posts-29` recordings and their tests:
+
+```
+ Test Files  147 passed (147)
+      Tests  2815 passed (2815)
 ```
 
 ## The recordings
