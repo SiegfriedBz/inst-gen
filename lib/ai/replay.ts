@@ -139,6 +139,31 @@ export function replayTextModel(
   };
 }
 
+// The first posts call, a plan or new texts, replays `first`; every posts
+// call after it goes to `real`, and so does every other call: only a
+// recording's second requests are asked (docs/specs/posts/answer-wink,
+// amended after the second posts-29 recordings).
+export function replayFirstPosts(first: Recording, real: TextModel): TextModel {
+  // No brand read is replayed here: the recording stands for it.
+  const replayed = replayTextModel(first, { posts: first });
+  let postsCalls = 0;
+  return {
+    ...real,
+    streamPostPlan(input, signal) {
+      postsCalls += 1;
+      return postsCalls === 1
+        ? replayed.streamPostPlan(input, signal)
+        : real.streamPostPlan(input, signal);
+    },
+    streamPostRewrite(input, signal) {
+      postsCalls += 1;
+      return postsCalls === 1
+        ? replayed.streamPostRewrite(input, signal)
+        : real.streamPostRewrite(input, signal);
+    },
+  };
+}
+
 export function recordingTextModel(
   inner: TextModel,
   meta: { modelId: string; promptVersion: string },

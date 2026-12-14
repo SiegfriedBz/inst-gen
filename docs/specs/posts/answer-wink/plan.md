@@ -467,3 +467,410 @@ Write the PR's title and body, paste-ready, to `.superpowers/pr-2.30.md`
 (base `develop`), and give it to the maintainer in full: they open the PR on
 github.com. Nothing is live until it is merged to `develop` and `develop` to
 `main`.
+
+---
+
+## Amendment for couple posts and long first sentences (2026-12-12)
+
+The spec's "Amended for couple posts and long first sentences", approved
+2026-12-12. Branch `claude/couple-wink-first-sentence`, from `develop` after
+#74, for a PR of its own. Prompt `posts-29`. Same constraints as above.
+
+### Task 6: The first sentence within 12 words
+
+- `lib/posts/clear-structure.ts`: `shortFirstSentence(answer: string,
+  treatments: readonly string[]): { answer: string; words: number | null }`,
+  `words` being the first sentence's count when a treatment was taken out.
+  `lib/posts/checks.ts`: `clearCaption` gets the treatments and records
+  `{ field: 'words', reason: 'post-1: treatment taken out of a first sentence
+  of 15 words' }`.
+- Tests (`tests/unit/posts-clear-structure.test.ts`): Sen's couple answer
+  loses "for a Couple Massage" and reads "🛵 Two therapists come to your Da
+  Nang hotel room this afternoon. …", with the record; a first sentence of
+  12 words keeps its treatment; "for your Traditional Balinese Massage" goes
+  too; a long first sentence with no "for a <treatment>" stays.
+
+### Task 7: A plain result
+
+- `lib/posts/plain.ts`: `plainResult(post: Post): string | null`, the
+  answer's second sentence as written when it only says a part of the body
+  rests, drops, loosens, relaxes or eases.
+- `lib/posts/part-fix.ts`: `secondFault` reads it too; `fixParts` asks once
+  for any fault, replaces when the fresh text names no other part and (the
+  first named one, or a photo word counting 2 and a plain result 1, the
+  fresh text scores less), records `wink:` like `photo:`, and returns
+  `winkFixes`, `winkMisses`. `lib/posts/prompt.ts`: `newTextsUserText`'s last
+  parameter becomes `asked?: { photo?: readonly string[]; plain?: string }`,
+  the plain line under `### Asked again`: `Its second sentence is a plain
+  result, no wink: "Your shoulders finally drop". Its new answer ends on a
+  wink.` `lib/posts/log.ts`: `wink_fixes`, `wink_misses` after
+  `photo_misses`.
+- Tests: `tests/unit/posts-plain.test.ts` (plain: "Your shoulders finally
+  drop", "Your back loosens up", "Side by side, your shoulders finally drop";
+  not plain: the 13 winks the maintainer read on 2026-12-12), and the
+  part-fix, run, log and route tests as for the photo.
+
+### Task 8: The prompt, `posts-29`
+
+- `lib/posts/reasons-prompt.ts`: `twoOfYou` ends "Its wink is about the two
+  of them together, never one part of the body."; the answer's first
+  sentence "may say when, and name the post's treatment when it stays within
+  12 words".
+- Tests: `tests/unit/posts-reasons-prompt.test.ts`, the run test's version.
+
+### Task 9: The recordings, the review and the PR
+
+- Ask the maintainer first: Sen and Svarga, plan, offer, Christmas and new
+  texts, about 8 to 12 Flash-Lite requests.
+- Replay tests: versions `posts-29`; no answer ends on a plain result unless
+  its records hold a `wink:` miss; no first sentence past 12 words unless
+  code recorded it.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.
+
+---
+
+## Amendment after the posts-29 recordings (2026-12-13)
+
+The spec's "Amended after the posts-29 recordings", approved 2026-12-13. Same
+branch, `claude/couple-wink-first-sentence`, same PR. The prompt stays
+`posts-29`. Same constraints as above.
+
+### Task 10: The guest's own body is no photo
+
+- `lib/posts/photo.ts`: `guests(words, i)` reads back to the start of its
+  sentence or a comma: "your" within three words, or a part of the guest's
+  body (`PART_FORMS`, "body", "muscle", "muscles") at any distance, makes the
+  word the guest's; a therapist's word (`THERAPIST`) stops it first.
+- Tests (`tests/unit/posts-photo.test.ts`): no photo word in "Your fingers
+  can finally drop the keyboard and stretch out" nor in "Your hiking legs can
+  finally stretch out"; "stretch" in "A therapist comes to your My Khe
+  apartment to stretch your muscles"; "stretches" in "Your back can rest
+  while she stretches your legs".
+
+### Task 11: A plain result, read wider
+
+- `lib/posts/plain.ts`: "from" among the fillers, "ear" and "ears" among the
+  body words, "stretch" and "stretches" among the relief words; one word may
+  stand between "your" and a body word ("your hiking legs").
+- Tests (`tests/unit/posts-plain.test.ts`): plain "Your shoulders finally
+  drop away from your ears", "Your hiking legs can finally stretch out"; not
+  plain the 13 winks, and the posts-29 winks "Your back forgets the middle
+  seat", "Your shoulders drop the heavy weather", "Your fingers can finally
+  drop the keyboard and stretch out", "Your typing fingers get a break".
+
+### Task 12: A couple wink about one part of the body
+
+- `lib/posts/plain.ts`: `onePart(post: Post): string | null`, a `twoOfYou`
+  post's second sentence as written but for its stop, when it opens on a part
+  of the body (the part, or "your" or "the" and at most one word before it)
+  and holds none of "both", "two", "together", "each".
+- `lib/posts/part-fix.ts`: `secondFault` reads it; it weighs 1, as a plain
+  result does, and once for both; its records are `wink:` ones.
+  `lib/posts/prompt.ts`: `asked` gets `onePart?: string`, its line under
+  `### Asked again` (in place of the plain one): `Its second sentence is about
+  one part of the body: "…". Its new answer ends on a wink about the two of
+  them together.` `lib/posts/run.ts`: the second ask passes it.
+- Tests: `onePart` in `tests/unit/posts-plain.test.ts` ("Your shoulders
+  finally drop away from your ears", "Shoulders…", "Your tired backs…"; not
+  "Both of you leave the mountain tracks behind on the tables.", not a
+  dayOut post); the part-fix test (asked again, replaced, the record) and
+  the prompt line.
+
+### Task 13: The first sentence: "with a" and the photo
+
+- `lib/posts/clear-structure.ts`: `shortFirstSentence` takes out "for" or
+  "with", then "a", "an", "the" or "your", and the treatment's name;
+  `photoOutOfFirstSentence(answer: string, treatments: readonly string[]):
+  { answer: string; taken: string | null }`: after the first sentence's first
+  "your", the first "with" or "to" whose words to the sentence's end hold
+  the photo's words (`photoWords`) goes with them, the stop kept.
+- `lib/posts/checks.ts`: `clearCaption` takes the photo out before the name,
+  and records `{ field: 'photo', reason: 'post-1: "with warm oil" taken out' }`.
+- Tests (`tests/unit/posts-clear-structure.test.ts`, the checks test): the
+  spec's examples; "A therapist comes with warm oil to your villa." stays;
+  "to your villa" never goes; a treatment's name is no photo.
+
+### Task 14: The recordings, the review and the PR
+
+- Asked with the addition: about 10 to 14 Flash-Lite requests.
+- Record Sen and Svarga: plan, offer, Christmas, then new texts.
+- Replay tests: versions `posts-29`; no couple wink opens on a part of the
+  body, no answer ends on a plain result, no answer describes its photo,
+  unless its records hold a miss; no first sentence past 12 words unless code
+  recorded it.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.
+
+## Amendment after the second posts-29 recordings (2026-12-13)
+
+The spec's "Amended after the second posts-29 recordings", approved
+2026-12-13 with a cap: 4 Flash-Lite requests at most. Same branch,
+`claude/couple-wink-first-sentence`, same PR. The prompt stays `posts-29`.
+Same constraints as above.
+
+### Task 15: A sentence past 12 words is asked again
+
+**Files:** `lib/posts/long-sentence.ts` (new), `lib/posts/part-fix.ts`,
+`lib/posts/prompt.ts`, `lib/posts/run.ts`, `lib/posts/log.ts`; tests
+`tests/unit/posts-long-sentence.test.ts` (new), `posts-part-fix`,
+`posts-prompt`, `posts-run`, `posts-log`.
+
+**Interfaces:**
+
+- Produces `longSentence(post: Post): { words: number; sentence: string } |
+  null`: the longest sentence of a reason post's answer when it passes
+  `POSTS_LIMITS.sentenceAsked`, as written but for its stop; the first of two
+  as long. Null for a post with no reason, and for the question.
+- `secondFault` reads it; `flatness` adds 1 for it.
+- `fixParts` returns `wordsFixes` and `wordsMisses`, and records `words:
+  post-1: asked again (a sentence of 15 words)` or `words: post-1: a sentence
+  of 15 words`.
+- `newTextsUserText`'s `asked` gains `long?: { words: number; sentence:
+  string }`, its line the last under "### Asked again": `Its answer has a
+  sentence of 15 words: "…". Each sentence of its new answer has at most 12
+  words.`
+- `PostsLog` gains `wordsFixes` and `wordsMisses`, printed `words_fixes=`
+  and `words_misses=` after `wink_misses=`.
+
+Tests first, each seen failing: the three recorded sentences are long (13,
+15, 15); a sentence of 12 words, a long question, a post with no reason are
+not; a long sentence alone is asked again and replaced by a fresh text
+within 12 words, kept when the fresh one is as flat; the request holds the
+line; the run's log counts both.
+
+### Task 16: Only the second requests, `--second`
+
+**Files:** `lib/ai/replay.ts`, `scripts/eval-posts.ts`, `AGENTS.md`; test
+`tests/unit/replay-first-posts.test.ts` (new).
+
+**Interfaces:**
+
+- Produces `replayFirstPosts(first: Recording, real: TextModel): TextModel`:
+  the first posts call, a plan or a rewrite, replays `first`; every posts
+  call after it goes to `real`.
+- `pnpm eval:posts <slug> --second [--record]`: the fixture's recording
+  answers the first call, the real model its second requests; `--record`
+  saves the recording with the new second requests after it. Refused with
+  `--replay`, and for a recording of another prompt version.
+
+### Task 17: The recordings, the review and the PR
+
+- 3 requests, 4 at most: `pnpm eval:posts svarga --second --record`, then
+  `--new-texts` for `sen` and for `svarga`, one at a time, the count read
+  after each.
+- Replay tests: versions `posts-29`; no couple wink opens on a part of the
+  body, no answer ends on a plain result, no answer describes its photo, no
+  answer holds a sentence past 12 words, unless its records hold a miss.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.
+
+## Amendment after the first of the four requests (2026-12-14)
+
+The spec's "Amended after the first of the four requests", approved
+2026-12-14. Two of the maintainer's 4 Flash-Lite requests are spent; the
+last 2 are Task 20's. Same branch, same PR, the prompt stays `posts-29`.
+Same constraints as above. Task 17's recordings, tests, review and PR move
+to Task 20.
+
+### Task 18: The request keeps the wink
+
+**Files:** `lib/posts/prompt.ts`; tests `posts-prompt`, `posts-run`.
+
+**Interfaces:**
+
+- `newTextsUserText`'s words line, alone under "### Asked again": `Its
+  answer has a sentence of 15 words: "…". Its new answer says the same in
+  sentences of at most 12 words, and still ends on a wink.`
+- After another line (the photo, one part of the body, a plain result), it
+  keeps its first form, `Each sentence of its new answer has at most 12
+  words.`: that line already asks for a new wink, so there is none to keep
+  and nothing to say again.
+
+Tests first, each seen failing: the line alone holds the new text, in the
+prompt and in the run's second request; after a plain result's line, its
+first form.
+
+### Task 19: The treatment out after "brings a"
+
+**Files:** `lib/posts/clear-structure.ts`; test `posts-clear-structure`.
+
+**Interfaces:**
+
+- `shortFirstSentence(answer, treatments)`, same signature: in a first
+  sentence past 12 words, "brings" or "bring", then "a", "an", "the" or
+  "your", a treatment's name and "to" become "comes to" or "come to";
+  `words` is the sentence's count, as for a name after "for". `checkPost`
+  records it unchanged: `words: post-1: treatment taken out of a first
+  sentence of 13 words`.
+
+Tests first, each seen failing: Svarga's recorded sentence (13 words)
+becomes "A therapist comes to your hotel room tonight.", recorded; "Two
+therapists bring your Couple Massage to…" becomes "Two therapists come
+to…"; a first sentence of 12 words keeps its treatment; a name with no "to"
+after it stays.
+
+### Task 20: The last 2 requests, the review and the PR
+
+- 2 requests, no more: `pnpm eval:posts sen --new-texts --second --record`,
+  then the same for `svarga`, one at a time, the count read after each.
+  Svarga's plan needs none: its replay shows Task 19's trim.
+- Replay tests: versions `posts-29`; no couple wink opens on a part of the
+  body, no answer ends on a plain result, no answer describes its photo, no
+  answer holds a sentence past 12 words, unless its records hold a miss.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.
+
+## Amendment after the last two requests (2026-12-14)
+
+The spec's "Amended after the last two requests", approved 2026-12-14. No
+request is left, and none is needed: the recordings are replayed. Task 20's
+review and PR follow this task.
+
+### Task 21: A second answer may keep its question
+
+**Files:** `lib/posts/checks.ts`, `lib/posts/run.ts`; tests `posts-checks`
+(or wherever `checkNewTexts` is tested), `posts-run`,
+`posts-fixtures-replay`.
+
+**Interfaces:**
+
+- Produces `checkSecondTexts(raw: ModelRewrite, post: Post, other: Post |
+  undefined, profile: Profile, offer?: Offer): { posts: Post[]; dropped:
+  Dropped[] }`: `checkNewTexts`'s checks, without refusing a fresh text for
+  the caption or question of `post`. `checkNewTexts` keeps both refusals.
+- `secondAsk` (run.ts) checks its answer with `checkSecondTexts`. The
+  new-texts run's guard against the owner's own caption or question stays.
+
+Tests first, each seen failing: `checkSecondTexts` keeps a fresh text that
+opens on `post`'s question, where `checkNewTexts` throws; a post of a plan
+asked again for a sentence of 15 words takes a fresh text that keeps its
+question; on "Write new texts", the second answer may keep the first answer's
+question, and is still refused when it opens on the owner's. The replay test
+holds Sen's new texts' record `words: post-1: asked again (a sentence of 15
+words)`.
+
+## Amendments after the final review and for questions past 12 words (2026-12-14)
+
+The spec's "Amended after the final review" and "Amended for questions past
+12 words", approved 2026-12-14 ("Yes, approve both"), with 2 Flash-Lite
+requests to test, 1 more only if Google cuts one. Same branch, same PR, the
+prompt stays `posts-29`.
+
+### Task 22: The final review's minor fixes
+
+**Files:** `lib/posts/clear-structure.ts`, `lib/posts/photo.ts`,
+`lib/posts/plain.ts`, `lib/posts/prompt.ts`, `scripts/eval-posts.ts`; tests
+`posts-clear-structure`, `posts-photo`, `posts-plain`, `posts-prompt`.
+
+- `shortFirstSentence`: "brings a <treatment> to" becomes "comes to" only
+  before "you" or "your"; "for/with a <treatment>" goes only when the name
+  ends the sentence or a comma or a time word follows it (tonight, today,
+  now, tomorrow, this morning, this afternoon, this evening).
+- `photoOutOfFirstSentence`: no second stop after a kept word that ends on
+  one ("p.m.").
+- `photo.ts`: "press pause" in `NOT_PHOTO`; in `guests`, a photo verb right
+  after "to" is the therapist's unless a part of the guest's body comes
+  before it in its sentence.
+- `plain.ts`: "go" is relief only after "let" or "lets".
+- `newTextsUserText`: the words line alone, for an answer of one sentence,
+  ends "…at most 12 words, and ends on a wink.".
+- `scripts/eval-posts.ts`: one header line on `--second --record` with no
+  second request.
+
+Tests first, each seen failing: the review's inputs ("to life", "you both
+earned", "8 p.m.", "press pause", "go out again", "to knead your
+shoulders", a one-sentence answer), and the recordings replay as before.
+
+### Task 23: A question past 12 words is asked again
+
+**Files:** `lib/posts/long-sentence.ts`, `lib/posts/part-fix.ts`,
+`lib/posts/prompt.ts`, `lib/posts/run.ts`; tests `posts-long-sentence`,
+`posts-part-fix`, `posts-prompt`, `posts-run`.
+
+**Interfaces:**
+
+- Produces `longQuestion(post: Post): { words: number; question: string } |
+  null`: a reason post's question (`questionOf`, an offer post's after its
+  line) when it passes `POSTS_LIMITS.sentenceAsked`, without its emoji.
+- `secondFault` reads it; `flatness` adds 1 for it.
+- `fixParts` records `words: post-1: asked again (a question of 14 words)`
+  or `words: post-1: a question of 14 words`, counted in `wordsFixes` and
+  `wordsMisses`.
+- `newTextsUserText`'s `asked` gains `question?: { words: number; question:
+  string }`, its line the last under "### Asked again": `Its question has 14
+  words: "…". Its new question asks the same in at most 12 words, and its
+  answer stays as it is.`, ending at "12 words." after a line that asks for
+  a new answer.
+
+Tests first, each seen failing: Sen's two recorded questions are long (14,
+15); a question of 12 words, an offer line, a post with no reason are not;
+a long question alone is asked again and replaced by a fresh text within 12
+words; the request holds the line, in both forms.
+
+### Task 24: The 2 requests, the review and the PR
+
+- `pnpm eval:posts sen --offer --second --record`, then `--christmas`, one
+  at a time, the count read after each; 1 more only if Google cuts one.
+- Replay tests: no question passes 12 words unless its records hold a
+  `words:` miss; the two recorded outcomes pinned.
+- The journal, a fresh review of the new commits, `pnpm check`, push, and the
+  PR text in `.superpowers/pr-couple-wink.md`, given in full.
+
+## Amendment after the question requests (2026-12-14)
+
+The spec's "Amended after the question requests", approved 2026-12-14. No
+request is left, and none is needed. Task 24's replay pins, review and PR
+follow this task.
+
+### Task 25: "Of work" out of a long question
+
+**Files:** `lib/posts/clear-structure.ts`, `lib/posts/checks.ts`; tests
+`posts-clear-structure`, `posts-fixtures-replay`.
+
+**Interfaces:**
+
+- Produces `shortQuestion(question: string): { question: string; words:
+  number | null }`: in a question past `POSTS_LIMITS.sentenceAsked` words,
+  "days", "hours" or "weeks", then "of work on" and "your", "a" or "the"
+  laptop, lose "of work"; `words` is the question's count when they went.
+- `clearCaption` (checks.ts) runs it on the question and records `words:
+  post-1: "of work" taken out of a question of 14 words`.
+
+Tests first, each seen failing: Sen's recorded offer question (14 words)
+becomes "Stiff arms and hands after days on your laptop in Da Nang?",
+recorded; a question of 12 words keeps "of work"; "hours of work on a
+laptop" goes too. Replay pins: Sen's offer post opens on that question with
+no second request; its Christmas post on the model's.
+
+## Amendment after the second final review (2026-12-14)
+
+The spec's "Amended after the second final review", approved 2026-12-14. No
+request. Same branch, same PR.
+
+### Task 26: The first answer stays; the therapist opens the sentence
+
+**Files:** `lib/posts/part-fix.ts`, `lib/posts/run.ts`, `lib/posts/photo.ts`;
+tests `posts-part-fix`, `posts-run`, `posts-photo`.
+
+**Interfaces:**
+
+- `FixOptions` gains `withQuestionOf?: (first: Post, fresh: Post, other: Post
+  | undefined) => Post | null`: the fresh question with the first answer and
+  story text, checked as second answers are, its records the post's; null
+  when there is none. `fixParts` calls it only for a post asked again for its
+  question alone whose fresh text doesn't fit, and keeps what it gives when
+  that fits: no other part, less flat than the first.
+- `secondAsk` (run.ts) produces it; the run passes it with `ask`.
+- `guests` (photo.ts): for a photo verb, "your" no longer makes it the
+  guest's when "she", "he", "therapist" or "therapists" comes before it in
+  its sentence; the guest's part of the body still does. The rule for a verb
+  right after "to" goes.
+
+Tests first, each seen failing: "She comes to your villa and kneads your
+shoulders" finds "kneads"; "Your turn to stretch out" and "Your chance to
+press snooze" find nothing; a fresh answer naming the photo leaves the
+fresh question over the first answer, in `fixParts` and in a run; a fresh
+text that fits whole is never spliced; a post asked again for more than its
+question is never spliced.
+

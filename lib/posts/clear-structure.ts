@@ -1,6 +1,8 @@
+import { POSTS_LIMITS } from './batch';
 import { graphemes, isEmoji, isFlower, stripEmojis, tidy } from './emoji';
 import { hookOnItsLine } from './hook-line';
 import { onlyQuestion, paragraphsOf } from './paragraphs';
+import { photoWords } from './photo';
 import { wholeSentences } from './story';
 
 // The caption of a business that comes to its guests, as the maintainer's own
@@ -70,6 +72,92 @@ export function joinSplitAnswer(
     return { caption: lines.join('\n'), joined: true };
   }
   return { caption, joined: false };
+}
+
+const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+// Where a treatment's name ends its phrase: the sentence's end, a comma or a
+// time word after it (the final review, 2026-12-14).
+const PHRASE_END =
+  '\\s*(?:[.,!?;:]|$)|\\s+(?:tonight|today|now|tomorrow|this\\s+(?:morning|afternoon|evening))\\b';
+const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// The answer's first sentence within 12 words (docs/specs/posts/answer-wink,
+// amended for long first sentences): past them, "for" or "with" (since the
+// posts-29 recordings), then "a", "an", "the" or "your", and the treatment's
+// name after it go; the offer line, the image and the hashtags still name it.
+// A therapist who "brings a" treatment "to" the guest comes to them instead
+// (amended after the first of the four requests): "A therapist brings a
+// Balinese Lulur Scrub & Massage to your hotel room tonight." becomes "A
+// therapist comes to your hotel room tonight.". Since the final review
+// (2026-12-14), only a name that ends its phrase goes, the sentence ending
+// or a comma or a time word following it, and "brings a" only before "to
+// you" or "to your". `words` is the sentence's count when a name went; a long
+// sentence with no such name stays as it is.
+export function shortFirstSentence(
+  answer: string,
+  treatments: readonly string[],
+): { answer: string; words: number | null } {
+  const [first] = wholeSentences(answer);
+  const words = first?.match(WORD)?.length ?? 0;
+  if (!first || words <= POSTS_LIMITS.sentenceAsked) return { answer, words: null };
+  const names = [...treatments].filter((name) => name.trim()).sort((a, b) => b.length - a.length);
+  for (const name of names) {
+    const the = `\\s+(?:a|an|the|your)\\s+${escapeRegex(name.trim())}`;
+    const named = new RegExp(`\\s+(?:for|with)${the}(?=${PHRASE_END})`, 'iu');
+    if (named.test(first))
+      return { answer: answer.replace(first, first.replace(named, '')), words };
+    // After its subject only: "Bring a…" opening a sentence asks the guest.
+    const brought = new RegExp(`\\s+bring(s?)${the}\\s+to(?=\\s+(?:you|your)\\b)`, 'iu');
+    if (brought.test(first))
+      return { answer: answer.replace(first, first.replace(brought, ' come$1 to')), words };
+  }
+  return { answer, words: null };
+}
+
+// A question within 12 words (docs/specs/posts/answer-wink, amended after
+// the question requests): past them, "of work" goes from "days of work on
+// your laptop", as after "hours" or "weeks" and before "a laptop" or "the
+// laptop". `words` is the question's count when it went; any other long
+// question stays as it is, and is asked again.
+const OF_WORK = /\b(days|hours|weeks)\s+of\s+work\s+(on\s+(?:your|a|the)\s+laptop)\b/iu;
+
+export function shortQuestion(question: string): { question: string; words: number | null } {
+  const words = question.match(WORD)?.length ?? 0;
+  if (words <= POSTS_LIMITS.sentenceAsked || !OF_WORK.test(question)) {
+    return { question, words: null };
+  }
+  return { question: question.replace(OF_WORK, '$1 $2'), words };
+}
+
+// The photo out of the answer's first sentence (docs/specs/posts/answer-wink,
+// amended after the posts-29 recordings): after the guest's place, its first
+// "your", the first "with" or "to" whose words to the sentence's end hold the
+// photo's words goes with them, the stop kept: "…hotel room with warm oil."
+// becomes "…hotel room.". A "to" before "you" or "your" is the guest's place
+// itself, as in "Your therapist comes to your villa" (the final review,
+// 2026-12-14). `taken` is what went, as the text wrote it.
+export function photoOutOfFirstSentence(
+  answer: string,
+  treatments: readonly string[],
+): { answer: string; taken: string | null } {
+  const [first] = wholeSentences(answer);
+  const place = first?.search(/\byour\b/iu) ?? -1;
+  if (!first || place < 0) return { answer, taken: null };
+  const stop = /[.!?]+\s*$/u.exec(first)?.[0] ?? '';
+  const body = first.slice(0, first.length - stop.length);
+  const joins = /\s+(?:with|to)\s/giu;
+  joins.lastIndex = place;
+  for (let join = joins.exec(body); join; join = joins.exec(body)) {
+    const taken = body.slice(join.index).trim();
+    if (/^to\s+(?:you|your)\b/iu.test(taken)) continue;
+    if (photoWords(taken, treatments).length === 0) continue;
+    // One stop after a word that ends on one: "at 8 p.m." (the final review,
+    // 2026-12-14).
+    const kept = body.slice(0, join.index);
+    const end = kept.endsWith('.') ? stop.replace(/^\./u, '') : stop;
+    return { answer: answer.replace(first, `${kept}${end}`), taken };
+  }
+  return { answer, taken: null };
 }
 
 // Every flower out of a text, each one listed.

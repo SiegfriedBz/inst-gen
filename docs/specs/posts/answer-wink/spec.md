@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-12T15:31:21Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T10:08:08Z }
 date: "2026-12-12"
 ---
 
@@ -302,6 +302,353 @@ prompt ships as `posts-28`.
   whatever treatment name stands by them ("her hands massage"). *Claude's
   call.*
 
+### Amended for couple posts and long first sentences
+
+Amended 2026-12-12, after the item's first PR (#74) was merged. Reading it,
+the maintainer asked why Sen's couple post still ended on "Your shoulders
+finally drop", and why first sentences still ran past 12 words: "DIDN T WE
+FIX THIS IN THIS PR ???". The first was missed (3 of the 4 recorded couple
+answers end on a plain result), the second was left out of scope. Asked to
+approve this addition, they answered "please do these fixes in a new PR".
+
+- **A couple post's wink is about the two of them.** The `twoOfYou` rule
+  adds: its wink is about the two of them together, never one part of the
+  body.
+- **A plain result is asked again.** Code reads the answer's second
+  sentence. When it only says that a part of the guest's body rests, drops,
+  loosens, relaxes or eases, with nothing else ("Your shoulders finally
+  drop", "Your back loosens up"), the post is asked for once more, within
+  its one second request, which says so: `Its second sentence is a plain
+  result, no wink: "Your shoulders finally drop". Its new answer ends on a
+  wink.` A fresh text replaces the first when it names no other part and
+  has fewer of the other faults, a photo word counting more than a plain
+  result. No note for the owner. Code records `wink: post-1: asked again
+  ("Your shoulders finally drop")` or `wink: post-1: "…"`, and the log counts
+  `wink_fixes` and `wink_misses`. *Claude's call.*
+- **First sentences of 12 words at most.** When the answer's first sentence
+  has more than 12 words, code takes out "for a", "for an", "for the" or
+  "for your" and the treatment's name after it: "Two therapists come to your
+  Da Nang hotel room for a Couple Massage this afternoon." (15 words) becomes
+  "Two therapists come to your Da Nang hotel room this afternoon." (11). The
+  offer line, the image and the hashtags still name the treatment. Code
+  records `words: post-1: treatment taken out of a first sentence of 15
+  words`; a sentence still past 12 words stays as it is. The prompt adds:
+  the first sentence names the treatment only when it stays within 12 words.
+  *Claude's call.*
+- **Testing.** Sen's and Svarga's plans and new texts are recorded once
+  more, asked first: about 8 to 12 Flash-Lite requests, no image. No answer
+  ends on a plain result unless its records hold a `wink:` miss, and no
+  first sentence passes 12 words unless code recorded it. The maintainer
+  reads them before the PR is merged.
+
+### Amended after the posts-29 recordings
+
+Amended 2026-12-13. The `posts-29` recordings of Sen and Svarga (plan, offer
+and Christmas offer: 12 posts, 9 requests) still showed both faults, and the
+photo was back in two answers:
+
+- Sen's couple post ended on "Your shoulders finally drop away from your
+  ears": the model left the `twoOfYou` rule aside, and code read "from" and
+  "ears" as other words.
+- Svarga's laptop answer opened on "A therapist comes to your hotel tonight
+  with a Balinese Lulur Scrub & Massage." (13 words): code takes the name
+  out only after "for".
+- Two of Sen's offer answers kept the photo: "…hotel room with warm oil." and
+  "…apartment to stretch your muscles.". The first one's second text was
+  better ("Your fingers can finally drop the keyboard and stretch out"), but
+  code read the guest's own fingers stretching as the therapist's; the
+  second one's said "with a mat".
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **A couple wink about one part of the body is asked again.** In a
+  `twoOfYou` post, an answer whose second sentence opens on a part of the
+  guest's body ("Shoulders…", "Your shoulders…", "Your tired backs…": the
+  part, or "Your" or "The" and at most one word before it), and holds none
+  of "both", "two", "together" and "each", is asked for once more, within its
+  one second request, which says: `Its second sentence is about one part of
+  the body: "Your shoulders finally drop away from your ears". Its new answer
+  ends on a wink about the two of them together.` It counts as a plain
+  result does: the same `wink:` records, the same log counts, the same
+  weight when a fresh text is weighed against the first. *Claude's call.*
+- **A plain result, read wider.** One word may stand between "your" and the
+  part ("your hiking legs"), "stretch out" is a plain result, and "away from
+  your ears" belongs to the drop: "Your shoulders finally drop away from your
+  ears" and "Your hiking legs can finally stretch out" are asked again. The
+  13 winks the maintainer read on 2026-12-12 still aren't. *Claude's call.*
+- **"With a" too.** In a first sentence past 12 words, code takes out "with
+  a", "with an", "with the" or "with your" and the treatment's name after it,
+  as it does after "for": "A therapist comes to your hotel tonight with a
+  Balinese Lulur Scrub & Massage." (13 words) becomes "A therapist comes to
+  your hotel tonight." (7). *Claude's call.*
+- **Code takes the photo out of the first sentence.** After the guest's
+  place ("your An Thuong hotel room"), a closing phrase of the first sentence
+  that starts with "with" or "to" and holds the photo's words goes, to the
+  sentence's end, whatever the sentence's length: "A therapist comes to your
+  An Thuong hotel room with warm oil." becomes "A therapist comes to your An
+  Thuong hotel room.", and "…to your My Khe apartment to stretch your
+  muscles." becomes "…to your My Khe apartment.". Code records `photo:
+  post-1: "with warm oil" taken out`. What the answer still holds of the
+  photo is asked for again, as before. *Claude's call.*
+- **The guest's own body is no photo.** Read back to the start of its
+  sentence, a part of the guest's body before "stretch", "press", "knead" or
+  "kneel" makes the word the guest's: "Your fingers can finally drop the
+  keyboard and stretch out" describes no photo; "A therapist comes to your
+  apartment to stretch your muscles" still does. *Claude's call.*
+- **Testing.** Sen's and Svarga's plans, offers, Christmas offers and new
+  texts are recorded once more, asked first: about 10 to 14 Flash-Lite
+  requests, no image. No couple wink opens on a part of the body, no answer
+  ends on a plain result and no answer describes its photo, unless its
+  records hold a miss; no first sentence passes 12 words unless code
+  recorded it. The maintainer reads them before the PR is merged.
+
+### Amended after the second posts-29 recordings
+
+Amended 2026-12-13. Recorded again with the fixes above (plan, offer,
+Christmas offer and new texts: 14 answers, 9 requests), Sen's couple post
+ends on "You and your friend can compare notes on who needed it most", and
+code took "with warm natural oil" out of a first sentence. Three answers
+still hold a sentence past 12 words that code can't shorten:
+
+- Svarga's laptop answer opens on "A therapist brings a Balinese Lulur Scrub
+  & Massage to your hotel room tonight." (13 words).
+- Sen's couple new texts end on "You and your partner can see who holds more
+  tension in the shoulders and neck" (15).
+- Svarga's surf new texts end on "Your board takes a well-earned break on the
+  rack while your muscles do the same" (15).
+
+Asked to approve this addition, the maintainer answered "Ok for 4 more calls
+but not more".
+
+What changes, the prompt staying `posts-29`:
+
+- **An answer's sentences of 12 words at most.** After code's own trims, an
+  answer with a sentence past 12 words is asked for once more, within its
+  one second request, which says: `Its answer has a sentence of 15 words:
+  "You and your partner can see who holds more tension in the shoulders and
+  neck". Each sentence of its new answer has at most 12 words.` It counts as
+  no wink does: once, whatever else is wrong, when a fresh text is weighed
+  against the first. No note for the owner. Code records `words: post-1:
+  asked again (a sentence of 15 words)` or `words: post-1: a sentence of 15
+  words`, and the log counts `words_fixes` and `words_misses`. The question
+  keeps its own rule. *Claude's call.*
+- **Testing, within the maintainer's 4 requests.** A whole new recording
+  could cost 7. So the three recorded first answers stay, and only their
+  second requests are asked: `pnpm eval:posts <slug> --second --record`
+  replays a recording's first call, and asks the real model for its second
+  requests alone. Svarga's plan and both new texts: 3 Flash-Lite requests,
+  the fourth kept for a request Google cuts, no image. No answer holds a
+  sentence past 12 words unless its records hold a `words:` miss. *Claude's
+  call.*
+
+### Amended after the first of the four requests
+
+Amended 2026-12-13. Two of the four requests are spent. Google cut the
+first, and nothing was saved. The second asked Sen's couple new texts for
+shorter sentences, and the model answered "Your shoulders and neck finally
+let go together": 8 words, and no wink. Code now reads it as a plain result
+(the lists may grow), keeps the first text, and records the miss. The line
+asked for shorter sentences, and said nothing of the wink.
+
+Asked to approve this addition on 2026-12-14, the maintainer answered "Yes,
+approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **The request keeps the wink.** Its line becomes: `Its answer has a
+  sentence of 15 words: "You and your partner can see who holds more tension
+  in the shoulders and neck". Its new answer says the same in sentences of at
+  most 12 words, and still ends on a wink.` *Claude's call.*
+- **"Brings a" too.** In a first sentence past 12 words, code turns "brings
+  a", "brings an", "brings the" or "brings your", the treatment's name and
+  "to" into "comes to", and "bring" into "come": "A therapist brings a
+  Balinese Lulur Scrub & Massage to your hotel room tonight." (13 words)
+  becomes "A therapist comes to your hotel room tonight." (8), with no
+  request. Code records it as it does a name taken out after "for".
+  *Claude's call.*
+- **Testing, the last 2 requests.** Sen's and Svarga's new texts are asked
+  again with the new line, `--second --record`: one request each. Svarga's
+  plan needs none.
+
+### Amended after the last two requests
+
+Amended 2026-12-14. The four requests are spent. Code's new trim shortened
+Svarga's laptop answer with no request: "A therapist comes to your hotel room
+tonight." The last two requests asked again for the two new texts:
+
+- Sen's couple post: the model answered "Two therapists arrive at your An
+  Thuong hotel room. Both of you finally put the mountains down." Short
+  sentences, and a wink about the two of them. Code threw it away: it kept
+  its question, "Did both of you climb the Marble Mountains this afternoon?",
+  and a second answer is checked as new texts are, which refuse the question
+  of the text they replace.
+- Svarga's surf post: the model answered "Your surfed-out shoulders get a
+  rest before sunset.": the shoulders on an image of the back, and a plain
+  result. Code kept the first text, as it should, and recorded its sentence
+  of 15 words.
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **A second answer may keep its question.** A second request asks again
+  for a post's answer, not its question. So the fresh text is no longer
+  refused for opening on the question of the text it replaces. Its other
+  checks stay, and "Write new texts" still refuses a second answer that gives
+  back the owner's own words or question (the final review, 2026-12-09). The
+  same goes for 2.28's second request: one rule for all. *Claude's call.*
+- **Testing, no request.** The recorded answers are replayed through the new
+  rule: Sen's couple post ends on "Both of you finally put the mountains
+  down"; Svarga's surf post keeps its sentence of 15 words, with its
+  `words:` miss.
+
+### Amended after the final review
+
+Amended 2026-12-14. A fresh review of the follow-up branch found two faults,
+fixed the same day (an answer opening on "Your therapist" lost its place; the
+therapist's palms and thumbs went unseen after the guest's body), and ten
+minor ones. Eight change here, with no request; two stay.
+
+Asked to approve this addition and the next, the maintainer answered "Yes,
+approve both".
+
+What changes, the prompt staying `posts-29`:
+
+- **"Brings a" only before the guest.** Code turns "brings a <treatment>
+  to" into "comes to" only when "you" or "your" follows "to": "A therapist
+  brings a Four-Hands Massage to life in your very own hotel room tonight."
+  stays as it is. *Claude's call.*
+- **A name that ends its phrase.** Code takes "for a" or "with a" and the
+  treatment's name out only when the name ends the sentence, or a comma or a
+  time word follows it (tonight, today, now, tomorrow, this morning, this
+  afternoon, this evening): "…hotel room for the Couple Massage you both
+  earned." stays as it is, asked again when it passes 12 words. *Claude's
+  call.*
+- **One stop.** When the photo's closing phrase goes after a word that ends
+  on a stop ("at 8 p.m. with warm oil."), no second stop is added. *Claude's
+  call.*
+- **"Press pause" is no photo.** *Claude's call.*
+- **"Go" only after "let".** A plain result's "go" counts only after "let"
+  or "lets": "Your feet can go out again tonight" is no plain result; "Your
+  body finally lets go" still is. *Claude's call.*
+- **A photo word after "to" is the therapist's**, unless a part of the
+  guest's body comes before it in its sentence: "She comes to your villa to
+  knead your shoulders." describes the photo, as this spec says of "A
+  therapist comes to your apartment to stretch your muscles"; "Your legs get
+  to stretch out" doesn't. *Claude's call.*
+- **The words line for an answer of one sentence** says "…in sentences of at
+  most 12 words, and ends on a wink.": no "still", the answer having no wink
+  to keep. *Claude's call.*
+- **`pnpm eval:posts`** says in its header that `--second --record`, when no
+  second request is needed, saves the first call alone.
+- **Left as they are.** A couple wink holding "two" anywhere is about the two
+  of them, as this spec says: "Your shoulders can put down the two
+  backpacks" isn't asked again. Code counts the answer's words with its own
+  sentence splitter, which reads "8 p.m. tonight" as two sentences: it only
+  makes the count more lenient.
+- **Testing, no request.** Each change has a failing test first, and the
+  recordings replay as before.
+
+### Amended for questions past 12 words
+
+Amended 2026-12-14. The prompt asks for a question of at most 12 words. In
+the `posts-29` recordings, 2 of the 14 pass it, both on a laptop post: Sen's
+offer asks "Stiff arms and hands after days of work on your laptop in Da
+Nang?" (14 words), and its Christmas offer "Stiff arms and tired hands after
+days of work on your laptop in Da Nang?" (15). Code records a sentence only
+past 15 words, so neither was seen.
+
+Asked to approve this addition and the one before, the maintainer answered
+"Yes, approve both".
+
+What changes, the prompt staying `posts-29`:
+
+- **A question past 12 words is asked again**, within its post's one second
+  request, which says: `Its question has 14 words: "Stiff arms and hands
+  after days of work on your laptop in Da Nang?". Its new question asks the
+  same in at most 12 words, and its answer stays as it is.` After a line
+  that asks for a new answer, the line ends at "12 words.". It counts as a
+  sentence past 12 words does: once, whatever else is wrong, when a fresh
+  text is weighed against the first. No note for the owner. Code records
+  `words: post-1: asked again (a question of 14 words)` or `words: post-1: a
+  question of 14 words`, counted in `words_fixes` and `words_misses`.
+  *Claude's call.*
+- **Testing.** The two recorded first answers stay, and only their second
+  requests are asked: `pnpm eval:posts sen --offer --second --record`, then
+  `--christmas`: 2 Flash-Lite requests, 1 more only if Google cuts one, no
+  image. No question passes 12 words unless its records hold a `words:`
+  miss. *Claude's call.*
+
+### Amended after the question requests
+
+Amended 2026-12-14. The three requests allowed are spent. Google cut the
+first. Sen's Christmas question became "Tired hands and stiff arms after
+days on your laptop?" (10 words), and code kept it. Sen's offer question
+became "Tired arms and hands after laptop days in Da Nang?" (10), but the
+model also rewrote the answer, though asked to keep it, and its new wink
+named the photo: "Your keyboard fingers trade typing for warm oil". Code kept
+the first text, as it should, and its question of 14 words stays, recorded.
+Both long questions write "days of work on your laptop", as did the
+maintainer's own pasted post ("days of work on a laptop").
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **Code shortens a laptop question.** In a question past 12 words, "days of
+  work on your laptop" becomes "days on your laptop", the same after
+  "hours" or "weeks" and before "a laptop" or "the laptop", with no request:
+  "Stiff arms and hands after days of work on your laptop in Da Nang?" (14
+  words) becomes "Stiff arms and hands after days on your laptop in Da
+  Nang?" (12). A question still past 12 words is asked again, as before.
+  Code records `words: post-1: "of work" taken out of a question of 14
+  words`. *Claude's call.*
+- **Testing, no request.** Sen's offer post replays to its question of 12
+  words, with no second request; its Christmas post to the question the
+  model gave.
+
+### Amended after the second final review
+
+Amended 2026-12-14. A second fresh review, of the minor fixes and the
+question rules, found no critical fault, one important and ten minor ones.
+Four minor ones were fixed with no change to this spec: an offer post with
+no question, a recorded request code no longer makes, four tests, and stale
+comments. Three things need this spec to change.
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **The first answer stays when only the question was asked.** The second
+  request's system prompt tells the model to reuse no sentence of the
+  caption, while the question line asks it to keep the answer: on Sen's
+  offer post it rewrote the answer, and its new wink named the photo. So for
+  a post asked again for its question alone whose fresh text doesn't fit,
+  code tries the fresh question with the first answer and story text, and
+  keeps that when it fits: its question within 12 words, naming no other
+  part. Code records it as asked again. A fresh text that fits whole is still
+  kept whole: Sen's Christmas question moved the place into its new answer.
+  *Claude's call.*
+- **A photo verb is the therapist's when the therapist opens its
+  sentence.** Since the final review, a photo verb right after "to" was the
+  therapist's: "Your turn to stretch out" and "Your chance to press snooze"
+  would be asked again for nothing, while "She comes to your villa and kneads
+  your shoulders" went unseen. Instead, when "she", "he", "therapist" or
+  "therapists" comes before a photo verb in its sentence, the verb is the
+  therapist's whatever "your" stands before it, unless a part of the guest's
+  body comes before it in its sentence. "A therapist comes to your apartment
+  to stretch your muscles" and "She comes to your villa and kneads your
+  shoulders" describe the photo; "Your turn to stretch out" and "Your legs
+  get to stretch out" don't. *Claude's call.*
+- **The scenario "A question past 12 words is asked again"** takes a
+  question code doesn't shorten: "Grey skies over Canggu tonight, and no plans
+  at all to go out in the rain?" (16 words). Sen's offer question now loses
+  "of work" first.
+- **Testing, no request.** Each change has a failing test first, and the
+  recordings replay as before.
+
 ## Acceptance criteria
 
 ```gherkin
@@ -394,6 +741,90 @@ Scenario: A stray line after a one-sentence answer (amended 2026-12-12)
   Given the model writes "A therapist comes to your villa. 😊" and, on the next line, "Message us on WhatsApp to book."
   When the post is checked
   Then the line goes, as any paragraph past the answer
+
+Scenario: A couple wink about one part of the body (amended 2026-12-13)
+  Given Sen's twoOfYou post, whose answer ends "Your shoulders finally drop away from your ears."
+  When code asks once more
+  Then the request holds 'Its second sentence is about one part of the body: "Your shoulders finally drop away from your ears". Its new answer ends on a wink about the two of them together.'
+  And an answer ending "Both of you leave the mountain tracks behind on the tables." is never asked again
+
+Scenario: The photo out of the first sentence (amended 2026-12-13)
+  Given the answer "A therapist comes to your An Thuong hotel room with warm oil. Your fingers can finally stop typing."
+  When the post is checked
+  Then its answer reads "A therapist comes to your An Thuong hotel room. Your fingers can finally stop typing."
+  And the records hold 'photo: post-1: "with warm oil" taken out'
+  And no second request is made for it
+
+Scenario: The guest's own fingers (amended 2026-12-13)
+  When an answer is "A therapist comes to your An Thuong room tonight. Your fingers can finally drop the keyboard and stretch out."
+  Then it describes no photo
+
+Scenario: A treatment after "with" (amended 2026-12-13)
+  Given the first sentence "A therapist comes to your hotel tonight with a Balinese Lulur Scrub & Massage." (13 words)
+  When the post is checked
+  Then it reads "A therapist comes to your hotel tonight."
+  And the records hold "words: post-1: treatment taken out of a first sentence of 13 words"
+
+Scenario: A sentence past 12 words is asked again (amended 2026-12-13)
+  Given an answer whose second sentence is "You and your partner can see who holds more tension in the shoulders and neck" (15 words)
+  When code asks once more
+  Then the request holds 'Its answer has a sentence of 15 words: "You and your partner can see who holds more tension in the shoulders and neck". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.'
+  And a fresh answer whose sentences hold at most 12 words replaces it
+  And the records hold "words: post-1: asked again (a sentence of 15 words)"
+
+Scenario: Code takes the treatment out after "brings a" (amended 2026-12-13)
+  Given an answer that opens on "A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight." (13 words)
+  When code checks it
+  Then it opens on "A therapist comes to your hotel room tonight."
+  And no second request is made for it
+
+Scenario: A second answer keeps its question (amended 2026-12-14)
+  Given an answer asked again for a sentence of 15 words
+  And a fresh text that opens on the same question, its answer "Two therapists arrive at your An Thuong hotel room. Both of you finally put the mountains down."
+  When code weighs it
+  Then the fresh text replaces the first
+  And the records hold "words: post-1: asked again (a sentence of 15 words)"
+
+Scenario: "Write new texts" still refuses the owner's question (amended 2026-12-14)
+  Given the owner tapped "Write new texts" and its first answer is asked again
+  When the second answer opens on the question the owner asked to replace
+  Then the post keeps the first answer
+
+Scenario: A question past 12 words is asked again (amended 2026-12-14)
+  Given a post whose question is "Grey skies over Canggu tonight, and no plans at all to go out in the rain?" (16 words)
+  When code asks once more
+  Then the request holds 'Its question has 16 words: "Grey skies over Canggu tonight, and no plans at all to go out in the rain?". Its new question asks the same in at most 12 words, and its answer stays as it is.'
+  And a fresh text whose question holds at most 12 words replaces it
+  And the records hold "words: post-1: asked again (a question of 16 words)"
+
+Scenario: "Brings a" stays when the guest doesn't follow (amended 2026-12-14)
+  Given an answer that opens on "A therapist brings a Four-Hands Massage to life in your very own hotel room tonight."
+  When code checks it
+  Then it opens on the same sentence
+
+Scenario: A photo word after "to" (amended 2026-12-14)
+  Given an answer whose second sentence is "She comes to your villa to knead your shoulders."
+  When code reads it
+  Then it describes its photo: "knead"
+
+Scenario: Code takes "of work" out of a long question (amended 2026-12-14)
+  Given an offer post whose question is "Stiff arms and hands after days of work on your laptop in Da Nang?" (14 words)
+  When code checks it
+  Then its question is "Stiff arms and hands after days on your laptop in Da Nang?"
+  And no second request is made for it
+
+Scenario: The first answer stays when only the question was asked (amended 2026-12-14)
+  Given a post asked again for its question alone, its answer "A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard."
+  And a fresh text whose question holds 10 words and whose answer names the photo: "Your keyboard fingers trade typing for warm oil"
+  When code weighs it
+  Then the post takes the fresh question with its first answer
+  And the records hold "words: post-1: asked again (a question of 14 words)"
+
+Scenario: A photo verb when the therapist opens the sentence (amended 2026-12-14)
+  Given an answer whose second sentence is "She comes to your villa and kneads your shoulders."
+  When code reads it
+  Then it describes its photo: "kneads"
+  And "Your turn to stretch out." describes none
 ```
 
 ## Known limits
@@ -419,7 +850,8 @@ Scenario: A stray line after a one-sentence answer (amended 2026-12-12)
 - The question, the story text, the 📍, 🕑 and 👉 lines, the hashtags, the alt
   text and the images.
 - Every other business.
-- The other faults of 2026-11-23's "Fix first": sentences past 12 words,
-  story texts past 10 words, "Ttwo therapists".
+- The other faults of 2026-11-23's "Fix first": story texts past 10 words,
+  "Ttwo therapists". (Sentences past 12 words came in with the amendment for
+  long first sentences.)
 - A note for the owner on a flat answer.
 - Winks in the answers to guests' questions and in the review replies.

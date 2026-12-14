@@ -6,6 +6,7 @@ import {
   checkPlan,
   checkPost,
   checkRewrite,
+  checkSecondTexts,
   cleanHashtags,
   cutCaption,
   findFlags,
@@ -716,6 +717,43 @@ describe('checkNewTexts', () => {
       'no new texts',
     );
     expect(() => checkNewTexts(answer('  '), original, undefined, spaProfile())).toThrow(
+      'no new texts',
+    );
+  });
+});
+
+// docs/specs/posts/answer-wink, amended after the last two requests: a second
+// request asks again for a post's answer, not its question.
+describe('checkSecondTexts', () => {
+  const asked = post({
+    id: 'a',
+    caption: 'Sore legs after the hike? We come to you.',
+    storyText: 'Old story.',
+    hashtags: ['canggu', 'balimassage'],
+    altText: 'Hands on a deck',
+  });
+  const answer = (caption: string) => ({
+    posts: [
+      { id: 'a', caption, hashtags: ['other'], altText: 'Other alt', storyText: 'New story.' },
+    ],
+  });
+
+  it('keeps a fresh text that opens on the question of the text it replaces', () => {
+    const fresh = answer('Sore legs after the hike? Warm hands at your villa.');
+    expect(() => checkNewTexts(fresh, asked, undefined, spaProfile())).toThrow('no new texts');
+    const { posts } = checkSecondTexts(fresh, asked, undefined, spaProfile());
+    expect(posts).toHaveLength(1);
+    expect(posts[0]).toMatchObject({
+      id: 'a',
+      hashtags: ['canggu', 'balimassage'],
+      altText: 'Hands on a deck',
+    });
+    expect(posts[0].caption.startsWith('Sore legs after the hike?')).toBe(true);
+    expect(posts[0].caption).toContain('Warm hands at your villa');
+  });
+
+  it('still throws when the answer has no caption', () => {
+    expect(() => checkSecondTexts({ posts: [] }, asked, undefined, spaProfile())).toThrow(
       'no new texts',
     );
   });

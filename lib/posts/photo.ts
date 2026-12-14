@@ -1,5 +1,5 @@
 import type { Post } from './batch';
-import { captionTexts, readWords } from './parts';
+import { captionTexts, PART_FORMS, readWords } from './parts';
 
 // The words of what a post's photo shows, which its answer never says
 // (docs/specs/posts/answer-wink, "What code reads"): the set-ups' own words,
@@ -69,6 +69,11 @@ const NOT_PHOTO = new Set([
   'pressing matter',
   'pressing matters',
   'home stretch',
+  // The final review of 2026-12-14.
+  'press pause',
+  'presses pause',
+  'pressing pause',
+  'pressed pause',
   'your pillow',
   'temple stones',
   'stepping stones',
@@ -82,11 +87,13 @@ const STONE = 'stone';
 const hasStoneTreatment = (treatments: readonly string[]) =>
   treatments.some((name) => /\bstones?\b/iu.test(name));
 const NO_PLURAL = new Set<string>(['stones', 'loose clothes', 'cotton clothes']);
-// Who acts, read back from a word to the start of its sentence or a comma, at
-// most three words: the guest after "your" ("your tired palms", "your back
-// finally stretches out"), the therapist after one of these ("your
+// Who acts, read back from a word to the start of its sentence or a comma:
+// the guest after "your", at most three words back ("your tired palms", "your
+// back finally stretches out"), or after a part of the guest's own body
+// however far back ("your fingers can finally drop the keyboard and stretch
+// out"); the therapist after one of these, whichever comes first ("your
 // therapist's palms", "she stretches out tired legs"). The final review of
-// 2026-12-12.
+// 2026-12-12, and the posts-29 recordings.
 const THERAPIST = new Set([
   'her',
   'his',
@@ -100,6 +107,7 @@ const THERAPIST = new Set([
   "therapists'",
 ]);
 const BACK = 3;
+const BODY = new Set([...PART_FORMS, 'body', 'muscle', 'muscles']);
 const IRREGULAR: Record<string, readonly string[]> = { kneel: ['knelt'] };
 // The words of a treatment's name that don't make a short name of it.
 const NAME_STOPS = new Set(['and', 'or', 'of', 'the', 'a', 'an']);
@@ -144,12 +152,32 @@ function nameWords(treatments: readonly string[]): Set<string>[] {
   );
 }
 
-// True when the word at i is the guest's own, or the guest's body acting.
-function guests(words: readonly string[], i: number): boolean {
-  for (let k = i - 1; k >= Math.max(0, i - BACK); k -= 1) {
+// The words that make the therapist a sentence's subject.
+const SHE = new Set(['she', 'he', 'therapist', 'therapists']);
+
+// True when the therapist comes before the word at i in its sentence.
+function theTherapistBefore(words: readonly string[], i: number): boolean {
+  for (let k = i - 1; k >= 0 && words[k] !== '.'; k -= 1) if (SHE.has(words[k])) return true;
+  return false;
+}
+
+// True when the word at i is the guest's own: "your" at most three words
+// before it. What the guest's body does is read back to the sentence's start
+// (`far`): "your hiking legs can finally stretch out". Never the therapist's
+// palms and thumbs: "your back gets two warm palms" (the final review,
+// 2026-12-14).
+function guests(words: readonly string[], i: number, far: boolean): boolean {
+  // When the therapist opens its sentence, a photo verb is hers, whatever
+  // "your" stands before it: "she comes to your villa and kneads your
+  // shoulders" (amended after the second final review, 2026-12-14). Only the
+  // guest's part of the body makes it theirs.
+  const hers = far && theTherapistBefore(words, i);
+  for (let k = i - 1; k >= (far ? 0 : Math.max(0, i - BACK)); k -= 1) {
     const word = words[k];
     if (word === '.' || word === ',' || THERAPIST.has(word)) return false;
-    if (word === 'your') return true;
+    if (word === 'your' && k >= i - BACK && !hers) return true;
+    // "your back", "your hiking legs": the part is the guest's.
+    if (far && BODY.has(word) && (words[k - 1] === 'your' || words[k - 2] === 'your')) return true;
   }
   return false;
 }
@@ -180,7 +208,8 @@ export function photoWords(text: string, treatments: readonly string[] = []): st
     const from = match.kind === 'held' ? heldFrom(words, i) : i;
     if (from < 0) continue;
     if (match.kind === 'stone' && !stoneAllowed) continue;
-    if ((match.kind === 'hands' || match.kind === 'does') && guests(words, i)) continue;
+    if (match.kind === 'hands' && guests(words, i, false)) continue;
+    if (match.kind === 'does' && guests(words, i, true)) continue;
     if (match.words.length === 1) {
       if (NOT_PHOTO.has(`${before} ${word}`) || NOT_PHOTO.has(`${word} ${after}`)) continue;
       // Her hands are hers whatever name they stand by: "her hands massage".

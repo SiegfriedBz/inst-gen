@@ -1,6 +1,8 @@
 import type { Dropped, Post } from './batch';
+import { longQuestion, longSentence } from './long-sentence';
 import { partFault, withPartFlags } from './parts';
 import { photoFault, quoted } from './photo';
+import { onePart, plainResult } from './plain';
 
 // The second request (docs/specs/posts/text-fits-image): a post whose text
 // names another part of the body than its image shows is asked for once
@@ -16,7 +18,8 @@ export const FIX_MIN_MS = 5_000;
 
 // Asks the model once more for one post's caption and story text, the
 // attempt's other post beside it. The post with its new texts, checked as
-// new texts are, or null when there is none to use.
+// new texts are but free to keep its question (docs/specs/posts/answer-wink,
+// amended after the last two requests), or null when there is none to use.
 export type SecondAsk = (
   post: Post,
   other: Post | undefined,
@@ -33,6 +36,10 @@ export type FixOptions = {
   take?: () => Promise<boolean>;
   // The owner's request: no second request once it is gone.
   signal: AbortSignal;
+  // The fresh question with the first answer and story text, checked as
+  // second answers are; null when there is none (docs/specs/posts/
+  // answer-wink, amended after the second final review).
+  withQuestionOf?: (first: Post, fresh: Post, other: Post | undefined) => Post | null;
 };
 
 // One ask, ended when its time is up or the owner is gone. Null for an ask
@@ -66,19 +73,43 @@ async function askOnce(
   }
 }
 
+// What a post's answer ends on when it is no wink: a couple post's sentence
+// about one part of the body, or a plain result (docs/specs/posts/
+// answer-wink, amended for couple posts and after the posts-29 recordings).
+const noWink = (post: Post): string | null => onePart(post) ?? plainResult(post);
+
 // A post code asks for once more: its text names another part of the body
-// than its image, or its answer describes its photo. A new attempt holds back
-// the posts this reads, and the second request asks for the same ones.
+// than its image, its answer describes its photo, its answer ends on no
+// wink, a sentence of its answer passes 12 words, or its question does. A new
+// attempt holds back the posts this reads, and the second request asks for
+// the same ones.
 export function secondFault(post: Post, treatments: readonly string[]): boolean {
-  return partFault(post, treatments) !== null || photoFault(post, treatments) !== null;
+  return (
+    partFault(post, treatments) !== null ||
+    photoFault(post, treatments) !== null ||
+    noWink(post) !== null ||
+    longSentence(post) !== null ||
+    longQuestion(post) !== null
+  );
 }
+
+// How flat a text is: a photo word counts more than no wink, which counts
+// once whatever its kind; a sentence past 12 words counts as no wink does,
+// once, whatever else is wrong (amended after the second posts-29
+// recordings), and so does a question past 12 words (amended for questions
+// past 12 words).
+const flatness = (post: Post, treatments: readonly string[]) =>
+  (photoFault(post, treatments) ? 2 : 0) +
+  (noWink(post) ? 1 : 0) +
+  (longSentence(post) ? 1 : 0) +
+  (longQuestion(post) ? 1 : 0);
 
 // The posts in their order, one second request at a time: a fresh text that
 // fits replaces its post's caption and story text; anything else leaves the
-// post as it was. A fresh text fits when it names no other part and its
-// answer describes no photo, or, for a first text that named another part,
-// when it names none: a wrong part is worse than a flat line. Every post
-// leaves with its note set, or none.
+// post as it was. A fresh text fits when it names no other part and is less
+// flat than the first, or, for a first text that named another part, when it
+// names none: a wrong part is worse than a flat line. Every post leaves with
+// its note set, or none.
 export async function fixParts(
   posts: Post[],
   opts: FixOptions,
@@ -92,6 +123,16 @@ export async function fixParts(
   // one, asked again or not (docs/specs/posts/answer-wink).
   photoFixes: number;
   photoMisses: number;
+  // Those for an answer that ends on no wink (a plain result, or a couple
+  // post's sentence about one part of the body), and the posts left with one.
+  winkFixes: number;
+  winkMisses: number;
+  // Those for an answer with a sentence past 12 words, and the posts left
+  // with one (amended after the second posts-29 recordings); a question past
+  // 12 words counts here too (amended for questions past 12 words), so a post
+  // with both counts twice for its one request.
+  wordsFixes: number;
+  wordsMisses: number;
   // The ids of the posts whose text was replaced: code's other records about
   // their first text no longer hold.
   replaced: string[];
@@ -103,10 +144,17 @@ export async function fixParts(
   let misses = 0;
   let photoFixes = 0;
   let photoMisses = 0;
+  let winkFixes = 0;
+  let winkMisses = 0;
+  let wordsFixes = 0;
+  let wordsMisses = 0;
   for (const [i, post] of out.entries()) {
     if (!secondFault(post, opts.treatments)) continue;
     const fault = partFault(post, opts.treatments);
     const photo = photoFault(post, opts.treatments);
+    const plain = noWink(post);
+    const long = longSentence(post);
+    const question = longQuestion(post);
     // The time first, so nothing is taken from the pool for no request.
     const worth = () => !opts.signal.aborted && Math.min(FIX_MS, opts.msLeft()) >= FIX_MIN_MS;
     const taken = worth() && (await (opts.take?.() ?? true));
@@ -121,9 +169,21 @@ export async function fixParts(
     const fits =
       !!fresh &&
       !partFault(fresh, opts.treatments) &&
-      (!!fault || !photoFault(fresh, opts.treatments));
-    if (fresh && fits) {
-      out[i] = fresh;
+      (!!fault || flatness(fresh, opts.treatments) < flatness(post, opts.treatments));
+    // Asked again for its question alone, a post whose fresh text doesn't
+    // fit tries the fresh question with its first answer (amended after the
+    // second final review): the model rewrites the answer it was asked to
+    // keep.
+    const alone = !!question && !fault && !photo && !plain && !long;
+    const spliced =
+      fresh && !fits && alone ? (opts.withQuestionOf?.(post, fresh, other) ?? null) : null;
+    const splicedFits =
+      !!spliced &&
+      !partFault(spliced, opts.treatments) &&
+      flatness(spliced, opts.treatments) < flatness(post, opts.treatments);
+    const kept = fits ? fresh : splicedFits ? spliced : null;
+    if (kept) {
+      out[i] = kept;
       replaced.push(post.id);
     }
     if (fault) {
@@ -147,6 +207,46 @@ export async function fixParts(
       photoMisses += 1;
       dropped.push({ field: 'photo', reason: `${post.id}: ${quoted(left)}` });
     }
+    // And whether it still ends on no wink.
+    const flat = noWink(out[i]);
+    if (plain && !flat) {
+      winkFixes += 1;
+      dropped.push({ field: 'wink', reason: `${post.id}: asked again (${quoted([plain])})` });
+    }
+    if (flat) {
+      winkMisses += 1;
+      dropped.push({ field: 'wink', reason: `${post.id}: ${quoted([flat])}` });
+    }
+    // And whether a sentence of its answer still passes 12 words.
+    const still = longSentence(out[i]);
+    if (long && !still) {
+      wordsFixes += 1;
+      dropped.push({
+        field: 'words',
+        reason: `${post.id}: asked again (a sentence of ${long.words} words)`,
+      });
+    }
+    if (still) {
+      wordsMisses += 1;
+      dropped.push({ field: 'words', reason: `${post.id}: a sentence of ${still.words} words` });
+    }
+    // And whether its question still passes 12 words (amended for questions
+    // past 12 words).
+    const stillQuestion = longQuestion(out[i]);
+    if (question && !stillQuestion) {
+      wordsFixes += 1;
+      dropped.push({
+        field: 'words',
+        reason: `${post.id}: asked again (a question of ${question.words} words)`,
+      });
+    }
+    if (stillQuestion) {
+      wordsMisses += 1;
+      dropped.push({
+        field: 'words',
+        reason: `${post.id}: a question of ${stillQuestion.words} words`,
+      });
+    }
   }
   return {
     posts: out.map((p) => withPartFlags(p, opts.treatments)),
@@ -155,6 +255,10 @@ export async function fixParts(
     misses,
     photoFixes,
     photoMisses,
+    winkFixes,
+    winkMisses,
+    wordsFixes,
+    wordsMisses,
     replaced,
   };
 }

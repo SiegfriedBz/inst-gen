@@ -282,6 +282,116 @@ describe('newTextsPrompt', () => {
     expect(newTextsUserText(input, post({ id: 'post-1' }), undefined)).not.toContain('Other post');
   });
 
+  // docs/specs/posts/answer-wink, amended after the posts-29 recordings.
+  it('asks a couple post again for a wink about the two of them', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      plain: 'Your shoulders finally drop',
+      onePart: 'Your shoulders finally drop',
+    });
+    expect(text).toContain(
+      '### Asked again\nIts second sentence is about one part of the body: "Your shoulders finally drop". Its new answer ends on a wink about the two of them together.',
+    );
+    expect(text).not.toContain('a plain result, no wink');
+  });
+
+  // docs/specs/posts/answer-wink, amended after the second posts-29 recordings.
+  // After a line that asks for a new wink, the words line keeps its first
+  // form: there is no wink to keep, and nothing to say again.
+  it('asks again for an answer with a sentence past 12 words, after the other lines', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      plain: 'Your shoulders finally drop',
+      long: {
+        words: 15,
+        sentence: 'Your board takes a well-earned break on the rack while your muscles do the same',
+      },
+    });
+    expect(text).toContain(
+      '### Asked again\nIts second sentence is a plain result, no wink: "Your shoulders finally drop". Its new answer ends on a wink.\nIts answer has a sentence of 15 words: "Your board takes a well-earned break on the rack while your muscles do the same". Each sentence of its new answer has at most 12 words.',
+    );
+  });
+
+  // Amended after the first of the four requests: asked for shorter
+  // sentences only, the model dropped the wink.
+  it('asks again for a long sentence alone, and for its wink to stay', () => {
+    // Svarga's recorded laptop answer, two sentences and its wink.
+    const caption =
+      'Long hours on the laptop in Seminyak typing away? 🌺\n\n🛵 A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down 😊';
+    const text = newTextsUserText(
+      input,
+      post({ id: 'post-1', setup, caption }),
+      undefined,
+      undefined,
+      {
+        long: {
+          words: 13,
+          sentence:
+            'A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight',
+        },
+      },
+    );
+    expect(text).toContain(
+      '### Asked again\nIts answer has a sentence of 13 words: "A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.',
+    );
+  });
+
+  // The final review of 2026-12-14: an answer of one sentence has no wink to
+  // keep.
+  it('asks an answer of one sentence to end on a wink, not to keep one', () => {
+    const LONG =
+      'A therapist comes to your Canggu villa tonight while your board takes a well-earned break on the rack';
+    const text = newTextsUserText(
+      input,
+      post({ id: 'post-1', setup, caption: `Stiff back after the surf? 🌸\n\n🛵 ${LONG} 😊` }),
+      undefined,
+      undefined,
+      { long: { words: 18, sentence: LONG } },
+    );
+    expect(text).toContain(
+      `### Asked again\nIts answer has a sentence of 18 words: "${LONG}". Its new answer says the same in sentences of at most 12 words, and ends on a wink.`,
+    );
+  });
+
+  // docs/specs/posts/answer-wink, amended for questions past 12 words.
+  const LONG_QUESTION = 'Stiff arms and hands after days of work on your laptop in Da Nang?';
+  it('asks again for a question past 12 words, its answer kept', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      question: { words: 14, question: LONG_QUESTION },
+    });
+    expect(text).toContain(
+      `### Asked again\nIts question has 14 words: "${LONG_QUESTION}". Its new question asks the same in at most 12 words, and its answer stays as it is.`,
+    );
+  });
+
+  it('asks for a long question last, after a line that asks for a new answer', () => {
+    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
+      plain: 'Your shoulders finally drop',
+      question: { words: 14, question: LONG_QUESTION },
+    });
+    expect(text).toContain(
+      `Its new answer ends on a wink.\nIts question has 14 words: "${LONG_QUESTION}". Its new question asks the same in at most 12 words.`,
+    );
+  });
+
+  it('asks for a long sentence, then a long question, its answer not kept', () => {
+    // Svarga's recorded surf answer: two sentences, the second of 15 words.
+    const WINK = 'Your board takes a well-earned break on the rack while your muscles do the same';
+    const caption = `Tight back from surfing the waves off Pererenan today? 🌸\n\n🛵 A therapist comes directly to your Canggu villa. ${WINK} 😊`;
+    const text = newTextsUserText(
+      input,
+      post({ id: 'post-1', setup, caption }),
+      undefined,
+      undefined,
+      {
+        long: { words: 15, sentence: WINK },
+        question: { words: 14, question: LONG_QUESTION },
+      },
+    );
+    expect(text).toContain(
+      `### Asked again\nIts answer has a sentence of 15 words: "${WINK}". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.\nIts question has 14 words: "${LONG_QUESTION}". Its new question asks the same in at most 12 words.`,
+    );
+    expect(text).not.toContain('its answer stays as it is');
+  });
+
   it("gives an offer post's line", () => {
     const text = newTextsUserText(
       input,
