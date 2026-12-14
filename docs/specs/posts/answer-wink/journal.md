@@ -90,7 +90,8 @@
 - 2026-12-14, request 3 of 4 (Sen's couple new texts): "Two therapists
   arrive at your An Thuong hotel room. Both of you finally put the mountains
   down." Code threw it away, because it kept its question. The spec was
-  amended ("Amended after the last two requests"), not yet approved.
+  amended ("Amended after the last two requests"), approved the same day
+  ("Yes, approve it"): code now keeps that answer, with no new request.
 - 2026-12-14, request 4 of 4 (Svarga's surf new texts): "Your surfed-out
   shoulders get a rest before sunset.": the shoulders on an image of the
   back, and a plain result. Code kept the first text and recorded its
@@ -460,6 +461,45 @@ files, 2726 tests):
 
 Still untested: how the real model answers `### Asked again`, no recorded
 answer holding a photo word.
+
+### The follow-up branch
+
+2026-12-14, a fresh reviewer on the whole follow-up branch, on the most
+capable model: no critical finding, two important ones, eleven minor ones,
+"Ready to merge? With fixes."
+
+Its two important findings, fixed the same day with a failing test first for
+each (`pnpm test`: 147 files, 2824 tests):
+
+- An answer that opened on "Your therapist" lost its place: code took "Your"
+  for the guest's place, and "Your therapist comes to your An Thuong hotel
+  room with warm oil." became "Your therapist comes.". A "to" before "you"
+  or "your" is now the place itself.
+- Reading back to the sentence's start, meant for what the guest's body does,
+  also hid the therapist's palms and thumbs: "Your back gets two warm palms."
+  read as the guest's. Palms, thumbs and elbows keep the rule of three words.
+
+```
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 146 passed (148)
+```
+
+```
+ Test Files  3 passed (3)
+      Tests  148 passed (148)
+```
+
+The eight recordings replay the same. A test title the second-answer rule
+made false was renamed. Ten minor findings are left as they are: "brings a
+Four-Hands Massage to life" would become "comes to life"; a name followed by
+more words ("for the Couple Massage you both earned") leaves a broken
+sentence; a double stop after "p.m."; "to press pause" read as the photo;
+"go", "free" and "feel" making a plain result ("Your feet can go out again
+tonight"); "two" anywhere in a couple wink escaping the one-part rule; "to
+knead your shoulders" missed in a second sentence (as on `develop`); the words
+line telling a one-sentence answer to "still" end on a wink; two sentence
+splitters; and `--second --record` with no second request dropping older
+ones.
 
 ## The maintainer's verdict
 
