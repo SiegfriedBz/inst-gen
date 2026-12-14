@@ -147,14 +147,18 @@ function nameWords(treatments: readonly string[]): Set<string>[] {
   );
 }
 
-// True when the word at i is the guest's own, or the guest's body acting.
-function guests(words: readonly string[], i: number): boolean {
-  for (let k = i - 1; k >= 0; k -= 1) {
+// True when the word at i is the guest's own: "your" at most three words
+// before it. What the guest's body does is read back to the sentence's start
+// (`far`): "your hiking legs can finally stretch out". Never the therapist's
+// palms and thumbs: "your back gets two warm palms" (the final review,
+// 2026-12-14).
+function guests(words: readonly string[], i: number, far: boolean): boolean {
+  for (let k = i - 1; k >= (far ? 0 : Math.max(0, i - BACK)); k -= 1) {
     const word = words[k];
     if (word === '.' || word === ',' || THERAPIST.has(word)) return false;
     if (word === 'your' && k >= i - BACK) return true;
     // "your back", "your hiking legs": the part is the guest's.
-    if (BODY.has(word) && (words[k - 1] === 'your' || words[k - 2] === 'your')) return true;
+    if (far && BODY.has(word) && (words[k - 1] === 'your' || words[k - 2] === 'your')) return true;
   }
   return false;
 }
@@ -185,7 +189,8 @@ export function photoWords(text: string, treatments: readonly string[] = []): st
     const from = match.kind === 'held' ? heldFrom(words, i) : i;
     if (from < 0) continue;
     if (match.kind === 'stone' && !stoneAllowed) continue;
-    if ((match.kind === 'hands' || match.kind === 'does') && guests(words, i)) continue;
+    if (match.kind === 'hands' && guests(words, i, false)) continue;
+    if (match.kind === 'does' && guests(words, i, true)) continue;
     if (match.words.length === 1) {
       if (NOT_PHOTO.has(`${before} ${word}`) || NOT_PHOTO.has(`${word} ${after}`)) continue;
       // Her hands are hers whatever name they stand by: "her hands massage".

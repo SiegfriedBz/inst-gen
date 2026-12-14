@@ -204,6 +204,15 @@ describe('photoWords, whose it is', () => {
     expect(photoWords('Your hiking legs can finally stretch out.')).toEqual([]);
   });
 
+  // The final review of 2026-12-14: reading back to the sentence's start is
+  // for what the guest's body does; the therapist's palms and thumbs keep the
+  // rule of three words.
+  it("finds the therapist's palms and thumbs after the guest's part of the body", () => {
+    expect(photoWords('Your back gets two warm palms.')).toEqual(['palms']);
+    expect(photoWords('Your shoulders finally meet two strong thumbs.')).toEqual(['thumbs']);
+    expect(photoWords('Your shoulders melt as warm thumbs press in.')).toEqual(['thumbs']);
+  });
+
   it('still finds the therapist acting on the guest', () => {
     expect(
       photoWords('A therapist comes to your My Khe apartment to stretch your muscles.'),
