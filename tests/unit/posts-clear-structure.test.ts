@@ -486,6 +486,35 @@ describe("the answer's first sentence within 12 words", () => {
     expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
   });
 
+  // The final review of 2026-12-14.
+  it('leaves "brings a <treatment> to" when the guest doesn\'t follow "to"', () => {
+    const { answer, dropped } = answerOf(
+      'Rain over Canggu tonight? 🌸\n\nA therapist brings a Traditional Balinese Massage to life in your very own Canggu villa tonight. The storm stays outside.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist brings a Traditional Balinese Massage to life in your very own Canggu villa tonight. The storm stays outside 😊',
+    );
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+
+  it('takes a name out only when it ends its phrase', () => {
+    const { answer, dropped } = answerOf(
+      'Tight shoulders after the Marble Mountains together? 🌸\n\nTwo therapists come to your Canggu villa room for the Couple Massage you both earned. For once, nobody has to wait their turn.',
+    );
+    expect(answer).toBe(
+      '🛵 Two therapists come to your Canggu villa room for the Couple Massage you both earned. For once, nobody has to wait their turn 😊',
+    );
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+    // A comma after the name: it goes.
+    expect(
+      answerOf(
+        'Tight shoulders after the Marble Mountains together? 🌸\n\nTwo therapists come to your Da Nang hotel room for a Couple Massage, side by side. For once, nobody has to wait their turn.',
+      ).answer,
+    ).toBe(
+      '🛵 Two therapists come to your Da Nang hotel room, side by side. For once, nobody has to wait their turn 😊',
+    );
+  });
+
   it('leaves a long first sentence with no treatment as it is', () => {
     const { answer, dropped } = answerOf(
       'Rain over Canggu tonight? 🌸\n\nA therapist comes all the way to your Canggu villa on the hill tonight. The storm stays outside.',
@@ -564,6 +593,16 @@ describe("the photo out of the answer's first sentence", () => {
         'Tired legs after the rice terraces? 🌸\n\nYour therapist comes to you tonight to stretch your legs. The steps are behind you now.',
       ).answer,
     ).toBe('🛵 Your therapist comes to you tonight. The steps are behind you now 😊');
+  });
+
+  // The final review of 2026-12-14.
+  it('adds no second stop after "p.m."', () => {
+    const { answer } = answerOf(
+      'Stiff arms and hands after days on your laptop in Seminyak? 🌸\n\nA therapist comes to your Seminyak villa at 8 p.m. with warm oil. Your fingers can finally stop typing.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes to your Seminyak villa at 8 p.m. Your fingers can finally stop typing 😊',
+    );
   });
 
   it("leaves the place, a photo before it, and a treatment's name", () => {

@@ -75,6 +75,10 @@ export function joinSplitAnswer(
 }
 
 const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+// Where a treatment's name ends its phrase: the sentence's end, a comma or a
+// time word after it (the final review, 2026-12-14).
+const PHRASE_END =
+  '\\s*(?:[.,!?;:]|$)|\\s+(?:tonight|today|now|tomorrow|this\\s+(?:morning|afternoon|evening))\\b';
 const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // The answer's first sentence within 12 words (docs/specs/posts/answer-wink,
@@ -84,8 +88,11 @@ const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'
 // A therapist who "brings a" treatment "to" the guest comes to them instead
 // (amended after the first of the four requests): "A therapist brings a
 // Balinese Lulur Scrub & Massage to your hotel room tonight." becomes "A
-// therapist comes to your hotel room tonight.". `words` is the sentence's
-// count when a name went; a long sentence with no such name stays as it is.
+// therapist comes to your hotel room tonight.". Since the final review
+// (2026-12-14), only a name that ends its phrase goes, the sentence ending
+// or a comma or a time word following it, and "brings a" only before "to
+// you" or "to your". `words` is the sentence's count when a name went; a long
+// sentence with no such name stays as it is.
 export function shortFirstSentence(
   answer: string,
   treatments: readonly string[],
@@ -96,11 +103,11 @@ export function shortFirstSentence(
   const names = [...treatments].filter((name) => name.trim()).sort((a, b) => b.length - a.length);
   for (const name of names) {
     const the = `\\s+(?:a|an|the|your)\\s+${escapeRegex(name.trim())}`;
-    const named = new RegExp(`\\s+(?:for|with)${the}(?=[\\s.,!?;:]|$)`, 'iu');
+    const named = new RegExp(`\\s+(?:for|with)${the}(?=${PHRASE_END})`, 'iu');
     if (named.test(first))
       return { answer: answer.replace(first, first.replace(named, '')), words };
     // After its subject only: "Bring a…" opening a sentence asks the guest.
-    const brought = new RegExp(`\\s+bring(s?)${the}\\s+to\\b`, 'iu');
+    const brought = new RegExp(`\\s+bring(s?)${the}\\s+to(?=\\s+(?:you|your)\\b)`, 'iu');
     if (brought.test(first))
       return { answer: answer.replace(first, first.replace(brought, ' come$1 to')), words };
   }
@@ -129,7 +136,11 @@ export function photoOutOfFirstSentence(
     const taken = body.slice(join.index).trim();
     if (/^to\s+(?:you|your)\b/iu.test(taken)) continue;
     if (photoWords(taken, treatments).length === 0) continue;
-    return { answer: answer.replace(first, `${body.slice(0, join.index)}${stop}`), taken };
+    // One stop after a word that ends on one: "at 8 p.m." (the final review,
+    // 2026-12-14).
+    const kept = body.slice(0, join.index);
+    const end = kept.endsWith('.') ? stop.replace(/^\./u, '') : stop;
+    return { answer: answer.replace(first, `${kept}${end}`), taken };
   }
   return { answer, taken: null };
 }
