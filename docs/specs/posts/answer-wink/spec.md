@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T09:34:19Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T09:52:43Z }
 date: "2026-12-12"
 ---
 
@@ -581,6 +581,34 @@ What changes, the prompt staying `posts-29`:
   image. No question passes 12 words unless its records hold a `words:`
   miss. *Claude's call.*
 
+### Amended after the question requests
+
+Amended 2026-12-14. The three requests allowed are spent. Google cut the
+first. Sen's Christmas question became "Tired hands and stiff arms after
+days on your laptop?" (10 words), and code kept it. Sen's offer question
+became "Tired arms and hands after laptop days in Da Nang?" (10), but the
+model also rewrote the answer, though asked to keep it, and its new wink
+named the photo: "Your keyboard fingers trade typing for warm oil". Code kept
+the first text, as it should, and its question of 14 words stays, recorded.
+Both long questions write "days of work on your laptop", as did the
+maintainer's own pasted post ("days of work on a laptop").
+
+Asked to approve this addition, the maintainer answered "Yes, approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **Code shortens a laptop question.** In a question past 12 words, "days of
+  work on your laptop" becomes "days on your laptop", the same after
+  "hours" or "weeks" and before "a laptop" or "the laptop", with no request:
+  "Stiff arms and hands after days of work on your laptop in Da Nang?" (14
+  words) becomes "Stiff arms and hands after days on your laptop in Da
+  Nang?" (12). A question still past 12 words is asked again, as before.
+  Code records `words: post-1: "of work" taken out of a question of 14
+  words`. *Claude's call.*
+- **Testing, no request.** Sen's offer post replays to its question of 12
+  words, with no second request; its Christmas post to the question the
+  model gave.
+
 ## Acceptance criteria
 
 ```gherkin
@@ -738,6 +766,12 @@ Scenario: A photo word after "to" (amended 2026-12-14)
   Given an answer whose second sentence is "She comes to your villa to knead your shoulders."
   When code reads it
   Then it describes its photo: "knead"
+
+Scenario: Code takes "of work" out of a long question (amended 2026-12-14)
+  Given an offer post whose question is "Stiff arms and hands after days of work on your laptop in Da Nang?" (14 words)
+  When code checks it
+  Then its question is "Stiff arms and hands after days on your laptop in Da Nang?"
+  And no second request is made for it
 ```
 
 ## Known limits

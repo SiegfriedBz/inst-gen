@@ -817,3 +817,29 @@ words; the request holds the line, in both forms.
 - The journal, a fresh review of the new commits, `pnpm check`, push, and the
   PR text in `.superpowers/pr-couple-wink.md`, given in full.
 
+## Amendment after the question requests (2026-12-14)
+
+The spec's "Amended after the question requests", approved 2026-12-14. No
+request is left, and none is needed. Task 24's replay pins, review and PR
+follow this task.
+
+### Task 25: "Of work" out of a long question
+
+**Files:** `lib/posts/clear-structure.ts`, `lib/posts/checks.ts`; tests
+`posts-clear-structure`, `posts-fixtures-replay`.
+
+**Interfaces:**
+
+- Produces `shortQuestion(question: string): { question: string; words:
+  number | null }`: in a question past `POSTS_LIMITS.sentenceAsked` words,
+  "days", "hours" or "weeks", then "of work on" and "your", "a" or "the"
+  laptop, lose "of work"; `words` is the question's count when they went.
+- `clearCaption` (checks.ts) runs it on the question and records `words:
+  post-1: "of work" taken out of a question of 14 words`.
+
+Tests first, each seen failing: Sen's recorded offer question (14 words)
+becomes "Stiff arms and hands after days on your laptop in Da Nang?",
+recorded; a question of 12 words keeps "of work"; "hours of work on a
+laptop" goes too. Replay pins: Sen's offer post opens on that question with
+no second request; its Christmas post on the model's.
+
