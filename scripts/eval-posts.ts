@@ -42,8 +42,9 @@
 // second requests alone: 1 request for each post asked again, none for the
 // plan (docs/specs/posts/answer-wink, amended after the second posts-29
 // recordings). --record saves the recording with the new second requests
-// after it. Refused with --replay, and for a recording of another prompt
-// version or model.
+// after it; when no second request is needed, it saves the first call alone,
+// and a replay needs none. Refused with --replay, and for a recording of
+// another prompt version or model.
 //
 // Usage: pnpm eval:posts [slug…] [--record | --replay] [--second] [--offer | --christmas | --new-texts] [--model=<id>]
 import { existsSync, writeFileSync } from 'node:fs';
