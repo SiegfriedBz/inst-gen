@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-13T15:52:30Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T08:43:26Z }
 date: "2026-12-12"
 ---
 
@@ -443,6 +443,35 @@ What changes, the prompt staying `posts-29`:
   sentence past 12 words unless its records hold a `words:` miss. *Claude's
   call.*
 
+### Amended after the first of the four requests
+
+Amended 2026-12-13. Two of the four requests are spent. Google cut the
+first, and nothing was saved. The second asked Sen's couple new texts for
+shorter sentences, and the model answered "Your shoulders and neck finally
+let go together": 8 words, and no wink. Code now reads it as a plain result
+(the lists may grow), keeps the first text, and records the miss. The line
+asked for shorter sentences, and said nothing of the wink.
+
+Asked to approve this addition on 2026-12-14, the maintainer answered "Yes,
+approve it".
+
+What changes, the prompt staying `posts-29`:
+
+- **The request keeps the wink.** Its line becomes: `Its answer has a
+  sentence of 15 words: "You and your partner can see who holds more tension
+  in the shoulders and neck". Its new answer says the same in sentences of at
+  most 12 words, and still ends on a wink.` *Claude's call.*
+- **"Brings a" too.** In a first sentence past 12 words, code turns "brings
+  a", "brings an", "brings the" or "brings your", the treatment's name and
+  "to" into "comes to", and "bring" into "come": "A therapist brings a
+  Balinese Lulur Scrub & Massage to your hotel room tonight." (13 words)
+  becomes "A therapist comes to your hotel room tonight." (8), with no
+  request. Code records it as it does a name taken out after "for".
+  *Claude's call.*
+- **Testing, the last 2 requests.** Sen's and Svarga's new texts are asked
+  again with the new line, `--second --record`: one request each. Svarga's
+  plan needs none.
+
 ## Acceptance criteria
 
 ```gherkin
@@ -562,9 +591,15 @@ Scenario: A treatment after "with" (amended 2026-12-13)
 Scenario: A sentence past 12 words is asked again (amended 2026-12-13)
   Given an answer whose second sentence is "You and your partner can see who holds more tension in the shoulders and neck" (15 words)
   When code asks once more
-  Then the request holds 'Its answer has a sentence of 15 words: "You and your partner can see who holds more tension in the shoulders and neck". Each sentence of its new answer has at most 12 words.'
+  Then the request holds 'Its answer has a sentence of 15 words: "You and your partner can see who holds more tension in the shoulders and neck". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.'
   And a fresh answer whose sentences hold at most 12 words replaces it
   And the records hold "words: post-1: asked again (a sentence of 15 words)"
+
+Scenario: Code takes the treatment out after "brings a" (amended 2026-12-13)
+  Given an answer that opens on "A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight." (13 words)
+  When code checks it
+  Then it opens on "A therapist comes to your hotel room tonight."
+  And no second request is made for it
 ```
 
 ## Known limits

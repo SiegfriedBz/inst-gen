@@ -665,3 +665,58 @@ line; the run's log counts both.
 - The journal, a fresh review of the branch, `pnpm check`, push, and the PR
   text to `.superpowers/pr-couple-wink.md`, given in full.
 
+## Amendment after the first of the four requests (2026-12-14)
+
+The spec's "Amended after the first of the four requests", approved
+2026-12-14. Two of the maintainer's 4 Flash-Lite requests are spent; the
+last 2 are Task 20's. Same branch, same PR, the prompt stays `posts-29`.
+Same constraints as above. Task 17's recordings, tests, review and PR move
+to Task 20.
+
+### Task 18: The request keeps the wink
+
+**Files:** `lib/posts/prompt.ts`; tests `posts-prompt`, `posts-run`.
+
+**Interfaces:**
+
+- `newTextsUserText`'s words line, alone under "### Asked again": `Its
+  answer has a sentence of 15 words: "…". Its new answer says the same in
+  sentences of at most 12 words, and still ends on a wink.`
+- After another line (the photo, one part of the body, a plain result), it
+  keeps its first form, `Each sentence of its new answer has at most 12
+  words.`: that line already asks for a new wink, so there is none to keep
+  and nothing to say again.
+
+Tests first, each seen failing: the line alone holds the new text, in the
+prompt and in the run's second request; after a plain result's line, its
+first form.
+
+### Task 19: The treatment out after "brings a"
+
+**Files:** `lib/posts/clear-structure.ts`; test `posts-clear-structure`.
+
+**Interfaces:**
+
+- `shortFirstSentence(answer, treatments)`, same signature: in a first
+  sentence past 12 words, "brings" or "bring", then "a", "an", "the" or
+  "your", a treatment's name and "to" become "comes to" or "come to";
+  `words` is the sentence's count, as for a name after "for". `checkPost`
+  records it unchanged: `words: post-1: treatment taken out of a first
+  sentence of 13 words`.
+
+Tests first, each seen failing: Svarga's recorded sentence (13 words)
+becomes "A therapist comes to your hotel room tonight.", recorded; "Two
+therapists bring your Couple Massage to…" becomes "Two therapists come
+to…"; a first sentence of 12 words keeps its treatment; a name with no "to"
+after it stays.
+
+### Task 20: The last 2 requests, the review and the PR
+
+- 2 requests, no more: `pnpm eval:posts sen --new-texts --second --record`,
+  then the same for `svarga`, one at a time, the count read after each.
+  Svarga's plan needs none: its replay shows Task 19's trim.
+- Replay tests: versions `posts-29`; no couple wink opens on a part of the
+  body, no answer ends on a plain result, no answer describes its photo, no
+  answer holds a sentence past 12 words, unless its records hold a miss.
+- The journal, a fresh review of the branch, `pnpm check`, push, and the PR
+  text to `.superpowers/pr-couple-wink.md`, given in full.
