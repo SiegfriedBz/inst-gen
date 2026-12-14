@@ -62,6 +62,12 @@ describe('plainResult', () => {
     expect(plainResult(answering(wink))).toBeNull();
   });
 
+  // The final review of 2026-12-14: "go" is relief only after "let".
+  it('"Your feet can go out again tonight" is no plain result', () => {
+    expect(plainResult(answering('Your feet can go out again tonight.'))).toBeNull();
+    expect(plainResult(answering('Your body finally lets go.'))).toBe('Your body finally lets go');
+  });
+
   it('never reads an answer of one sentence, nor a post without a reason', () => {
     expect(
       plainResult(

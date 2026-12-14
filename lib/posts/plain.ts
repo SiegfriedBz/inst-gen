@@ -89,6 +89,7 @@ const FILLER = new Set([
   'down',
   'from',
 ]);
+const LET = new Set(['let', 'lets']);
 const MAX_WORDS = 10;
 
 // The answer's second sentence, as written; null for an answer of one
@@ -113,10 +114,14 @@ export function plainResult(post: Post): string | null {
   // One word of the guest's own may stand between "your" and the part:
   // "your hiking legs".
   const own = (j: number) => words[j - 1] === 'your' && BODY.has(words[j + 1] ?? '');
+  // "Go" is relief only after "let": "Your feet can go out again tonight" is
+  // no plain result (the final review, 2026-12-14).
+  const relief = (j: number) =>
+    RELIEF.has(words[j]) && (words[j] !== 'go' || LET.has(words[j - 1] ?? ''));
   const plain =
-    words.every((w, j) => BODY.has(w) || RELIEF.has(w) || FILLER.has(w) || own(j)) &&
+    words.every((w, j) => BODY.has(w) || relief(j) || FILLER.has(w) || own(j)) &&
     words.some((w) => BODY.has(w)) &&
-    words.some((w) => RELIEF.has(w));
+    words.some((_, j) => relief(j));
   return plain ? withoutStop(last) : null;
 }
 
