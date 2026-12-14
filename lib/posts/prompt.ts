@@ -5,6 +5,7 @@ import type { PostsModelInput } from './input';
 import { OCCASION_INFO } from './occasions';
 import { OFFER_LIMITS, type Offer } from './offer';
 import { offerLine, offerTreatment, withoutCodeLine, withoutStoryCode } from './offer-line';
+import { captionTexts } from './parts';
 import { quoted } from './photo';
 import { peopleOf, QUESTIONS, type Question, type Setup, setupLine } from './setup';
 
@@ -373,10 +374,13 @@ export function newTextsUserText(
   // the wink (the first of the four requests, 2026-12-13): alone, the line
   // asks for it to stay; after a line that asks for a new wink, there is none
   // to keep, and nothing to say again.
+  // An answer of one sentence has no wink to keep (the final review,
+  // 2026-12-14).
+  const oneSentence = captionTexts(post).rest.split('\n').filter(Boolean).length < 2;
   const shorter =
     wink.length > 0
       ? `Each sentence of its new answer has at most ${POSTS_LIMITS.sentenceAsked} words.`
-      : `Its new answer says the same in sentences of at most ${POSTS_LIMITS.sentenceAsked} words, and still ends on a wink.`;
+      : `Its new answer says the same in sentences of at most ${POSTS_LIMITS.sentenceAsked} words, and ${oneSentence ? 'ends' : 'still ends'} on a wink.`;
   const again = [
     ...wink,
     ...(asked?.long

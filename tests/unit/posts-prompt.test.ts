@@ -313,14 +313,41 @@ describe('newTextsPrompt', () => {
   // Amended after the first of the four requests: asked for shorter
   // sentences only, the model dropped the wink.
   it('asks again for a long sentence alone, and for its wink to stay', () => {
-    const text = newTextsUserText(input, post({ id: 'post-1', setup }), undefined, undefined, {
-      long: {
-        words: 13,
-        sentence: 'A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight',
+    // Svarga's recorded laptop answer, two sentences and its wink.
+    const caption =
+      'Long hours on the laptop in Seminyak typing away? 🌺\n\n🛵 A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The screen stays closed as your arms and hands finally slow down 😊';
+    const text = newTextsUserText(
+      input,
+      post({ id: 'post-1', setup, caption }),
+      undefined,
+      undefined,
+      {
+        long: {
+          words: 13,
+          sentence:
+            'A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight',
+        },
       },
-    });
+    );
     expect(text).toContain(
       '### Asked again\nIts answer has a sentence of 13 words: "A therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight". Its new answer says the same in sentences of at most 12 words, and still ends on a wink.',
+    );
+  });
+
+  // The final review of 2026-12-14: an answer of one sentence has no wink to
+  // keep.
+  it('asks an answer of one sentence to end on a wink, not to keep one', () => {
+    const LONG =
+      'A therapist comes to your Canggu villa tonight while your board takes a well-earned break on the rack';
+    const text = newTextsUserText(
+      input,
+      post({ id: 'post-1', setup, caption: `Stiff back after the surf? 🌸\n\n🛵 ${LONG} 😊` }),
+      undefined,
+      undefined,
+      { long: { words: 18, sentence: LONG } },
+    );
+    expect(text).toContain(
+      `### Asked again\nIts answer has a sentence of 18 words: "${LONG}". Its new answer says the same in sentences of at most 12 words, and ends on a wink.`,
     );
   });
 
