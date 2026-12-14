@@ -446,6 +446,46 @@ describe("the answer's first sentence within 12 words", () => {
     });
   });
 
+  // Amended after the first of the four requests: Svarga's recorded
+  // sentence, which no "for" or "with" could shorten.
+  it('turns "brings a <treatment> to" into "comes to", recorded', () => {
+    const { answer, dropped } = answerOf(
+      'Tired arms and hands after days on your laptop in Seminyak? 🪷\n\nA therapist brings a Balinese Lulur Scrub & Massage to your hotel room tonight. The keyboard gets a break.',
+    );
+    expect(answer).toBe(
+      '🛵 A therapist comes to your hotel room tonight. The keyboard gets a break 😊',
+    );
+    expect(dropped).toContainEqual({
+      field: 'words',
+      reason: 'post-1: treatment taken out of a first sentence of 13 words',
+    });
+  });
+
+  it('turns "bring your <treatment> to" into "come to"', () => {
+    const { answer } = answerOf(
+      'Tight shoulders after the Marble Mountains together? 🌸\n\nTwo therapists bring your Couple Massage to your Da Nang hotel room this afternoon. For once, nobody has to wait their turn.',
+    );
+    expect(answer).toBe(
+      '🛵 Two therapists come to your Da Nang hotel room this afternoon. For once, nobody has to wait their turn 😊',
+    );
+  });
+
+  it('keeps "brings a <treatment> to" in a first sentence of 12 words or fewer', () => {
+    const { answer, dropped } = answerOf(
+      'Stiff back after the surf? 🌸\n\nA therapist brings a Couple Massage to your villa tonight. Your board can rest.',
+    );
+    expect(answer).toContain('brings a Couple Massage to your villa');
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+
+  it('leaves "brings a <treatment>" with no "to" after it', () => {
+    const { answer, dropped } = answerOf(
+      'Rain over Canggu tonight? 🌸\n\nA therapist brings a Traditional Balinese Massage right up the hill and into your Canggu villa tonight. The storm stays outside.',
+    );
+    expect(answer).toContain('brings a Traditional Balinese Massage right up the hill');
+    expect(dropped.filter((d) => d.reason.includes('taken out'))).toEqual([]);
+  });
+
   it('leaves a long first sentence with no treatment as it is', () => {
     const { answer, dropped } = answerOf(
       'Rain over Canggu tonight? 🌸\n\nA therapist comes all the way to your Canggu villa on the hill tonight. The storm stays outside.',

@@ -81,8 +81,11 @@ const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'
 // amended for long first sentences): past them, "for" or "with" (since the
 // posts-29 recordings), then "a", "an", "the" or "your", and the treatment's
 // name after it go; the offer line, the image and the hashtags still name it.
-// `words` is the sentence's count when a name went; a long sentence with no
-// such name stays as it is.
+// A therapist who "brings a" treatment "to" the guest comes to them instead
+// (amended after the first of the four requests): "A therapist brings a
+// Balinese Lulur Scrub & Massage to your hotel room tonight." becomes "A
+// therapist comes to your hotel room tonight.". `words` is the sentence's
+// count when a name went; a long sentence with no such name stays as it is.
 export function shortFirstSentence(
   answer: string,
   treatments: readonly string[],
@@ -92,12 +95,14 @@ export function shortFirstSentence(
   if (!first || words <= POSTS_LIMITS.sentenceAsked) return { answer, words: null };
   const names = [...treatments].filter((name) => name.trim()).sort((a, b) => b.length - a.length);
   for (const name of names) {
-    const named = new RegExp(
-      `\\s+(?:for|with)\\s+(?:a|an|the|your)\\s+${escapeRegex(name.trim())}(?=[\\s.,!?;:]|$)`,
-      'iu',
-    );
+    const the = `\\s+(?:a|an|the|your)\\s+${escapeRegex(name.trim())}`;
+    const named = new RegExp(`\\s+(?:for|with)${the}(?=[\\s.,!?;:]|$)`, 'iu');
     if (named.test(first))
       return { answer: answer.replace(first, first.replace(named, '')), words };
+    // After its subject only: "Bring a…" opening a sentence asks the guest.
+    const brought = new RegExp(`\\s+bring(s?)${the}\\s+to\\b`, 'iu');
+    if (brought.test(first))
+      return { answer: answer.replace(first, first.replace(brought, ' come$1 to')), words };
   }
   return { answer, words: null };
 }
