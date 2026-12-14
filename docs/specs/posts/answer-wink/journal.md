@@ -108,6 +108,21 @@
   alone, and for its wink to stay" now gives its post Svarga's recorded
   two-sentence caption; the helper's default caption had no answer, so the
   one-sentence wording applied.
+- 2026-12-14, the question requests (3 allowed: 2, and 1 more for a cut
+  one). Request 1, Sen's offer: cut by Google ("This model is currently
+  experiencing high demand"), nothing saved. Request 2, the same, three
+  minutes later: a good question, "Tired arms and hands after laptop days in
+  Da Nang?", but the answer rewritten though asked to keep it, its wink
+  naming the photo ("Your keyboard fingers trade typing for warm oil"); code
+  kept the first text. Request 3, Sen's Christmas: "Tired hands and stiff
+  arms after days on your laptop?", the place moved into the answer ("your
+  Da Nang hotel room"); code kept it.
+- 2026-12-14: both long questions wrote "days of work on your laptop". The
+  spec was amended ("Amended after the question requests"), approved ("Yes,
+  approve it"): code takes "of work" out of a question past 12 words. Sen's
+  offer question became "Stiff arms and hands after days on your laptop in
+  Da Nang?" (12 words) from the recording, with no request.
+- Spent since: 3 Flash-Lite requests, no image; 25 on this branch.
 
 ## RED
 
@@ -257,6 +272,13 @@ request line or record yet):
       Tests  9 failed | 209 passed (218)
 ```
 
+Task 25, "of work" out of a long question:
+
+```
+ Test Files  1 failed (1)
+      Tests  2 failed | 49 passed (51)
+```
+
 ## GREEN
 
 Task 1:
@@ -404,6 +426,20 @@ Task 23:
       Tests  2840 passed (2840)
 ```
 
+Task 25:
+
+```
+ Test Files  1 passed (1)
+      Tests  51 passed (51)
+```
+
+With the question requests' recordings and their tests:
+
+```
+ Test Files  147 passed (147)
+      Tests  2845 passed (2845)
+```
+
 ## The recordings
 
 `posts-28`, the 🛵 line as the owner sees it, under its question. None holds
@@ -460,16 +496,16 @@ air"; "Your back forgives the waves"; "The storm stays outside"; new texts
 
 The follow-up's recordings, replayed through the branch's code: the 🛵 line
 as the owner sees it, under its question. No couple wink is about one part
-of the body, no answer ends on a plain result or describes its photo, and
-one sentence passes 12 words, recorded.
+of the body, no answer ends on a plain result or describes its photo, no
+question passes 12 words, and one sentence passes 12 words, recorded.
 
 | Post | Question | Answer | Code's records |
 |---|---|---|---|
 | Sen, plan, two of you | Did the two of you hike up the Marble Mountains today? 🌸 | 🛵 Two therapists come to your Da Nang hotel room this afternoon. You and your friend can compare notes on who needed it most 😊 | the treatment taken out of a first sentence of 15 words; a plain result asked again |
 | Sen, plan, first night | Stiff back after that long flight to Da Nang? 🌺 | 🛵 A therapist comes to your Son Tra apartment tonight. Your back lets go of the journey 😊 | |
-| Sen, offer, laptop | Stiff arms and hands after days of work on your laptop in Da Nang? 🌸 | 🛵 A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard 😊 | |
+| Sen, offer, laptop | Stiff arms and hands after days on your laptop in Da Nang? 🌸 | 🛵 A therapist comes to your hotel room. Your tired fingers finally get a break from the keyboard 😊 | "of work" taken out of a question of 14 words |
 | Sen, offer, day out | Tired legs after exploring the Marble Mountains in Da Nang? 🌺 | 🛵 A therapist comes to your apartment. Your legs get a good stretch after the stone steps 😊 | |
-| Sen, Christmas, laptop | Stiff arms and tired hands after days of work on your laptop in Da Nang? 🌸 | 🛵 A therapist comes to your hotel room. Your keyboard stays quiet while your muscles finally rest 😊 | "with warm natural oil" taken out |
+| Sen, Christmas, laptop | Tired hands and stiff arms after days on your laptop? 🌸 | 🛵 A therapist comes to your Da Nang hotel room today. Your keyboard rests while your muscles loosen 😊 | a question of 13 words asked again, after "of work" went from 15 |
 | Sen, Christmas, day out | Sore legs after climbing the Marble Mountains today? 🌸 | 🛵 A therapist comes to your Da Nang villa tonight. Your hiking boots stay by the door while your muscles stretch out 😊 | |
 | Sen, new texts, two of you | Did both of you climb the Marble Mountains this afternoon? 🌺 | 🛵 Two therapists arrive at your An Thuong hotel room. Both of you finally put the mountains down 😊 | a sentence of 15 words asked again |
 | Svarga, plan, day out | Stiff back after catching waves along Echo Beach? 🌸 | 🛵 A therapist comes to your Canggu villa. The board rests outside while your muscles forget the paddle out 😊 | the treatment taken out of a first sentence of 13 words |
@@ -480,8 +516,9 @@ one sentence passes 12 words, recorded.
 | Svarga, Christmas, staying in | Tired shoulders because it's raining outside and you stayed in? 🌺 | 🛵 Two therapists come to your Seminyak villa this evening. Your laptop can wait while your shoulders catch a break 😊 | |
 | Svarga, new texts, day out | Tight back from surfing the waves off Pererenan today? 🌸 | 🛵 A therapist comes directly to your Canggu villa. Your board takes a well-earned break on the rack while your muscles do the same 😊 | the treatment taken out of a first sentence of 14 words; a sentence of 15 words, kept: the last request named the shoulders on an image of the back |
 
-Seen on the way, out of scope: questions of 14 and 15 words (Sen's offer and
-Christmas laptop posts), the question keeping its own rule.
+The two laptop questions of 14 and 15 words seen here were fixed after (the
+amendments for questions past 12 words and after the question requests); the
+table shows them as code keeps them now.
 
 ## The final review
 
