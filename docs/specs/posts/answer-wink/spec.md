@@ -2,7 +2,7 @@
 title: "A wink in the answer"
 description: "For a spa that comes to its guests, the answer after 🛵 says a therapist comes and ends on a wink about the guest's own day (their laptop, their flight, their climb), never on what the photo shows; Maré's five samples get winks of their own; code asks once more, within 2.28's one second request, for a post whose answer describes its photo. Sen and Svarga alike."
 status: approved
-approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T09:03:02Z }
+approved: { by: siegfried.bozza@protonmail.com, at: 2026-12-14T09:34:19Z }
 date: "2026-12-12"
 ---
 
@@ -504,6 +504,83 @@ What changes, the prompt staying `posts-29`:
   down"; Svarga's surf post keeps its sentence of 15 words, with its
   `words:` miss.
 
+### Amended after the final review
+
+Amended 2026-12-14. A fresh review of the follow-up branch found two faults,
+fixed the same day (an answer opening on "Your therapist" lost its place; the
+therapist's palms and thumbs went unseen after the guest's body), and ten
+minor ones. Eight change here, with no request; two stay.
+
+Asked to approve this addition and the next, the maintainer answered "Yes,
+approve both".
+
+What changes, the prompt staying `posts-29`:
+
+- **"Brings a" only before the guest.** Code turns "brings a <treatment>
+  to" into "comes to" only when "you" or "your" follows "to": "A therapist
+  brings a Four-Hands Massage to life in your very own hotel room tonight."
+  stays as it is. *Claude's call.*
+- **A name that ends its phrase.** Code takes "for a" or "with a" and the
+  treatment's name out only when the name ends the sentence, or a comma or a
+  time word follows it (tonight, today, now, tomorrow, this morning, this
+  afternoon, this evening): "…hotel room for the Couple Massage you both
+  earned." stays as it is, asked again when it passes 12 words. *Claude's
+  call.*
+- **One stop.** When the photo's closing phrase goes after a word that ends
+  on a stop ("at 8 p.m. with warm oil."), no second stop is added. *Claude's
+  call.*
+- **"Press pause" is no photo.** *Claude's call.*
+- **"Go" only after "let".** A plain result's "go" counts only after "let"
+  or "lets": "Your feet can go out again tonight" is no plain result; "Your
+  body finally lets go" still is. *Claude's call.*
+- **A photo word after "to" is the therapist's**, unless a part of the
+  guest's body comes before it in its sentence: "She comes to your villa to
+  knead your shoulders." describes the photo, as this spec says of "A
+  therapist comes to your apartment to stretch your muscles"; "Your legs get
+  to stretch out" doesn't. *Claude's call.*
+- **The words line for an answer of one sentence** says "…in sentences of at
+  most 12 words, and ends on a wink.": no "still", the answer having no wink
+  to keep. *Claude's call.*
+- **`pnpm eval:posts`** says in its header that `--second --record`, when no
+  second request is needed, saves the first call alone.
+- **Left as they are.** A couple wink holding "two" anywhere is about the two
+  of them, as this spec says: "Your shoulders can put down the two
+  backpacks" isn't asked again. Code counts the answer's words with its own
+  sentence splitter, which reads "8 p.m. tonight" as two sentences: it only
+  makes the count more lenient.
+- **Testing, no request.** Each change has a failing test first, and the
+  recordings replay as before.
+
+### Amended for questions past 12 words
+
+Amended 2026-12-14. The prompt asks for a question of at most 12 words. In
+the `posts-29` recordings, 2 of the 14 pass it, both on a laptop post: Sen's
+offer asks "Stiff arms and hands after days of work on your laptop in Da
+Nang?" (14 words), and its Christmas offer "Stiff arms and tired hands after
+days of work on your laptop in Da Nang?" (15). Code records a sentence only
+past 15 words, so neither was seen.
+
+Asked to approve this addition and the one before, the maintainer answered
+"Yes, approve both".
+
+What changes, the prompt staying `posts-29`:
+
+- **A question past 12 words is asked again**, within its post's one second
+  request, which says: `Its question has 14 words: "Stiff arms and hands
+  after days of work on your laptop in Da Nang?". Its new question asks the
+  same in at most 12 words, and its answer stays as it is.` After a line
+  that asks for a new answer, the line ends at "12 words.". It counts as a
+  sentence past 12 words does: once, whatever else is wrong, when a fresh
+  text is weighed against the first. No note for the owner. Code records
+  `words: post-1: asked again (a question of 14 words)` or `words: post-1: a
+  question of 14 words`, counted in `words_fixes` and `words_misses`.
+  *Claude's call.*
+- **Testing.** The two recorded first answers stay, and only their second
+  requests are asked: `pnpm eval:posts sen --offer --second --record`, then
+  `--christmas`: 2 Flash-Lite requests, 1 more only if Google cuts one, no
+  image. No question passes 12 words unless its records hold a `words:`
+  miss. *Claude's call.*
+
 ## Acceptance criteria
 
 ```gherkin
@@ -644,6 +721,23 @@ Scenario: "Write new texts" still refuses the owner's question (amended 2026-12-
   Given the owner tapped "Write new texts" and its first answer is asked again
   When the second answer opens on the question the owner asked to replace
   Then the post keeps the first answer
+
+Scenario: A question past 12 words is asked again (amended 2026-12-14)
+  Given an offer post whose question is "Stiff arms and hands after days of work on your laptop in Da Nang?" (14 words)
+  When code asks once more
+  Then the request holds 'Its question has 14 words: "Stiff arms and hands after days of work on your laptop in Da Nang?". Its new question asks the same in at most 12 words, and its answer stays as it is.'
+  And a fresh text whose question holds at most 12 words replaces it
+  And the records hold "words: post-1: asked again (a question of 14 words)"
+
+Scenario: "Brings a" stays when the guest doesn't follow (amended 2026-12-14)
+  Given an answer that opens on "A therapist brings a Four-Hands Massage to life in your very own hotel room tonight."
+  When code checks it
+  Then it opens on the same sentence
+
+Scenario: A photo word after "to" (amended 2026-12-14)
+  Given an answer whose second sentence is "She comes to your villa to knead your shoulders."
+  When code reads it
+  Then it describes its photo: "knead"
 ```
 
 ## Known limits

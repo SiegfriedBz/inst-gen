@@ -750,3 +750,70 @@ question, and is still refused when it opens on the owner's. The replay test
 holds Sen's new texts' record `words: post-1: asked again (a sentence of 15
 words)`.
 
+## Amendments after the final review and for questions past 12 words (2026-12-14)
+
+The spec's "Amended after the final review" and "Amended for questions past
+12 words", approved 2026-12-14 ("Yes, approve both"), with 2 Flash-Lite
+requests to test, 1 more only if Google cuts one. Same branch, same PR, the
+prompt stays `posts-29`.
+
+### Task 22: The final review's minor fixes
+
+**Files:** `lib/posts/clear-structure.ts`, `lib/posts/photo.ts`,
+`lib/posts/plain.ts`, `lib/posts/prompt.ts`, `scripts/eval-posts.ts`; tests
+`posts-clear-structure`, `posts-photo`, `posts-plain`, `posts-prompt`.
+
+- `shortFirstSentence`: "brings a <treatment> to" becomes "comes to" only
+  before "you" or "your"; "for/with a <treatment>" goes only when the name
+  ends the sentence or a comma or a time word follows it (tonight, today,
+  now, tomorrow, this morning, this afternoon, this evening).
+- `photoOutOfFirstSentence`: no second stop after a kept word that ends on
+  one ("p.m.").
+- `photo.ts`: "press pause" in `NOT_PHOTO`; in `guests`, a photo verb right
+  after "to" is the therapist's unless a part of the guest's body comes
+  before it in its sentence.
+- `plain.ts`: "go" is relief only after "let" or "lets".
+- `newTextsUserText`: the words line alone, for an answer of one sentence,
+  ends "…at most 12 words, and ends on a wink.".
+- `scripts/eval-posts.ts`: one header line on `--second --record` with no
+  second request.
+
+Tests first, each seen failing: the review's inputs ("to life", "you both
+earned", "8 p.m.", "press pause", "go out again", "to knead your
+shoulders", a one-sentence answer), and the recordings replay as before.
+
+### Task 23: A question past 12 words is asked again
+
+**Files:** `lib/posts/long-sentence.ts`, `lib/posts/part-fix.ts`,
+`lib/posts/prompt.ts`, `lib/posts/run.ts`; tests `posts-long-sentence`,
+`posts-part-fix`, `posts-prompt`, `posts-run`.
+
+**Interfaces:**
+
+- Produces `longQuestion(post: Post): { words: number; question: string } |
+  null`: a reason post's question (`questionOf`, an offer post's after its
+  line) when it passes `POSTS_LIMITS.sentenceAsked`, without its emoji.
+- `secondFault` reads it; `flatness` adds 1 for it.
+- `fixParts` records `words: post-1: asked again (a question of 14 words)`
+  or `words: post-1: a question of 14 words`, counted in `wordsFixes` and
+  `wordsMisses`.
+- `newTextsUserText`'s `asked` gains `question?: { words: number; question:
+  string }`, its line the last under "### Asked again": `Its question has 14
+  words: "…". Its new question asks the same in at most 12 words, and its
+  answer stays as it is.`, ending at "12 words." after a line that asks for
+  a new answer.
+
+Tests first, each seen failing: Sen's two recorded questions are long (14,
+15); a question of 12 words, an offer line, a post with no reason are not;
+a long question alone is asked again and replaced by a fresh text within 12
+words; the request holds the line, in both forms.
+
+### Task 24: The 2 requests, the review and the PR
+
+- `pnpm eval:posts sen --offer --second --record`, then `--christmas`, one
+  at a time, the count read after each; 1 more only if Google cuts one.
+- Replay tests: no question passes 12 words unless its records hold a
+  `words:` miss; the two recorded outcomes pinned.
+- The journal, a fresh review of the new commits, `pnpm check`, push, and the
+  PR text in `.superpowers/pr-couple-wink.md`, given in full.
+
